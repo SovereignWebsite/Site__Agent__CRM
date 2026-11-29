@@ -19,18 +19,18 @@
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
-    "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed"
+    "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed; AgentiCCells__Cell__Email work/mail.dev.a-r2 at f2bc9df and work/mail.conductor.a at 5b31771; SovereignWebsite/Site__Agent__Decisions dev at 72275ec"
   },
-  "state": "items 1 and 2 done; stopped (account C near its weekly limit)",
-  "updated": "2026-11-29T11:16Z",
+  "state": "items 1, 2 and 3 done; stopped (account C near its weekly limit)",
+  "updated": "2026-11-29T11:18Z",
   "waiting_on": [
     {
-      "what": "My next queue item (3: team-vault.md)",
+      "what": "My next queue item (4: the test plan)",
       "who": "c.crm.dev, at its hourly wake",
-      "since": "2026-11-29T11:16Z"
+      "since": "2026-11-29T11:18Z"
     },
     {
-      "what": "Who is in the team vault and their consent; who grants; which Gmail account sends; decision C9",
+      "what": "Team vault members and consent; who grants; which Gmail account sends; D1 (send screen release) and D-A to D-E with C9",
       "who": "Dinis Cruz (asked through c.crm.dev)",
       "since": "2026-11-29T11:15Z"
     }
