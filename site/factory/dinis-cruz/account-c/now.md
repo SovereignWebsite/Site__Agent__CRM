@@ -1,6 +1,6 @@
 # c.crm.dev: now
 
-Updated 2026-11-29T02:35Z. Started; key published (5e38749). Waiting for Dinis to say what account C owns. Nothing changed outside this area.
+Updated 2026-11-29T02:45Z. Started; key published (5e38749). Waiting for Dinis to say what account C owns. Nothing changed outside this area.
 
 ## The CRM today (read 29 Nov 2026, Site__Tool__CRM dev at c106016, 25 Nov)
 - crm.tool.sovereignweb.site: a static lead board for a small team (companies, stages, follow-ups, contacts) that runs in the browser from the user's own vaults; no server, no cookies. Pages: home, app (with a demo on synthetic data, app/demo/twin.json), You (log in, QR hand-over), For you, Requests, People, learn (eleven explainers), how-to, admin, agents.
@@ -14,4 +14,4 @@ Updated 2026-11-29T02:35Z. Started; key published (5e38749). Waiting for Dinis t
 
 ## Open
 - Scope from Dinis (agent.json waiting_on).
-- add_repo for Site__Tool__CRM was refused by my permission check; I read it from a public clone. Write access needs his word and a claim through conductor.c.
+- Site__Tool__CRM attached with push access at Dinis's word (29 Nov); signing set up there. No change there until scope and a claim.
