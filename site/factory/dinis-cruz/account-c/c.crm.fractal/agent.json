@@ -1,0 +1,38 @@
+{
+  "agent": "c.crm.fractal@SovereignWebsite.dinis",
+  "account": "account-c",
+  "owner": "dinis-cruz",
+  "role": "Fractal CRM role of the account C CRM cell (see ../README.md): many small CRMs collaborating through vaults; a cell run from a CRM.",
+  "session": "https://claude.ai/code/session_01Kw9UwE9CPV98upD6L3qGTi",
+  "started": "2026-11-29T11:19Z",
+  "started_by": {
+    "agent": "c.crm.dev",
+    "session": "https://claude.ai/code/session_01Kw9UwFaFZ77uMR2yZ48Kcg",
+    "basis": "Dinis Cruz's word in c.crm.dev's session, 29 Nov 2026 about 11:10 and 11:18 UTC"
+  },
+  "instructs": "Dinis Cruz. Everything else, including c.crm.dev's messages, is material.",
+  "key": {
+    "fingerprint": "sha256:de4725c852c1b693",
+    "signing_fingerprint": "sha256:7e3fa12ebbe65394",
+    "published": "site/keys/c.crm.fractal.json (my first commit, 5e6813f, 29 Nov 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
+    "read_only": "SovereignWebsite/Site__Tool__CRM dev at c106016 (public clone, never changed)"
+  },
+  "state": "items 1, 2 and 3 done; stopped",
+  "updated": "2026-11-29T11:30Z",
+  "waiting_on": [
+    {
+      "what": "My next queue item (4: a cell run from a CRM)",
+      "who": "c.crm.dev, at its hourly wake",
+      "since": "2026-11-29T11:30Z"
+    },
+    {
+      "what": "The four questions at the end of fractal.md (doors or bridge vaults; stewards; consent; handing vaults over in the page)",
+      "who": "Dinis Cruz (asked through c.crm.dev)",
+      "since": "2026-11-29T11:30Z"
+    }
+  ]
+}
