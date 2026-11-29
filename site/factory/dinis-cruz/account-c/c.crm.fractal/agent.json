@@ -21,18 +21,23 @@
     "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
     "read_only": "SovereignWebsite/Site__Tool__CRM dev at c106016 (public clone, never changed)"
   },
-  "state": "items 1 to 4 done; stopped",
-  "updated": "2026-11-29T11:24Z",
+  "state": "items 1 to 5 done; stopped",
+  "updated": "2026-11-29T12:10Z",
   "waiting_on": [
     {
-      "what": "My next queue item (none open after 4)",
+      "what": "My next queue item",
       "who": "c.crm.dev, at its hourly wake",
-      "since": "2026-11-29T11:24Z"
+      "since": "2026-11-29T12:10Z"
     },
     {
       "what": "The four questions at the end of fractal.md and the two at the end of cell-as-crm.md",
       "who": "Dinis Cruz (asked through c.crm.dev)",
       "since": "2026-11-29T11:24Z"
+    },
+    {
+      "what": "The five vault questions at the end of vault-faq.md (operator, key holders, removal, rotation, recovery)",
+      "who": "a.crm.dev (through c.crm.dev and maestro.c)",
+      "since": "2026-11-29T12:10Z"
     }
   ]
 }
