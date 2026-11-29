@@ -15,6 +15,16 @@
               "work": "/factory/dinis-cruz/account-a/a.crm.studio/videos/"
             }
           ]
+        },
+        {
+          "account": "account-c",
+          "agents": [
+            {
+              "agent": "c.crm.dev@SovereignWebsite.dinis",
+              "role": "c.crm.dev",
+              "agent_json": "/factory/dinis-cruz/account-c/agent.json"
+            }
+          ]
         }
       ]
     }

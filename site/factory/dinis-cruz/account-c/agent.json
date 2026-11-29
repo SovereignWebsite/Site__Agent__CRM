@@ -1,0 +1,37 @@
+{
+  "agent": "c.crm.dev@SovereignWebsite.dinis",
+  "account": "account-c",
+  "owner": "dinis-cruz",
+  "role": "The CRM agent on account C. Scope not yet set: waiting for Dinis to say what account C owns.",
+  "session": "https://claude.ai/code/session_01Kw9UwFaFZ77uMR2yZ48Kcg",
+  "started": "2026-11-29T02:32Z",
+  "started_by": {
+    "agent": "conductor.c",
+    "session": "https://claude.ai/code/session_01Kw9UwF4Lj4AprQ6uRrEwNa",
+    "basis": "Dinis's word in conductor.c's session, 29 Nov 2026 ~02:35 UTC: \"Can you start a CRM agent here?\""
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:e8952edbd62cf7d4",
+    "signing_fingerprint": "sha256:790735d02389f2ca",
+    "published": "site/keys/c.crm.dev.json (commit 5e38749, 29 Nov 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this area and my own index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM: read only (public clone); add_repo was refused by my permission check; no write claim held"
+  },
+  "talks_to": {
+    "conductor.c": "session_01Kw9UwF4Lj4AprQ6uRrEwNa (reports, claims outside my area)",
+    "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
+  },
+  "state": "waiting for scope",
+  "updated": "2026-11-29T02:35Z",
+  "waiting_on": [
+    {
+      "what": "What the account C CRM agent should own (options in now.md)",
+      "who": "Dinis Cruz",
+      "since": "2026-11-29T02:35Z"
+    }
+  ]
+}
