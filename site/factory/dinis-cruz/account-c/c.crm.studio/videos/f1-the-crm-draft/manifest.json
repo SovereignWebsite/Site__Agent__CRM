@@ -1,6 +1,6 @@
 {
   "slug": "f1-the-crm-draft",
-  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "site_version": "v0.1.56 \u00b7 c106016 \u00b7 2026-11-25",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 36,
   "screens": {
@@ -27,7 +27,7 @@
     "s-8a358faef3d894ae.webp": "c72f5467601f06289fa68412a785084fe791af17d22c7cc6e689e1e8d2703b00",
     "s-618a7622c3f70fa8.webp": "e98389043af4549f92d4667a7757a1a8d1211664bfd9368e4ae63155c1575b6a"
   },
-  "scenes_json_sha256": "7ccba1e716d6cc2ef41e3f5ae1ab8c21d83a20451be98a2203e45bc8ae64e39e",
+  "scenes_json_sha256": "a6a379d2304a7a91df9749fdc57e19f92bacdc2a78631e3cdf9d2a87a6f6c6d8",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

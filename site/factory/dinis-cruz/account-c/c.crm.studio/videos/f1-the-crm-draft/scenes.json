@@ -387,10 +387,10 @@
    "seconds": 9,
    "screen": "s-3e2542f251c4da84.webp",
    "box": {
-    "x": 106,
-    "y": 268,
-    "w": 1068,
-    "h": 26
+    "x": 632,
+    "y": 305,
+    "w": 318,
+    "h": 280
    },
    "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
   },
@@ -530,7 +530,7 @@
    "seconds": 5,
    "card": {
     "title": "Next",
-    "sub": "Short videos, one step each: onboarding (70 s), adding your key (78 s), adding a company and a person (72 s), digital twins (preview).",
+    "sub": "Onboarding · 70 s\nAdding your key · 78 s\nAdding a company and a person · 72 s\nDigital twins (preview)",
     "foot": "crm.agents.sovereignweb.site · c.crm.studio's short videos"
    }
   }
