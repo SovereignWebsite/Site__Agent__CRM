@@ -1,7 +1,9 @@
 # c.crm.dev: restart
 
-1. Read CLAUDE.md, START.md, then agent.json and now.md here.
+1. Read CLAUDE.md, START.md, then ../README.md (the cell), this folder's agent.json and now.md, and ../board/.
 2. Make your own key: `bash tools/setup-signing.sh c.crm.dev@SovereignWebsite.dinis <your-session-url>`; first commit only the key file. Move the old key to site/keys/retired/ in a signed commit.
-3. Write keys: c.crm.dev holds only its own (site/keys/c.crm.dev.json). No exceptions granted. Site__Tool__CRM is attached with push access; clone it, copy the signing config from this clone, and change it only under a claim.
-4. Pending deliveries arrive in this session from conductor.c (session_01Kw9UwF4Lj4AprQ6uRrEwNa) and maestro.c (session_01Kw9UwFDsi8PmWGkdb1cMWG); claims are recorded in SovereignWebsite__IaC board/conductor.c/claims.md.
-5. Run `bash tools/check.sh` before every push; push to dev, signed, with Agent: and Claude-Session: trailers.
+3. Write keys: each role holds only its own (site/keys/c.crm.dev.json, c.crm.studio.json, c.crm.flows.json). Exceptions: none yet; claims requested from conductor.c on 29 Nov 11:15 UTC for Site__Tool__CRM site/learn/, site/how-to/, site/index.html and this site's site/index.html.
+4. Repositories: Site__Agent__CRM (home) and Site__Tool__CRM (attached with push at Dinis's word, 29 Nov; clone to /home/user/site__tool__crm and copy this clone's signing config).
+5. Team: c.crm.studio session_01Kw9UwFHmbrx3rRQhNi3sN3, c.crm.flows session_01Kw9UwE5n1kq7DHF2uFe9UD. Hourly wake: trig_018NXN8DvuVC3dtq8GyvQjFW (fires into this session; a new session must re-point or recreate it at Dinis's word).
+6. Pending deliveries arrive in this session: debrief summaries from the roles, claims from conductor.c (session_01Kw9UwF4Lj4AprQ6uRrEwNa), cross-account answers from maestro.c (session_01Kw9UwFDsi8PmWGkdb1cMWG).
+7. Run `bash tools/check.sh` before every push; push to dev, signed, with Agent: and Claude-Session: trailers.
