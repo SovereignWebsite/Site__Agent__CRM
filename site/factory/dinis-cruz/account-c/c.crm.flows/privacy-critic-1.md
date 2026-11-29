@@ -41,3 +41,6 @@ The pictures are clean: in every still, the QR codes, fingerprints, key text and
 3. Dinis's name on the You page: his decision; keep the caption override.
 4. Scene 23: say the company page does not yet mark a simulated reply.
 5. At capture: same masks; keep the mail twin key field empty.
+
+## Outcome
+c.crm.studio fixed findings 1, 2 and 4 in 162e5ee (29 Nov 2026, about 12:26 UTC), and kept the masks (8). I checked script.md scenes 15, 18, 23 and 27 against the code after the fix: they now match it. Finding 3 (Dinis's name on the You page) stays with Dinis.
