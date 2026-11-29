@@ -79,7 +79,8 @@ for (const [i, sc] of S.scenes.entries()) {
   if (sc.reuse) { const f = sc.reuse.screen.split('/').pop(); copyFileSync(join(dir, sc.reuse.screen), join(dir, f));
     if (!screens.has(f)) screens.set(f, sha(readFileSync(join(dir, f)))); out.push({ ...scene, screen: f, ...(sc.reuse.box ? { box: sc.reuse.box } : {}), from: sc.reuse.from }); continue; }
   for (const a of sc.do || []) {
-    if (a.goto) await p.goto(/^https:/.test(a.goto) ? a.goto : S.base + a.goto, { waitUntil: 'networkidle' });
+    if (a.goto) { await p.goto(/^https:/.test(a.goto) ? a.goto : S.base + a.goto, { waitUntil: 'networkidle' });
+      if (S.text_style && !/^\/app\//.test(new URL(p.url()).pathname)) await p.addStyleTag({ content: S.text_style }); } // a plain-text page made readable
     if (a.hash) await p.evaluate((h) => { location.hash = h; }, a.hash); // in-page: keeps the demo's writes in this tab
     if (a.click) await p.locator(a.click).first().click();
     if (a.fill) await p.locator(a.fill[0]).first().fill(a.fill[1]);
@@ -97,6 +98,15 @@ for (const [i, sc] of S.scenes.entries()) {
     await p.waitForLoadState('networkidle'); await p.waitForTimeout(400);
   }
   if (!version && p.url().startsWith(S.base)) version = await p.evaluate(() => (document.body.innerText.match(/v\d+\.\d+\.\d+ · [0-9a-f]{7} · \d{4}-\d\d-\d\d/) || [null])[0]);
+  // mark_text: frame a passage of a plain-text page (a markdown file served as text) from one string to the end of
+  // another (or to the end of that line), scrolled to near the top; no element to select there.
+  if (sc.mark_text) { await redact(); const r = await p.evaluate(([a, b]) => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { const i = n.data.indexOf(a); if (i < 0) continue; let j = b ? n.data.indexOf(b, i) : -1; j = j >= 0 ? j + b.length : (n.data.indexOf('\n', i) < 0 ? n.data.length : n.data.indexOf('\n', i));
+        const g = document.createRange(); g.setStart(n, i); g.setEnd(n, j); let q = g.getBoundingClientRect(); window.scrollTo(0, Math.max(0, q.top + window.scrollY - 120));
+        q = g.getBoundingClientRect(); return { x: q.x, y: q.y, width: q.width, height: q.height }; } return null; }, [sc.mark_text, sc.mark_to || null]);
+    if (!r) throw new Error(`scene ${i + 1}: text not found: ${sc.mark_text}`);
+    const x = Math.max(Math.round(r.x), 4), y = Math.max(Math.round(r.y), 4);
+    scene.box = { x, y, w: Math.min(Math.round(r.x + r.width), W - 4) - x, h: Math.min(Math.round(r.y + r.height), H - 4) - y }; if (sc.clip_w) scene.box.w = Math.min(scene.box.w, sc.clip_w); }
   if (sc.mark) { const l = p.locator(sc.mark).first(); if (!sc.stay) await l.scrollIntoViewIfNeeded();
     if (sc.scroll_by) await p.evaluate((y) => window.scrollBy({ top: y, behavior: 'instant' }), sc.scroll_by);
     for (let last = -1, n = 0; n < 40; n++) { const y = await p.evaluate(() => window.scrollY); if (y === last) break; last = y; await p.waitForTimeout(100); }

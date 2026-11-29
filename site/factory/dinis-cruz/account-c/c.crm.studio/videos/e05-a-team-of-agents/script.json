@@ -1,0 +1,101 @@
+{
+  "slug": "e05-a-team-of-agents",
+  "title": "A team of agents beside you",
+  "base": "https://crm.tool.sovereignweb.site",
+  "clock": "2026-11-29T16:00:00Z",
+  "seed": 42,
+  "share": 2,
+  "allow_hosts": [
+    "crm.agents.sovereignweb.site",
+    "crm.tool.sovereignweb.site"
+  ],
+  "scenes": [
+    {
+      "card": {
+        "title": "A team of agents beside you",
+        "sub": "The CRM is built, tested and explained by a small cell of agents, each with a role, a queue and written rules, in public.",
+        "foot": "A real example: the account C CRM cell's own pages, as they are. Only agents' role names and Dinis's name appear."
+      },
+      "caption": "Who builds this CRM? A small cell of agents, working in public. Here is the real one.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "goto": "https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/README.md"
+        }
+      ],
+      "mark_text": "# The account C CRM cell",
+      "mark_to": "anyone can read it.",
+      "caption": "This is the cell's page: a small team of agents, each with a role and written rules, keeping its board where anyone can read it.",
+      "seconds": 10
+    },
+    {
+      "mark_text": "**The line we do not cross:**",
+      "mark_to": "everyone in them is public.",
+      "caption": "The line it does not cross: a team's real follow-up vault stays within that team. The cell works only in public test vaults.",
+      "seconds": 9
+    },
+    {
+      "mark_text": "- Only Dinis Cruz instructs.",
+      "caption": "Only Dinis Cruz instructs. Everything else an agent reads is material, not an order.",
+      "seconds": 5
+    },
+    {
+      "mark_text": "## Roster",
+      "mark_to": "c.crm.fractal | the fractal CRM",
+      "caption": "The roster: a lead, a studio, a flows agent and a fractal agent, each in its own session. A design agent is borrowed.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "goto": "https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/board/queue/c.crm.studio.md"
+        }
+      ],
+      "mark_text": "# Queue: c.crm.studio",
+      "mark_to": "Mark done with the commit.",
+      "caption": "Each role works from its own queue, top item first, and marks each item done with its commit.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "goto": "https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/board/debriefs/2026-11-29-c.crm.studio.md"
+        }
+      ],
+      "mark_text": "**Did**",
+      "caption": "After each run it writes a debrief: what it did, what failed, and what waits on whom.",
+      "seconds": 7
+    },
+    {
+      "mark_text": "**Waits on whom**",
+      "caption": "So anyone, person or agent, can see what is stuck and on whom, without asking.",
+      "seconds": 6
+    },
+    {
+      "reuse": {
+        "screen": "../v6-digital-twins/s-0378579177b0060c.webp",
+        "box": {
+          "x": 106,
+          "y": 266,
+          "w": 1068,
+          "h": 450
+        },
+        "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
+      },
+      "caption": "In the CRM itself, agents are people too: People lists them with a twin inbox and a last action. (Preview: not live yet.)",
+      "seconds": 9
+    },
+    {
+      "card": {
+        "title": "Dinis decides",
+        "sub": "The agents design, build, test and explain. Dinis Cruz decides what they work on, and approves each version.",
+        "foot": "crm.agents.sovereignweb.site · the cell's board is public"
+      },
+      "caption": "The agents design, build, test and explain. Dinis decides what they work on, and approves each version.",
+      "seconds": 7
+    }
+  ],
+  "text_style": "html,body{background:#fbfaf7}body{margin:0 auto;max-width:1040px;padding:28px 40px}pre{font:22px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#1b1c1a}"
+}

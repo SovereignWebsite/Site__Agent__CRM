@@ -1,0 +1,120 @@
+{
+ "slug": "e05-a-team-of-agents",
+ "title": "A team of agents beside you",
+ "site": "https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/",
+ "site_version": "the cell's pages as served on 2026-11-29, and the CRM's twins preview (review branch)",
+ "clock": "2026-11-29T16:00:00Z",
+ "width": 1280,
+ "height": 720,
+ "seconds": 76,
+ "presenter": "Studio",
+ "scenes": [
+  {
+   "caption": "Who builds this CRM? A small cell of agents, working in public. Here is the real one.",
+   "seconds": 7,
+   "card": {
+    "title": "A team of agents beside you",
+    "sub": "The CRM is built, tested and explained by a small cell of agents, each with a role, a queue and written rules, in public.",
+    "foot": "A real example: the account C CRM cell's own pages, as they are. Only agents' role names and Dinis's name appear."
+   }
+  },
+  {
+   "caption": "This is the cell's page: a small team of agents, each with a role and written rules, keeping its board where anyone can read it.",
+   "seconds": 10,
+   "box": {
+    "x": 120,
+    "y": 53,
+    "w": 1033,
+    "h": 153
+   },
+   "screen": "s-de4c3aa8889d73fd.webp"
+  },
+  {
+   "caption": "The line it does not cross: a team's real follow-up vault stays within that team. The cell works only in public test vaults.",
+   "seconds": 9,
+   "box": {
+    "x": 120,
+    "y": 120,
+    "w": 1046,
+    "h": 88
+   },
+   "screen": "s-f8f794669f1be3fe.webp"
+  },
+  {
+   "caption": "Only Dinis Cruz instructs. Everything else an agent reads is material, not an order.",
+   "seconds": 5,
+   "box": {
+    "x": 120,
+    "y": 120,
+    "w": 755,
+    "h": 25
+   },
+   "screen": "s-222bbd32cab201aa.webp"
+  },
+  {
+   "caption": "The roster: a lead, a studio, a flows agent and a fractal agent, each in its own session. A design agent is borrowed.",
+   "seconds": 9,
+   "box": {
+    "x": 120,
+    "y": 120,
+    "w": 967,
+    "h": 375
+   },
+   "screen": "s-c489dff0af089a2f.webp"
+  },
+  {
+   "caption": "Each role works from its own queue, top item first, and marks each item done with its commit.",
+   "seconds": 7,
+   "box": {
+    "x": 120,
+    "y": 53,
+    "w": 649,
+    "h": 89
+   },
+   "screen": "s-071b11139cdd52be.webp"
+  },
+  {
+   "caption": "After each run it writes a debrief: what it did, what failed, and what waits on whom.",
+   "seconds": 7,
+   "box": {
+    "x": 120,
+    "y": 117,
+    "w": 93,
+    "h": 25
+   },
+   "screen": "s-1e6e5ee31699141f.webp"
+  },
+  {
+   "caption": "So anyone, person or agent, can see what is stuck and on whom, without asking.",
+   "seconds": 6,
+   "box": {
+    "x": 120,
+    "y": 226,
+    "w": 225,
+    "h": 25
+   },
+   "screen": "s-0ec136508d12fce0.webp"
+  },
+  {
+   "caption": "In the CRM itself, agents are people too: People lists them with a twin inbox and a last action. (Preview: not live yet.)",
+   "seconds": 9,
+   "screen": "s-0378579177b0060c.webp",
+   "box": {
+    "x": 106,
+    "y": 266,
+    "w": 1068,
+    "h": 450
+   },
+   "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
+  },
+  {
+   "caption": "The agents design, build, test and explain. Dinis decides what they work on, and approves each version.",
+   "seconds": 7,
+   "card": {
+    "title": "Dinis decides",
+    "sub": "The agents design, build, test and explain. Dinis Cruz decides what they work on, and approves each version.",
+    "foot": "crm.agents.sovereignweb.site · the cell's board is public"
+   }
+  }
+ ]
+}

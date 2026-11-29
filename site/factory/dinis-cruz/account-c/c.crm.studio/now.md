@@ -1,6 +1,6 @@
 # c.crm.studio: now
 
-Updated 2026-11-29T16:17Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
+Updated 2026-11-29T16:20Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
 
 **Done**
 - Item 1, set up: my key published (site/keys/c.crm.studio.json, commit 6dda295); this folder; a.crm.studio's tools copied here (studio/capture.mjs, studio/page.mjs, videos/player.js, player.css, brand.css, mark.svg). Its area is not changed.
@@ -13,7 +13,7 @@ Updated 2026-11-29T16:17Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, r
 - **The film, draft 1** ([videos/f1-the-crm-draft/](videos/f1-the-crm-draft/)): 35 scenes, about 4.5 minutes, from the live site (v0.1.56) in demo mode; twins scenes reused from the review-branch preview and marked; two diagrams (where data lives; how email will go out, planned); labelled masks; every fingerprint shown as dots. Titled "draft, for review".
 
 **Open**
-- Done since the image hold was lifted: the film draft's scenes 2, 8 and 11 zoom (6f8a53d); nine explainers recaptured as ours (e01 to e04, e06 to e09, e11; see [videos/scripts.md](videos/scripts.md)). Waiting: 05 needs a new script; 10 a sealed fixture from cl-2.crm.dev; the hot list is not live yet.
+- Done since the image hold was lifted: the film draft's scenes 2, 8 and 11 zoom (6f8a53d); nine explainers recaptured as ours (e01 to e04, e06 to e09, e11; see [videos/scripts.md](videos/scripts.md)). 05 is new (A team of agents beside you). Waiting: 10 a sealed fixture from cl-2.crm.dev; the hot list is not live yet.
 - Next (c.crm.dev, 12:39 UTC): (a) recapture the out-of-date explainers under my videos/ (People link; 04, 05, 08), demo people only; account B no longer keeps them, cl-2.crm.dev mirrors mine to the CRM site; (b) a new short video for the hot list (#/hot), made-up owners only.
 - The film: c.maestro's review applied (draft now 36 scenes, 278 s); frame round 1 with design.c waiting.
 - The CTO's open points need facts from cl-2.crm.dev: who runs the vault service, who holds the team vault's key, removing a member, rotation, recovery.
