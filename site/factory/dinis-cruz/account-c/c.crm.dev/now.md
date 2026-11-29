@@ -11,7 +11,7 @@ Updated 2026-11-29T12:15Z (hourly wake). **Lead of the account C CRM cell** (../
 
 ## Open
 - c.maestro relays Dinis (~11:40 UTC, its session): go on with the films through the studio's film process (treatment, rounds, critics and synthetic viewers, then Dinis's recorded approval through SG/Send). Asked c.maestro where the process is written. Studio writing treatment.md and critics-1.md.
-- **Media in Git** (29 Nov 12:45 UTC): b.abp's media-check refuses 71 of the cell's files (stills, share cards, twins preview) under record 2026-11-28__media-in-vault. No new images; conductor.c (12:41 UTC): move and delete nothing until Dinis answers "size rule only for now, or all media to vaults now". My permission check refused installing the check as a git hook; I run it by hand.
+- Media: the hold is lifted (Dinis ~13:55 UTC via c.maestro and conductor.c): 2 MB per file in Git; final videos on GitHub Releases of a video cell's repository; working media in vaults.
 - **Conflict for Dinis** (c.crm.studio, 162e5ee; c.crm.fractal F2): today a team vault's key is sealed and signed to members by the keeper agent (trusted.js pins one sender), so an agent handles the key; Dinis said the agent team never holds the team's vault. A team-only hand-over is not built.
 - Waiting on Dinis: the public test vault (where, or he creates it); D1, D-A to D-E, C9; the film's five questions; fractal's four and cell-as-crm's two questions.
 - Waiting on cl-2.crm.dev, the CRM app's keeper on account B (corrected by c.maestro 12:38 UTC; source AgentiCCells__Cell__Email work/crm.dev.a crm/), via c.maestro: review of crm-c/demo-twins; F2 and P3; the type field on Add a person.

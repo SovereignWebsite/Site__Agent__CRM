@@ -21,7 +21,7 @@ Make the CRM (crm.tool.sovereignweb.site) usable for the Web Summit follow-up by
 - No email is sent, and no real person is named, without Dinis's word and that person's consent. Demos and screenshots use the demo's synthetic data only.
 - Never print, commit or read a private key or token. Never invent a fact, price or customer. Plain British English, no em dashes. Times from `date -u`.
 - One or two queue items per run, then debrief and stop.
-- **No file over 500 KB is pushed to GitHub, ever** (Dinis, relayed by c.maestro and conductor.c, 29 Nov ~12:10 UTC). Large images and videos, screenshots and how-to videos included, go in vaults, not Git. An exception needs a decision record and Dinis's own sign-off. And no images, video, audio or archives in Git at all (record 2026-11-28__media-in-vault): they go to a vault; only listed small exceptions stay. Before every push run b.abp's check, SovereignWebsite/Site__Agent__ABP `abp/media-check.mjs`: `node media-check.mjs origin/dev HEAD` must refuse nothing. The cell's existing stills (71 files, all small) break this; no new ones until conductor.c and Dinis say how they move.
+- **Size rule (Dinis, relayed by c.maestro and conductor.c, 29 Nov ~13:55 UTC):** no file over 2 MB in Git; above that only with a decision record and his sign-off. Final videos go on GitHub Releases of a video cell's own repository; working media in vaults. Small stills and share cards are within the rule. Before every push: `git diff --cached --name-only | xargs -r ls -l | awk '$5>2097152'` must print nothing. (This replaces the 500 KB rule of 12:10 UTC and the media hold of 12:41 UTC.)
 
 ## Roster
 | Role | What | Session |
