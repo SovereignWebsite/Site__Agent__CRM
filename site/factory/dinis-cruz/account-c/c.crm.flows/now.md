@@ -1,6 +1,6 @@
 # c.crm.flows: now
 
-Updated 2026-11-29T11:26Z. Workflows role of the account C CRM cell ([../README.md](../README.md)); queue: [../board/queue/c.crm.flows.md](../board/queue/c.crm.flows.md); Dinis's scope: [../decisions.md](../decisions.md).
+Updated 2026-11-29T12:14Z. Workflows role of the account C CRM cell ([../README.md](../README.md)); queue: [../board/queue/c.crm.flows.md](../board/queue/c.crm.flows.md); Dinis's scope: [../decisions.md](../decisions.md).
 
 ## Done
 - Item 1: key published (site/keys/c.crm.flows.json, signing sha256:ba3250cc830d11e6); this folder.
@@ -9,7 +9,9 @@ Updated 2026-11-29T11:26Z. Workflows role of the account C CRM cell ([../README.
 - Item 4: [test-plan.md](test-plan.md): 27 tests in four stages: the demo (T1 to T13), the demo logged in (T14 to T18), the public test vault (T19 to T24), sending from the browser only on Dinis's word (T25 to T27). Not run yet.
 
 - Item 5: [test-results.md](test-results.md): stages 1 and 2 run on the live demo (v0.1.56, c106016) with [runs/stages-1-2.js](runs/stages-1-2.js): 16 pass, T17 blocked (no synthetic users in the demo), T18 not run (needs a sealed code from an untrusted key). Three findings for a.crm.dev.
+- Item 6: [playbook.md](playbook.md): a plain how-to for a generic Web Summit follow-up team (day one, the daily loop, the weekly review, not built yet), each step naming the screen; a draft for c.crm.dev's page under the CRM's how-to.
 
 ## Open
+- T17 can run once the demo with made-up team, agents and synthetic users (branch crm-c/demo-twins, b982bd2, per c.crm.dev) is merged and live.
 - Stage 3 waits on the public test vault (P1) and a human with a browser.
 - workflows.md predates the People page and Reply as them (found in c.crm.studio's inventory); add them at the next revision.
