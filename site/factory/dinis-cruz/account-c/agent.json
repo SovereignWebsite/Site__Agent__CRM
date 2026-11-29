@@ -19,14 +19,14 @@
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this area and my own index.json entry",
-    "project": "SovereignWebsite/Site__Tool__CRM: attached with push access at Dinis's word (29 Nov 2026 02:4x UTC), cloned at /home/user/site__tool__crm, signing with the same key; no change made there until he sets scope and conductor.c records a claim"
+    "project": "SovereignWebsite/Site__Tool__CRM: attached with push access at Dinis's word (29 Nov 2026, about 11:05 UTC), cloned at /home/user/site__tool__crm, signing with the same key; no change made there until he sets scope and conductor.c records a claim"
   },
   "talks_to": {
     "conductor.c": "session_01Kw9UwF4Lj4AprQ6uRrEwNa (reports, claims outside my area)",
     "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
   "state": "waiting for scope",
-  "updated": "2026-11-29T02:45Z",
+  "updated": "2026-11-29T11:08Z",
   "waiting_on": [
     {
       "what": "What the account C CRM agent should own (options in now.md)",
