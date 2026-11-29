@@ -6,7 +6,7 @@
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 63,
+ "seconds": 88,
  "presenter": "Studio",
  "scenes": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "caption": "Open the CRM. It opens in demo mode: every company, person and email here is made up. Try it first.",
-   "seconds": 7,
+   "seconds": 8,
    "box": {
     "x": 4,
     "y": 65,
@@ -31,7 +31,7 @@
   },
   {
    "caption": "The top right says which vault is open. Here: Vault: Demo. Nothing you do in the demo is saved anywhere.",
-   "seconds": 6,
+   "seconds": 8,
    "box": {
     "x": 1147,
     "y": 10,
@@ -41,8 +41,8 @@
    "screen": "s-888b5b00e367b5a7.webp"
   },
   {
-   "caption": "The menu: Today, the lead board, follow-ups, contacts, people, the outbox, and You.",
-   "seconds": 6,
+   "caption": "The menu along the top: Today, Lead board, Follow-ups, Contacts, People, Outbox, Import, Unlinked threads, You, Open your vault and Requests. Every day starts on Today.",
+   "seconds": 10,
    "box": {
     "x": 114,
     "y": 12,
@@ -52,8 +52,8 @@
    "screen": "s-888b5b00e367b5a7.webp"
   },
   {
-   "caption": "When you are ready, press You, type your name as the team knows you, and press Log in. Do it on the device you will use.",
-   "seconds": 8,
+   "caption": "When you are ready, press You in the menu, type your name as the team knows you, and press Log in. Do it on the device you will use. (Set your name, top right, only sets the name on what you log.)",
+   "seconds": 16,
    "box": {
     "x": 106,
     "y": 264,
@@ -64,7 +64,7 @@
   },
   {
    "caption": "Here, a made-up name: Sam Sample. Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.",
-   "seconds": 8,
+   "seconds": 9,
    "box": {
     "x": 106,
     "y": 197,
@@ -75,7 +75,7 @@
   },
   {
    "caption": "1. Send this: your key as a QR code (hidden here). Send it to the person who keeps the team's vault. It is public.",
-   "seconds": 8,
+   "seconds": 9,
    "box": {
     "x": 106,
     "y": 110,
@@ -85,8 +85,8 @@
    "screen": "s-a97f02abbd6cb54f.webp"
   },
   {
-   "caption": "2. Drop what you get back: the team's vault comes back as a QR code, sealed so that only this browser can open it. Drop it here.",
-   "seconds": 8,
+   "caption": "2. Drop what you get back: the team's vault comes back as a QR code, sealed so that only this browser can open it. Drop it here. Once it is open, the top right shows the vault's name instead of Vault: Demo.",
+   "seconds": 16,
    "box": {
     "x": 652,
     "y": 110,
@@ -96,11 +96,11 @@
    "screen": "s-a97f02abbd6cb54f.webp"
   },
   {
-   "caption": "That is it. Next: one short video for each step.",
+   "caption": "That is it. Next: adding your key, and adding a company and a person.",
    "seconds": 6,
    "card": {
     "title": "Next",
-    "sub": "Adding your key, getting a vault, adding a company and a person, sending a follow-up: one short video each.",
+    "sub": "Next, one short video each: adding your key, and adding a company and a person. Getting a vault and sending a follow-up are coming.",
     "foot": "crm.tool.sovereignweb.site · how-to: crm.tool.sovereignweb.site/how-to/"
    }
   }

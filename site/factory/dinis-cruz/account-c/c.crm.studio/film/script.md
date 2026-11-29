@@ -6,6 +6,8 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 
 **Length:** about 4 minutes, 31 scenes, in seven parts. Played in the browser by the studio player (presenter, amber frame, one caption, spoken by the browser), as the eleven explainers are.
 
+**Critics round 1** ([critics-1.md](critics-1.md)): scenes 3, 13, 14, 15 and 17 revised.
+
 **Format:** each scene is *[screen or card]*, then the caption as spoken. "Card" is drawn by the player; "diagram" is a simple drawing by the player, no screenshot.
 
 ---
@@ -17,7 +19,7 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 2. *Today (`#/today`), the demo banner marked.*
    The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.
 3. *Today, the vault chip (top right) marked.*
-   The top right always says which vault is open. Here: the demo. Nothing you do in the demo is saved anywhere.
+   The top right always says which vault is open. A vault is one team's CRM: encrypted files that only people with its key can open. Here: the demo, where nothing you do is saved anywhere.
 
 ## Part 2. The daily loop (about 50 s)
 
@@ -43,18 +45,18 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 12. *You, the left half, "1. Send this", marked (QR code hidden).*
     Your key's public half is a QR code. You send it to the person who keeps the team's vault. It is public: it only lets them seal things that this browser alone can open.
 13. *Contacts (`#/contacts`), the Key column marked.*
-    You can record other people's keys too, once you have them from them directly. Contacts shows who has a verified key.
+    You can record other people's keys too, but only a key you got from them directly. Contacts then shows whose key you have recorded.
 
 ## Part 4. Vaults: where the data lives (about 50 s)
 
-14. *Diagram: a browser, a vault (locked), the CRM site. Arrows: site gives the app; vault gives encrypted files; the key stays in the browser.*
-    The site only gives you the app. Your companies and contacts live in a vault: encrypted files that only people with its key can open. The site never sees them.
+14. *Diagram: a browser, a vault (locked) on the vault service, the CRM site. Arrows: site gives the app; the vault service gives encrypted files; the key stays in the browser.*
+    The site only gives you the app. Your companies and contacts live in a vault on the vault service named in the app's footer: encrypted files that only people with its key can open. The site never sees them.
 15. *You, the right half, "2. Drop what you get back", marked.*
-    To join the team's vault, drop the QR code you get back. The page checks it was signed by the CRM's agent and opens it.
+    To join the team's vault, drop the QR code you get back: the vault's key, sealed to your browser's key. The page checks it was signed by the agent that keeps the CRM, and opens it.
 16. *You, Your vaults (with the demo only, since no real vault is shown) marked.*
     The vault then appears under Your vaults. You can hold several: the team's, and your own.
 17. *Open your vault (`#/open`), Start a new CRM vault marked.*
-    Or start your own: an empty, encrypted CRM vault, marked as yours. The page shows its key once: keep it in your password manager.
+    If you want a vault of your own as well, you can start one: empty, encrypted, marked as yours. The page shows its key once: keep it in your password manager.
 18. *Card: "The team's vault is the team's". Sub: "The real follow-up vault exists only within the team. The agents that build the CRM never hold it: they design and test with the demo and with test vaults."*
     One rule. The team's real follow-up vault belongs to the team alone. The agents that build the CRM never hold it.
 

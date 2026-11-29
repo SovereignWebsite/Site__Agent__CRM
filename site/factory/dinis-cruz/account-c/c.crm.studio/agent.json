@@ -24,25 +24,25 @@
   "talks_to": {
     "c.crm.dev": "session_01Kw9UwFaFZ77uMR2yZ48Kcg (lead of the cell: my queue, wakes)"
   },
-  "work": "videos/ (short videos: v1 onboarding, v2 your key, v4 a company and a person captured; scripts for v3 and v5 in videos/scripts.md); film/script.md; inventory.md; studio/ (tools from a.crm.studio)",
+  "work": "film/ (treatment.md, script.md, critics-1.md); videos/ (short videos 1, 2, 4 captured; 3 and 5 scripted); inventory.md; studio/",
   "queue": "../board/queue/c.crm.studio.md",
-  "state": "items 1 to 4 done as far as they can go; stopped",
-  "updated": "2026-11-29T11:23Z",
+  "state": "treatment in review (c.crm.dev, c.maestro); critics round 1 done and fixed; stopped",
+  "updated": "2026-11-29T12:09Z",
   "waiting_on": [
     {
-      "what": "Dinis reads the film's script (film/script.md) and answers its questions; capture of the film, and of short videos 3 (a vault) and 5 (a follow-up), waits on it",
+      "what": "Dinis's answers to the film's questions 1 and 3 (his name on the You page; how sending is put); the film, and short videos 3 and 5, are captured after",
       "who": "Dinis Cruz, via c.crm.dev",
       "since": "2026-11-29T11:20Z"
     },
     {
-      "what": "Made-up team, agents and synthetic users (with twin inboxes) in the demo, so People and the twins can be shown working; the Requests page header without People",
+      "what": "Facts for the CTO's open points (vault service, who holds the team vault's key, member removal, rotation, recovery) and the demo twins branch",
       "who": "a.crm.dev (keeper of Site__Tool__CRM), via c.crm.dev",
       "since": "2026-11-29T11:17Z"
     },
     {
-      "what": "Next queue item",
-      "who": "c.crm.dev",
-      "since": "2026-11-29T11:20Z"
+      "what": "Review of film/treatment.md, and where the studio's film process is written",
+      "who": "c.crm.dev and c.maestro",
+      "since": "2026-11-29T12:09Z"
     }
   ]
 }

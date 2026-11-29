@@ -69,7 +69,7 @@
     {
       "mark": "section.give",
       "caption": "Its public half is this QR code (hidden here), already copied for you. Copy QR image, or Copy as text, and send it to the person who keeps the team's vault.",
-      "seconds": 9
+      "seconds": 12
     },
     {
       "card": {
@@ -78,7 +78,7 @@
         "foot": "Only add a key you got from them directly."
       },
       "caption": "It works the other way too: record each person's key once you have it from them directly.",
-      "seconds": 6
+      "seconds": 7
     },
     {
       "do": [
@@ -90,8 +90,8 @@
         }
       ],
       "mark": "main li:has-text(\"rui.kowalski@ventures.example.net\")",
-      "caption": "On a company's page, each person shows No key yet, or their verified key. Rui Kowalski has none.",
-      "seconds": 7
+      "caption": "On a company's page, each person shows No key yet, or their verified key. Rui Kowalski has none. Press Add their key.",
+      "seconds": 8
     },
     {
       "do": [
@@ -113,8 +113,8 @@
       ],
       "mark": "main li:has-text(\"rui.kowalski@ventures.example.net\")",
       "scroll_by": 60,
-      "caption": "Add their key: drop the QR code they sent you, or paste its text (hidden here), and say how it reached you.",
-      "seconds": 8
+      "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used: their QR code, or their key text.",
+      "seconds": 11
     },
     {
       "do": [
@@ -127,8 +127,8 @@
       ],
       "mark": "#pending",
       "stay": true,
-      "caption": "The page shows what will be written: their key and its fingerprint, signed for by you. The file's contents are hidden here.",
-      "seconds": 8
+      "caption": "The page shows what will be written: their key, signed for by you. You do not need to read the file; it is the record of who added which key.",
+      "seconds": 12
     },
     {
       "do": [
@@ -150,16 +150,16 @@
         }
       ],
       "mark": "main tr:has-text(\"Rui Kowalski\")",
-      "caption": "Contacts has a Key column: who has a verified key, and who has none yet.",
-      "seconds": 6
+      "caption": "On Contacts, each person's key shows in their row: Rui now has a verified key, most others have none yet.",
+      "seconds": 8
     },
     {
       "card": {
         "title": "Why it matters",
-        "sub": "A key you verified yourself is how you know who you are sending to, without trusting anyone in between.",
+        "sub": "Only record a key you got from the person directly. Then you know which key is theirs when you send to them.",
         "foot": "crm.tool.sovereignweb.site · how-to: crm.tool.sovereignweb.site/how-to/"
       },
-      "caption": "A key you verified yourself is how you know who you are sending to.",
+      "caption": "Only record a key you got from them directly: then you know which key is theirs.",
       "seconds": 6
     }
   ]
