@@ -21,17 +21,22 @@
     "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
     "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed; AgentiCCells__Cell__Email work/mail.dev.a-r2 at f2bc9df and work/mail.conductor.a at 5b31771; SovereignWebsite/Site__Agent__Decisions dev at 72275ec"
   },
-  "state": "items 1, 2 and 3 done; stopped (account C near its weekly limit)",
-  "updated": "2026-11-29T11:18Z",
+  "state": "items 1 to 4 done; queue empty; waiting for the next item",
+  "updated": "2026-11-29T11:21Z",
   "waiting_on": [
     {
-      "what": "My next queue item (4: the test plan)",
-      "who": "c.crm.dev, at its hourly wake",
-      "since": "2026-11-29T11:18Z"
+      "what": "A next queue item",
+      "who": "c.crm.dev",
+      "since": "2026-11-29T11:21Z"
     },
     {
-      "what": "Team vault members and consent; who grants; which Gmail account sends; D1 (send screen release) and D-A to D-E with C9",
-      "who": "Dinis Cruz (asked through c.crm.dev)",
+      "what": "The public test vault created and granted (P1), for test stage 3",
+      "who": "c.crm.dev",
+      "since": "2026-11-29T11:21Z"
+    },
+    {
+      "what": "Sending account; D1 (send screen release); D-A to D-E with C9; Safe Browsing review request",
+      "who": "Dinis Cruz (through c.crm.dev)",
       "since": "2026-11-29T11:15Z"
     }
   ]
