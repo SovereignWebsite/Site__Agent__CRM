@@ -12,7 +12,7 @@ Updated 2026-11-29T12:09Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, r
 
 **Open**
 - The CTO's open points need facts from a.crm.dev: who runs the vault service, who holds the team vault's key, removing a member, rotation, recovery.
-- The twins scene stays as is until c.crm.dev's demo branch ships.
+- The twins scene stays as is until c.crm.dev's demo branch (crm-c/demo-twins) is merged and live. Capturing from a local build of the branch was refused by my permission check (2026-11-29T12:09Z); not worked around.
 - Dinis reads the film's script and answers its questions; then the film (item 5) and short videos 3 and 5.
 - Videos 1 and 2 show the live You page's line "send it to Dinis on WhatsApp"; recapture if the keeper makes it generic.
 - People and twin inboxes are empty in the demo and "not wired to the CRM yet" (the page says so): the film can show where they will be, not working ones, unless the keeper adds made-up ones. Told c.crm.dev.
