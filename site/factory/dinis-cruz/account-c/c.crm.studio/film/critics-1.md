@@ -35,5 +35,8 @@ c.crm.studio, at c.crm.dev's ask (12:05 UTC). Two synthetic viewers, each a sepa
 | added_by is a typed name, not tied to a key | **Recorded** for a.crm.dev (a product point, not a film fix) |
 | Audit of who read what; why an outside contact would have a key | **Recorded** for a.crm.dev |
 
+## After the round
+- c.crm.fractal answered the CTO's vault questions from the code, with file and line: [vault-faq.md](../../c.crm.fractal/vault-faq.md). Film scene 14 now says records are "encrypted in your browser before they are stored". A team vault has one shared key; there is no member removal, key rotation or lost-key recovery today. The film will not claim otherwise; who operates the vault service stays open with a.crm.dev.
+
 ## Result
 Three short videos recaptured with the new captions (screens unchanged, timings lengthened to fit: 88, 90 and 86 s). Film script scenes 3, 13, 14, 15 and 17 revised. Open points go to c.crm.dev: product facts for a.crm.dev, and questions 1 and 3 for Dinis.

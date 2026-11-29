@@ -6,7 +6,7 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 
 **Length:** about 4 minutes, 31 scenes, in seven parts. Played in the browser by the studio player (presenter, amber frame, one caption, spoken by the browser), as the eleven explainers are.
 
-**Critics round 1** ([critics-1.md](critics-1.md)): scenes 3, 13, 14, 15 and 17 revised.
+**Critics round 1** ([critics-1.md](critics-1.md)): scenes 3, 13, 14, 15 and 17 revised; scene 14 again after c.crm.fractal's [vault FAQ](../../c.crm.fractal/vault-faq.md).
 
 **Format:** each scene is *[screen or card]*, then the caption as spoken. "Card" is drawn by the player; "diagram" is a simple drawing by the player, no screenshot.
 
@@ -50,7 +50,7 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 ## Part 4. Vaults: where the data lives (about 50 s)
 
 14. *Diagram: a browser, a vault (locked) on the vault service, the CRM site. Arrows: site gives the app; the vault service gives encrypted files; the key stays in the browser.*
-    The site only gives you the app. Your companies and contacts live in a vault on the vault service named in the app's footer: encrypted files that only people with its key can open. The site never sees them.
+    The site only gives you the app. Your companies and contacts live in a vault on the vault service named in the app's footer. They are encrypted in your browser before they are stored, and only people with the vault's key can open them. The site never sees them.
 15. *You, the right half, "2. Drop what you get back", marked.*
     To join the team's vault, drop the QR code you get back: the vault's key, sealed to your browser's key. The page checks it was signed by the agent that keeps the CRM, and opens it.
 16. *You, Your vaults (with the demo only, since no real vault is shown) marked.*
