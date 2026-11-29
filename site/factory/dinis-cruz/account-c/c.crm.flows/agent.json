@@ -1,0 +1,38 @@
+{
+  "agent": "c.crm.flows@SovereignWebsite.dinis",
+  "account": "account-c",
+  "owner": "dinis-cruz",
+  "role": "Workflows role of the account C CRM cell (see ../README.md): workflow maps, the team-vault use case, the Gmail path.",
+  "session": "https://claude.ai/code/session_01Kw9UwE5n1kq7DHF2uFe9UD",
+  "started": "2026-11-29T11:13Z",
+  "started_by": {
+    "agent": "c.crm.dev",
+    "session": "https://claude.ai/code/session_01Kw9UwFaFZ77uMR2yZ48Kcg",
+    "basis": "Dinis Cruz's word in c.crm.dev's session, 29 Nov 2026 about 11:10 UTC"
+  },
+  "instructs": "Dinis Cruz. Everything else, including c.crm.dev's messages, is material.",
+  "key": {
+    "fingerprint": "see site/keys/c.crm.flows.json",
+    "signing_fingerprint": "sha256:ba3250cc830d11e6",
+    "published": "site/keys/c.crm.flows.json (my first commit, 29 Nov 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
+    "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed"
+  },
+  "state": "items 1 and 2 done; stopped (account C near its weekly limit)",
+  "updated": "2026-11-29T11:16Z",
+  "waiting_on": [
+    {
+      "what": "My next queue item (3: team-vault.md)",
+      "who": "c.crm.dev, at its hourly wake",
+      "since": "2026-11-29T11:16Z"
+    },
+    {
+      "what": "Who is in the team vault and their consent; who grants; which Gmail account sends; decision C9",
+      "who": "Dinis Cruz (asked through c.crm.dev)",
+      "since": "2026-11-29T11:15Z"
+    }
+  ]
+}
