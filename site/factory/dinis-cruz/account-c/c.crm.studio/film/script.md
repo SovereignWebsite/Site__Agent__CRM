@@ -10,6 +10,8 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
 
 **Privacy critic round 1** (c.crm.flows, [privacy-critic-1.md](../../c.crm.flows/privacy-critic-1.md)): scenes 15, 18, 23 and 27 revised.
 
+**c.maestro's review** (29 Nov, about 12:45 UTC) is applied in the first draft's capture script ([videos/f1-the-crm-draft/script.json](../videos/f1-the-crm-draft/script.json)), which is now the script of record; this file keeps the reasoning.
+
 **Format:** each scene is *[screen or card]*, then the caption as spoken. "Card" is drawn by the player; "diagram" is a simple drawing by the player, no screenshot.
 
 ---

@@ -36,7 +36,7 @@
     },
     {
       "what": "Facts for the CTO's open points (vault service, who holds the team vault's key, member removal, rotation, recovery) and the demo twins branch",
-      "who": "a.crm.dev (keeper of Site__Tool__CRM), via c.crm.dev",
+      "who": "cl-2.crm.dev (keeper of the CRM app, account B; facts through c.maestro), via c.crm.dev",
       "since": "2026-11-29T11:17Z"
     },
     {

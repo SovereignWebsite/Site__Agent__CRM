@@ -6,7 +6,7 @@
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 266,
+ "seconds": 278,
  "presenter": "Studio",
  "diagrams": {
   "vault": {
@@ -85,8 +85,8 @@
     },
     {
      "id": "gmail",
-     "label": "Gmail",
-     "sub": "planned, not built",
+     "label": "Email sent",
+     "sub": "by the Email Cell: planned",
      "x": 1080,
      "y": 360,
      "w": 280
@@ -94,10 +94,10 @@
     {
      "id": "agent",
      "label": "An agent",
-     "sub": "never sends",
+     "sub": "never sends, nor Claude's Gmail",
      "x": 1080,
      "y": 600,
-     "w": 280,
+     "w": 360,
      "kind": "no"
     }
    ],
@@ -127,12 +127,12 @@
  },
  "scenes": [
   {
-   "caption": "A Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, and keep their contacts their own.",
-   "seconds": 10,
+   "caption": "A Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, in an encrypted vault, not on the site.",
+   "seconds": 11,
    "card": {
     "title": "The CRM, and how it works",
     "sub": "One place for a team's companies, people and actions. Your contacts stay in your own encrypted vault.",
-    "foot": "Draft for review. Everything on screen is the CRM's demo: made up, at reserved example domains."
+    "foot": "Draft for review. The voice is your browser's synthetic speech; the presenter is made by code. Everything on screen is the CRM's demo: made up."
    }
   },
   {
@@ -215,7 +215,7 @@
    "screen": "s-dc9e97c103a41f19.webp"
   },
   {
-   "caption": "Before anything is written, the page shows the exact file. In a real vault, Write it is one change in its history.",
+   "caption": "Before anything is written, the page shows the exact file it will add. Here, in the demo, it stays in this tab.",
    "seconds": 8,
    "box": {
     "x": 106,
@@ -271,8 +271,8 @@
    "screen": "s-bf37e532147032a3.webp"
   },
   {
-   "caption": "The site only gives you the app. Your records live in a vault on the vault service, encrypted in your browser before they are stored.",
-   "seconds": 10,
+   "caption": "The site only gives you the app. Your records live in a vault on SG/Send's vault service, encrypted in your browser first.",
+   "seconds": 8,
    "diagram": {
     "graph": "vault",
     "on": [
@@ -322,8 +322,17 @@
    "screen": "s-53bdda488f10f5f5.webp"
   },
   {
-   "caption": "If you want a vault of your own as well, start one here. Its key is shown once: keep it in your password manager.",
-   "seconds": 9,
+   "caption": "One key, shared by the whole team. Not built yet: removing a member, changing the key, or recovering a lost one.",
+   "seconds": 8,
+   "card": {
+    "title": "One key, shared",
+    "sub": "A team vault has one key, shared by the whole team. Not built yet: removing a member, changing a key, recovering a lost key.",
+    "foot": "Not yet stated: who runs the vault service (dev.send.sgraph.ai) and how long it keeps data."
+   }
+  },
+  {
+   "caption": "If you want a vault of your own as well, start one here. Its key is shown once: if you lose it, there is no recovery.",
+   "seconds": 10,
    "box": {
     "x": 106,
     "y": 220,
@@ -374,8 +383,8 @@
    "screen": "s-4aa4fcfc95d0b7d6.webp"
   },
   {
-   "caption": "People lists the team, its agents and synthetic users, each with a twin inbox. (Preview: from a review branch, not live yet.)",
-   "seconds": 8,
+   "caption": "People: the team, its agents and synthetic users, each with a twin inbox. Preview from a review branch: the live demo shows None yet.",
+   "seconds": 9,
    "screen": "s-3e2542f251c4da84.webp",
    "box": {
     "x": 106,
@@ -386,8 +395,8 @@
    "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
   },
   {
-   "caption": "A synthetic user can answer: Reply as them logs a reply, badged simulated. (Preview: from a review branch.)",
-   "seconds": 7,
+   "caption": "A twin inbox is the Email Cell's simulated Gmail, not connected to the CRM yet. Reply as them logs a reply badged simulated.",
+   "seconds": 9,
    "screen": "s-a360d6eae616abbb.webp",
    "box": {
     "x": 106,
@@ -443,8 +452,8 @@
    "screen": "s-ff3ec0587965b987.webp"
   },
   {
-   "caption": "The plan: the Email Cell's page, in your own browser, checks every signature again.",
-   "seconds": 5,
+   "caption": "The plan, not released yet: the Email Cell's page, in your own browser, will check every signature again.",
+   "seconds": 7,
    "diagram": {
     "graph": "send",
     "on": [
@@ -455,8 +464,8 @@
    }
   },
   {
-   "caption": "Then it sends the batch through its Gmail tool, on one press. This step is planned, not built: today it is a demo.",
-   "seconds": 9,
+   "caption": "Then the Email Cell sends the batch from your browser, on one press. This step is planned: today it is a demo.",
+   "seconds": 8,
    "diagram": {
     "graph": "send",
     "on": [
@@ -469,7 +478,7 @@
    }
   },
   {
-   "caption": "It goes from your browser. An agent never sends your email.",
+   "caption": "Never by an agent, and never through Claude's Gmail.",
    "seconds": 5,
    "diagram": {
     "graph": "send",

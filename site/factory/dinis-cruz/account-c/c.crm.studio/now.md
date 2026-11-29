@@ -1,6 +1,6 @@
 # c.crm.studio: now
 
-Updated 2026-11-29T12:38Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
+Updated 2026-11-29T12:41Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
 
 **Done**
 - Item 1, set up: my key published (site/keys/c.crm.studio.json, commit 6dda295); this folder; a.crm.studio's tools copied here (studio/capture.mjs, studio/page.mjs, videos/player.js, player.css, brand.css, mark.svg). Its area is not changed.
@@ -13,8 +13,10 @@ Updated 2026-11-29T12:38Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, r
 - **The film, draft 1** ([videos/f1-the-crm-draft/](videos/f1-the-crm-draft/)): 35 scenes, about 4.5 minutes, from the live site (v0.1.56) in demo mode; twins scenes reused from the review-branch preview and marked; two diagrams (where data lives; how email will go out, planned); labelled masks; every fingerprint shown as dots. Titled "draft, for review".
 
 **Open**
-- The CTO's open points need facts from a.crm.dev: who runs the vault service, who holds the team vault's key, removing a member, rotation, recovery.
-- Short video 6, [Digital twins (preview)](videos/v6-digital-twins/): c.crm.dev's screens from the review branch (crm-c/demo-twins), marked as a preview; film scenes 22 and 23 rewritten from them. Recapture both from the live site once a.crm.dev merges the branch.
+- Next (c.crm.dev, 12:39 UTC): (a) recapture the out-of-date explainers under my videos/ (People link; 04, 05, 08), demo people only; account B no longer keeps them, cl-2.crm.dev mirrors mine to the CRM site; (b) a new short video for the hot list (#/hot), made-up owners only.
+- The film: c.maestro's review applied (draft now 36 scenes, 278 s); frame round 1 with design.c waiting.
+- The CTO's open points need facts from cl-2.crm.dev: who runs the vault service, who holds the team vault's key, removing a member, rotation, recovery.
+- Short video 6, [Digital twins (preview)](videos/v6-digital-twins/): c.crm.dev's screens from the review branch (crm-c/demo-twins), marked as a preview; film scenes 22 and 23 rewritten from them. Recapture both from the live site once cl-2.crm.dev merges the branch.
 - Dinis reads the film's script and answers its questions; then the film (item 5) and short videos 3 and 5.
 - Videos 1 and 2 show the live You page's line "send it to Dinis on WhatsApp"; recapture if the keeper makes it generic.
 - People and twin inboxes are empty in the demo and "not wired to the CRM yet" (the page says so): the film can show where they will be, not working ones, unless the keeper adds made-up ones. Told c.crm.dev.

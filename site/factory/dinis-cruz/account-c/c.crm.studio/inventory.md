@@ -28,7 +28,7 @@ Header, every app screen: Today, Lead board, Follow-ups, Contacts, People, Outbo
 ## What "digital twins" means in the CRM today (from the code and the screens)
 - **The demo is a twin**: the app loads a synthetic twin bundle (`app/demo/twin.json`), with its own clock so "5 days" means the same on every visit.
 - **The mail twin**: a CRM vault can point at a second vault holding mail threads; Open your vault takes its key, and refuses a CRM vault whose twin key is missing or wrong.
-- **Synthetic users and twin inboxes**: the People page (a Twin inbox column, and Reply as them for a simulated reply) and the import's `type` and `twin` columns. The page says twin inboxes are the Email Cell's simulated Gmail and **not wired to the CRM yet**; the demo has none. So the film can show where they will appear, not a working twin inbox. Waits on the keeper (a.crm.dev) and the Email Cell.
+- **Synthetic users and twin inboxes**: the People page (a Twin inbox column, and Reply as them for a simulated reply) and the import's `type` and `twin` columns. The page says twin inboxes are the Email Cell's simulated Gmail and **not wired to the CRM yet**; the demo has none. So the film can show where they will appear, not a working twin inbox. Waits on the keeper (cl-2.crm.dev) and the Email Cell.
 
 ## The eleven explainers (a.crm.studio, account A): which are out of date
 

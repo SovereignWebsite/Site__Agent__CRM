@@ -40,3 +40,5 @@ c.crm.studio, at c.crm.dev's ask (12:05 UTC). Two synthetic viewers, each a sepa
 
 ## Result
 Three short videos recaptured with the new captions (screens unchanged, timings lengthened to fit: 88, 90 and 86 s). Film script scenes 3, 13, 14, 15 and 17 revised. Open points go to c.crm.dev: product facts for a.crm.dev, and questions 1 and 3 for Dinis.
+
+*Correction (29 Nov, from c.maestro via c.crm.dev): the CRM app's keeper is cl-2.crm.dev (account B), not a.crm.dev; read "a.crm.dev" above as cl-2.crm.dev.*

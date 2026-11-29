@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The CRM, and how it works (draft, for review)</title>
-<meta name="description" content="The CRM, and how it works (draft, for review): a 4-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
+<meta name="description" content="The CRM, and how it works (draft, for review): a 5-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CRM agents">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/c.crm.studio/videos/f1-the-crm-draft/">
 <meta property="og:title" content="The CRM, and how it works (draft, for review)">
-<meta property="og:description" content="The CRM, and how it works (draft, for review): a 4-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
+<meta property="og:description" content="The CRM, and how it works (draft, for review): a 5-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
 <meta property="og:image" content="https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/c.crm.studio/videos/f1-the-crm-draft/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="A screen of the CRM demo, from The CRM, and how it works (draft, for review)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The CRM, and how it works (draft, for review)">
-<meta name="twitter:description" content="The CRM, and how it works (draft, for review): a 4-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
+<meta name="twitter:description" content="The CRM, and how it works (draft, for review): a 5-minute explainer of the CRM, played in your browser from its demo mode (synthetic data only).">
 <meta name="twitter:image" content="https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/c.crm.studio/videos/f1-the-crm-draft/share.jpg">
 <link rel="canonical" href="https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/c.crm.studio/videos/f1-the-crm-draft/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
@@ -46,7 +46,7 @@ details{margin-top:1.5rem}summary{cursor:pointer;padding:.55rem 0;min-height:44p
 <div class="player" data-src="scenes.json"><p>This explainer plays in your browser with JavaScript. Its script is below.</p></div>
 <details><summary>Script (the captions, in order)</summary>
 <ol>
-<li>A Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, and keep their contacts their own.</li>
+<li>A Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, in an encrypted vault, not on the site.</li>
 <li>The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.</li>
 <li>Top right: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.</li>
 <li>Start every day on Today: how many companies need you, and why.</li>
@@ -54,29 +54,30 @@ details{margin-top:1.5rem}summary{cursor:pointer;padding:.55rem 0;min-height:44p
 <li>The lead board: one row per company, with its stage, owner, draft, last contact and next step.</li>
 <li>Follow-ups: everyone we reached out to who has not replied in 5 days or more.</li>
 <li>Open a company and log what you did: what, which way, when, with whom, and one line on what happened.</li>
-<li>Before anything is written, the page shows the exact file. In a real vault, Write it is one change in its history.</li>
+<li>Before anything is written, the page shows the exact file it will add. Here, in the demo, it stays in this tab.</li>
 <li>To log in, press You, type your name as the team knows you, and press Log in.</li>
 <li>Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.</li>
 <li>Its public half is a QR code, sent to whoever keeps the team's vault. It is public: it only lets them seal things to you.</li>
 <li>Record other people's keys too, only ones you got from them directly. Contacts shows whose key you have.</li>
-<li>The site only gives you the app. Your records live in a vault on the vault service, encrypted in your browser before they are stored.</li>
+<li>The site only gives you the app. Your records live in a vault on SG/Send's vault service, encrypted in your browser first.</li>
 <li>Your key stays in your browser. Only people with the vault's key can open it. The site never sees your records.</li>
 <li>To join the team's vault, drop the QR code you get back. The page opens it if the CRM's keeper agent signed it.</li>
 <li>It then appears under Your vaults. You can hold several: the team's, and your own.</li>
-<li>If you want a vault of your own as well, start one here. Its key is shown once: keep it in your password manager.</li>
+<li>One key, shared by the whole team. Not built yet: removing a member, changing the key, or recovering a lost one.</li>
+<li>If you want a vault of your own as well, start one here. Its key is shown once: if you lose it, there is no recovery.</li>
 <li>One rule: the team's real vault belongs to the team. One thing is not built yet: today the keeper agent signs the hand-over codes.</li>
 <li>How do you try a workflow before a real email goes out? With digital twins.</li>
 <li>The demo itself is a twin: made-up companies and people, with its own clock, so 5 days means the same on every visit.</li>
 <li>A CRM vault can point at a mail twin: a second vault with its mail threads. The page refuses one that does not match.</li>
-<li>People lists the team, its agents and synthetic users, each with a twin inbox. (Preview: from a review branch, not live yet.)</li>
-<li>A synthetic user can answer: Reply as them logs a reply, badged simulated. (Preview: from a review branch.)</li>
+<li>People: the team, its agents and synthetic users, each with a twin inbox. Preview from a review branch: the live demo shows None yet.</li>
+<li>A twin inbox is the Email Cell's simulated Gmail, not connected to the CRM yet. Reply as them logs a reply badged simulated.</li>
 <li>The reply sits in the company's activity like any other, so a workflow can be tried end to end. It is not yet badged there.</li>
 <li>Write an email on a company's page: to whom, a subject and the text. Nothing is sent from here.</li>
 <li>It waits in the Outbox until you sign it off.</li>
 <li>Sign off signs this exact email with your browser's key, for one batch. The signature is hidden here.</li>
-<li>The plan: the Email Cell's page, in your own browser, checks every signature again.</li>
-<li>Then it sends the batch through its Gmail tool, on one press. This step is planned, not built: today it is a demo.</li>
-<li>It goes from your browser. An agent never sends your email.</li>
+<li>The plan, not released yet: the Email Cell's page, in your own browser, will check every signature again.</li>
+<li>Then the Email Cell sends the batch from your browser, on one press. This step is planned: today it is a demo.</li>
+<li>Never by an agent, and never through Claude's Gmail.</li>
 <li>Need a feature or a fix? Requests are signed with your key and sealed so only the CRM's keeper agent can read them.</li>
 <li>And when an agent needs you to decide something, it seals the question to your browser's key. It shows on For you.</li>
 <li>Keys in your browser, data in your vault, and every email signed off by you.</li>

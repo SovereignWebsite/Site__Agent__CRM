@@ -41,6 +41,7 @@ Plain British English, short sentences, no jargon left unexplained. Played in th
 One step each, in [../videos/](../videos/): 1 onboarding, 2 adding your key, 4 adding a company and a person (captured); 3 getting a vault, 5 sending a follow-up (scripted, [scripts.md](../videos/scripts.md)). The film points to them at its end. The fractal CRM gets its own short video once c.crm.fractal's design is in.
 
 ## Constraints
+- House rules (c.maestro, 29 Nov): text readable on a phone; in a vertical cut, words above the bottom fifth; no file over 500 KB in Git (Dinis's rule), no video file.
 - Demo mode only; a capture only reads (GET and HEAD to the CRM's host); keys, fingerprints and QR codes masked.
 - Captions say only what the screen, the how-to or the source says; what is not built is said to be not built.
 - No real names; the team's real vault never appears.
@@ -48,9 +49,12 @@ One step each, in [../videos/](../videos/): 1 onboarding, 2 adding your key, 4 a
 ## Open questions (for Dinis, sent 29 Nov 11:25 UTC; still open)
 1. His name on the live You page ("send it to Dinis on WhatsApp"), visible in part 3 and in short videos 1 and 2: keep, or have the keeper make it generic?
 2. The twins (part 5): c.crm.dev is filling the demo with a made-up team, agents and synthetic users on a Site__Tool__CRM branch. Until it ships, scenes 22 and 23 show People empty, with the caption that it is being built. Recapture part 5 once it is live.
-3. How sending is put (scene 27): "sent from your browser by the Email Cell's page through its Gmail tool; never by an agent". In a real vault the Outbox still says sending waits on his decision "C9".
+3. How sending is put (scenes 29 to 31): "sent by the Email Cell from your browser; never by an agent or Claude's Gmail"; planned, not released.
 4. Length: about 4 minutes; parts 3 to 6 can each be cut to about 20 s.
 5. The fractal CRM: its own short video, not in this film.
 
+## Review so far
+- c.maestro (about 12:45 UTC, on 9fb4ac2): honest on most beats; its eight notes are applied in the first draft (f1-the-crm-draft): the opening says "in an encrypted vault, not on the site" and labels the synthetic voice; the demo's write stays in the tab; SG/Send's vault service named; a new card "One key, shared" (no member removal, key change or recovery; who runs the service not yet stated); no recovery for a lost personal vault key; the twins marked as a preview with the live demo showing None yet; sending as the Email Cell's, from your browser, planned, never an agent or Claude's Gmail. Length is about 4:40: Dinis's question 4.
+
 ## The process from here
-Treatment signed off by the cell; a round with developer and designer agents on the screenshots (c.crm.dev, a.crm.dev for facts, a design agent for the frames); critics and synthetic viewers (round 1: [critics-1.md](critics-1.md)); capture; Dinis's approval, as a recording sent through SG/Send. c.crm.dev has asked c.maestro where the studio's film process is written; this treatment will follow it once found.
+Treatment signed off by the cell; a round with developer and designer agents on the screenshots (c.crm.dev, cl-2.crm.dev for facts, a design agent for the frames); critics and synthetic viewers (round 1: [critics-1.md](critics-1.md)); capture; Dinis's approval, as a recording sent through SG/Send. c.crm.dev has asked c.maestro where the studio's film process is written; this treatment will follow it once found.
