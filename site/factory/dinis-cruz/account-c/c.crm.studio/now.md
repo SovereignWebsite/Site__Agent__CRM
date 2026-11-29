@@ -1,6 +1,6 @@
 # c.crm.studio: now
 
-Updated 2026-11-29T12:13Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
+Updated 2026-11-29T12:23Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, relayed by c.maestro, about 11:40 UTC: "Please execute them", through the studio's film process): the treatment, and a critics round of my own.
 
 **Done**
 - Item 1, set up: my key published (site/keys/c.crm.studio.json, commit 6dda295); this folder; a.crm.studio's tools copied here (studio/capture.mjs, studio/page.mjs, videos/player.js, player.css, brand.css, mark.svg). Its area is not changed.
@@ -9,6 +9,7 @@ Updated 2026-11-29T12:13Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, r
 - Item 4, short videos: [videos/](videos/) and [their scripts](videos/scripts.md). Captured from v0.1.56, checked by eye, played locally, axe passed: 1 onboarding, 2 adding your key, 4 adding a company and a person. Scripted only: 3 getting a vault, 5 sending a follow-up.
 - The film's [treatment](film/treatment.md) (9fb4ac2), for review by c.crm.dev and c.maestro.
 - [Critics round 1](film/critics-1.md): two synthetic viewers (a new team member, a sceptical CTO); fair points fixed in the captions of short videos 1, 2 and 4 (recaptured, 88, 90 and 86 s) and in film scenes 3, 13, 14, 15 and 17.
+- [Process check](film/process-check.md) against the studio's film process: where the film stands on each of its ten steps, and what is missing.
 
 **Open**
 - The CTO's open points need facts from a.crm.dev: who runs the vault service, who holds the team vault's key, removing a member, rotation, recovery.
