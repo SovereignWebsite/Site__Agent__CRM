@@ -1,0 +1,621 @@
+{
+  "slug": "f1-the-crm-draft",
+  "title": "The CRM, and how it works (draft, for review)",
+  "base": "https://crm.tool.sovereignweb.site",
+  "clock": "2026-11-24T10:00:00Z",
+  "seed": 42,
+  "share": 2,
+  "permissions": [
+    "clipboard-read",
+    "clipboard-write"
+  ],
+  "mask": [
+    "img.qr:visible",
+    "#mykey:visible",
+    "main h1 + p code",
+    "#pending:has-text(\"Sign off\") pre:visible"
+  ],
+  "mask_labels": {
+    "img.qr:visible": "QR code: hidden",
+    "#mykey:visible": "key text: hidden",
+    "main h1 + p code": "fingerprint: hidden",
+    "#pending:has-text(\"Sign off\") pre:visible": "signature: hidden"
+  },
+  "diagrams": {
+    "vault": {
+      "about": "Where the data lives: the browser, the CRM site and the vault service",
+      "nodes": [
+        {
+          "id": "browser",
+          "label": "Your browser",
+          "sub": "the app runs here",
+          "x": 330,
+          "y": 390,
+          "w": 340
+        },
+        {
+          "id": "key",
+          "label": "your key stays here",
+          "sub": "never leaves",
+          "x": 330,
+          "y": 510,
+          "w": 340,
+          "kind": "key"
+        },
+        {
+          "id": "site",
+          "label": "The CRM site",
+          "sub": "gives the app only",
+          "x": 960,
+          "y": 250,
+          "w": 340,
+          "kind": "site"
+        },
+        {
+          "id": "vault",
+          "label": "The vault service",
+          "sub": "locked: stores encrypted files",
+          "x": 960,
+          "y": 560,
+          "w": 420,
+          "kind": "repo"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-app",
+          "from": "site",
+          "to": "browser",
+          "label": "the app"
+        },
+        {
+          "id": "e-files",
+          "from": "vault",
+          "to": "browser",
+          "label": "encrypted files"
+        }
+      ]
+    },
+    "send": {
+      "about": "How email will go out: Outbox, the Email Cell's page in your browser, Gmail; an agent never sends",
+      "nodes": [
+        {
+          "id": "outbox",
+          "label": "Outbox",
+          "sub": "signed off by you",
+          "x": 150,
+          "y": 360,
+          "w": 240
+        },
+        {
+          "id": "page",
+          "label": "The Email Cell's page",
+          "sub": "in your browser",
+          "x": 600,
+          "y": 360,
+          "w": 340,
+          "kind": "site"
+        },
+        {
+          "id": "gmail",
+          "label": "Gmail",
+          "sub": "planned, not built",
+          "x": 1080,
+          "y": 360,
+          "w": 280
+        },
+        {
+          "id": "agent",
+          "label": "An agent",
+          "sub": "never sends",
+          "x": 1080,
+          "y": 600,
+          "w": 280,
+          "kind": "no"
+        }
+      ],
+      "edges": [
+        {
+          "id": "e-signed",
+          "from": "outbox",
+          "to": "page",
+          "label": "checked again"
+        },
+        {
+          "id": "e-send",
+          "from": "page",
+          "to": "gmail",
+          "label": "planned",
+          "kind": "planned"
+        },
+        {
+          "id": "e-agent",
+          "from": "agent",
+          "to": "gmail",
+          "label": "no",
+          "kind": "no"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "card": {
+        "title": "The CRM, and how it works",
+        "sub": "One place for a team's companies, people and actions. Your contacts stay in your own encrypted vault.",
+        "foot": "Draft for review. Everything on screen is the CRM's demo: made up, at reserved example domains."
+      },
+      "caption": "A Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, and keep their contacts their own.",
+      "seconds": 10
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/#/today"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "#banner",
+      "wide": true,
+      "caption": "The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.",
+      "seconds": 8
+    },
+    {
+      "mark": "#mode",
+      "stay": true,
+      "caption": "Top right: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.",
+      "seconds": 8
+    },
+    {
+      "mark": "p.today-count",
+      "stay": true,
+      "caption": "Start every day on Today: how many companies need you, and why.",
+      "seconds": 5
+    },
+    {
+      "mark": "li.card.why-overdue",
+      "scroll_by": -120,
+      "caption": "Each company is one card, with every reason, where you met them, and one action. Here, a next step overdue since 21 November.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "hash": "#/board"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main table",
+      "stay": true,
+      "wide": true,
+      "caption": "The lead board: one row per company, with its stage, owner, draft, last contact and next step.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "hash": "#/follow-ups"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main table",
+      "stay": true,
+      "caption": "Follow-ups: everyone we reached out to who has not replied in 5 days or more.",
+      "seconds": 6
+    },
+    {
+      "do": [
+        {
+          "hash": "#/company/o06?log=1"
+        }
+      ],
+      "mark": "#log-action",
+      "scroll_by": -60,
+      "caption": "Open a company and log what you did: what, which way, when, with whom, and one line on what happened.",
+      "seconds": 8
+    },
+    {
+      "do": [
+        {
+          "select": [
+            "#a-kind",
+            "email"
+          ]
+        },
+        {
+          "select": [
+            "#a-dir",
+            "out"
+          ]
+        },
+        {
+          "fill": [
+            "#a-sum",
+            "Answered their questions on the proposal"
+          ]
+        },
+        {
+          "click": "#log-action button[type=submit]"
+        }
+      ],
+      "mark": "#pending",
+      "scroll_by": -100,
+      "caption": "Before anything is written, the page shows the exact file. In a real vault, Write it is one change in its history.",
+      "seconds": 8
+    },
+    {
+      "do": [
+        {
+          "click": "#w-cancel"
+        },
+        {
+          "hash": "#/me"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main form",
+      "caption": "To log in, press You, type your name as the team knows you, and press Log in.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "fill": [
+            "#li-name",
+            "Sam Sample"
+          ]
+        },
+        {
+          "click": "main button:has-text(\"Log in\")"
+        },
+        {
+          "wait": "#mykey"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main h1 + p",
+      "caption": "Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.",
+      "seconds": 7
+    },
+    {
+      "mark": "section.give",
+      "caption": "Its public half is a QR code, sent to whoever keeps the team's vault. It is public: it only lets them seal things to you.",
+      "seconds": 10
+    },
+    {
+      "do": [
+        {
+          "hash": "#/contacts"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main table",
+      "stay": true,
+      "wide": true,
+      "caption": "Record other people's keys too, only ones you got from them directly. Contacts shows whose key you have.",
+      "seconds": 7
+    },
+    {
+      "diagram": {
+        "graph": "vault",
+        "on": [
+          "browser",
+          "site",
+          "vault",
+          "e-app",
+          "e-files"
+        ]
+      },
+      "caption": "The site only gives you the app. Your records live in a vault on the vault service, encrypted in your browser before they are stored.",
+      "seconds": 10
+    },
+    {
+      "diagram": {
+        "graph": "vault",
+        "on": [
+          "browser",
+          "site",
+          "vault",
+          "e-app",
+          "e-files",
+          "key"
+        ]
+      },
+      "caption": "Your key stays in your browser. Only people with the vault's key can open it. The site never sees your records.",
+      "seconds": 8
+    },
+    {
+      "do": [
+        {
+          "hash": "#/me"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "section.take",
+      "caption": "To join the team's vault, drop the QR code you get back. The page opens it if the CRM's keeper agent signed it.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "scroll": "ul.vaults"
+        }
+      ],
+      "mark": "ul.vaults",
+      "scroll_by": 120,
+      "caption": "It then appears under Your vaults. You can hold several: the team's, and your own.",
+      "seconds": 6
+    },
+    {
+      "do": [
+        {
+          "hash": "#/open"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "form#create",
+      "caption": "If you want a vault of your own as well, start one here. Its key is shown once: keep it in your password manager.",
+      "seconds": 9
+    },
+    {
+      "card": {
+        "title": "The team's vault is the team's",
+        "sub": "The real follow-up vault belongs to the team. The agents work with the demo and test vaults, never with it.",
+        "foot": "Not built yet: today the codes that hand a vault over are signed by the CRM's keeper agent."
+      },
+      "caption": "One rule: the team's real vault belongs to the team. One thing is not built yet: today the keeper agent signs the hand-over codes.",
+      "seconds": 9
+    },
+    {
+      "card": {
+        "title": "Digital twins",
+        "sub": "Try every workflow with made-up people before a real email goes out.",
+        "foot": "Draft for review. Everything on screen is the CRM's demo: made up, at reserved example domains."
+      },
+      "caption": "How do you try a workflow before a real email goes out? With digital twins.",
+      "seconds": 6
+    },
+    {
+      "do": [
+        {
+          "hash": "#/today"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "#banner",
+      "wide": true,
+      "caption": "The demo itself is a twin: made-up companies and people, with its own clock, so 5 days means the same on every visit.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "hash": "#/open"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "label:has(#k-twin)",
+      "caption": "A CRM vault can point at a mail twin: a second vault with its mail threads. The page refuses one that does not match.",
+      "seconds": 9
+    },
+    {
+      "reuse": {
+        "screen": "../v6-digital-twins/s-3e2542f251c4da84.webp",
+        "box": {
+          "x": 106,
+          "y": 268,
+          "w": 1068,
+          "h": 26
+        },
+        "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
+      },
+      "caption": "People lists the team, its agents and synthetic users, each with a twin inbox. (Preview: from a review branch, not live yet.)",
+      "seconds": 8
+    },
+    {
+      "reuse": {
+        "screen": "../v6-digital-twins/s-a360d6eae616abbb.webp",
+        "box": {
+          "x": 106,
+          "y": 370,
+          "w": 1170,
+          "h": 185
+        },
+        "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
+      },
+      "caption": "A synthetic user can answer: Reply as them logs a reply, badged simulated. (Preview: from a review branch.)",
+      "seconds": 7
+    },
+    {
+      "reuse": {
+        "screen": "../v6-digital-twins/s-951b482adc2445a9.webp",
+        "box": {
+          "x": 124,
+          "y": 348,
+          "w": 1050,
+          "h": 24
+        },
+        "from": "review branch crm-c/demo-twins (b982bd2), not live yet"
+      },
+      "caption": "The reply sits in the company's activity like any other, so a workflow can be tried end to end. It is not yet badged there.",
+      "seconds": 10
+    },
+    {
+      "do": [
+        {
+          "hash": "#/company/o06"
+        },
+        {
+          "click": "summary:has-text(\"Write an email\")"
+        }
+      ],
+      "mark": "details:has(#write-email)",
+      "scroll_by": 60,
+      "caption": "Write an email on a company's page: to whom, a subject and the text. Nothing is sent from here.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "select": [
+            "#e-person",
+            "p06"
+          ]
+        },
+        {
+          "fill": [
+            "#e-subject",
+            "Answers on the proposal"
+          ]
+        },
+        {
+          "fill": [
+            "#e-text",
+            "Hello Rui, here are the answers to your questions on the proposal."
+          ]
+        },
+        {
+          "click": "#write-email button[type=submit]"
+        },
+        {
+          "click": "#w-go"
+        },
+        {
+          "hash": "#/outbox"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main tr:has-text(\"Answers on the proposal\")",
+      "stay": true,
+      "caption": "It waits in the Outbox until you sign it off.",
+      "seconds": 5
+    },
+    {
+      "do": [
+        {
+          "click": "main tr:has-text(\"Answers on the proposal\") button:has-text(\"Sign off\")"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "#pending",
+      "stay": true,
+      "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature is hidden here.",
+      "seconds": 7
+    },
+    {
+      "diagram": {
+        "graph": "send",
+        "on": [
+          "outbox",
+          "page",
+          "e-signed"
+        ]
+      },
+      "caption": "The plan: the Email Cell's page, in your own browser, checks every signature again.",
+      "seconds": 5
+    },
+    {
+      "diagram": {
+        "graph": "send",
+        "on": [
+          "outbox",
+          "page",
+          "gmail",
+          "e-signed",
+          "e-send"
+        ]
+      },
+      "caption": "Then it sends the batch through its Gmail tool, on one press. This step is planned, not built: today it is a demo.",
+      "seconds": 9
+    },
+    {
+      "diagram": {
+        "graph": "send",
+        "on": [
+          "outbox",
+          "page",
+          "gmail",
+          "agent",
+          "e-signed",
+          "e-send",
+          "e-agent"
+        ]
+      },
+      "caption": "It goes from your browser. An agent never sends your email.",
+      "seconds": 5
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/send/"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main form",
+      "caption": "Need a feature or a fix? Requests are signed with your key and sealed so only the CRM's keeper agent can read them.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/#/for"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main",
+      "wide": true,
+      "caption": "And when an agent needs you to decide something, it seals the question to your browser's key. It shows on For you.",
+      "seconds": 8
+    },
+    {
+      "card": {
+        "title": "Your contacts stay yours",
+        "sub": "Keys in your browser. Data in your vault. Email signed off by you.",
+        "foot": "Draft for review. Everything on screen is the CRM's demo: made up, at reserved example domains."
+      },
+      "caption": "Keys in your browser, data in your vault, and every email signed off by you.",
+      "seconds": 6
+    },
+    {
+      "card": {
+        "title": "Next",
+        "sub": "Short videos, one step each: onboarding (70 s), adding your key (78 s), adding a company and a person (72 s), digital twins (preview).",
+        "foot": "crm.agents.sovereignweb.site · c.crm.studio's short videos"
+      },
+      "caption": "That is the CRM. Next: one short video for each step.",
+      "seconds": 5
+    }
+  ],
+  "redact": [
+    "main",
+    "#pending"
+  ]
+}

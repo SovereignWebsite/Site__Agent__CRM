@@ -6,10 +6,10 @@
   "screens": {
     "s-888b5b00e367b5a7.webp": "da12a3111326f987731a2d2f0b83bac2244192069fdd9e4645458807f4186450",
     "s-7a5b5f284af11cf7.webp": "5e2fe7c03bb2a2cc6c4d04bd16f58064efa07e0c118463059df7a0762997e26e",
-    "s-cf95b2a3034d43bf.webp": "8e68e974d6dd1ff32f4b9077c424df9d6e9b8844d3d9a578d0b564e7f860b458",
-    "s-a97f02abbd6cb54f.webp": "0093b23420c31998cd5a51ff7630f191211b681f348b8dbd032062bdf9c9c977"
+    "s-eb559a2d5973b3e5.webp": "d9db1c0dacf6e5c161c569903d3e02cbc93e1b373399d3ec33ddd8f95a2bb2be",
+    "s-b4da9c94773812e4.webp": "cd48ff03274614a2bd4279b9cd2031522ffda78c79f518302e2f6b5b7a1e5332"
   },
-  "scenes_json_sha256": "5ab94398e913172718998f211562178d4d5a079905cfdad64f3b3b59f25ab20b",
+  "scenes_json_sha256": "7f790b9a3bcbe33ce31a0af9326741c04b6a49edd426122a7ee3e161b846b427",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

@@ -66,3 +66,6 @@
 
 /* c.crm.studio (design.c, 29 Nov): on screenshots the presenter shrinks to a corner, so the screen is larger. */
 .p-stage{transition:grid-template-columns .6s ease}.p-stage.shot{grid-template-columns:minmax(0,1fr) 9%}.p-stage.shot .p-presenter .who{display:none}
+/* c.crm.studio: diagram kinds for the film: the key (amber), a refusal (coral), a planned step (dashed). */
+.dgm .n.key.lit rect{stroke:var(--amber);fill:#fff7df}.dgm .n.no.lit rect{stroke:#d9534f;fill:#fdecea}.dgm .e.planned path{stroke-dasharray:8 7}.dgm .e.no.lit path{stroke:#d9534f;stroke-dasharray:6 6}
+.dgm .n .l{font-size:28px}.dgm .n .s{font-size:20px}.dgm .e text{font-size:22px}

@@ -103,5 +103,10 @@
       "caption": "That is it. Next: adding your key, and adding a company and a person.",
       "seconds": 5
     }
-  ]
+  ],
+  "mask_labels": {
+    "img.qr": "QR code: hidden",
+    "main h1 + p code": "fingerprint: hidden",
+    "#mykey": "key text: hidden"
+  }
 }

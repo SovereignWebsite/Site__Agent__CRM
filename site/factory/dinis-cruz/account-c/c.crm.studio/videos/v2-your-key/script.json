@@ -162,5 +162,11 @@
       "caption": "Only record a key you got from them directly: then you know which key is theirs.",
       "seconds": 6
     }
-  ]
+  ],
+  "mask_labels": {
+    "img.qr:visible": "QR code: hidden",
+    "#mykey:visible": "key text: hidden",
+    "#pending pre:visible": "file: hidden",
+    "[data-keytext]:visible": "key text: hidden"
+  }
 }

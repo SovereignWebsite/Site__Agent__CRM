@@ -6,7 +6,7 @@
 // Same script, same site version, same fonts: same screens. The clock is pinned, randomness is seeded and only the
 // CRM's own host is reached (anything else is blocked), so nothing real can appear. Needs Playwright and ffmpeg.
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync, readdirSync, rmSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, rmSync, mkdtempSync, copyFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -55,16 +55,29 @@ const REDACT = S.redact || [];
 const redact = async () => { if (REDACT.length) await p.evaluate((sels) => { for (const sel of sels) for (const el of document.querySelectorAll(sel)) {
     const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/(?=[0-9a-f]*[a-f])[0-9a-f]{8,}/g, '••••••••');
     if (el.title) el.title = el.title.replace(/(?=[0-9a-f]*[a-f])[0-9a-f]{8,}/g, '••••••••'); } }, REDACT); };
-const still = async () => { await p.evaluate(() => document.activeElement?.blur?.()); await redact();
-  return p.screenshot({ caret: 'hide', animations: 'disabled', mask: MASK.map((m) => p.locator(m)), maskColor: '#c9cec8' }); };
+// c.crm.studio (design.c, 29 Nov): each mask is a flat box with a label inside ("QR code: hidden"), so it never
+// reads as a broken image. Labels come from the script's mask_labels (selector: label), else "hidden".
+const LABELS = S.mask_labels || {};
+const masks = async () => { const boxes = [];
+  for (const m of MASK) for (const l of await p.locator(m).all()) { const r = await l.boundingBox().catch(() => null); if (r && r.width > 2 && r.height > 2) boxes.push({ ...r, label: LABELS[m] || 'hidden' }); }
+  await p.evaluate((bs) => { for (const b of bs) { const d = document.createElement('div'); d.className = 'studio-mask';
+    Object.assign(d.style, { position: 'fixed', left: b.x + 'px', top: b.y + 'px', width: b.width + 'px', height: b.height + 'px', background: '#c9cec8', color: '#2b2f2c', zIndex: 2147483647,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 ' + Math.max(11, Math.min(18, b.height - 4)) + 'px/1 system-ui,sans-serif', overflow: 'hidden', whiteSpace: 'nowrap', borderRadius: '4px' });
+    d.textContent = b.label; document.body.append(d); } }, boxes); };
+const unmask = () => p.evaluate(() => document.querySelectorAll('.studio-mask').forEach((d) => d.remove()));
+const still = async () => { await p.evaluate(() => document.activeElement?.blur?.()); await redact(); await masks();
+  try { return await p.screenshot({ caret: 'hide', animations: 'disabled' }); } finally { await unmask(); } };
 const settle = async (i) => { let shot = await still(), same = 0; for (let n = 0; ; n++) { await p.waitForTimeout(300); const next = await still(); if (next.equals(shot)) { if (++same === 2) return shot; } else same = 0; shot = next;
   if (n > 20) throw new Error(`scene ${i + 1}: the page never settled`); } };
 
 let version = null; const screens = new Map(); const out = [];
 for (const [i, sc] of S.scenes.entries()) {
-  const scene = { caption: sc.caption, seconds: sc.seconds };
+  const scene = { caption: sc.caption, seconds: sc.seconds, ...(sc.wide ? { wide: true } : {}) };
   if (sc.card) { out.push({ ...scene, card: sc.card }); continue; } // cards are drawn by the player, not captured
   if (sc.diagram) { out.push({ ...scene, diagram: sc.diagram }); continue; } // so are diagrams: the ids to light up
+  // reuse: a screen captured elsewhere (e.g. from a review branch), copied with its box and a note of where it came from.
+  if (sc.reuse) { const f = sc.reuse.screen.split('/').pop(); copyFileSync(join(dir, sc.reuse.screen), join(dir, f));
+    if (!screens.has(f)) screens.set(f, sha(readFileSync(join(dir, f)))); out.push({ ...scene, screen: f, ...(sc.reuse.box ? { box: sc.reuse.box } : {}), from: sc.reuse.from }); continue; }
   for (const a of sc.do || []) {
     if (a.goto) await p.goto(/^https:/.test(a.goto) ? a.goto : S.base + a.goto, { waitUntil: 'networkidle' });
     if (a.hash) await p.evaluate((h) => { location.hash = h; }, a.hash); // in-page: keeps the demo's writes in this tab
@@ -101,9 +114,9 @@ for (const [i, sc] of S.scenes.entries()) {
 await b.close(); rmSync(tmp, { recursive: true, force: true });
 
 const data = { slug: S.slug, title: S.title, site: S.base, site_version: version, clock: S.clock, width: W, height: H,
-  seconds: out.reduce((t, s) => t + s.seconds, 0), presenter: S.presenter || 'Studio', ...(S.diagram ? { diagram: S.diagram } : {}), scenes: out };
+  seconds: out.reduce((t, s) => t + s.seconds, 0), presenter: S.presenter || 'Studio', ...(S.diagram ? { diagram: S.diagram } : {}), ...(S.diagrams ? { diagrams: S.diagrams } : {}), scenes: out };
 writeFileSync(join(dir, 'scenes.json'), JSON.stringify(data, null, 1) + '\n');
 writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ slug: S.slug, site_version: version, clock: S.clock, scenes: out.length,
-  screens: Object.fromEntries([...screens].map(([id, h]) => [`s-${id}.webp`, h])), scenes_json_sha256: sha(readFileSync(join(dir, 'scenes.json'))),
+  screens: Object.fromEntries([...screens].map(([id, h]) => [id.endsWith('.webp') ? id : `s-${id}.webp`, h])), scenes_json_sha256: sha(readFileSync(join(dir, 'scenes.json'))),
   made_by: 'c.crm.studio@SovereignWebsite.dinis', tool: 'studio/capture.mjs' }, null, 2) + '\n');
 console.log(`${S.slug}: ${out.length} scenes, ${screens.size} screens, ${data.seconds} s, site ${version}`);
