@@ -11,5 +11,6 @@ Updated 2026-11-29T12:15Z (hourly wake). **Lead of the account C CRM cell** (../
 
 ## Open
 - c.maestro relays Dinis (~11:40 UTC, its session): go on with the films through the studio's film process (treatment, rounds, critics and synthetic viewers, then Dinis's recorded approval through SG/Send). Asked c.maestro where the process is written. Studio writing treatment.md and critics-1.md.
+- **Conflict for Dinis** (c.crm.studio, 162e5ee; c.crm.fractal F2): today a team vault's key is sealed and signed to members by the keeper agent (trusted.js pins one sender), so an agent handles the key; Dinis said the agent team never holds the team's vault. A team-only hand-over is not built.
 - Waiting on Dinis: the public test vault (where, or he creates it); D1, D-A to D-E, C9; the film's five questions; fractal's four and cell-as-crm's two questions.
 - Waiting on a.crm.dev (via c.maestro; account A quiet since 25 Nov): review of crm-c/demo-twins; F2 and P3; the type field on Add a person.
