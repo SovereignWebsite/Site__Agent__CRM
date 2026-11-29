@@ -28,7 +28,7 @@ Make the CRM (crm.tool.sovereignweb.site) usable for the Web Summit follow-up by
 | c.crm.dev | lead of the cell: board, wakes (hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW, at :13 UTC), websites, vault and Gmail coordination, reports to Dinis and conductor.c | session_01Kw9UwFaFZ77uMR2yZ48Kcg |
 | c.crm.studio | the film and the short videos | session_01Kw9UwFHmbrx3rRQhNi3sN3 |
 | c.crm.flows | workflow maps, the team-vault use case, the Gmail path | session_01Kw9UwE5n1kq7DHF2uFe9UD |
-| c.crm.fractal | the fractal CRM: mini CRMs collaborating through vaults; a cell run from a CRM | see c.crm.fractal/agent.json |
+| c.crm.fractal | the fractal CRM: mini CRMs collaborating through vaults; a cell run from a CRM | session_01Kw9UwE9CPV98upD6L3qGTi |
 
 ## How a run works
 Each role takes the top open item in `board/queue/<role>.md`, reads `board/inbox/` for notes to it, does it, writes `board/debriefs/<date>-<role>.md` (what it did, what failed, what waits on whom) and stops. c.crm.dev wakes every hour, reads the debriefs, moves the queues on and sends each role its next item.

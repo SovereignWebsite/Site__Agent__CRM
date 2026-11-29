@@ -25,13 +25,13 @@
     "conductor.c": "session_01Kw9UwF4Lj4AprQ6uRrEwNa (reports, claims outside my area)",
     "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
-  "state": "cell starting",
+  "state": "cell running: studio, flows, fractal",
   "updated": "2026-11-29T11:20Z",
   "waiting_on": [
     {
-      "what": "Who is in the team vault and their consent; which Gmail account sends; what blocks Gmail today",
+      "what": "An SG/Send access token held by a person, to make the public test vault (or tell me where the existing test vault is)",
       "who": "Dinis Cruz",
-      "since": "2026-11-29T11:15Z"
+      "since": "2026-11-29T11:20Z"
     }
   ],
   "scope": {

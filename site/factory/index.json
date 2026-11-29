@@ -33,6 +33,11 @@
               "agent": "c.crm.flows@SovereignWebsite.dinis",
               "role": "c.crm.flows",
               "agent_json": "/factory/dinis-cruz/account-c/c.crm.flows/agent.json"
+            },
+            {
+              "agent": "c.crm.fractal@SovereignWebsite.dinis",
+              "role": "c.crm.fractal",
+              "agent_json": "/factory/dinis-cruz/account-c/c.crm.fractal/agent.json"
             }
           ],
           "cell": "/factory/dinis-cruz/account-c/"
