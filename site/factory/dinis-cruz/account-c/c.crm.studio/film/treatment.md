@@ -16,8 +16,8 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026. The treatment behind [script.m
 ## What the viewer should be able to do or say after it
 - Start on Today and log what they did (the daily loop).
 - Log in, and send their key's QR code to the person who keeps the team's vault.
-- Say where the data lives (a vault, encrypted; the site never sees it) and who holds the team's real vault (the team alone; the agents never do).
-- Say how email goes out (written in the CRM, signed off with their key, sent from their browser by the Email Cell's page through its Gmail tool; never by an agent).
+- Say where the data lives (a vault, encrypted; the site never sees it) and who holds the team's real vault (the team; the cell's agents work with the demo and test vaults), and that today the codes that hand a vault over are signed by the CRM's keeper agent.
+- Say how email will go out (written in the CRM, signed off with their key, then sent from their browser by the Email Cell's page through its Gmail tool, never by an agent), and that the sending step is planned, not built: today it is a demo.
 - Know that digital twins (the demo, mail twins, synthetic users) let a team try a workflow before a real email goes out, and what is not wired yet.
 
 ## Tone and form
@@ -32,7 +32,7 @@ Plain British English, short sentences, no jargon left unexplained. Played in th
 | 3. Keys | Log in by name; the browser makes the key; the QR code to the keeper; others' verified keys | 10 to 13 | all live (key, fingerprint and QR hidden) |
 | 4. Vaults | Where data lives; joining the team's vault by QR; Your vaults; your own vault; the team's vault is the team's | 14 to 18 | diagram; live (You, Open your vault); card |
 | 5. Digital twins | The demo as a twin; mail twin; People and synthetic users; what is not wired yet | 19 to 23 | card; live (banner, Open your vault, People) |
-| 6. Email | Write an email; Outbox; sign off; sent from the browser through the Gmail tool | 24 to 27 | live; diagram |
+| 6. Email | Write an email; Outbox; sign off; sending from the browser through the Gmail tool (planned, not built) | 24 to 27 | live; diagram |
 | 7. Asking and being asked | Requests to the keeper; For you; the promise again; next | 28 to 31 | live; cards |
 
 **Shown live** (screenshots of crm.tool.sovereignweb.site in demo mode): every screen of parts 2 and 3, and the screens named in parts 1 and 4 to 7. **Cards and diagrams** (drawn by the player, no screenshot): the opening and closing cards, where data lives (scene 14), the team's vault rule (18), digital twins (19), and sending (27), because the Email Cell's page and a real vault are not shown from demo mode.
