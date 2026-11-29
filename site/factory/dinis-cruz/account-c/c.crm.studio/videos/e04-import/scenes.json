@@ -1,0 +1,108 @@
+{
+ "slug": "e04-import",
+ "title": "Importing a spreadsheet",
+ "site": "https://crm.tool.sovereignweb.site",
+ "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "clock": "2026-11-24T10:00:00Z",
+ "width": 1280,
+ "height": 720,
+ "seconds": 59,
+ "presenter": "Studio",
+ "scenes": [
+  {
+   "caption": "Bring in the companies and people you already have, from one CSV file.",
+   "seconds": 5,
+   "card": {
+    "title": "Importing a spreadsheet",
+    "sub": "Bring in the companies and people you already have, from one CSV file.",
+    "foot": "Demo mode: every company, person and email here is made up, and nothing is saved."
+   }
+  },
+  {
+   "caption": "Open Import. Fill in a spreadsheet, one line per person, or per company, and save it as CSV.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 124,
+    "w": 1068,
+    "h": 60
+   },
+   "screen": "s-22241ae3362a453d.webp"
+  },
+  {
+   "caption": "Start from the template: every column, including where we met, and type and twin for the People page. Only the company is required; nothing is guessed.",
+   "seconds": 7,
+   "box": {
+    "x": 953,
+    "y": 202,
+    "w": 174,
+    "h": 20
+   },
+   "screen": "s-22241ae3362a453d.webp"
+  },
+  {
+   "caption": "Paste it, or choose the file. Here, four lines: two people at a new company, one person at a company we already have, and a line with no company.",
+   "seconds": 8,
+   "box": {
+    "x": 106,
+    "y": 454,
+    "w": 560,
+    "h": 210
+   },
+   "screen": "s-9199a3ea3bf80183.webp"
+  },
+  {
+   "caption": "Show what will be written says what it will add: 1 new company, 3 new people, 1 contact logged as an action.",
+   "seconds": 7,
+   "box": {
+    "x": 106,
+    "y": 124,
+    "w": 1068,
+    "h": 252
+   },
+   "screen": "s-d1b8068a32ad9046.webp"
+  },
+  {
+   "caption": "And any line it cannot use, with the reason: line 5 has no company, so it is skipped.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 124,
+    "w": 1068,
+    "h": 252
+   },
+   "screen": "s-d1b8068a32ad9046.webp"
+  },
+  {
+   "caption": "Example Ventures was already here, matched by its domain: its person is added, and nothing already there is changed.",
+   "seconds": 7,
+   "box": {
+    "x": 106,
+    "y": 124,
+    "w": 1068,
+    "h": 252
+   },
+   "screen": "s-d1b8068a32ad9046.webp"
+  },
+  {
+   "caption": "Press Write it. The new company is on the lead board, with its stage, owner, last contact and next step from the sheet.",
+   "seconds": 7,
+   "box": {
+    "x": 106,
+    "y": 379,
+    "w": 1068,
+    "h": 61
+   },
+   "screen": "s-09c32a05e34a316e.webp"
+  },
+  {
+   "caption": "One rule: enter only people you have a reason to keep in touch with, and only what they shared with you.",
+   "seconds": 6,
+   "card": {
+    "title": "One rule",
+    "sub": "Enter only people you have a reason to keep in touch with, and only what they shared with you.",
+    "foot": "crm.tool.sovereignweb.site · how-to: crm.tool.sovereignweb.site/how-to/"
+   }
+  }
+ ]
+}

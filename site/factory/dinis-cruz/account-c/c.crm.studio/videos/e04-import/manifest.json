@@ -1,0 +1,15 @@
+{
+  "slug": "e04-import",
+  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 9,
+  "screens": {
+    "s-22241ae3362a453d.webp": "9b755df523ff752bb6d5b2180835df882de74fff8a03fdc789f31f0d551b2873",
+    "s-9199a3ea3bf80183.webp": "48d419b2a5238aeef3455d3a0e55957e3a67c1dad98c23feef4ecc5492033dbb",
+    "s-d1b8068a32ad9046.webp": "4e8db6d874b008f54da6754bfbb844d70fb2fdf39e0e410d0329f941e1ed101c",
+    "s-09c32a05e34a316e.webp": "d75d15861c9373832f42efd037dde0d5957bbd9828986e7757f2b11de1e9b6f5"
+  },
+  "scenes_json_sha256": "6b94797a2b161505fb0c6d882178f7e68179cf721f3ad339c82c56083b6da7b3",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

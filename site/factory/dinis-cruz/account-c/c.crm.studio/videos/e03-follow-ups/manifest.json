@@ -1,0 +1,18 @@
+{
+  "slug": "e03-follow-ups",
+  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 11,
+  "screens": {
+    "s-f3f40e7a023207ef.webp": "051184e396de7469a691374c494b5fb79ecfc5db968a223c27e199a5b0e8a7a2",
+    "s-5cfc699834d19fd1.webp": "a3a8df2e61b1425b692830789176a8a14ddfcbcd491c0bd83a23b8cef05d7ec9",
+    "s-9f1ee5d9d4894194.webp": "d79bbf1e10728126c93679fbfdd25cb07500fd331e0a5828ba554e09227ec435",
+    "s-18138c3fb3a7ee11.webp": "17dc187517d96cd68052818734915195bd7d61bda5fcb33a917be25d24ba0166",
+    "s-7e759000e13840de.webp": "92a905c6909228290dc2facf7cdd115036736fff953f2fe07385056bcd0dc430",
+    "s-12e1eb66784efefd.webp": "478b49efae39ecbfe113e867ae7d246ad5cfadde483364772a60453834344bc4",
+    "s-68525137e959ce62.webp": "0f72b234c06d58f17468a27bb2bee71ef6b518edc4e6e63bd7f1f500ff91fc2c"
+  },
+  "scenes_json_sha256": "2cd7cb075c6c3543e0b003088bd79642191f023c95f5810f283f2dfa9da165a5",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

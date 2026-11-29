@@ -1,0 +1,14 @@
+{
+  "slug": "e08-requests",
+  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 8,
+  "screens": {
+    "s-1e95de14619acfd8.webp": "0555fdf0d05e6bcbc98869aaf6316879dbd13633ef16952a2cc7f429bfd919e9",
+    "s-bce9c06334be0706.webp": "ff136f8a0da53b2506d98d70ce927fd67c45401891e344cb0bad8565e8e7d71b",
+    "s-5867297d93145aed.webp": "d370123e89432e1b3d6a8fc1e5e7562495c1c3a4ee12d4cab04006aa5c7bfcc0"
+  },
+  "scenes_json_sha256": "699574dc87806197b39349ffda32203538841f0b187a2577768d811447ef6bbb",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

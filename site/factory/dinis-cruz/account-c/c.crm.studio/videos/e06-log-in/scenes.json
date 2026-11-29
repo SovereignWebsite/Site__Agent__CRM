@@ -1,0 +1,119 @@
+{
+ "slug": "e06-log-in",
+ "title": "Logging in, and the QR key hand-over",
+ "site": "https://crm.tool.sovereignweb.site",
+ "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "clock": "2026-11-24T10:00:00Z",
+ "width": 1280,
+ "height": 720,
+ "seconds": 72,
+ "presenter": "Studio",
+ "scenes": [
+  {
+   "caption": "Your browser makes its own key. You send its public half as a QR code, and get a vault back the same way.",
+   "seconds": 7,
+   "card": {
+    "title": "Logging in, and the QR key hand-over",
+    "sub": "Your browser makes its own key. You send its public half as a QR code, and get a vault back the same way.",
+    "foot": "A made-up person, Sam Sample. Their key and QR code are hidden: it is not a real key, and yours will differ."
+   }
+  },
+  {
+   "caption": "Press You, type your name as the team knows you, and press Log in. Log in on the device you will use.",
+   "seconds": 7,
+   "box": {
+    "x": 106,
+    "y": 264,
+    "w": 560,
+    "h": 128
+   },
+   "screen": "s-7a5b5f284af11cf7.webp"
+  },
+  {
+   "caption": "Here, a made-up name: Sam Sample.",
+   "seconds": 4,
+   "box": {
+    "x": 106,
+    "y": 264,
+    "w": 560,
+    "h": 128
+   },
+   "screen": "s-86bea5f6a79a2b21.webp"
+  },
+  {
+   "caption": "Your browser makes its own key. Its private half never leaves this browser and cannot be copied out. Its fingerprint is hidden here.",
+   "seconds": 8,
+   "box": {
+    "x": 106,
+    "y": 197,
+    "w": 1068,
+    "h": 20
+   },
+   "screen": "s-b07203f3defbcd9b.webp"
+  },
+  {
+   "caption": "On the left, 1. Send this: your key as a QR code, already copied for you (hidden here). Send it to Dinis on WhatsApp. It is public: it only lets someone seal things that this browser alone can open.",
+   "seconds": 10,
+   "box": {
+    "x": 106,
+    "y": 110,
+    "w": 522,
+    "h": 606
+   },
+   "screen": "s-a324547571642d32.webp"
+  },
+  {
+   "caption": "On the right, 2. Drop what you get back: when the QR code comes back, paste it, choose the picture, or drop it here. On a phone, save the picture to Photos, then choose it.",
+   "seconds": 9,
+   "box": {
+    "x": 652,
+    "y": 110,
+    "w": 522,
+    "h": 562
+   },
+   "screen": "s-a324547571642d32.webp"
+  },
+  {
+   "caption": "The page checks the code was signed by the CRM's agent and opens it. The vault then appears here, under Your vaults. Press Open.",
+   "seconds": 8,
+   "box": {
+    "x": 106,
+    "y": 425,
+    "w": 1068,
+    "h": 24
+   },
+   "screen": "s-9dfc0a326d2733f4.webp"
+  },
+  {
+   "caption": "The top right always says which vault is open. Press it to switch, or to go back to the demo.",
+   "seconds": 6,
+   "box": {
+    "x": 1147,
+    "y": 10,
+    "w": 117,
+    "h": 44
+   },
+   "screen": "s-9dfc0a326d2733f4.webp"
+  },
+  {
+   "caption": "On a shared or borrowed computer, use Log out of this browser when you finish.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 519,
+    "w": 154,
+    "h": 36
+   },
+   "screen": "s-9dfc0a326d2733f4.webp"
+  },
+  {
+   "caption": "A vault's key opens everything in it. Share it only through the sealed codes, never in a chat or an email.",
+   "seconds": 7,
+   "card": {
+    "title": "Keep the key safe",
+    "sub": "A vault's key opens everything in it. Share it only through the sealed codes, never in a chat or an email.",
+    "foot": "crm.tool.sovereignweb.site · how-to: crm.tool.sovereignweb.site/how-to/"
+   }
+  }
+ ]
+}

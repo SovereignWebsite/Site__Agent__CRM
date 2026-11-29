@@ -36,3 +36,9 @@ Capture note: a real hand-over needs a QR code sealed by the CRM's agent to this
 9. *Follow-ups, after logging the email.* Log the email you sent, and Example Security leaves Follow-ups; if they stay quiet, it comes back in 5 days.
 
 Capture note: scenes 3 to 7 follow a.crm.studio's video 09 (selectors there). Scene 8 is a diagram, since the Email Cell's page is not captured from demo mode.
+
+## The explainers, recaptured as ours (29 Nov, queue item 9)
+a.crm.studio's explainers, recaptured from the live demo (v0.1.56) under this folder, with the People link in every header and labelled masks: [e01 what it is](e01-what-it-is/), [e02 Today and actions](e02-today-and-actions/), [e03 follow-ups](e03-follow-ups/), [e04 import](e04-import/) (caption on the template now names type and twin), [e06 log in](e06-log-in/), [e07 verified keys](e07-verified-keys/), [e08 requests](e08-requests/) (the page's own header still lacks People: for cl-2.crm.dev), [e09 outbox](e09-outbox/), [e11 a company and a person](e11-add-people/). Only the demo's made-up people.
+- **05 (agents in parallel)** is not recaptured: it tells account A's roster of 24 Nov; it needs a new script about today's cell, for c.crm.dev.
+- **10 (For you)** is not recaptured: it needs a new made-up question sealed to a capture profile's key, from the CRM's keeper (cl-2.crm.dev).
+- **The hot list (#/hot)** is not on the live CRM yet (v0.1.56 has no such route): its short video waits for it to ship.

@@ -1,0 +1,17 @@
+{
+  "slug": "e09-outbox",
+  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 8,
+  "screens": {
+    "s-7f70a592ae7b119d.webp": "f79632462418fb21f97f02bc1f2b9a4daf45e20f311f5ebd67c2c7894216ffac",
+    "s-d42ab321f4d85c88.webp": "47aa50c62be3f440d3b541de5bdd59bf20808698c5977257c8850b901bc338af",
+    "s-b5350eea8b1e5b48.webp": "2507ae748345148fd5d331a9d23c9c45825a52cff14d0e7a17333603743da328",
+    "s-14e6a9090d2bf3b6.webp": "af7b98f9d7763a4f0b83c9e4a15074e801af59f4ab3ba4ed24995dd99b79c29e",
+    "s-cda7571dba9b4026.webp": "e6e2a77cb8158bf7384c09dfafe09e23e272772dadbc2f60f8ce1b530209cbff",
+    "s-fbced077e24b77fa.webp": "655fc9f9466f81cf1710cd6f6007839f0cd520899b1e9adfe6b73e9645ad2c55"
+  },
+  "scenes_json_sha256": "5d4fbe00974dabaed17796a40b30883b0cc729e6c95c706ac9be53461465ee70",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

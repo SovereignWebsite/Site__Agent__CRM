@@ -1,0 +1,141 @@
+{
+ "slug": "e01-what-it-is",
+ "title": "The CRM, and its demo",
+ "site": "https://crm.tool.sovereignweb.site",
+ "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "clock": "2026-11-24T10:00:00Z",
+ "width": 1280,
+ "height": 720,
+ "seconds": 68,
+ "presenter": "Studio",
+ "scenes": [
+  {
+   "caption": "The CRM keeps a small team's companies, people and actions in one place.",
+   "seconds": 5,
+   "card": {
+    "title": "The CRM, and its demo",
+    "sub": "One place for every company, every person and every action the team takes with them, so nobody falls through the gaps.",
+    "foot": "Everything in this video is the demo: every company, person and email is made up."
+   }
+  },
+  {
+   "caption": "It runs in your browser, and opens in demo mode. This banner says every company, person and email here is made up.",
+   "seconds": 6,
+   "box": {
+    "x": 4,
+    "y": 65,
+    "w": 1272,
+    "h": 35
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "The top right always says which vault is open. Here: Vault: Demo. Nothing you do in the demo is saved anywhere.",
+   "seconds": 6,
+   "box": {
+    "x": 1147,
+    "y": 10,
+    "w": 117,
+    "h": 44
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "Today opens on how many companies sit at each stage, from New to Won and Parked.",
+   "seconds": 5,
+   "box": {
+    "x": 106,
+    "y": 289,
+    "w": 1068,
+    "h": 55
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "Then what to do now. Overdue comes first: here, a next step that was due on 21 November.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 360,
+    "w": 1068,
+    "h": 120
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "Next, follow-ups: we wrote and have had no reply for 5 days or more.",
+   "seconds": 5,
+   "box": {
+    "x": 106,
+    "y": 649,
+    "w": 1068,
+    "h": 67
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "Each card has its action. Log the follow-up records what you did next.",
+   "seconds": 5,
+   "box": {
+    "x": 1002,
+    "y": 398,
+    "w": 172,
+    "h": 44
+   },
+   "screen": "s-888b5b00e367b5a7.webp"
+  },
+  {
+   "caption": "The lead board: one row per company, with its stage, owner, draft, last contact and next step.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 343,
+    "w": 1068,
+    "h": 373
+   },
+   "screen": "s-d4bb784228569c64.webp"
+  },
+  {
+   "caption": "Follow-ups: everyone we reached out to who has not replied in 5 days or more. Check it every day.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 240,
+    "w": 1068,
+    "h": 211
+   },
+   "screen": "s-f3f40e7a023207ef.webp"
+  },
+  {
+   "caption": "Contacts: everyone, with their company and when we were last in touch. Demo emails use reserved example domains.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 192,
+    "w": 1068,
+    "h": 524
+   },
+   "screen": "s-601dc093e8720396.webp"
+  },
+  {
+   "caption": "Open a company to see its stage, owner, next step, its people with where we met them, and every action logged with them.",
+   "seconds": 6,
+   "box": {
+    "x": 106,
+    "y": 164,
+    "w": 1068,
+    "h": 60
+   },
+   "screen": "s-fec58281c71890cc.webp"
+  },
+  {
+   "caption": "That is the demo. Next: how to use the CRM.",
+   "seconds": 6,
+   "card": {
+    "title": "Next",
+    "sub": "How to use the CRM: logging in, getting a vault, and logging every action. Your real contacts live in an encrypted vault that only people with its key can open; the site never sees them.",
+    "foot": "crm.tool.sovereignweb.site/how-to/"
+   }
+  }
+ ]
+}
