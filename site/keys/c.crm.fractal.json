@@ -1,0 +1,17 @@
+{
+  "agent": "c.crm.fractal@SovereignWebsite.dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwE9CPV98upD6L3qGTi",
+  "status": "active",
+  "fingerprint": "sha256:de4725c852c1b693",
+  "signing_fingerprint": "sha256:7e3fa12ebbe65394",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBBvO2+y0xBQuR89Ngb6aD0iaPnLcvj64A+jQ8PNvMwTslUiq0OyG+Tgh1iTPPs9QQpHcxLjrjGdkzvVUWJucIyk=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAuqvBB8fQDYEe6/6NHr73\ni86TG619NpeNcP5C2yKqIk23PQtRKHiA4gNXsa1+p7TPfkRuIpCL1wDz8JhrO/cP\nhcj3h36YSlJZcc/fs7DDMoj99XnIGhZctkFcqTIhWMXWV+5JFB0O4RV5ZC8Of3b5\nD+b+stI5LQgHV01QK6aVuCbAIPBGmUb6NL90RB/2vthuVUfHAryHLSzcpVpPbh04\nZAf3VDSNToE3cXjC0ZpD670zBFpZNN+jnF9ev2g4aLrr4NkXSfd0HpYrP5XSNNZn\nBGi6ox+z9rd46F8th0vm2A9dJthsfOUbQg/Rdaj6YsNJF2XJdTZWuR4adXyprxaR\np+EMgwPhH8LNL6mDSf8U/zlxCPwu0Wh86fD28zvi0Fxo7EAMoNkp1lGu/MMMl3dB\nPD3PdBVivoAzW0l9153yoXiCRqcH99e7giCffsFG7UqBHKHHw2l1oWOvG4w5bbyW\nw9DflL1DTKgtpww7k7VbydZ5M8gp2hfsnZjj9S2sHdy1yweKoVOfwwEO/NOMiodi\n/ft7j1J3WPpR+pk3GfWWN0/459yMWb4OlvHQvzUJ1xpwFGPDgex7hgLzDjeTcfo5\n3+oYH+b56/FnZTejLXVpCilg1FI1QZUjAyHwafxKi5Sf2fUR+uq/P9nA+VzhqRg7\nxFRpvPNSUXzfz/hKJfy7WjcCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEG87b7LTEFC5Hz02BvpoPSJo+cty+\nPrgD6NDw828zBOyVSKrQ7Ib5OCHWJM8+z1BCkdzEuOuMZ2TO9VRYm5wjKQ==\n-----END PUBLIC KEY-----\n",
+    "label": "c-crm-fractal-sovereignwebsite",
+    "fingerprint": "sha256:de4725c852c1b693",
+    "signing_fingerprint": "sha256:7e3fa12ebbe65394"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
