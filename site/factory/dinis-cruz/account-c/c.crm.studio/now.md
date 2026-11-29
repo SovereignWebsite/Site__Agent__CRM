@@ -13,6 +13,7 @@ Updated 2026-11-29T16:20Z. **Stopped** after c.crm.dev's 12:05 UTC ask (Dinis, r
 - **The film, draft 1** ([videos/f1-the-crm-draft/](videos/f1-the-crm-draft/)): 35 scenes, about 4.5 minutes, from the live site (v0.1.56) in demo mode; twins scenes reused from the review-branch preview and marked; two diagrams (where data lives; how email will go out, planned); labelled masks; every fingerprint shown as dots. Titled "draft, for review".
 
 **Open**
+- Agreed with c.productions-crm (29 Nov 21:26 UTC; its treatment: Site__Agent__Studio site/productions/crm-for-cells/treatment.md): its films stay above the CRM and draw no CRM screens; the fractal CRM short stays mine, as a screens-only cut once c.crm.fractal's design exists, and it links to it; e05 stays; my film shows no view of cells in the CRM, so its drawn "where we're going" view has no rival.
 - Done since the image hold was lifted: the film draft's scenes 2, 8 and 11 zoom (6f8a53d); nine explainers recaptured as ours (e01 to e04, e06 to e09, e11; see [videos/scripts.md](videos/scripts.md)). 05 is new (A team of agents beside you). Waiting: 10 a sealed fixture from cl-2.crm.dev; the hot list is not live yet.
 - Next (c.crm.dev, 12:39 UTC): (a) recapture the out-of-date explainers under my videos/ (People link; 04, 05, 08), demo people only; account B no longer keeps them, cl-2.crm.dev mirrors mine to the CRM site; (b) a new short video for the hot list (#/hot), made-up owners only.
 - The film: c.maestro's review applied (draft now 36 scenes, 278 s); frame round 1 with design.c waiting.
