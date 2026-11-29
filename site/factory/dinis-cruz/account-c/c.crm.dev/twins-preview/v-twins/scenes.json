@@ -1,0 +1,75 @@
+{
+ "slug": "v-twins",
+ "title": "Digital twins: try it before it is real",
+ "site": "http://localhost:8123",
+ "site_version": null,
+ "clock": "2026-11-24T10:00:00Z",
+ "width": 1280,
+ "height": 720,
+ "seconds": 53,
+ "presenter": "Studio",
+ "scenes": [
+  {
+   "caption": "How do you try a workflow before a real email goes out? With digital twins.",
+   "seconds": 7,
+   "card": {
+    "title": "Digital twins",
+    "sub": "A made-up team, its agents and synthetic users, to try every workflow before a real email goes out.",
+    "foot": "Everything here is the demo: every company, person and email is made up."
+   }
+  },
+  {
+   "caption": "People lists the team first: here, a made-up follow-up team, each with a twin inbox and their last action.",
+   "seconds": 9,
+   "box": {
+    "x": 106,
+    "y": 268,
+    "w": 1068,
+    "h": 26
+   },
+   "screen": "s-3e2542f251c4da84.webp"
+  },
+  {
+   "caption": "Then the team's agents. They are people in the CRM too, with their own twin inbox, so their work shows up as actions.",
+   "seconds": 9,
+   "box": {
+    "x": 106,
+    "y": 266,
+    "w": 1068,
+    "h": 450
+   },
+   "screen": "s-0378579177b0060c.webp"
+  },
+  {
+   "caption": "Then synthetic users: made-up contacts on reserved example domains, each with a twin inbox. A reply from one is marked simulated, so it is never mistaken for a real one.",
+   "seconds": 10,
+   "box": {
+    "x": 106,
+    "y": 370,
+    "w": 1170,
+    "h": 185
+   },
+   "screen": "s-a360d6eae616abbb.webp"
+  },
+  {
+   "caption": "On the company's page, that reply sits in the activity with everything else, so Follow-ups and Today react to it as they would to a real one.",
+   "seconds": 10,
+   "box": {
+    "x": 124,
+    "y": 348,
+    "w": 1050,
+    "h": 24
+   },
+   "screen": "s-951b482adc2445a9.webp"
+  },
+  {
+   "caption": "Once a workflow works with the twins, the same steps run in the team's own vault, which only the team holds.",
+   "seconds": 8,
+   "card": {
+    "title": "Then for real",
+    "sub": "Once a workflow works with the twins, the same steps run in the team's own vault, which only the team holds.",
+    "foot": "Twin inboxes are the Email Cell's simulated Gmail: not wired to the CRM yet."
+   }
+  }
+ ]
+}

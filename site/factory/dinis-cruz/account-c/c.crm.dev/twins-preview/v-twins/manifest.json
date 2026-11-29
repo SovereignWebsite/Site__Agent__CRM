@@ -1,0 +1,15 @@
+{
+  "slug": "v-twins",
+  "site_version": null,
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 6,
+  "screens": {
+    "s-3e2542f251c4da84.webp": "0099f22e594f533824a2daa46db257a7d251781af83cf69c326b5b042821aef8",
+    "s-0378579177b0060c.webp": "0478016d5085075e9c91fe9fd33507e16f262dd3480e0a93ffb4dfcff882c58a",
+    "s-a360d6eae616abbb.webp": "58b9bc3a039e3029f1c8eefa23f10e764934ea5cd1d31d87b9eccf64e2692e70",
+    "s-951b482adc2445a9.webp": "5b02a9c1674cfffabbb0690c1e7a84d252f379a9d8e8b48aacdd238c68b083c6"
+  },
+  "scenes_json_sha256": "4d41d1c04594b4460a10bfb14415cc1538c7a486520ce66b02970f10c2a329b2",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

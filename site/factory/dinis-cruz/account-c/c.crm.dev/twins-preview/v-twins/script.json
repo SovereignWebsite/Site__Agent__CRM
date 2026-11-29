@@ -1,0 +1,77 @@
+{
+  "slug": "v-twins",
+  "title": "Digital twins: try it before it is real",
+  "base": "http://localhost:8123",
+  "allow_hosts": [
+    "localhost:8123"
+  ],
+  "clock": "2026-11-24T10:00:00Z",
+  "seed": 42,
+  "note": "Captured by c.crm.dev from Site__Tool__CRM branch crm-c/demo-twins (b982bd2), built and served locally, before a.crm.dev's review. Recapture from the live site once it is merged.",
+  "scenes": [
+    {
+      "card": {
+        "title": "Digital twins",
+        "sub": "A made-up team, its agents and synthetic users, to try every workflow before a real email goes out.",
+        "foot": "Everything here is the demo: every company, person and email is made up."
+      },
+      "caption": "How do you try a workflow before a real email goes out? With digital twins.",
+      "seconds": 7
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/#/people"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main h2:nth-of-type(1)",
+      "caption": "People lists the team first: here, a made-up follow-up team, each with a twin inbox and their last action.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "scroll": "main h2:nth-of-type(2)"
+        }
+      ],
+      "mark": "main h2:nth-of-type(2) + .scroll",
+      "caption": "Then the team's agents. They are people in the CRM too, with their own twin inbox, so their work shows up as actions.",
+      "seconds": 9
+    },
+    {
+      "do": [
+        {
+          "scroll": "tr:has-text(\"Riley Sample\")"
+        }
+      ],
+      "mark": "tr:has-text(\"Riley Sample\")",
+      "caption": "Then synthetic users: made-up contacts on reserved example domains, each with a twin inbox. A reply from one is marked simulated, so it is never mistaken for a real one.",
+      "seconds": 10
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/#/company/o02"
+        },
+        {
+          "scroll": "text=Riley replied"
+        }
+      ],
+      "mark": "text=Riley replied",
+      "caption": "On the company's page, that reply sits in the activity with everything else, so Follow-ups and Today react to it as they would to a real one.",
+      "seconds": 10
+    },
+    {
+      "card": {
+        "title": "Then for real",
+        "sub": "Once a workflow works with the twins, the same steps run in the team's own vault, which only the team holds.",
+        "foot": "Twin inboxes are the Email Cell's simulated Gmail: not wired to the CRM yet."
+      },
+      "caption": "Once a workflow works with the twins, the same steps run in the team's own vault, which only the team holds.",
+      "seconds": 8
+    }
+  ]
+}
