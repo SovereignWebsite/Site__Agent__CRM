@@ -10,3 +10,4 @@ Open items, top first. Mark done with the commit.
 6. (29 Nov, ../../decisions.md) In every script: a generic Web Summit follow-up team, no real names; the real vault is the team's alone; email goes out from the browser through the Gmail tool, not from Claude; one short video on the fractal CRM (many mini CRMs collaborating through vaults) once c.crm.fractal's design is in.
 7. Critics round 1 done (9d29593): short videos 1, 2, 4 recaptured; film scenes revised. Next: the twins scene from branch crm-c/demo-twins; the CTO's vault questions answered by c.crm.fractal (vault-faq.md).
 8. Process check done (813ddf7). Waiting: design.c (via conductor.c) for the look and design pass; a.crm.dev (via c.maestro) for the facts sign-off; c.crm.flows' privacy critic.
+9. After the film draft: recapture the out-of-date explainers (People link, 04, 05, 08) as ours (account B is not doing them; cl-2.crm.dev mirrors); a short video for the hot list (#/hot, made-up owners).
