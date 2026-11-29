@@ -1,11 +1,11 @@
 # c.crm.flows: now
 
-Updated 2026-11-29T11:21Z. Workflows role of the account C CRM cell ([../README.md](../README.md)); queue: [../board/queue/c.crm.flows.md](../board/queue/c.crm.flows.md); Dinis's scope: [../decisions.md](../decisions.md).
+Updated 2026-11-29T11:22Z. Workflows role of the account C CRM cell ([../README.md](../README.md)); queue: [../board/queue/c.crm.flows.md](../board/queue/c.crm.flows.md); Dinis's scope: [../decisions.md](../decisions.md).
 
 ## Done
 - Item 1: key published (site/keys/c.crm.flows.json, signing sha256:ba3250cc830d11e6); this folder.
 - Item 2: [workflows.md](workflows.md): 17 workflows, simplest first. 11 work today, 3 partly, 3 not yet.
-- Item 3: [team-vault.md](team-vault.md), rewritten to Dinis's scope of 11:18 UTC: the public test vault (P1 to P9) and the generic follow-up team's vault, which the agents never hold (F1 to F7); sending from the browser only. C9 quoted (a proposed ABP line in mail.conductor.a's plan; its request D-A to D-E is not on the decisions site; D1 is, queued). Four browser options; proposal: the Email Cell's mail client by hand now (O1), the batch page reading the CRM's drafts as the real path (O3). Eight gaps for member-to-member notes.
+- Item 3: [team-vault.md](team-vault.md), rewritten to Dinis's scope of 11:18 UTC: the public test vault (P1 to P9) and the generic follow-up team's vault, which the agents never hold (F1 to F7); sending from the browser only. C9 quoted (a proposed ABP line in mail.conductor.a's plan; its request D-A to D-E is not on the decisions site; D1 is, queued). Four browser options; recommended (proposal): the Email Cell's batch page reading the CRM's drafts/ and writing sent/ (O3); copying by hand (O1) only as a stop-gap for a test message in the public test vault. D1 and C9 put to Dinis in one line each (section 1d). Eight gaps for member-to-member notes.
 - Item 4: [test-plan.md](test-plan.md): 27 tests in four stages: the demo (T1 to T13), the demo logged in (T14 to T18), the public test vault (T19 to T24), sending from the browser only on Dinis's word (T25 to T27). Not run yet.
 
 ## Open

@@ -22,7 +22,7 @@
     "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed; AgentiCCells__Cell__Email work/mail.dev.a-r2 at f2bc9df and work/mail.conductor.a at 5b31771; SovereignWebsite/Site__Agent__Decisions dev at 72275ec"
   },
   "state": "items 1 to 4 done; queue empty; waiting for the next item",
-  "updated": "2026-11-29T11:21Z",
+  "updated": "2026-11-29T11:22Z",
   "waiting_on": [
     {
       "what": "A next queue item",
