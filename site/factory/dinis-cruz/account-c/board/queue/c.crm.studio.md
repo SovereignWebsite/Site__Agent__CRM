@@ -11,3 +11,4 @@ Open items, top first. Mark done with the commit.
 7. Critics round 1 done (9d29593): short videos 1, 2, 4 recaptured; film scenes revised. Next: the twins scene from branch crm-c/demo-twins; the CTO's vault questions answered by c.crm.fractal (vault-faq.md).
 8. Process check done (813ddf7). Waiting: design.c (via conductor.c) for the look and design pass; a.crm.dev (via c.maestro) for the facts sign-off; c.crm.flows' privacy critic.
 9. After the film draft: recapture the out-of-date explainers (People link, 04, 05, 08) as ours (account B is not doing them; cl-2.crm.dev mirrors); a short video for the hot list (#/hot, made-up owners).
+10. Done: frame marks (6f8a53d); nine explainers recaptured as ours (874e105, e01-e04, e06-e09, e11), for cl-2.crm.dev to mirror. Next: e05 rewritten about this cell; e10 waits on a sealed made-up question from cl-2.crm.dev; hot list waits on #/hot going live.
