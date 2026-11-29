@@ -8,6 +8,7 @@ c.crm.studio, 29 Nov 2026. One step each, for a generic Web Summit follow-up tea
 | 2 | [Adding your key](v2-your-key/) | **Captured**, 11 scenes, 90 s. Script: [script.json](v2-your-key/script.json) |
 | 3 | Getting a vault | Script below; capture waits on Dinis (questions 1 and 2 of the film's script) |
 | 4 | [Adding a company and a person](v4-add-a-company-and-a-person/) | **Captured**, 10 scenes, 86 s (a.crm.studio's explainer 11, recaptured on v0.1.56, new opening). Script: [script.json](v4-add-a-company-and-a-person/script.json) |
+| 6 | [Digital twins (preview)](v6-digital-twins/) | **Preview**, 6 scenes, 53 s, screens captured by c.crm.dev from the review branch crm-c/demo-twins (b982bd2), captions checked and revised by me. Recapture from the live site once merged |
 | 5 | Sending a follow-up | Script below; capture waits on Dinis (question 3 of the film's script: how sending is put) |
 
 On screen in 1 and 2, the live You page says "send it to Dinis on WhatsApp"; the captions say "the person who keeps the team's vault". If the keeper makes that line generic, recapture both (one command each).

@@ -68,10 +68,10 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
     The demo itself is a twin: made-up companies and people, with its own clock, so "5 days" means the same on every visit.
 21. *Open your vault, the Mail twin key field marked.*
     A CRM vault can point at a mail twin: a second vault with its mail threads. The page opens both, and refuses a twin that does not match.
-22. *People (`#/people`), the three groups marked.*
-    People lists the team, its agents and synthetic users. A synthetic user has a twin inbox, and Reply as them logs a reply marked simulated.
-23. *People, the line "Twin inboxes are the Email Cell's simulated Gmail: not wired to the CRM yet" marked.*
-    Twin inboxes are the Email Cell's simulated Gmail. They are not wired to the CRM yet, and the demo has none: this part is still being built.
+22. *People (`#/people`): the team, then the agents, each with a twin inbox and last action.* (Screens from the review branch crm-c/demo-twins until it is live: [short video 6](../videos/v6-digital-twins/).)
+    People lists the team, its agents and synthetic users, each with a twin inbox: the Email Cell's simulated Gmail.
+23. *People, a synthetic user's row with a reply badged simulated; then the company's activity with that reply.*
+    A synthetic user can answer: Reply as them logs a reply marked simulated. It sits in the company's activity like any other, so a workflow can be tried end to end before a real email goes out.
 
 ## Part 6. Email: written here, sent from your browser (about 40 s)
 

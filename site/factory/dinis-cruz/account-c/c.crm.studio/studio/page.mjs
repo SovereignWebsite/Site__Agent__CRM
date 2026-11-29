@@ -48,7 +48,7 @@ details{margin-top:1.5rem}summary{cursor:pointer;padding:.55rem 0;min-height:44p
 </head>`;
 // c.crm.studio: the short videos, one step each, in order (queue item 4). Steps without a capture yet are skipped.
 const TOOL = 'https://crm.tool.sovereignweb.site';
-const ORDER = ['v1-onboarding', 'v2-your-key', 'v3-get-a-vault', 'v4-add-a-company-and-a-person', 'v5-send-a-follow-up'];
+const ORDER = ['v1-onboarding', 'v2-your-key', 'v3-get-a-vault', 'v4-add-a-company-and-a-person', 'v5-send-a-follow-up', 'v6-digital-twins'];
 const PATH = ORDER.filter((v) => existsSync(`videos/${v}/scenes.json`)).map((video) => ({ video }));
 const NAV = `<header class="site"><a class="home" href="${TOOL}/">CRM</a><nav aria-label="CRM"><a href="${TOOL}/app/">Open the CRM</a><a href="${TOOL}/learn/">Learn</a><a href="${TOOL}/how-to/">How to</a><a href="ROOT_REL">Short videos</a></nav></header>`;
 const vids = readdirSync('videos', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`videos/${d.name}/scenes.json`)).map((d) => d.name).sort();
