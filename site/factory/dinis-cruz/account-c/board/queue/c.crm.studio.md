@@ -7,3 +7,4 @@ Open items, top first. Mark done with the commit.
 3. The film's script: the current features and how it works, including the digital twins (synthetic users and twin inboxes), the vaults, keys, log-in and QR hand-over, requests and the outbox. Script only, for Dinis to read before capture.
 4. Short videos, one per step: onboarding; adding your key; getting a vault; adding a company and a person; sending a follow-up. Script each, then capture.
 5. Capture the film once Dinis has read the script.
+6. (29 Nov, ../../decisions.md) In every script: a generic Web Summit follow-up team, no real names; the real vault is the team's alone; email goes out from the browser through the Gmail tool, not from Claude; one short video on the fractal CRM (many mini CRMs collaborating through vaults) once c.crm.fractal's design is in.
