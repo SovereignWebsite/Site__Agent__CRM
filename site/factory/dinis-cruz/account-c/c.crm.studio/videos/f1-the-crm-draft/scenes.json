@@ -138,11 +138,10 @@
   {
    "caption": "The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.",
    "seconds": 8,
-   "wide": true,
    "box": {
     "x": 4,
     "y": 65,
-    "w": 1272,
+    "w": 560,
     "h": 35
    },
    "screen": "s-888b5b00e367b5a7.webp"
@@ -209,7 +208,7 @@
    "box": {
     "x": 106,
     "y": 60,
-    "w": 1068,
+    "w": 600,
     "h": 196
    },
    "screen": "s-dc9e97c103a41f19.webp"
@@ -242,7 +241,7 @@
    "box": {
     "x": 106,
     "y": 197,
-    "w": 1068,
+    "w": 560,
     "h": 20
    },
    "screen": "s-a382cbd634645965.webp"

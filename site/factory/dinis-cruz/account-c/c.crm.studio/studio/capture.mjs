@@ -104,7 +104,8 @@ for (const [i, sc] of S.scenes.entries()) {
     const r = await l.boundingBox(); if (!r) throw new Error(`scene ${i + 1}: nothing to mark at ${sc.mark}`);
     // Whole pixels, kept inside the screen, so the box is the same in every capture.
     const x = Math.max(Math.round(r.x), 4), y = Math.max(Math.round(r.y), 4);
-    scene.box = { x, y, w: Math.min(Math.round(r.x + r.width), W - 4) - x, h: Math.min(Math.round(r.y + r.height), H - 4) - y }; }
+    scene.box = { x, y, w: Math.min(Math.round(r.x + r.width), W - 4) - x, h: Math.min(Math.round(r.y + r.height), H - 4) - y };
+    if (sc.clip_w) scene.box.w = Math.min(scene.box.w, sc.clip_w); } // a full-width mark kept to its left part, so the player can zoom (design.c, frames round 1)
   const png = await settle(i); const id = sha(png).slice(0, 16);
   if (!screens.has(id)) { const f = join(tmp, `${id}.png`); writeFileSync(f, png);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', f, '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', '-compression_level', '6', '-map_metadata', '-1', '-fflags', '+bitexact', join(dir, `s-${id}.webp`)]);

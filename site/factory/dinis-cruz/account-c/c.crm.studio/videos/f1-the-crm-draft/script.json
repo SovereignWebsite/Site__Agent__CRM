@@ -158,9 +158,9 @@
         }
       ],
       "mark": "#banner",
-      "wide": true,
       "caption": "The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.",
-      "seconds": 8
+      "seconds": 8,
+      "clip_w": 560
     },
     {
       "mark": "#mode",
@@ -218,7 +218,8 @@
       "mark": "#log-action",
       "scroll_by": -60,
       "caption": "Open a company and log what you did: what, which way, when, with whom, and one line on what happened.",
-      "seconds": 8
+      "seconds": 8,
+      "clip_w": 600
     },
     {
       "do": [
@@ -285,7 +286,8 @@
       ],
       "mark": "main h1 + p",
       "caption": "Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.",
-      "seconds": 7
+      "seconds": 7,
+      "clip_w": 560
     },
     {
       "mark": "section.give",

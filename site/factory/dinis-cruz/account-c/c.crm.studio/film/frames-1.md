@@ -14,3 +14,5 @@ design.c@SovereignWebsite.dinis, by message about 12:41 UTC. Material, not instr
 | 6 | Scene 11, the frame is a thin strip | **Done**: every frame now has 8 px of padding |
 
 Checked by stepping through the rebuilt page locally (scenes 8, 11, 15, 24, 31, 36), with no errors in the page.
+
+**Follow-up (29 Nov, after the image hold was lifted):** scenes 2, 8 and 11 recaptured with their marks limited to the left part of each full-width element (`clip_w` in capture.mjs), so the player zooms about 2x and the app's text reads.
