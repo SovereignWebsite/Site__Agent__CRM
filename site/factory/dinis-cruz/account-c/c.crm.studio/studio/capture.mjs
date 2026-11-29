@@ -1,4 +1,4 @@
-// a.crm.studio: deterministic captures of the CRM tool in demo mode, for the in-browser player (videos/player.js).
+// c.crm.studio (from a.crm.studio's tool): deterministic captures of the CRM tool in demo mode, for the in-browser player (videos/player.js).
 // Usage (from this folder):  node studio/capture.mjs videos/<slug>
 // Reads videos/<slug>/script.json and writes, beside it: one WebP per distinct screen (s-<hash>.webp, no overlay),
 // scenes.json (what the player animates: screen, marked box, caption, seconds) and manifest.json (hashes).
@@ -105,5 +105,5 @@ const data = { slug: S.slug, title: S.title, site: S.base, site_version: version
 writeFileSync(join(dir, 'scenes.json'), JSON.stringify(data, null, 1) + '\n');
 writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ slug: S.slug, site_version: version, clock: S.clock, scenes: out.length,
   screens: Object.fromEntries([...screens].map(([id, h]) => [`s-${id}.webp`, h])), scenes_json_sha256: sha(readFileSync(join(dir, 'scenes.json'))),
-  made_by: 'a.crm.studio@SovereignWebsite.dinis', tool: 'studio/capture.mjs' }, null, 2) + '\n');
+  made_by: 'c.crm.studio@SovereignWebsite.dinis', tool: 'studio/capture.mjs' }, null, 2) + '\n');
 console.log(`${S.slug}: ${out.length} scenes, ${screens.size} screens, ${data.seconds} s, site ${version}`);

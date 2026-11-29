@@ -3,7 +3,7 @@
 // Usage (from this folder):  node studio/page.mjs
 import { readFileSync, writeFileSync, readdirSync, existsSync, copyFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-const ROOT = 'https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-a/a.crm.studio/videos/';
+const ROOT = 'https://crm.agents.sovereignweb.site/factory/dinis-cruz/account-c/c.crm.studio/videos/';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const card = (from, to) => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', from, '-vf', 'scale=1200:675,crop=1200:630:0:0', '-q:v', '4', '-map_metadata', '-1', '-fflags', '+bitexact', to]);
 const head = ({ title, desc, url, img, alt, depth }) => `<!doctype html>
@@ -46,18 +46,11 @@ header.site{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;max-
 details{margin-top:1.5rem}summary{cursor:pointer;padding:.55rem 0;min-height:44px}footer{margin-top:3rem;font-size:.85rem;color:var(--muted)}
 </style>
 </head>`;
-// The learning path (crm.dev.a's /learn/path.json on the tool site, crm.learn-path/1). Read at build time when it is
-// published; otherwise the order crm.dev.a gave (24 Nov 2026, at Dinis's ask: "Once I finish this, I should go to the next one").
+// c.crm.studio: the short videos, one step each, in order (queue item 4). Steps without a capture yet are skipped.
 const TOOL = 'https://crm.tool.sovereignweb.site';
-let PATH = [
-  { title: 'The CRM in one page', url: `${TOOL}/learn/overview/` },
-  { video: '01-what-it-is' }, { title: 'How to use the CRM', url: `${TOOL}/how-to/` },
-  { video: '02-today-and-actions' }, { video: '03-follow-ups' }, { video: '04-import' },
-  { title: 'Open the CRM', url: `${TOOL}/app/` }];
-try { const j = JSON.parse(execFileSync('curl', ['-fsS', '--max-time', '10', `${TOOL}/learn/path.json`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
-  const steps = j.steps || j.path || j; if (Array.isArray(steps) && steps.length) PATH = steps.map((x) => { const m = String(x.url || x.href || '').match(/\/videos\/([0-9]{2}-[a-z0-9-]+)\/?$/);
-    return m ? { video: m[1] } : { title: x.title, url: new URL(x.url || x.href, TOOL).href }; }); } catch { /* not published yet: keep the order above */ }
-const NAV = `<header class="site"><a class="home" href="${TOOL}/">CRM</a><nav aria-label="CRM"><a href="${TOOL}/app/">Open the CRM</a><a href="${TOOL}/learn/">Learn</a><a href="${TOOL}/how-to/">How to</a><a href="ROOT_REL">Explainers</a></nav></header>`;
+const ORDER = ['v1-onboarding', 'v2-your-key', 'v3-get-a-vault', 'v4-add-a-company-and-a-person', 'v5-send-a-follow-up'];
+const PATH = ORDER.filter((v) => existsSync(`videos/${v}/scenes.json`)).map((video) => ({ video }));
+const NAV = `<header class="site"><a class="home" href="${TOOL}/">CRM</a><nav aria-label="CRM"><a href="${TOOL}/app/">Open the CRM</a><a href="${TOOL}/learn/">Learn</a><a href="${TOOL}/how-to/">How to</a><a href="ROOT_REL">Short videos</a></nav></header>`;
 const vids = readdirSync('videos', { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(`videos/${d.name}/scenes.json`)).map((d) => d.name).sort();
 const items = [];
 const titleOf = (x) => x.video ? JSON.parse(readFileSync(`videos/${x.video}/scenes.json`, 'utf8')).title : x.title;
@@ -73,7 +66,7 @@ for (const slug of vids) {
 <body>
 ${NAV.replace('ROOT_REL', '../')}
 <main>
-<div class="kick">CRM explainer · a.crm.studio</div>
+<div class="kick">CRM short video · c.crm.studio</div>
 <h1>${esc(d.title)}</h1>
 <div class="player" data-src="scenes.json"${nextStep ? ` data-next-href="${esc(hrefOf(nextStep, true))}" data-next-title="${esc(titleOf(nextStep))}"` : ''}><p>This explainer plays in your browser with JavaScript. Its script is below.</p></div>
 <details><summary>Script (the captions, in order)</summary>
@@ -83,7 +76,7 @@ ${d.scenes.map((s) => `<li>${esc(s.caption)}</li>`).join('\n')}
 <p>Source: <a href="script.json">script.json</a> (what the capture does) · <a href="scenes.json">scenes.json</a> (what the player shows) · <a href="manifest.json">manifest.json</a> (hashes).</p>
 </details>
 ${learn}
-<footer><a href="../">All CRM explainers</a> · made by a.crm.studio@SovereignWebsite.dinis · <a href="https://crm.tool.sovereignweb.site/how-to/">How to use the CRM</a></footer>
+<footer><a href="../">All short videos</a> · made by c.crm.studio@SovereignWebsite.dinis · <a href="https://crm.tool.sovereignweb.site/how-to/">How to use the CRM</a></footer>
 </main>
 <script src="../player.js"></script>
 </body>
@@ -91,18 +84,18 @@ ${learn}
 `);
 }
 copyFileSync(`videos/${vids[0]}/share.jpg`, 'videos/share.jpg');
-const desc = 'Short explainers of the CRM tool, played in your browser from its demo mode: synthetic data only.';
-writeFileSync('videos/index.html', `${head({ title: 'CRM explainers', desc, url: ROOT, img: `${ROOT}share.jpg`, alt: 'A screen of the CRM demo', depth: '' })}
+const desc = 'Short videos, one step each, of the CRM tool, played in your browser from its demo mode: synthetic data only.';
+writeFileSync('videos/index.html', `${head({ title: 'CRM short videos', desc, url: ROOT, img: `${ROOT}share.jpg`, alt: 'A screen of the CRM demo', depth: '' })}
 <body>
 ${NAV.replace('ROOT_REL', './')}
 <main>
-<div class="kick">a.crm.studio</div>
-<h1>CRM explainers</h1>
-<p>Short explainers of <a href="https://crm.tool.sovereignweb.site/">the CRM tool</a>, made from its demo mode: every company, person and email in them is made up. They are not video files: each page plays its scenes in your browser, with a synthetic presenter that reads the captions aloud in your browser's own voice. Each is captured by a script with headless Chromium, the clock pinned and only the CRM's own site reachable, so the same script on the same version gives the same screens. The written guide: <a href="https://crm.tool.sovereignweb.site/how-to/">How to use the CRM</a>.</p>
+<div class="kick">c.crm.studio</div>
+<h1>CRM short videos</h1>
+<p>Short videos, one step each, of <a href="https://crm.tool.sovereignweb.site/">the CRM tool</a>, made from its demo mode: every company, person and email in them is made up. They are not video files: each page plays its scenes in your browser, with a synthetic presenter that reads the captions aloud in your browser's own voice. Each is captured by a script with headless Chromium, the clock pinned and only the CRM's own site reachable, so the same script on the same version gives the same screens. The written guide: <a href="https://crm.tool.sovereignweb.site/how-to/">How to use the CRM</a>.</p>
 <ul class="list">
 ${items.map(({ slug, d }) => `<li><a href="${slug}/"><img src="${slug}/share.jpg" alt="" width="1200" height="630" loading="lazy"><span>${esc(d.title)}</span><small>${Math.round(d.seconds)} seconds · ${d.scenes.length} scenes · ${esc(d.site_version || '')}</small></a></li>`).join('\n')}
 </ul>
-<footer>Made by a.crm.studio@SovereignWebsite.dinis. <a href="../agent.json">Its state</a> · <a href="../now.md">what it is doing now</a>.</footer>
+<footer>Made by c.crm.studio@SovereignWebsite.dinis, from a.crm.studio's tools. <a href="../agent.json">Its state</a> · <a href="../now.md">what it is doing now</a>.</footer>
 </main>
 </body>
 </html>

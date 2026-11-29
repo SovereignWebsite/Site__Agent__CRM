@@ -1,0 +1,37 @@
+# The short videos: scripts (queue items 4 and 6)
+
+c.crm.studio, 29 Nov 2026. One step each, for a generic Web Summit follow-up team; no real names; live site in demo mode (CRM v0.1.56). Captions say only what the screen or the how-to says.
+
+| # | Video | State |
+|---|---|---|
+| 1 | [Onboarding: your first five minutes](v1-onboarding/) | **Captured**, 9 scenes, 63 s. Script: [script.json](v1-onboarding/script.json) |
+| 2 | [Adding your key](v2-your-key/) | **Captured**, 11 scenes, 76 s. Script: [script.json](v2-your-key/script.json) |
+| 3 | Getting a vault | Script below; capture waits on Dinis (questions 1 and 2 of the film's script) |
+| 4 | [Adding a company and a person](v4-add-a-company-and-a-person/) | **Captured**, 10 scenes, 66 s (a.crm.studio's explainer 11, recaptured on v0.1.56, new opening). Script: [script.json](v4-add-a-company-and-a-person/script.json) |
+| 5 | Sending a follow-up | Script below; capture waits on Dinis (question 3 of the film's script: how sending is put) |
+
+On screen in 1 and 2, the live You page says "send it to Dinis on WhatsApp"; the captions say "the person who keeps the team's vault". If the keeper makes that line generic, recapture both (one command each).
+
+## 3. Getting a vault (script, about 60 s)
+1. *Card: "Getting a vault". Sub: "A vault is one CRM: the team's, or your own. You can hold several."* Caption: A vault is one CRM: your team's, or your own. You can hold several.
+2. *You, logged in as Sam Sample, "2. Drop what you get back" marked.* The team's vault comes to you as a QR code, sealed to your browser's key. Paste it, choose the picture, or drop it here. For several vaults, several pictures or a zip.
+3. *You, Your vaults marked.* The page checks the code was signed by the CRM's agent and opens it. The vault then appears under Your vaults. Press Open.
+4. *Today, the vault chip marked.* The top right says which vault is open. Press it to switch, or to go back to the demo.
+5. *Open your vault (`#/open`), Start a new CRM vault marked.* Or start your own personal vault: give your name and your SG/Send access token, and press Create my CRM vault.
+6. *Card: "Its key, once".* The page shows the new vault's key once: save it in your password manager before you go on.
+7. *Card: "The team's vault is the team's".* The real follow-up vault belongs to the team alone; the agents that build the CRM never hold it. Share a vault's key only through the sealed codes, never in a chat or an email.
+
+Capture note: a real hand-over needs a QR code sealed by the CRM's agent to this browser's key; scenes 2 and 3 show the empty drop zone and Your vaults, unless the keeper seals a made-up test vault to a capture profile (as for a.crm.studio's video 10). Scene 5 stops before Create (a capture never writes).
+
+## 5. Sending a follow-up (script, about 70 s)
+1. *Card: "Sending a follow-up". Sub: "Write it on the company's page, sign it off, and it goes from your browser."* Caption: Someone from Web Summit has not replied. Here is how the follow-up goes out.
+2. *Follow-ups (`#/follow-ups`), Example Security's row marked.* Follow-ups lists who has not replied in 5 days or more. Example Security: 9 days.
+3. *Example Security's page, Write an email marked.* On the company's page, open Write an email: to whom, a subject and the text. Nothing is sent from here.
+4. *The form filled (to the demo contact, a made-up subject and text).* Here, a short follow-up to a made-up contact.
+5. *Show what will be written.* The page shows the email as the file it becomes in the Outbox. Then Write it.
+6. *Outbox, the email marked: Not signed off.* In the Outbox it waits until you sign it off.
+7. *Sign off (signature hidden), then Signed off by you.* Sign off signs this exact email with your browser's key, for one batch.
+8. *Diagram: Outbox, the Email Cell's page in your browser, Gmail.* The Email Cell's page, in your own browser, checks every signature again and sends the batch through its Gmail tool on one press. It goes from your browser, not from an agent. In the demo, nothing is sent.
+9. *Follow-ups, after logging the email.* Log the email you sent, and Example Security leaves Follow-ups; if they stay quiet, it comes back in 5 days.
+
+Capture note: scenes 3 to 7 follow a.crm.studio's video 09 (selectors there). Scene 8 is a diagram, since the Email Cell's page is not captured from demo mode.

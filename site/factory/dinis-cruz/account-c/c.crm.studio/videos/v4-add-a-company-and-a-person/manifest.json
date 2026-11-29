@@ -1,0 +1,19 @@
+{
+  "slug": "v4-add-a-company-and-a-person",
+  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "clock": "2026-11-24T10:00:00Z",
+  "scenes": 10,
+  "screens": {
+    "s-d643dca083f8184b.webp": "f92fb1f73f982df07786dd145e4e348c0a03c8bcd6326651d6d9347cb41dd551",
+    "s-a2dc0348fe0e0d66.webp": "8c6ecd7b12b5dcb68c797c7cff3762df4385f2f1f71a98e918af655e49d2bd83",
+    "s-1f0f70d15cc1f99f.webp": "c1ae5186a2702fb632b72ca9cee5be164835184ddbdcd74d6def13a1984d3a95",
+    "s-e0fdcd2e762d83ce.webp": "22b43e043669b800fc552855c9913490601363905c7852b9badb2e7ab08cd0eb",
+    "s-ff461de63be29047.webp": "d67d0643c472664103727002bcd94deca3652307451c31559ec292a9b432c359",
+    "s-2dc2aedf6c1233e4.webp": "b006301099f5c49044eadaccd0785ed13751e4985f76ba6d1def0c3e772034a8",
+    "s-723a9cf230495d31.webp": "9d6d1f4115ace05a270415ce4426795f11b11f4998e331fff558fc611ac87e28",
+    "s-fc9427e3fbef8026.webp": "299f81f2dc0f01a1e8ad0e6cd33b2ae3a427dc95233b2ade8715aa6659b4fb96"
+  },
+  "scenes_json_sha256": "8128dff29ad3715aa4f2eafa888d4d09cc52264ae3e7897f95ebb21b4e18f9a2",
+  "made_by": "c.crm.studio@SovereignWebsite.dinis",
+  "tool": "studio/capture.mjs"
+}

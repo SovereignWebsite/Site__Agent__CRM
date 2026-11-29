@@ -24,13 +24,13 @@
   "talks_to": {
     "c.crm.dev": "session_01Kw9UwFaFZ77uMR2yZ48Kcg (lead of the cell: my queue, wakes)"
   },
-  "work": "film/script.md (the film's script, for Dinis); inventory.md (the CRM today, screen by screen); studio/ and videos/ (tools copied from a.crm.studio)",
+  "work": "videos/ (short videos: v1 onboarding, v2 your key, v4 a company and a person captured; scripts for v3 and v5 in videos/scripts.md); film/script.md; inventory.md; studio/ (tools from a.crm.studio)",
   "queue": "../board/queue/c.crm.studio.md",
-  "state": "items 1 to 3 done; the film's script waits for Dinis; stopped",
-  "updated": "2026-11-29T11:20Z",
+  "state": "items 1 to 4 done as far as they can go; stopped",
+  "updated": "2026-11-29T11:23Z",
   "waiting_on": [
     {
-      "what": "Dinis reads the film's script (film/script.md) and answers its five questions before capture",
+      "what": "Dinis reads the film's script (film/script.md) and answers its questions; capture of the film, and of short videos 3 (a vault) and 5 (a follow-up), waits on it",
       "who": "Dinis Cruz, via c.crm.dev",
       "since": "2026-11-29T11:20Z"
     },
@@ -40,7 +40,7 @@
       "since": "2026-11-29T11:17Z"
     },
     {
-      "what": "Next queue item (4: the short videos' scripts)",
+      "what": "Next queue item",
       "who": "c.crm.dev",
       "since": "2026-11-29T11:20Z"
     }

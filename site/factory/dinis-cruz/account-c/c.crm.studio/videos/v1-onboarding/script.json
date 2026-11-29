@@ -1,0 +1,107 @@
+{
+  "slug": "v1-onboarding",
+  "title": "Onboarding: your first five minutes",
+  "base": "https://crm.tool.sovereignweb.site",
+  "clock": "2026-11-24T10:00:00Z",
+  "seed": 42,
+  "share": 1,
+  "permissions": [
+    "clipboard-read",
+    "clipboard-write"
+  ],
+  "mask": [
+    "img.qr",
+    "main h1 + p code",
+    "#mykey"
+  ],
+  "scenes": [
+    {
+      "card": {
+        "title": "Onboarding: your first five minutes",
+        "sub": "Try the demo, log in, send your key, and get the team's vault back.",
+        "foot": "A generic Web Summit follow-up team. Everything on screen is the demo: made up."
+      },
+      "caption": "Joining a Web Summit follow-up team? Here are your first five minutes with the CRM.",
+      "seconds": 6
+    },
+    {
+      "do": [
+        {
+          "goto": "/app/#/today"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "#banner",
+      "caption": "Open the CRM. It opens in demo mode: every company, person and email here is made up. Try it first.",
+      "seconds": 7
+    },
+    {
+      "mark": "#mode",
+      "stay": true,
+      "caption": "The top right says which vault is open. Here: Vault: Demo. Nothing you do in the demo is saved anywhere.",
+      "seconds": 6
+    },
+    {
+      "mark": "header nav",
+      "stay": true,
+      "caption": "The menu: Today, the lead board, follow-ups, contacts, people, the outbox, and You.",
+      "seconds": 6
+    },
+    {
+      "do": [
+        {
+          "hash": "#/me"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main form",
+      "caption": "When you are ready, press You, type your name as the team knows you, and press Log in. Do it on the device you will use.",
+      "seconds": 8
+    },
+    {
+      "do": [
+        {
+          "fill": [
+            "#li-name",
+            "Sam Sample"
+          ]
+        },
+        {
+          "click": "main button:has-text(\"Log in\")"
+        },
+        {
+          "wait": "#mykey"
+        },
+        {
+          "top": true
+        }
+      ],
+      "mark": "main h1 + p",
+      "caption": "Here, a made-up name: Sam Sample. Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.",
+      "seconds": 8
+    },
+    {
+      "mark": "section.give",
+      "caption": "1. Send this: your key as a QR code (hidden here). Send it to the person who keeps the team's vault. It is public.",
+      "seconds": 8
+    },
+    {
+      "mark": "section.take",
+      "caption": "2. Drop what you get back: the team's vault comes back as a QR code, sealed so that only this browser can open it. Drop it here.",
+      "seconds": 8
+    },
+    {
+      "card": {
+        "title": "Next",
+        "sub": "Adding your key, getting a vault, adding a company and a person, sending a follow-up: one short video each.",
+        "foot": "crm.tool.sovereignweb.site · how-to: crm.tool.sovereignweb.site/how-to/"
+      },
+      "caption": "That is it. Next: one short video for each step.",
+      "seconds": 6
+    }
+  ]
+}
