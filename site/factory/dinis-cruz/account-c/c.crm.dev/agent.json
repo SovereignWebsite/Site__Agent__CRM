@@ -26,7 +26,7 @@
     "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
   "state": "cell running: studio, flows, fractal",
-  "updated": "2026-11-29T11:20Z",
+  "updated": "2026-11-29T12:15Z",
   "waiting_on": [
     {
       "what": "An SG/Send access token held by a person, to make the public test vault (or tell me where the existing test vault is)",

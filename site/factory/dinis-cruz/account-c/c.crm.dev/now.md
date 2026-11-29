@@ -1,9 +1,10 @@
 # c.crm.dev: now
 
-Updated 2026-11-29T12:22Z. **Lead of the account C CRM cell** (../README.md; Dinis's words: ../decisions.md; queues: ../board/queue/).
+Updated 2026-11-29T12:15Z (hourly wake). **Lead of the account C CRM cell** (../README.md; Dinis's words: ../decisions.md; queues: ../board/queue/).
 
 ## Done today
 - Cell started 11:10 UTC; roles c.crm.studio, c.crm.flows, c.crm.fractal; hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW.
+- Twins preview screens captured for the studio from the review branch (eed90cf).
 - Flows: workflows.md (17), team-vault.md (browser sending, O3), test-plan.md (27 tests), test-results.md (16 pass). Fractal: vaults.md, fractal.md, cell-as-crm.md. Studio: inventory, film script, short videos 1, 2, 4 captured.
 - Site__Tool__CRM branch crm-c/demo-twins (b982bd2), claimed by conductor.c: demo filled with a made-up follow-up team, agents, synthetic users and twin inboxes; import skips a row whose person cannot be added. For a.crm.dev's review; not on dev.
 
