@@ -22,9 +22,20 @@
             {
               "agent": "c.crm.dev@SovereignWebsite.dinis",
               "role": "c.crm.dev",
-              "agent_json": "/factory/dinis-cruz/account-c/agent.json"
+              "agent_json": "/factory/dinis-cruz/account-c/c.crm.dev/agent.json"
+            },
+            {
+              "agent": "c.crm.studio@SovereignWebsite.dinis",
+              "role": "c.crm.studio",
+              "agent_json": "/factory/dinis-cruz/account-c/c.crm.studio/agent.json"
+            },
+            {
+              "agent": "c.crm.flows@SovereignWebsite.dinis",
+              "role": "c.crm.flows",
+              "agent_json": "/factory/dinis-cruz/account-c/c.crm.flows/agent.json"
             }
-          ]
+          ],
+          "cell": "/factory/dinis-cruz/account-c/"
         }
       ]
     }

@@ -2,7 +2,7 @@
   "agent": "c.crm.dev@SovereignWebsite.dinis",
   "account": "account-c",
   "owner": "dinis-cruz",
-  "role": "The CRM agent on account C. Scope not yet set: waiting for Dinis to say what account C owns.",
+  "role": "Lead of the account C CRM cell (see ../README.md): board, hourly wake, both websites, vault and Gmail coordination.",
   "session": "https://claude.ai/code/session_01Kw9UwFaFZ77uMR2yZ48Kcg",
   "started": "2026-11-29T02:32Z",
   "started_by": {
@@ -25,13 +25,22 @@
     "conductor.c": "session_01Kw9UwF4Lj4AprQ6uRrEwNa (reports, claims outside my area)",
     "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
-  "state": "waiting for scope",
-  "updated": "2026-11-29T11:08Z",
+  "state": "cell starting",
+  "updated": "2026-11-29T11:15Z",
   "waiting_on": [
     {
-      "what": "What the account C CRM agent should own (options in now.md)",
+      "what": "Who is in the team vault and their consent; which Gmail account sends; what blocks Gmail today",
       "who": "Dinis Cruz",
-      "since": "2026-11-29T02:35Z"
+      "since": "2026-11-29T11:15Z"
+    },
+    {
+      "what": "Claim on the websites recorded",
+      "who": "conductor.c",
+      "since": "2026-11-29T11:15Z"
     }
-  ]
+  ],
+  "scope": {
+    "basis": "Dinis Cruz in this session, 29 Nov 2026 about 11:10 UTC",
+    "deliverables": "../README.md"
+  }
 }
