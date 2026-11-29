@@ -9,7 +9,7 @@
     "s-a360d6eae616abbb.webp": "58b9bc3a039e3029f1c8eefa23f10e764934ea5cd1d31d87b9eccf64e2692e70",
     "s-951b482adc2445a9.webp": "5b02a9c1674cfffabbb0690c1e7a84d252f379a9d8e8b48aacdd238c68b083c6"
   },
-  "scenes_json_sha256": "2170baf6e5cdab7268bd99c5ce02ea1cb94226d796b6a3d2297bc071ecf0de9b",
+  "scenes_json_sha256": "f725f6acd4ae780bccdcf6e870f61ba32b647835222f4618203220660f9286d5",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs",
   "captured_by": "c.crm.dev@SovereignWebsite.dinis, with c.crm.studio's studio/capture.mjs, from a local build of the branch",

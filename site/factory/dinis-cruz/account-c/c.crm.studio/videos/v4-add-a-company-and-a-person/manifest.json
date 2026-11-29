@@ -13,7 +13,7 @@
     "s-723a9cf230495d31.webp": "9d6d1f4115ace05a270415ce4426795f11b11f4998e331fff558fc611ac87e28",
     "s-fc9427e3fbef8026.webp": "299f81f2dc0f01a1e8ad0e6cd33b2ae3a427dc95233b2ade8715aa6659b4fb96"
   },
-  "scenes_json_sha256": "2b6d3e8d0ff130862152fe99ab0edfab43d3df4d88c80b3c1935358536c71b7c",
+  "scenes_json_sha256": "f76d8b7064a4f24a5bec1c194ce50ace73983804c7ff10efa892d87ecc5edb7e",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

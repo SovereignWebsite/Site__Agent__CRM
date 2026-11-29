@@ -6,7 +6,7 @@
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 88,
+ "seconds": 70,
  "presenter": "Studio",
  "scenes": [
   {
@@ -41,8 +41,8 @@
    "screen": "s-888b5b00e367b5a7.webp"
   },
   {
-   "caption": "The menu along the top: Today, Lead board, Follow-ups, Contacts, People, Outbox, Import, Unlinked threads, You, Open your vault and Requests. Every day starts on Today.",
-   "seconds": 10,
+   "caption": "The menu: Today, Lead board, Follow-ups, Contacts, People, Outbox, Import, Unlinked threads, You, Open your vault and Requests.",
+   "seconds": 7,
    "box": {
     "x": 114,
     "y": 12,
@@ -52,8 +52,8 @@
    "screen": "s-888b5b00e367b5a7.webp"
   },
   {
-   "caption": "When you are ready, press You in the menu, type your name as the team knows you, and press Log in. Do it on the device you will use. (Set your name, top right, only sets the name on what you log.)",
-   "seconds": 16,
+   "caption": "Press You in the menu (not Set your name), type your name as the team knows you, and press Log in.",
+   "seconds": 8,
    "box": {
     "x": 106,
     "y": 264,
@@ -85,8 +85,8 @@
    "screen": "s-a97f02abbd6cb54f.webp"
   },
   {
-   "caption": "2. Drop what you get back: the team's vault comes back as a QR code, sealed so that only this browser can open it. Drop it here. Once it is open, the top right shows the vault's name instead of Vault: Demo.",
-   "seconds": 16,
+   "caption": "2. Drop what you get back: the team's vault returns as a QR code only this browser can open. Then the top right shows its name.",
+   "seconds": 10,
    "box": {
     "x": 652,
     "y": 110,
@@ -97,7 +97,7 @@
   },
   {
    "caption": "That is it. Next: adding your key, and adding a company and a person.",
-   "seconds": 6,
+   "seconds": 5,
    "card": {
     "title": "Next",
     "sub": "Next, one short video each: adding your key, and adding a company and a person. Getting a vault and sending a follow-up are coming.",

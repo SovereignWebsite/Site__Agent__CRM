@@ -42,7 +42,7 @@
       ],
       "mark": "main form",
       "caption": "Press You, type your name, and press Log in. That makes your key.",
-      "seconds": 6
+      "seconds": 5
     },
     {
       "do": [
@@ -68,8 +68,8 @@
     },
     {
       "mark": "section.give",
-      "caption": "Its public half is this QR code (hidden here), already copied for you. Copy QR image, or Copy as text, and send it to the person who keeps the team's vault.",
-      "seconds": 12
+      "caption": "Its public half is this QR code (hidden here). Copy it as an image or text, and send it to whoever keeps the team's vault.",
+      "seconds": 10
     },
     {
       "card": {
@@ -113,8 +113,8 @@
       ],
       "mark": "main li:has-text(\"rui.kowalski@ventures.example.net\")",
       "scroll_by": 60,
-      "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used: their QR code, or their key text.",
-      "seconds": 11
+      "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used.",
+      "seconds": 8
     },
     {
       "do": [
@@ -127,8 +127,8 @@
       ],
       "mark": "#pending",
       "stay": true,
-      "caption": "The page shows what will be written: their key, signed for by you. You do not need to read the file; it is the record of who added which key.",
-      "seconds": 12
+      "caption": "The page shows what will be written: their key, signed for by you. You need not read the file.",
+      "seconds": 7
     },
     {
       "do": [
@@ -138,7 +138,7 @@
       ],
       "mark": "span.badge.key-ok",
       "caption": "Write it, and Rui shows Verified key. In the demo, nothing is saved.",
-      "seconds": 6
+      "seconds": 5
     },
     {
       "do": [

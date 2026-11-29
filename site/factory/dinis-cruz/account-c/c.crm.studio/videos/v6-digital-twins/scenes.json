@@ -41,7 +41,7 @@
    "screen": "s-0378579177b0060c.webp"
   },
   {
-   "caption": "Then synthetic users: made-up contacts on reserved example domains, each with a twin inbox. A reply from one is logged as a simulated reply, and badged simulated in the Last action column (at the right edge here).",
+   "caption": "Then synthetic users: made-up contacts, each with a twin inbox. A reply from one is badged simulated (at the right edge here).",
    "seconds": 10,
    "box": {
     "x": 106,
@@ -52,7 +52,7 @@
    "screen": "s-a360d6eae616abbb.webp"
   },
   {
-   "caption": "On the company's page, that reply sits in the activity with everything else, so Follow-ups and Today count it as a reply. Here it is not yet badged as simulated: that is for the CRM's keeper.",
+   "caption": "On the company's page that reply sits in the activity, so Follow-ups and Today count it. It is not yet badged simulated there.",
    "seconds": 10,
    "box": {
     "x": 124,

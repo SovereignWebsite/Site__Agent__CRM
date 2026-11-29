@@ -67,8 +67,13 @@
       if (s.diagram) { card.innerHTML = drawDiagram(data.diagram, s.diagram); }
       else if (s.card) card.innerHTML = `<div class="kicker">CRM · explainer</div><h2>${esc(s.card.title)}</h2><p>${esc(s.card.sub)}</p>${s.card.foot ? `<p class="foot">${esc(s.card.foot)}</p>` : ''}`;
       if (s.box) { const W = data.width, H = data.height; Object.assign(box.style, { left: `${s.box.x / W * 100}%`, top: `${s.box.y / H * 100}%`, width: `${s.box.w / W * 100}%`, height: `${s.box.h / H * 100}%` });
-        // A small mark gets a gentle zoom; the screen and its frame zoom together, so the frame stays on its mark.
-        view.style.transformOrigin = `${(s.box.x + s.box.w / 2) / W * 100}% ${(s.box.y + s.box.h / 2) / H * 100}%`; view.style.transform = s.box.w * s.box.h < W * H * 0.2 ? 'scale(1.06)' : 'scale(1)'; } else view.style.transform = 'scale(1)';
+        // c.crm.studio (design.c, 29 Nov): the camera zooms so the marked box fills about 60% of the stage, centred,
+        // never past the screen's edges; the screen and its frame move together, so the frame stays on its mark.
+        const z = s.wide ? 1 : Math.max(1, Math.min(2.5, 0.6 * W / s.box.w, 0.6 * H / s.box.h));
+        const fit = (c, f) => Math.min(0, Math.max(1 - f, 0.5 - c * f));
+        const tx = fit((s.box.x + s.box.w / 2) / W, z), ty = fit((s.box.y + s.box.h / 2) / H, z);
+        view.style.transformOrigin = '0 0'; view.style.transform = `translate(${tx * 100}%, ${ty * 100}%) scale(${z})`; } else { view.style.transformOrigin = '0 0'; view.style.transform = 'none'; }
+      stage.classList.toggle('shot', !s.card && !s.diagram);
       box.classList.toggle('on', !!s.box);
       const words = s.caption.split(/(\s+)/);
       cap.innerHTML = `<span class="n">${k + 1} / ${n}</span><span class="t">${words.map((w) => /^\s+$/.test(w) ? w : `<span class="w">${esc(w)}</span>`).join('')}</span>`;

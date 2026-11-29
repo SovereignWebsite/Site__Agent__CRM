@@ -6,7 +6,7 @@
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 90,
+ "seconds": 78,
  "presenter": "Studio",
  "scenes": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "caption": "Press You, type your name, and press Log in. That makes your key.",
-   "seconds": 6,
+   "seconds": 5,
    "box": {
     "x": 106,
     "y": 264,
@@ -41,8 +41,8 @@
    "screen": "s-6abebc76868a0eca.webp"
   },
   {
-   "caption": "Its public half is this QR code (hidden here), already copied for you. Copy QR image, or Copy as text, and send it to the person who keeps the team's vault.",
-   "seconds": 12,
+   "caption": "Its public half is this QR code (hidden here). Copy it as an image or text, and send it to whoever keeps the team's vault.",
+   "seconds": 10,
    "box": {
     "x": 106,
     "y": 110,
@@ -72,8 +72,8 @@
    "screen": "s-c6e404e42a6cbd8b.webp"
   },
   {
-   "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used: their QR code, or their key text.",
-   "seconds": 11,
+   "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used.",
+   "seconds": 8,
    "box": {
     "x": 124,
     "y": 202,
@@ -83,8 +83,8 @@
    "screen": "s-4c176658cf356f6e.webp"
   },
   {
-   "caption": "The page shows what will be written: their key, signed for by you. You do not need to read the file; it is the record of who added which key.",
-   "seconds": 12,
+   "caption": "The page shows what will be written: their key, signed for by you. You need not read the file.",
+   "seconds": 7,
    "box": {
     "x": 106,
     "y": 124,
@@ -95,7 +95,7 @@
   },
   {
    "caption": "Write it, and Rui shows Verified key. In the demo, nothing is saved.",
-   "seconds": 6,
+   "seconds": 5,
    "box": {
     "x": 686,
     "y": 349,

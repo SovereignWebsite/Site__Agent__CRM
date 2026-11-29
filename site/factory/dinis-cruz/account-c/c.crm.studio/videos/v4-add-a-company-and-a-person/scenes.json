@@ -6,7 +6,7 @@
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 86,
+ "seconds": 72,
  "presenter": "Studio",
  "scenes": [
   {
@@ -31,7 +31,7 @@
   },
   {
    "caption": "Here, a made-up investor: Example Harbour (demo), at harbour.example.com, next step: send the deck.",
-   "seconds": 7,
+   "seconds": 5,
    "box": {
     "x": 106,
     "y": 295,
@@ -41,8 +41,8 @@
    "screen": "s-a2dc0348fe0e0d66.webp"
   },
   {
-   "caption": "Show what will be written shows the two files it adds: the company, and its row on the lead board, at stage New. Check the details; Write it is just below. In the demo, what you add is marked Owner A until you set your name.",
-   "seconds": 18,
+   "caption": "Show what will be written shows two small files: the company, and its lead-board row at stage New. Write it is below.",
+   "seconds": 8,
    "box": {
     "x": 106,
     "y": 124,
@@ -75,7 +75,7 @@
   },
   {
    "caption": "Where we met is optional, and worth filling in: here, Web Summit 2026.",
-   "seconds": 7,
+   "seconds": 5,
    "box": {
     "x": 106,
     "y": 302,
@@ -85,7 +85,7 @@
    "screen": "s-2dc2aedf6c1233e4.webp"
   },
   {
-   "caption": "Show what will be written shows one file for the person, linked to the company. Check it, then press Write it, just below.",
+   "caption": "One small file for the person, linked to the company. In the demo it is marked Owner A until you set your name.",
    "seconds": 9,
    "box": {
     "x": 106,
