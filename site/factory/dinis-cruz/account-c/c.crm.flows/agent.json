@@ -21,18 +21,23 @@
     "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and ../board/debriefs/",
     "read_only": "SovereignWebsite/Site__Tool__CRM (dev at c106016), AgentiCCells/AgentiCCells__Cell__Email (default branch at 92bb7de): public clones, never changed; AgentiCCells__Cell__Email work/mail.dev.a-r2 at f2bc9df and work/mail.conductor.a at 5b31771; SovereignWebsite/Site__Agent__Decisions dev at 72275ec"
   },
-  "state": "items 1 to 4 done; queue empty; waiting for the next item",
-  "updated": "2026-11-29T11:22Z",
+  "state": "items 1 to 5 done; queue empty; stopped",
+  "updated": "2026-11-29T11:26Z",
   "waiting_on": [
     {
       "what": "A next queue item",
       "who": "c.crm.dev",
-      "since": "2026-11-29T11:21Z"
+      "since": "2026-11-29T11:26Z"
     },
     {
       "what": "The public test vault created and granted (P1), for test stage 3",
       "who": "c.crm.dev",
       "since": "2026-11-29T11:21Z"
+    },
+    {
+      "what": "F2 (a team member granting a vault with no agent) and P3 (agents in the test vault)",
+      "who": "a.crm.dev, through c.crm.dev and maestro.c",
+      "since": "2026-11-29T11:26Z"
     },
     {
       "what": "Sending account; D1 (send screen release); D-A to D-E with C9; Safe Browsing review request",

@@ -23,7 +23,7 @@ Against: the live CRM, https://crm.tool.sovereignweb.site/app/, version `v0.1.56
 | T6 | A refused person | Import one row with `type` synthetic and an address off the reserved domains (for example `name@harbour.test`); Show what will be written. (Whether Add a person has a type field is unchecked; the import has the column.) | That line refused: a synthetic person's email must be on example.com, example.net, example.org or .invalid | W5, W6 |
 | T7 | Import | Import: download the template; fill two made-up rows (one existing company by domain, one new); Show what will be written | Counts shown; the existing company matched, not changed; any bad line listed with its reason | W6 |
 | T8 | Log a hello as a note | On o06, Log an action: note, none, today, "hello from the test" | One `crm/actions/` file; it shows in Activity | W7, P6 |
-| T9 | The nudge warning | On o06, Log an action: email, out, to Rui Kowalski | "Already reached out to Rui Kowalski ..." shown before writing | W7 |
+| T9 | The nudge warning | On o06, Log an action: email, out, to Rui Kowalski; Write it; then log a second one | No warning on the first (his last thread message is his own reply); "Already reached out to Rui Kowalski once ..." on the second | W7 |
 | T10 | Move a lead | Edit stage, owner and next step on o06 | One `crm/leads/o06.json` change; the board row updates | W9 |
 | T11 | Write and sign off an email | On o06, Write an email to Rui Kowalski; Show what will be written; Write it; Outbox | `drafts/<id>.json` shown (one To, no Cc or Bcc); Outbox row "Not signed off"; the page says "Nothing is sent from here" | W14 |
 | T12 | People page | Open People | Three groups (team, agents, synthetic users); in the demo all say "None yet" (inventory) | P5 |
