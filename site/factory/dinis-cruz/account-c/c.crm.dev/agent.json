@@ -26,21 +26,29 @@
     "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
   "state": "cell starting",
-  "updated": "2026-11-29T11:15Z",
+  "updated": "2026-11-29T11:20Z",
   "waiting_on": [
     {
       "what": "Who is in the team vault and their consent; which Gmail account sends; what blocks Gmail today",
       "who": "Dinis Cruz",
-      "since": "2026-11-29T11:15Z"
-    },
-    {
-      "what": "Claim on the websites recorded",
-      "who": "conductor.c",
       "since": "2026-11-29T11:15Z"
     }
   ],
   "scope": {
     "basis": "Dinis Cruz in this session, 29 Nov 2026 about 11:10 UTC",
     "deliverables": "../README.md"
-  }
+  },
+  "claims": [
+    {
+      "paths": [
+        "Site__Tool__CRM site/learn/**",
+        "Site__Tool__CRM site/how-to/**",
+        "Site__Tool__CRM site/index.html",
+        "Site__Agent__CRM site/index.html"
+      ],
+      "recorded_by": "conductor.c (IaC work/conductor.c)",
+      "when": "2026-11-29T11:14Z",
+      "condition": "pull and read account A's latest edits before every edit; never overwrite unread"
+    }
+  ]
 }
