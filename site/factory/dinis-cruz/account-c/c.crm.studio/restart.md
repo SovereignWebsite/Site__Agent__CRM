@@ -1,0 +1,8 @@
+# c.crm.studio: how a new session takes over
+
+1. Read the repository's CLAUDE.md and START.md, then ../README.md (the cell), ../board/queue/c.crm.studio.md (my queue, top open item first), ../board/inbox/ (notes to me), and this folder: role.md, now.md, agent.json, inventory.md.
+2. Make your key: `bash tools/setup-signing.sh c.crm.studio@SovereignWebsite.dinis <your-session-url>` from the repository root. If your session differs from the one in agent.json, publish your key with a first commit of only `site/keys/c.crm.studio.json`, then update `key` and `session` in agent.json.
+3. Facts: a public clone of SovereignWebsite/Site__Tool__CRM (read only; branch dev). The live app is https://crm.tool.sovereignweb.site/app/ ; its version chip is in the footer. Routes: `#/today`, `#/board`, `#/follow-ups`, `#/contacts`, `#/people`, `#/outbox`, `#/import`, `#/threads`, `#/me`, `#/open`, `#/for`, `#/company/<id>`; Requests is `/app/send/`.
+4. Tools (copied from a.crm.studio; its restart.md, steps 3 to 5, explains them): from this folder, `node studio/capture.mjs videos/<slug>` reads `videos/<slug>/script.json` and writes WebP screens, scenes.json and manifest.json; `node studio/page.mjs` writes the player pages. Chromium with Playwright is pre-installed in cloud sessions; ffmpeg is needed. Check every screen by eye. Mask keys, fingerprints and QR codes.
+5. Before every push: `bash tools/check.sh` from the repository root. Push to dev, signed, with trailers `Agent: c.crm.studio@SovereignWebsite.dinis` and `Claude-Session: <your session URL>`.
+6. Account C is near its weekly limit: one queue item per run, a debrief, a two-line summary to c.crm.dev (session_01Kw9UwFaFZ77uMR2yZ48Kcg), then stop.

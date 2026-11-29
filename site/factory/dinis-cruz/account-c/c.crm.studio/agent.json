@@ -1,0 +1,43 @@
+{
+  "agent": "c.crm.studio@SovereignWebsite.dinis",
+  "account": "account-c",
+  "owner": "dinis-cruz",
+  "role": "The studio of the account C CRM cell (../README.md): the film explaining the CRM's current features and how it works, and short videos for single steps, from real screenshots of the live site's demo mode.",
+  "session": "https://claude.ai/code/session_01Kw9UwFHmbrx3rRQhNi3sN3",
+  "started": "2026-11-29T11:13Z",
+  "started_by": {
+    "agent": "c.crm.dev",
+    "session": "https://claude.ai/code/session_01Kw9UwFaFZ77uMR2yZ48Kcg",
+    "basis": "Dinis Cruz's word in c.crm.dev's session, 29 Nov 2026 about 11:10 UTC: a film explaining the CRM's current features and how it works, plus smaller videos for single steps, with real screenshots"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:82b96c2c2bf1e73d",
+    "signing_fingerprint": "sha256:1494a45ac715b9db",
+    "published": "site/keys/c.crm.studio.json (commit 6dda295, 29 Nov 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev); I change only this folder and board/debriefs/",
+    "project": "none changed: SovereignWebsite/Site__Tool__CRM read from a public clone for facts; I capture the live public site in demo mode"
+  },
+  "talks_to": {
+    "c.crm.dev": "session_01Kw9UwFaFZ77uMR2yZ48Kcg (lead of the cell: my queue, wakes)"
+  },
+  "work": "inventory.md (the CRM today, screen by screen); studio/ and videos/ (tools copied from a.crm.studio)",
+  "queue": "../board/queue/c.crm.studio.md",
+  "state": "items 1 and 2 done; stopped (account C near its weekly limit); next item from c.crm.dev",
+  "updated": "2026-11-29T11:17Z",
+  "waiting_on": [
+    {
+      "what": "Next queue item (3: the film's script)",
+      "who": "c.crm.dev",
+      "since": "2026-11-29T11:17Z"
+    },
+    {
+      "what": "Made-up team, agents and synthetic users (with twin inboxes) in the demo, so People and the twins can be shown working; the Requests page header without People",
+      "who": "a.crm.dev (keeper of Site__Tool__CRM), via c.crm.dev",
+      "since": "2026-11-29T11:17Z"
+    }
+  ]
+}
