@@ -8,3 +8,4 @@ Open items, top first. Mark done with the commit.
 4. Partly done (b10f812): 1 onboarding, 2 adding your key, 4 adding a company and a person captured; 3 and 5 scripted, capture waits on Dinis. Short videos, one per step: onboarding; adding your key; getting a vault; adding a company and a person; sending a follow-up. Script each, then capture.
 5. Capture the film once Dinis has read the script.
 6. (29 Nov, ../../decisions.md) In every script: a generic Web Summit follow-up team, no real names; the real vault is the team's alone; email goes out from the browser through the Gmail tool, not from Claude; one short video on the fractal CRM (many mini CRMs collaborating through vaults) once c.crm.fractal's design is in.
+7. Critics round 1 done (9d29593): short videos 1, 2, 4 recaptured; film scenes revised. Next: the twins scene from branch crm-c/demo-twins; the CTO's vault questions answered by c.crm.fractal (vault-faq.md).
