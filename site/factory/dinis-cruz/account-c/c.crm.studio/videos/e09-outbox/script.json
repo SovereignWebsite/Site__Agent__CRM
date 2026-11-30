@@ -119,7 +119,8 @@
       "mark": "#pending",
       "stay": true,
       "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature and fingerprints are hidden here.",
-      "seconds": 8
+      "seconds": 8,
+      "loose": true
     },
     {
       "do": [

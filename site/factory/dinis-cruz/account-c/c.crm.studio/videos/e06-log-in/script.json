@@ -90,7 +90,7 @@
     {
       "mark": "#mode",
       "stay": true,
-      "caption": "The top right always says which vault is open. Press it to switch, or to go back to the demo.",
+      "caption": "The vault button always says which vault is open. Press it to switch, or to go back to the demo.",
       "seconds": 6
     },
     {

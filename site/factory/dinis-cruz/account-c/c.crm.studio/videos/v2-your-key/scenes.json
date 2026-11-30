@@ -2,7 +2,7 @@
  "slug": "v2-your-key",
  "title": "Adding your key",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "site_version": "v0.1.58 · 0476aad · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,22 +23,22 @@
    "seconds": 5,
    "box": {
     "x": 106,
-    "y": 264,
+    "y": 316,
     "w": 560,
     "h": 128
    },
-   "screen": "s-7a5b5f284af11cf7.webp"
+   "screen": "s-c2ce625124d9dadb.webp"
   },
   {
    "caption": "The key lives in this browser. Its private half never leaves it, and cannot be copied out. Its fingerprint is hidden here.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 197,
+    "y": 249,
     "w": 1068,
     "h": 20
    },
-   "screen": "s-56d3921bbe084bb6.webp"
+   "screen": "s-758f97bb77be728a.webp"
   },
   {
    "caption": "Its public half is this QR code (hidden here). Copy it as an image or text, and send it to whoever keeps the team's vault.",
@@ -49,7 +49,7 @@
     "w": 522,
     "h": 606
    },
-   "screen": "s-c4940847b18894f5.webp"
+   "screen": "s-8497ad46333e7ce5.webp"
   },
   {
    "caption": "It works the other way too: record each person's key once you have it from them directly.",
@@ -69,7 +69,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-c6e404e42a6cbd8b.webp"
+   "screen": "s-5eeb9a86bd08f6e4.webp"
   },
   {
    "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used.",
@@ -80,18 +80,18 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-3578f218e2f3e8a0.webp"
+   "screen": "s-50b3a1550fff174d.webp"
   },
   {
    "caption": "The page shows what will be written: their key, signed for by you. You need not read the file.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 124,
+    "y": 176,
     "w": 1068,
-    "h": 558
+    "h": 540
    },
-   "screen": "s-aa5830efe6bf4275.webp"
+   "screen": "s-dcf6861b3df887bd.webp"
   },
   {
    "caption": "Write it, and Rui shows Verified key. In the demo, nothing is saved.",
@@ -102,18 +102,18 @@
     "w": 162,
     "h": 22
    },
-   "screen": "s-912ac851ba7b4e99.webp"
+   "screen": "s-097099b538681eb2.webp"
   },
   {
    "caption": "On Contacts, each person's key shows in their row: Rui now has a verified key, most others have none yet.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 441,
+    "y": 376,
     "w": 1068,
     "h": 65
    },
-   "screen": "s-dacbbcd8b8819795.webp"
+   "screen": "s-d04771e903d532ed.webp"
   },
   {
    "caption": "Only record a key you got from them directly: then you know which key is theirs.",

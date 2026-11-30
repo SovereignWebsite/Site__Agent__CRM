@@ -59,16 +59,19 @@ const redact = async () => { if (REDACT.length) await p.evaluate((sels) => { for
 // reads as a broken image. Labels come from the script's mask_labels (selector: label), else "hidden".
 const LABELS = S.mask_labels || {};
 const masks = async () => { const boxes = [];
-  for (const m of MASK) for (const l of await p.locator(m).all()) { const r = await l.boundingBox().catch(() => null); if (r && r.width > 2 && r.height > 2) boxes.push({ ...r, label: LABELS[m] || 'hidden' }); }
+  for (const m of MASK) for (const l of await p.locator(m).all()) { const r = await l.boundingBox().catch(() => null); if (r && r.width > 2 && r.height > 2) { const x = Math.floor(r.x), y = Math.floor(r.y); boxes.push({ x, y, width: Math.ceil(r.x + r.width) - x, height: Math.ceil(r.y + r.height) - y, label: LABELS[m] || 'hidden' }); } } // whole pixels: a fractional box flickered (30 Nov)
   await p.evaluate((bs) => { for (const b of bs) { const d = document.createElement('div'); d.className = 'studio-mask';
     Object.assign(d.style, { position: 'fixed', left: b.x + 'px', top: b.y + 'px', width: b.width + 'px', height: b.height + 'px', background: '#c9cec8', color: '#2b2f2c', zIndex: 2147483647,
       display: 'flex', alignItems: 'center', justifyContent: 'center', font: '600 ' + Math.max(11, Math.min(18, b.height - 4)) + 'px/1 system-ui,sans-serif', overflow: 'hidden', whiteSpace: 'nowrap', borderRadius: '4px' });
     d.textContent = b.label; document.body.append(d); } }, boxes); };
 const unmask = () => p.evaluate(() => document.querySelectorAll('.studio-mask').forEach((d) => d.remove()));
-const still = async () => { await p.evaluate(() => document.activeElement?.blur?.()); await redact(); await masks();
+// No hover left under the mouse after a click (it made a button border flicker, 30 Nov).
+const still = async () => { await p.mouse.move(1, 1); await p.evaluate(() => { document.activeElement?.blur?.(); if (!document.getElementById('studio-nofocus')) { const st = document.createElement('style'); st.id = 'studio-nofocus'; st.textContent = '*:focus,*:focus-visible{outline:none!important}*{transition:none!important}'; document.head.append(st); } }); await redact(); await masks();
   try { return await p.screenshot({ caret: 'hide', animations: 'disabled' }); } finally { await unmask(); } };
-const settle = async (i) => { let shot = await still(), same = 0; for (let n = 0; ; n++) { await p.waitForTimeout(300); const next = await still(); if (next.equals(shot)) { if (++same === 2) return shot; } else same = 0; shot = next;
-  if (n > 20) throw new Error(`scene ${i + 1}: the page never settled`); } };
+// loose: a scene whose page keeps one or two pixels moving (the sign-off panel's button edge since v0.1.58) takes its
+// latest shot after a few tries; check it by eye.
+const settle = async (i, loose) => { let shot = await still(), same = 0; for (let n = 0; ; n++) { if (loose && n > 6) return shot; await p.waitForTimeout(300); const next = await still(); if (next.equals(shot)) { if (++same === 2) return shot; } else same = 0; shot = next;
+  if (n > 20) { if (process.env.STUDIO_DEBUG) { writeFileSync(join(process.env.STUDIO_DEBUG, 'a.png'), shot); writeFileSync(join(process.env.STUDIO_DEBUG, 'b.png'), await still()); } throw new Error(`scene ${i + 1}: the page never settled`); } } };
 
 let version = null; const screens = new Map(); const out = [];
 for (const [i, sc] of S.scenes.entries()) {
@@ -116,7 +119,7 @@ for (const [i, sc] of S.scenes.entries()) {
     const x = Math.max(Math.round(r.x), 4), y = Math.max(Math.round(r.y), 4);
     scene.box = { x, y, w: Math.min(Math.round(r.x + r.width), W - 4) - x, h: Math.min(Math.round(r.y + r.height), H - 4) - y };
     if (sc.clip_w) scene.box.w = Math.min(scene.box.w, sc.clip_w); } // a full-width mark kept to its left part, so the player can zoom (design.c, frames round 1)
-  const png = await settle(i); const id = sha(png).slice(0, 16);
+  const png = await settle(i, !!sc.loose); const id = sha(png).slice(0, 16);
   if (!screens.has(id)) { const f = join(tmp, `${id}.png`); writeFileSync(f, png);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', f, '-c:v', 'libwebp', '-lossless', '0', '-quality', '82', '-compression_level', '6', '-map_metadata', '-1', '-fflags', '+bitexact', join(dir, `s-${id}.webp`)]);
     screens.set(id, sha(readFileSync(join(dir, `s-${id}.webp`)))); }

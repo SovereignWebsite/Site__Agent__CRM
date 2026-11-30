@@ -1,16 +1,16 @@
 {
   "slug": "e01-what-it-is",
-  "site_version": "v0.1.56 · c106016 · 2026-11-25",
+  "site_version": "v0.1.58 \u00b7 0476aad \u00b7 2026-11-30",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 12,
   "screens": {
-    "s-888b5b00e367b5a7.webp": "da12a3111326f987731a2d2f0b83bac2244192069fdd9e4645458807f4186450",
-    "s-d4bb784228569c64.webp": "326700e5b040c7a7da864007de4710517a78972f9f4f45677d1ca07156116f40",
-    "s-f3f40e7a023207ef.webp": "051184e396de7469a691374c494b5fb79ecfc5db968a223c27e199a5b0e8a7a2",
-    "s-601dc093e8720396.webp": "4b2d8c43a55b8b697850dfb1e3fd9e18e907a416fbbbe70cd8127946bfd5cf9f",
-    "s-fec58281c71890cc.webp": "b3512a26d20ac6d6601761c5583daf9ef80b1d229b02e3783a1ea3576854ab70"
+    "s-ac45b7b79d3a73a7.webp": "d8d4ffb5271d4b5f3c38eda0809cb8d19266a77d2233c6c5490389a7fbf3b6b2",
+    "s-d89ca5f529520711.webp": "a5aea93c755d8984b3d73de11c9898af2c4a5c05090c36195e011e2c7eb4e148",
+    "s-b139894d241d12e8.webp": "007add2bd085721e6c382ce1899f912452129fd46ae63ab24ed4d670589492fc",
+    "s-0af454a57622d70d.webp": "597d83fa51e8a40bd452c3b4124751d5ee27b87cb2986e49283ff0ff1713f636",
+    "s-97f44f219dd7ae11.webp": "73b85827906c6c2394fe0956812e673c6d45022d8112f8ee30b3ecd3a4b02d00"
   },
-  "scenes_json_sha256": "52ff55602cd220fa7f153c301cb25d744dfe74bc112aa2447febb1ab07c8c1fd",
+  "scenes_json_sha256": "0c27d3bb58ec76e2f6d3735cd84b70804ef2e079bb4db397c49ead47ae2be607",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

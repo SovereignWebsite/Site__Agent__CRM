@@ -2,7 +2,7 @@
  "slug": "e03-follow-ups",
  "title": "Follow-ups",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "site_version": "v0.1.58 · 0476aad · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,22 +23,22 @@
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 240,
+    "y": 292,
     "w": 1068,
     "h": 211
    },
-   "screen": "s-f3f40e7a023207ef.webp"
+   "screen": "s-b139894d241d12e8.webp"
   },
   {
    "caption": "Example Data Lab: we sent the draft agreement on 8 November, and there has been no reply for 15 days.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 276,
+    "y": 328,
     "w": 1068,
     "h": 44
    },
-   "screen": "s-f3f40e7a023207ef.webp"
+   "screen": "s-b139894d241d12e8.webp"
   },
   {
    "caption": "Say Bruno has just called back. Log the follow-up opens the company on Log an action.",
@@ -49,7 +49,7 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-5cfc699834d19fd1.webp"
+   "screen": "s-015d7d061d1a11ca.webp"
   },
   {
    "caption": "A call, they replied, Bruno Teixeira, and one line on what happened.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-9f1ee5d9d4894194.webp"
+   "screen": "s-770e3f13f7d56066.webp"
   },
   {
    "caption": "Show what will be written shows the file. Then Write it.",
@@ -71,29 +71,29 @@
     "w": 1068,
     "h": 479
    },
-   "screen": "s-18138c3fb3a7ee11.webp"
+   "screen": "s-e75b9d47097bb122.webp"
   },
   {
    "caption": "Back on Follow-ups, Example Data Lab has gone: a logged reply clears it.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 240,
+    "y": 292,
     "w": 1068,
     "h": 167
    },
-   "screen": "s-7e759000e13840de.webp"
+   "screen": "s-224d933e9ea137b9.webp"
   },
   {
    "caption": "Example Security: our email on their question about pricing, 9 days without a reply. This time we chase them.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 320,
+    "y": 372,
     "w": 1068,
     "h": 43
    },
-   "screen": "s-7e759000e13840de.webp"
+   "screen": "s-224d933e9ea137b9.webp"
   },
   {
    "caption": "We chase by email: an email, we reached out, to Hugo Brandt.",
@@ -104,18 +104,18 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-12e1eb66784efefd.webp"
+   "screen": "s-70ca64f4854748d9.webp"
   },
   {
    "caption": "Example Security leaves Follow-ups too. Our new email restarts the clock: if they stay quiet, it comes back in 5 days.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 240,
+    "y": 292,
     "w": 1068,
     "h": 124
    },
-   "screen": "s-68525137e959ce62.webp"
+   "screen": "s-1567d28d1433172a.webp"
   },
   {
    "caption": "Next: writing an email, and signing it off.",

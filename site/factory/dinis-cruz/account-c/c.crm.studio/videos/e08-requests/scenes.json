@@ -2,7 +2,7 @@
  "slug": "e08-requests",
  "title": "Asking the CRM's agent for something",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "site_version": "v0.1.58 · 0476aad · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": 24
    },
-   "screen": "s-5867297d93145aed.webp"
+   "screen": "s-712e30c781220a07.webp"
   },
   {
    "caption": "Next: For you, the questions the agents ask you.",

@@ -2,11 +2,11 @@
  "slug": "e11-add-people",
  "title": "Adding a company and a person",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.56 · c106016 · 2026-11-25",
+ "site_version": "v0.1.58 · 0476aad · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 66,
+ "seconds": 67,
  "presenter": "Studio",
  "scenes": [
   {
@@ -23,77 +23,77 @@
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 295,
+    "y": 304,
     "w": 560,
-    "h": 416
+    "h": 412
    },
-   "screen": "s-d643dca083f8184b.webp"
+   "screen": "s-3710a3d89aeb8721.webp"
   },
   {
    "caption": "Here, a made-up investor: Example Harbour, at harbour.example.com, next step: send the deck.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 295,
+    "y": 304,
     "w": 560,
-    "h": 416
+    "h": 412
    },
-   "screen": "s-a2dc0348fe0e0d66.webp"
+   "screen": "s-977ce54a5b9a9faf.webp"
   },
   {
    "caption": "Show what will be written shows the two files it adds: the company, and its row on the lead board, at stage New.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 124,
+    "y": 176,
     "w": 1068,
-    "h": 592
+    "h": 540
    },
-   "screen": "s-1f0f70d15cc1f99f.webp"
+   "screen": "s-3b2d315ccc491fb2.webp"
   },
   {
    "caption": "Write it, and the company is on the lead board.",
    "seconds": 5,
    "box": {
     "x": 106,
-    "y": 379,
+    "y": 431,
     "w": 1068,
     "h": 61
    },
-   "screen": "s-e0fdcd2e762d83ce.webp"
+   "screen": "s-2ed4886a08853305.webp"
   },
   {
-   "caption": "On the company's page, open Add a person: name, email, role, and where we met.",
-   "seconds": 7,
+   "caption": "On the company's page, open Add a person: name, who they are, email, a twin inbox for synthetic users, role, and where we met.",
+   "seconds": 8,
    "box": {
     "x": 106,
-    "y": 302,
+    "y": 120,
     "w": 560,
-    "h": 414
+    "h": 596
    },
-   "screen": "s-ff461de63be29047.webp"
+   "screen": "s-5573b01f1413c4f8.webp"
   },
   {
    "caption": "Where we met is optional, and worth filling in: here, Web Summit 2026.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 302,
+    "y": 120,
     "w": 560,
-    "h": 414
+    "h": 596
    },
-   "screen": "s-2dc2aedf6c1233e4.webp"
+   "screen": "s-5c652f44140d717f.webp"
   },
   {
    "caption": "Show what will be written, then Write it: one file for the person, linked to the company.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 124,
+    "y": 176,
     "w": 1068,
     "h": 518
    },
-   "screen": "s-723a9cf230495d31.webp"
+   "screen": "s-ebeaeacf8cfc9011.webp"
   },
   {
    "caption": "The person is on the company's page, with met: Web Summit 2026, and No key yet until you add theirs.",
@@ -104,7 +104,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-fc9427e3fbef8026.webp"
+   "screen": "s-9894df2d97c35cf0.webp"
   },
   {
    "caption": "Enter only people you have a reason to keep in touch with, and only what they shared with you.",

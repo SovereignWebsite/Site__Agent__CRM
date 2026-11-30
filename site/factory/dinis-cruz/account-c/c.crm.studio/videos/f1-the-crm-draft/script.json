@@ -165,7 +165,7 @@
     {
       "mark": "#mode",
       "stay": true,
-      "caption": "Top right: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.",
+      "caption": "The vault button: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.",
       "seconds": 8
     },
     {
@@ -535,7 +535,8 @@
       "mark": "#pending",
       "stay": true,
       "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature is hidden here.",
-      "seconds": 7
+      "seconds": 7,
+      "loose": true
     },
     {
       "diagram": {

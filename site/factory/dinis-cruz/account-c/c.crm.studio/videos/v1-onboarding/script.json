@@ -40,7 +40,7 @@
     {
       "mark": "#mode",
       "stay": true,
-      "caption": "The top right says which vault is open. Here: Vault: Demo. Nothing you do in the demo is saved anywhere.",
+      "caption": "The vault button says which vault is open. Here: Vault: Demo. Nothing you do in the demo is saved anywhere.",
       "seconds": 8
     },
     {
@@ -91,7 +91,7 @@
     },
     {
       "mark": "section.take",
-      "caption": "2. Drop what you get back: the team's vault returns as a QR code only this browser can open. Then the top right shows its name.",
+      "caption": "2. Drop what you get back: the team's vault returns as a QR code only this browser can open. Then the vault button shows its name.",
       "seconds": 10
     },
     {

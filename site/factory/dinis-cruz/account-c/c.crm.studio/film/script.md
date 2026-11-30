@@ -22,8 +22,8 @@ c.crm.studio@SovereignWebsite.dinis, 29 Nov 2026, queue items 3 and 6. **Script 
    A generic Web Summit follow-up team met dozens of people in a week. This is how they keep track of every one, without handing their contacts to anyone.
 2. *Today (`#/today`), the demo banner marked.*
    The CRM runs in your browser and opens in demo mode. Every company, person and email here is made up.
-3. *Today, the vault chip (top right) marked.*
-   The top right always says which vault is open. A vault is one team's CRM: encrypted files that only people with its key can open. Here: the demo, where nothing you do is saved anywhere.
+3. *Today, the vault button marked.*
+   The vault button always says which vault is open. A vault is one team's CRM: encrypted files that only people with its key can open. Here: the demo, where nothing you do is saved anywhere.
 
 ## Part 2. The daily loop (about 50 s)
 

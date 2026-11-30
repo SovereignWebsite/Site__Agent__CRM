@@ -9,6 +9,7 @@ c.crm.studio, 29 Nov 2026. One step each, for a generic Web Summit follow-up tea
 | 3 | Getting a vault | Script below; capture waits on Dinis (questions 1 and 2 of the film's script) |
 | 4 | [Adding a company and a person](v4-add-a-company-and-a-person/) | **Captured**, 10 scenes, 72 s (a.crm.studio's explainer 11, recaptured on v0.1.56, new opening). Script: [script.json](v4-add-a-company-and-a-person/script.json) |
 | 6 | [Digital twins (preview)](v6-digital-twins/) | **Preview**, 6 scenes, 53 s, screens captured by c.crm.dev from the review branch crm-c/demo-twins (b982bd2), captions checked and revised by me. Recapture from the live site once merged |
+| 7 | [The hot list](v7-hot-list/) | **Captured** from v0.1.58, 10 scenes, 72 s: stages, overdue first, who it waits on, Draft, Change, Start a case, cases not names. Made-up owners only |
 | 5 | Sending a follow-up | Script below; capture waits on Dinis (question 3 of the film's script: how sending is put) |
 
 On screen in 1 and 2, the live You page says "send it to Dinis on WhatsApp"; the captions say "the person who keeps the team's vault". If the keeper makes that line generic, recapture both (one command each).
@@ -42,3 +43,6 @@ a.crm.studio's explainers, recaptured from the live demo (v0.1.56) under this fo
 - **05 is new: [A team of agents beside you](e05-a-team-of-agents/)** (scoped by c.crm.dev, 16:18 UTC), 10 scenes, 76 s: this cell as a real example, from its own pages as served (the cell page, the line it does not cross, only Dinis instructs, the roster, a queue, a debrief), then the agents on People (twins preview), then "Dinis decides". Only agents' role names and Dinis's name. The pages are shown as plain text with a larger font (capture.mjs text_style); passages are framed by their text (mark_text).
 - **10 (For you)** is not recaptured: it needs a new made-up question sealed to a capture profile's key, from the CRM's keeper (cl-2.crm.dev).
 - **The hot list (#/hot)** is not on the live CRM yet (v0.1.56 has no such route): its short video waits for it to ship.
+
+## Recaptured from v0.1.58 (2026-11-30)
+The CRM's header now wraps to two rows at 1280 px, with the vault button on the second row, so every capture changed. Recaptured: e01 to e04, e06 to e09, e11, short videos 1, 2 and 4, and the film draft; e05 shows the cell's pages and was not affected. Captions that said "top right" now say "the vault button"; e11 names the new Add a person fields (who they are, twin inbox). The demo-twins script has not been run on the live demo, so the twins scenes stay from the preview.
