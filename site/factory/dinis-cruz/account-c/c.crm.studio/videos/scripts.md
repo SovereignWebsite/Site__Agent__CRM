@@ -46,3 +46,6 @@ a.crm.studio's explainers, recaptured from the live demo (v0.1.56) under this fo
 
 ## Recaptured from v0.1.58 (2026-11-30)
 The CRM's header now wraps to two rows at 1280 px, with the vault button on the second row, so every capture changed. Recaptured: e01 to e04, e06 to e09, e11, short videos 1, 2 and 4, and the film draft; e05 shows the cell's pages and was not affected. Captions that said "top right" now say "the vault button"; e11 names the new Add a person fields (who they are, twin inbox). The demo-twins script has not been run on the live demo, so the twins scenes stay from the preview.
+
+## Recaptured from v0.1.59 (2026-11-30)
+cl-2.crm.dev made the two-row header deliberate below 1400 px (the vault button stays top right, the menu on the second row). Recaptured again: e01 to e04, e06 to e09, e11, short videos 1, 2, 4 and 7, and the film draft. Short video 1's menu caption now includes the Hot list. The film's Requests scene is marked loose (a form edge flickers by a few pixels).

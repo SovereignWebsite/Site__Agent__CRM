@@ -2,7 +2,7 @@
  "slug": "f1-the-crm-draft",
  "title": "The CRM, and how it works (draft, for review)",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.58 · 0476aad · 2026-11-30",
+ "site_version": "v0.1.59 · a47f30f · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -140,44 +140,44 @@
    "seconds": 8,
    "box": {
     "x": 4,
-    "y": 117,
+    "y": 113,
     "w": 560,
     "h": 35
    },
-   "screen": "s-ac45b7b79d3a73a7.webp"
+   "screen": "s-8feee1a8da0eae4e.webp"
   },
   {
    "caption": "The vault button: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.",
    "seconds": 8,
    "box": {
-    "x": 16,
-    "y": 62,
+    "x": 1147,
+    "y": 10,
     "w": 117,
     "h": 44
    },
-   "screen": "s-ac45b7b79d3a73a7.webp"
+   "screen": "s-8feee1a8da0eae4e.webp"
   },
   {
    "caption": "Start every day on Today: how many companies need you, and why.",
    "seconds": 5,
    "box": {
     "x": 106,
-    "y": 244,
+    "y": 240,
     "w": 1068,
     "h": 27
    },
-   "screen": "s-ac45b7b79d3a73a7.webp"
+   "screen": "s-8feee1a8da0eae4e.webp"
   },
   {
    "caption": "Each company is one card, with every reason, where you met them, and one action. Here, a next step overdue since 21 November.",
    "seconds": 9,
    "box": {
     "x": 106,
-    "y": 412,
+    "y": 408,
     "w": 1068,
     "h": 120
    },
-   "screen": "s-ac45b7b79d3a73a7.webp"
+   "screen": "s-8feee1a8da0eae4e.webp"
   },
   {
    "caption": "The lead board: one row per company, with its stage, owner, draft, last contact and next step.",
@@ -185,22 +185,22 @@
    "wide": true,
    "box": {
     "x": 106,
-    "y": 395,
+    "y": 391,
     "w": 1068,
-    "h": 321
+    "h": 325
    },
-   "screen": "s-d89ca5f529520711.webp"
+   "screen": "s-bf08bb2b1fc23ac7.webp"
   },
   {
    "caption": "Follow-ups: everyone we reached out to who has not replied in 5 days or more.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 292,
+    "y": 288,
     "w": 1068,
     "h": 211
    },
-   "screen": "s-b139894d241d12e8.webp"
+   "screen": "s-2c0c6fcf515b2c6f.webp"
   },
   {
    "caption": "Open a company and log what you did: what, which way, when, with whom, and one line on what happened.",
@@ -211,7 +211,7 @@
     "w": 600,
     "h": 196
    },
-   "screen": "s-e28bc575469c16dd.webp"
+   "screen": "s-343ba085a5193862.webp"
   },
   {
    "caption": "Before anything is written, the page shows the exact file it will add. Here, in the demo, it stays in this tab.",
@@ -222,29 +222,29 @@
     "w": 1068,
     "h": 459
    },
-   "screen": "s-cb6eba4fb6efe592.webp"
+   "screen": "s-0ff43aefa7ffed95.webp"
   },
   {
    "caption": "To log in, press You, type your name as the team knows you, and press Log in.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 316,
+    "y": 312,
     "w": 560,
     "h": 128
    },
-   "screen": "s-c2ce625124d9dadb.webp"
+   "screen": "s-6e5fd61a09db7cb7.webp"
   },
   {
    "caption": "Your browser makes its own key. Its private half never leaves this browser. The fingerprint is hidden here.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 249,
+    "y": 245,
     "w": 560,
     "h": 20
    },
-   "screen": "s-a125a4b82cfbc69e.webp"
+   "screen": "s-9c8b7083e8383606.webp"
   },
   {
    "caption": "Its public half is a QR code, sent to whoever keeps the team's vault. It is public: it only lets them seal things to you.",
@@ -255,7 +255,7 @@
     "w": 522,
     "h": 606
    },
-   "screen": "s-ffc6d5add5263442.webp"
+   "screen": "s-ec1f8d8623565c0f.webp"
   },
   {
    "caption": "Record other people's keys too, only ones you got from them directly. Contacts shows whose key you have.",
@@ -263,11 +263,11 @@
    "wide": true,
    "box": {
     "x": 106,
-    "y": 244,
+    "y": 240,
     "w": 1068,
-    "h": 472
+    "h": 476
    },
-   "screen": "s-4a310e4aee208e77.webp"
+   "screen": "s-a99126d61309123f.webp"
   },
   {
    "caption": "The site only gives you the app. Your records live in a vault on SG/Send's vault service, encrypted in your browser first.",
@@ -307,7 +307,7 @@
     "w": 522,
     "h": 558
    },
-   "screen": "s-4c1fb4e9c6b5cb35.webp"
+   "screen": "s-7d436ee335c6d575.webp"
   },
   {
    "caption": "It then appears under Your vaults. You can hold several: the team's, and your own.",
@@ -318,7 +318,7 @@
     "w": 1068,
     "h": 24
    },
-   "screen": "s-f4040380f6cd7d79.webp"
+   "screen": "s-9821e014875fa0d0.webp"
   },
   {
    "caption": "One key, shared by the whole team. Not built yet: removing a member, changing the key, or recovering a lost one.",
@@ -338,7 +338,7 @@
     "w": 560,
     "h": 336
    },
-   "screen": "s-c26a7ae61eb835ee.webp"
+   "screen": "s-9d4c2877cac66ba8.webp"
   },
   {
    "caption": "One rule: the team's real vault belongs to the team. One thing is not built yet: today the keeper agent signs the hand-over codes.",
@@ -364,22 +364,22 @@
    "wide": true,
    "box": {
     "x": 4,
-    "y": 117,
+    "y": 113,
     "w": 1272,
     "h": 35
    },
-   "screen": "s-c04b6119d3e44e9e.webp"
+   "screen": "s-79e90628a6acb02d.webp"
   },
   {
    "caption": "A CRM vault can point at a mail twin: a second vault with its mail threads. The page refuses one that does not match.",
    "seconds": 9,
    "box": {
     "x": 106,
-    "y": 394,
+    "y": 390,
     "w": 560,
     "h": 94
    },
-   "screen": "s-b63abdd319755fde.webp"
+   "screen": "s-7aa9cf7292b2503d.webp"
   },
   {
    "caption": "People: the team, its agents and synthetic users, each with a twin inbox. Preview from a review branch: the live demo shows None yet.",
@@ -426,29 +426,29 @@
     "w": 1068,
     "h": 515
    },
-   "screen": "s-e4aed617e02abe7f.webp"
+   "screen": "s-3c59dc064ef96b33.webp"
   },
   {
    "caption": "It waits in the Outbox until you sign it off.",
    "seconds": 5,
    "box": {
     "x": 106,
-    "y": 385,
+    "y": 381,
     "w": 1068,
     "h": 53
    },
-   "screen": "s-a486af699d6a2fc8.webp"
+   "screen": "s-9ba7a33ffb6ab512.webp"
   },
   {
    "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature is hidden here.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 176,
+    "y": 172,
     "w": 1068,
     "h": 465
    },
-   "screen": "s-d26617620cd2147f.webp"
+   "screen": "s-010aaba11de7d8e4.webp"
   },
   {
    "caption": "The plan, not released yet: the Email Cell's page, in your own browser, will check every signature again.",
@@ -497,11 +497,11 @@
    "seconds": 9,
    "box": {
     "x": 106,
-    "y": 304,
+    "y": 346,
     "w": 560,
-    "h": 374
+    "h": 370
    },
-   "screen": "s-8a358faef3d894ae.webp"
+   "screen": "s-f77b68dc60f238f0.webp"
   },
   {
    "caption": "And when an agent needs you to decide something, it seals the question to your browser's key. It shows on For you.",
@@ -509,11 +509,11 @@
    "wide": true,
    "box": {
     "x": 90,
-    "y": 152,
+    "y": 148,
     "w": 1100,
     "h": 272
    },
-   "screen": "s-355d08be5132f775.webp"
+   "screen": "s-2c3cb88eedd4e702.webp"
   },
   {
    "caption": "Keys in your browser, data in your vault, and every email signed off by you.",

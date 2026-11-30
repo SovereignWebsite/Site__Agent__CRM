@@ -591,7 +591,8 @@
       ],
       "mark": "main form",
       "caption": "Need a feature or a fix? Requests are signed with your key and sealed so only the CRM's keeper agent can read them.",
-      "seconds": 9
+      "seconds": 9,
+      "loose": true
     },
     {
       "do": [

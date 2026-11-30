@@ -2,7 +2,7 @@
  "slug": "e09-outbox",
  "title": "Writing an email, and signing it off",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.58 · 0476aad · 2026-11-30",
+ "site_version": "v0.1.59 · a47f30f · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1068,
     "h": 515
    },
-   "screen": "s-d2625ad6eddd2118.webp"
+   "screen": "s-9fb1a18501fe4e1c.webp"
   },
   {
    "caption": "Here, to Rui Kowalski, with the answers to their questions on the proposal.",
@@ -38,51 +38,51 @@
     "w": 1068,
     "h": 515
    },
-   "screen": "s-25e3cbba2c79678c.webp"
+   "screen": "s-2783ed889858efa4.webp"
   },
   {
    "caption": "Show what will be written shows the email as the file it becomes in the Outbox. Then Write it.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 176,
+    "y": 172,
     "w": 1068,
-    "h": 540
+    "h": 544
    },
-   "screen": "s-1b819ce8d47ed7b1.webp"
+   "screen": "s-44236364854a557a.webp"
   },
   {
    "caption": "In the Outbox it waits: Not signed off.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 385,
+    "y": 381,
     "w": 1068,
     "h": 53
    },
-   "screen": "s-a486af699d6a2fc8.webp"
+   "screen": "s-9ba7a33ffb6ab512.webp"
   },
   {
    "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature and fingerprints are hidden here.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 176,
+    "y": 172,
     "w": 1068,
     "h": 465
    },
-   "screen": "s-06f13e1b74580b87.webp"
+   "screen": "s-87a449f50fe08a7a.webp"
   },
   {
    "caption": "Write it, and the Outbox shows Signed off by you, ready for its batch.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 385,
+    "y": 381,
     "w": 1068,
     "h": 53
    },
-   "screen": "s-56f0da07206c0816.webp"
+   "screen": "s-ccf54d4a877c4048.webp"
   },
   {
    "caption": "The Email Cell's page checks every signature again and sends the batch on one press. In the demo, nothing is sent.",

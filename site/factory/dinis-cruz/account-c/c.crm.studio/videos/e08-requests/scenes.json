@@ -2,7 +2,7 @@
  "slug": "e08-requests",
  "title": "Asking the CRM's agent for something",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.58 · 0476aad · 2026-11-30",
+ "site_version": "v0.1.59 · a47f30f · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,55 +23,55 @@
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 73,
+    "y": 121,
     "w": 1068,
     "h": 35
    },
-   "screen": "s-1e95de14619acfd8.webp"
+   "screen": "s-278e256621bac3bd.webp"
   },
   {
    "caption": "Your request is signed with this browser's key and sealed so that only the keeper can read it.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 200,
+    "y": 248,
     "w": 1068,
     "h": 48
    },
-   "screen": "s-1e95de14619acfd8.webp"
+   "screen": "s-278e256621bac3bd.webp"
   },
   {
    "caption": "Log in first, on You: requests are signed with your browser's key. Here, Sam Sample, with the key's fingerprint hidden.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 264,
+    "y": 312,
     "w": 1068,
     "h": 24
    },
-   "screen": "s-1e95de14619acfd8.webp"
+   "screen": "s-278e256621bac3bd.webp"
   },
   {
    "caption": "Choose the kind: a feature, a question, something wrong, a workflow or an idea. Then write what you would like.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 304,
+    "y": 346,
     "w": 560,
-    "h": 374
+    "h": 370
    },
-   "screen": "s-bce9c06334be0706.webp"
+   "screen": "s-371b49790ce2ab95.webp"
   },
   {
    "caption": "Sign, seal and send. In this explainer nothing is sent: a request is a real message, so the capture stops here.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 640,
+    "y": 682,
     "w": 180,
-    "h": 38
+    "h": 34
    },
-   "screen": "s-bce9c06334be0706.webp"
+   "screen": "s-371b49790ce2ab95.webp"
   },
   {
    "caption": "The keeper answers on this page, and only this browser can read the answer.",
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": 24
    },
-   "screen": "s-712e30c781220a07.webp"
+   "screen": "s-e6e8ba233dffd6d5.webp"
   },
   {
    "caption": "Next: For you, the questions the agents ask you.",

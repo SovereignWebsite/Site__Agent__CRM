@@ -2,7 +2,7 @@
  "slug": "v7-hot-list",
  "title": "The hot list",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.58 · 0476aad · 2026-11-30",
+ "site_version": "v0.1.59 · a47f30f · 2026-11-30",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,33 +23,33 @@
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 316,
+    "y": 312,
     "w": 1068,
     "h": 55
    },
-   "screen": "s-5ebe239502d48727.webp"
+   "screen": "s-85fe6a1c9c321516.webp"
   },
   {
    "caption": "Overdue steps come first. Rowan Ceramics has been at QR sent for 6 days; the next step was due on 22 November.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 423,
+    "y": 419,
     "w": 1068,
     "h": 61
    },
-   "screen": "s-5ebe239502d48727.webp"
+   "screen": "s-85fe6a1c9c321516.webp"
   },
   {
    "caption": "Then the ones waiting on you. Lee's site is live: your step is to tell them.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 484,
+    "y": 480,
     "w": 1068,
     "h": 60
    },
-   "screen": "s-5ebe239502d48727.webp"
+   "screen": "s-85fe6a1c9c321516.webp"
   },
   {
    "caption": "Each row says who it waits on: the owner, the site keeper, or you.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 57
    },
-   "screen": "s-5d93f449abf5f6f1.webp"
+   "screen": "s-fd01099ebdf13e14.webp"
   },
   {
    "caption": "Draft opens a ready-made email design for that stage, with a made-up owner. You fill in the names and send it yourself.",
@@ -71,7 +71,7 @@
     "w": 48,
     "h": 25
    },
-   "screen": "s-5d93f449abf5f6f1.webp"
+   "screen": "s-fd01099ebdf13e14.webp"
   },
   {
    "caption": "Change sets the stage, who it waits on, your next step and its date. Paused takes a case off the list, and keeps it.",
@@ -82,18 +82,18 @@
     "w": 1048,
     "h": 180
    },
-   "screen": "s-994220d6c0ee9f3d.webp"
+   "screen": "s-ca513d22b5224085.webp"
   },
   {
    "caption": "Prepare the change shows what will be written. In the demo, it stays in this tab.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 176,
+    "y": 172,
     "w": 1068,
-    "h": 540
+    "h": 544
    },
-   "screen": "s-445a14dd563519a2.webp"
+   "screen": "s-73c6839e225ac705.webp"
   },
   {
    "caption": "Start a case for a company, or with no company: then the names stay in the contacts vault.",
@@ -104,7 +104,7 @@
     "w": 1068,
     "h": 38
    },
-   "screen": "s-52cce288471c5d69.webp"
+   "screen": "s-563a1b89f219df7f.webp"
   },
   {
    "caption": "Each case has an id. In the case vault, its record holds no name or contact: the names come from the contacts vault.",
