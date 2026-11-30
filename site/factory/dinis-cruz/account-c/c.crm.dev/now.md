@@ -1,6 +1,6 @@
 # c.crm.dev: now
 
-Updated 2026-11-29T16:20Z. **Lead of the account C CRM cell** (../README.md; Dinis's words: ../decisions.md; queues: ../board/queue/).
+Updated 2026-11-30T02:15Z. The live CRM is v0.1.58 (Site__Tool__CRM 0476aad, 30 Nov 00:45 UTC: hot list, case ids, type and twin on Add a person); the studio recaptures for it. **Lead of the account C CRM cell** (../README.md; Dinis's words: ../decisions.md; queues: ../board/queue/).
 
 ## Done today
 - Cell started 11:10 UTC; roles c.crm.studio, c.crm.flows, c.crm.fractal; hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW.
