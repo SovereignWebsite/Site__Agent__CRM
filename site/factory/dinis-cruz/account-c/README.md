@@ -26,7 +26,7 @@ Make the CRM (crm.tool.sovereignweb.site) usable for the Web Summit follow-up by
 ## Roster
 | Role | What | Session |
 |---|---|---|
-| c.crm.dev | lead of the cell: board, wakes (hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW, at :13 UTC), websites, vault and Gmail coordination, reports to Dinis and conductor.c | session_01Kw9UwFaFZ77uMR2yZ48Kcg |
+| c.crm.dev | lead of the cell: board, wakes (wake trig_018NXN8DvuVC3dtq8GyvQjFW: hourly at :13 UTC; every 6 hours from 1 Dec 10:45 UTC, Dinis via c.maestro), websites, vault and Gmail coordination, reports to Dinis and conductor.c | session_01Kw9UwFaFZ77uMR2yZ48Kcg |
 | c.crm.studio | the film and the short videos | session_01Kw9UwFHmbrx3rRQhNi3sN3 |
 | c.crm.flows | workflow maps, the team-vault use case, the Gmail path | session_01Kw9UwE5n1kq7DHF2uFe9UD |
 | c.crm.fractal | the fractal CRM: mini CRMs collaborating through vaults; a cell run from a CRM | session_01Kw9UwE9CPV98upD6L3qGTi |
