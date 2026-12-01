@@ -1,6 +1,6 @@
 # c.crm.dev: now
 
-Updated 2026-12-01T01:15Z. The live CRM footer now names the keeper as cl-1.conductor.crm (Site__Tool__CRM 18cb824, 1 Dec); before, cl-2.crm.dev. The cell's captures are from v0.1.59 (65c060d); footer-only changes do not need a recapture.
+Updated 2026-12-01T03:15Z. The CRM is changing fast under its new keeper cl-1.conductor.crm (v0.1.62 to v0.1.64 in two hours: Today as a dashboard, themes, a menu that follows the open vault). The cell's captures are from v0.1.63 (679265f). Rule from now: the studio recaptures once the app has been still for three hours, not at every release.
 
 ## Done today
 - Cell started 11:10 UTC; roles c.crm.studio, c.crm.flows, c.crm.fractal; hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW.
