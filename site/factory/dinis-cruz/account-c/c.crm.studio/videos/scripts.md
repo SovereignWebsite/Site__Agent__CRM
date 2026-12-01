@@ -64,3 +64,16 @@ v0.1.62 brought real screen changes: Today as a dashboard, a clickable board wit
 **Candidate short video (not made):** the five themes (Day, Board, Ledger, Map, Night) from the Theme menu, the same screen in each; for c.crm.dev to schedule.
 
 **Known blemish:** when the fingerprint line has scrolled under the sticky header, its "fingerprint: hidden" label is drawn over the menu (e06, v2 and the film's You scenes). The fingerprint stays hidden; the label placement is cosmetic.
+
+## 8. Themes (script only, 2026-12-01; capture when the app has been still for three hours)
+Facts from Site__Tool__CRM (app/index.html, app/app.js 767 to 771 and 845 to 846, app/style.css 323 to 410, at c034758): five themes after a.crm.design's five designs; the choice is kept in this browser only; Auto follows the browser's light or dark setting (Day or Night).
+
+1. *Card: "Themes". Sub: "The same CRM, five ways to look at it. Pick the one that suits you."* Caption: The same CRM, in five themes. Your choice is kept in this browser only.
+2. *Today in Day (the default in a light browser), the Theme menu marked.* Caption: The Theme menu sits by your name. Auto follows your browser: Day in light mode, Night in dark mode.
+3. *Today in Board.* Caption: Board: warm paper and rounded tiles, like cards pinned on a board.
+4. *The lead board in Ledger.* Caption: Ledger: dense and plain, smaller type and tighter rows, for scanning a long list.
+5. *Today in Map.* Caption: Map: a dark navy theme with gold accents.
+6. *Today in Night.* Caption: Night: the dark theme, for late work or a dark room.
+7. *Card: "Only the look changes".* Caption: Only the look changes: the same vault, the same data, the same buttons.
+
+Capture notes: set the theme with the Theme select (`#theme`), one per scene, in demo mode; no keys on these screens. Reset to Auto at the end (it is stored in the capture browser only, which is thrown away).
