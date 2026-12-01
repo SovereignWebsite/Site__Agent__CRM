@@ -49,3 +49,18 @@ The CRM's header now wraps to two rows at 1280 px, with the vault button on the 
 
 ## Recaptured from v0.1.59 (2026-11-30)
 cl-2.crm.dev made the two-row header deliberate below 1400 px (the vault button stays top right, the menu on the second row). Recaptured again: e01 to e04, e06 to e09, e11, short videos 1, 2, 4 and 7, and the film draft. Short video 1's menu caption now includes the Hot list. The film's Requests scene is marked loose (a form edge flickers by a few pixels).
+
+## Recaptured from v0.1.63 (2026-12-01)
+v0.1.62 brought real screen changes: Today as a dashboard, a clickable board with search and filters, a trail (breadcrumbs), the vault's title band ("Demo CRM"), and five themes; v0.1.63 followed (people read from person folders; no screen change beyond the version chip). Captured in the default theme (Auto, which is Day in a light browser).
+
+**What no longer matched, and what changed**
+- e01 scene 4 said Today opens on the stage counts: it now opens on "Needs you" and number tiles, with the stage counts lower down under "Everyone, today". Rewritten as two scenes (Needs you; the numbers), and the card scene now says "Further down".
+- e01 scene 3 and film scene 3: the vault is also named in the new title band; captions now say "the vault button and the title".
+- e02 scene 2: "It lists what to do now" now says it opens on what needs you, then a card per company below.
+- e02 last scene marked a card that is no longer on screen when Today opens: it now marks the number tiles, where overdue drops from 2 to 1.
+- Film scene 4 marked the old count line: it now marks "Needs you".
+- Everything else (board, follow-ups, contacts, company, You, outbox, requests, hot list) still matches its captions; the board gained search and filters that no caption mentions yet.
+
+**Candidate short video (not made):** the five themes (Day, Board, Ledger, Map, Night) from the Theme menu, the same screen in each; for c.crm.dev to schedule.
+
+**Known blemish:** when the fingerprint line has scrolled under the sticky header, its "fingerprint: hidden" label is drawn over the menu (e06, v2 and the film's You scenes). The fingerprint stays hidden; the label placement is cosmetic.

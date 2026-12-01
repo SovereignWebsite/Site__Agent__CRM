@@ -1,15 +1,15 @@
 {
   "slug": "v1-onboarding",
-  "site_version": "v0.1.59 \u00b7 a47f30f \u00b7 2026-11-30",
+  "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 9,
   "screens": {
-    "s-8feee1a8da0eae4e.webp": "f7330035491f85bbc13905d38a667d43315b720b491d1f039bd44cd3d538b320",
-    "s-6e5fd61a09db7cb7.webp": "dc7743176d1ab83c318338f81d61962be8b2dc637b3e681081ffd0fe965cf44d",
-    "s-20de02a2cfb0da7d.webp": "c8bd6abeeb711764e58bf4aaf78fdc3b61f78f07ed718cf889145d0636fd7b80",
-    "s-6cc60e8cea9978df.webp": "66c7d24155c9d62fe9bbf6f299c3fe16dffba028d4b90e8cc3eda32173b31d6e"
+    "s-b618d27e83bb1f67.webp": "2bd68e9d06347d9849b1257cf4f64a5de43467f278ecce06400b5058d3e9893e",
+    "s-f4bbab095287e0aa.webp": "86b47eb47330a99e14e33ef23be103c71c3aae9b4ffbdd4a5ca614fe91942abe",
+    "s-fe52e2c63bd79d3b.webp": "e13b21b3d4781cbd2e24a209b7f8ffc5aa6e6a866a23e8b0cb0fbcc31241f798",
+    "s-dc3f511f67cd9dbd.webp": "e9b30db131f692339a3d7ae633cd4f4de410591d77029eecc448a10b94886377"
   },
-  "scenes_json_sha256": "35a5fec655d0957e87c2bd04fc4bda8077d6342801710f25baddac87a7d00b26",
+  "scenes_json_sha256": "f2db46e15f57a5de27481f7d9197fabdb18e52af2428c297156c2983630616f5",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

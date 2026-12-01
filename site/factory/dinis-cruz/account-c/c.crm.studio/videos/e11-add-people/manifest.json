@@ -1,19 +1,19 @@
 {
   "slug": "e11-add-people",
-  "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+  "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 10,
   "screens": {
-    "s-5e31b7df13eb9d55.webp": "c7c734b860d9dc282a2b0c04e242a0ae3591055a4c17f75888c788996a021c88",
-    "s-897b11d4dda2dedb.webp": "989bdefe41d79dd9e712a7cf0d5649fc5ceff6614d59df9b22bd01162a7b6963",
-    "s-f024e440006929d3.webp": "cec1f67270c2fb093a8c233b85db66f008a8e525cdbf04d8d19c4af146b34333",
-    "s-5cb6bad13e6e1f93.webp": "e4857d9a80f2d64792cb8c4229363c8252ee17ad32e1f941c96d67b948216d21",
-    "s-f53496d84c0514ca.webp": "2baa3bba2feacd2b4370d5e8b521770c1048bccf74d8a17b25d665802a780404",
-    "s-14831feb3b24e930.webp": "150afd6c023fbcf97306bb9fa806f21632e27daa5f43fcbb9435e6daf6dfb3e5",
-    "s-ee88db73cf8743ba.webp": "57e325bacef4c3f7a64445b781fb970a56afea850f20a118606974dc2b8258c8",
-    "s-bb201996eb9cfc9e.webp": "d533e019d25737fce897249f3e22044de8c8d9a52d11b0b0e2374b246084a77e"
+    "s-fe3d1a293d3c3f1d.webp": "bbcc6e6b2780e2247218c9b9b3699d6f01b2547e6441f27dfe71d812eadadcef",
+    "s-15377537d6b88428.webp": "b99994e7da92afeb2ce7da89bf117f1d9393a95cd7cebbbeb0b85eb9a1cd8ca8",
+    "s-fcfbd866367083b1.webp": "e11606a2d927b1478ac20bfdfa5372f9ee7867ee8a6ee28af6f7fa2c36cc38ce",
+    "s-a90179b26e73bbc5.webp": "11b112e270cdbf0fc2d07843e7a3fb6f98e883f3daaee7e375ca632a1eb254b3",
+    "s-b1324929f96002c9.webp": "5514501f99e1f7e30e78b2a7e690c45d43039aab1ceb97b3a92e0a5bc29e1838",
+    "s-c2e1dc2b5a16c673.webp": "8abbd4d585b625784714f1fdae17748a3e15a5d4f0cea86c4254ca8e72fa5db4",
+    "s-ac191ee4014905b7.webp": "da6eab344a2517807ecb18a08a3ba6f6f4b4ba945ae6fe4137e7e6b5391862ca",
+    "s-9fc15d24b51e0477.webp": "f840199b247ade9e5fd7028124e12cbe2739a141cb8e00f201a2423d965c6dc9"
   },
-  "scenes_json_sha256": "34c30c79518368fca22d6ab95559e0d8d1e988a49f5e45d1642c0ded094334b0",
+  "scenes_json_sha256": "44f313750f86ccde14d41960e0741d9e7f90bb76d540b482535ebcff8664268f",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

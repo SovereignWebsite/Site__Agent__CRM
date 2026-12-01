@@ -2,7 +2,7 @@
  "slug": "e07-verified-keys",
  "title": "Verified keys on people",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+ "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,11 +23,11 @@
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 280,
     "w": 1068,
     "h": 60
    },
-   "screen": "s-8ac2d75c67f091e2.webp"
+   "screen": "s-0279929ccc120d5e.webp"
   },
   {
    "caption": "On a company's page, each person shows No key yet, or their verified key. Rui Kowalski has none.",
@@ -38,7 +38,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-77c3374dda01e581.webp"
+   "screen": "s-ece18cba0c463201.webp"
   },
   {
    "caption": "Add their key: drop the QR code Rui sent you from their You page, or paste its text. Only add a key you got from them directly.",
@@ -49,7 +49,7 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-00df544d58e3591f.webp"
+   "screen": "s-9ef583a382ba8db7.webp"
   },
   {
    "caption": "Here, Rui's key text, pasted and hidden, and how it reached you: their key text.",
@@ -60,29 +60,29 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-5298b92b8c263f96.webp"
+   "screen": "s-53152db7934c2a1d.webp"
   },
   {
    "caption": "The page checks it and shows what will be written: Rui's key and its fingerprint, signed for by you. The file's contents are hidden here.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 309,
     "w": 1068,
-    "h": 544
+    "h": 407
    },
-   "screen": "s-513a777ada0318e6.webp"
+   "screen": "s-c7d0b4198d5b4708.webp"
   },
   {
    "caption": "Write it, and Rui shows Verified key, with the start of its fingerprint.",
    "seconds": 6,
    "box": {
     "x": 686,
-    "y": 349,
+    "y": 655,
     "w": 162,
     "h": 22
    },
-   "screen": "s-a6d43dd93806503f.webp"
+   "screen": "s-2340fc916886eab5.webp"
   },
   {
    "caption": "Contacts has a Key column: who has a verified key, and who has none yet.",
@@ -93,7 +93,7 @@
     "w": 1068,
     "h": 65
    },
-   "screen": "s-72d8771c4ae8ad7e.webp"
+   "screen": "s-f71fea17d8a86504.webp"
   },
   {
    "caption": "A key you verified yourself is how you know who you are sending to, without trusting anyone in between.",

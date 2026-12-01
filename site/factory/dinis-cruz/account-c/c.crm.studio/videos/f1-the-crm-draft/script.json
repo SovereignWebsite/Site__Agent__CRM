@@ -165,14 +165,14 @@
     {
       "mark": "#mode",
       "stay": true,
-      "caption": "The vault button: which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing you do is saved.",
-      "seconds": 8
+      "caption": "The vault button and the title say which vault is open. A vault is one team's CRM, encrypted. Here, the demo: nothing is saved.",
+      "seconds": 9
     },
     {
-      "mark": "p.today-count",
+      "mark": ".dash-you",
       "stay": true,
-      "caption": "Start every day on Today: how many companies need you, and why.",
-      "seconds": 5
+      "caption": "Start every day on Today: what needs you first, then the numbers, then a card per company.",
+      "seconds": 7
     },
     {
       "mark": "li.card.why-overdue",

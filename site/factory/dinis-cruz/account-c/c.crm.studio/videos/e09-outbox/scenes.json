@@ -2,7 +2,7 @@
  "slug": "e09-outbox",
  "title": "Writing an email, and signing it off",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+ "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1068,
     "h": 515
    },
-   "screen": "s-9fb1a18501fe4e1c.webp"
+   "screen": "s-a1afdd2a4f389c35.webp"
   },
   {
    "caption": "Here, to Rui Kowalski, with the answers to their questions on the proposal.",
@@ -38,51 +38,51 @@
     "w": 1068,
     "h": 515
    },
-   "screen": "s-2783ed889858efa4.webp"
+   "screen": "s-3cc0ce9ea2ae9bf8.webp"
   },
   {
    "caption": "Show what will be written shows the email as the file it becomes in the Outbox. Then Write it.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 309,
     "w": 1068,
-    "h": 544
+    "h": 407
    },
-   "screen": "s-44236364854a557a.webp"
+   "screen": "s-9ee6d85ab4620446.webp"
   },
   {
    "caption": "In the Outbox it waits: Not signed off.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 381,
+    "y": 518,
     "w": 1068,
     "h": 53
    },
-   "screen": "s-9ba7a33ffb6ab512.webp"
+   "screen": "s-bc65ac80f0ddf51e.webp"
   },
   {
    "caption": "Sign off signs this exact email with your browser's key, for one batch. The signature and fingerprints are hidden here.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 309,
     "w": 1068,
-    "h": 465
+    "h": 407
    },
-   "screen": "s-87a449f50fe08a7a.webp"
+   "screen": "s-1e06621fdeb3ce25.webp"
   },
   {
    "caption": "Write it, and the Outbox shows Signed off by you, ready for its batch.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 381,
+    "y": 518,
     "w": 1068,
     "h": 53
    },
-   "screen": "s-ccf54d4a877c4048.webp"
+   "screen": "s-1d31097f7a819a3d.webp"
   },
   {
    "caption": "The Email Cell's page checks every signature again and sends the batch on one press. In the demo, nothing is sent.",

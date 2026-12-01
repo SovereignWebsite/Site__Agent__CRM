@@ -2,16 +2,16 @@
  "slug": "e02-today-and-actions",
  "title": "Today, and logging an action",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+ "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
- "seconds": 75,
+ "seconds": 90,
  "presenter": "Studio",
  "scenes": [
   {
    "caption": "The daily loop: see what is due, do it, log it, set the next step.",
-   "seconds": 5,
+   "seconds": 6,
    "card": {
     "title": "Today, and logging an action",
     "sub": "The daily loop: see what is due, do it, log it, and set the next step.",
@@ -19,48 +19,48 @@
    }
   },
   {
-   "caption": "Start every day on Today. It lists what to do now, each with its action.",
-   "seconds": 5,
-   "box": {
-    "x": 106,
-    "y": 172,
-    "w": 1068,
-    "h": 60
-   },
-   "screen": "s-8feee1a8da0eae4e.webp"
-  },
-  {
-   "caption": "First, overdue. Example Ventures asked questions on our proposal, due on 21 November. The card names Rui Kowalski, and where we met: our website.",
+   "caption": "Start every day on Today. It opens on what needs you, then a card per company below, each with its action.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 408,
+    "y": 348,
+    "w": 1068,
+    "h": 192
+   },
+   "screen": "s-b618d27e83bb1f67.webp"
+  },
+  {
+   "caption": "First, overdue. Example Ventures asked questions on our proposal, due on 21 November. The card names Rui Kowalski, and where we met: our website.",
+   "seconds": 9,
+   "box": {
+    "x": 106,
+    "y": 420,
     "w": 1068,
     "h": 120
    },
-   "screen": "s-8feee1a8da0eae4e.webp"
+   "screen": "s-b964c53786d4bffe.webp"
   },
   {
    "caption": "Say we have answered them by email. Press Log the follow-up on its card.",
    "seconds": 5,
    "box": {
     "x": 1002,
-    "y": 446,
+    "y": 657,
     "w": 172,
     "h": 44
    },
-   "screen": "s-8feee1a8da0eae4e.webp"
+   "screen": "s-a3d87b7d8aa6cbcc.webp"
   },
   {
    "caption": "The company's page opens on Log an action: what, which way, when, who, and one line on what happened.",
-   "seconds": 6,
+   "seconds": 7,
    "box": {
     "x": 106,
     "y": 60,
     "w": 1068,
     "h": 196
    },
-   "screen": "s-8d716ea890915124.webp"
+   "screen": "s-24a6eb5e2d39990d.webp"
   },
   {
    "caption": "Here: an email, we reached out, on 23 November, to Diogo Quinn, answering their questions.",
@@ -71,40 +71,40 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-1f2f22f281a47e24.webp"
+   "screen": "s-05196a4662765acc.webp"
   },
   {
    "caption": "Show what will be written shows the exact file first. In the demo it stays in this tab: nothing is written anywhere.",
-   "seconds": 7,
+   "seconds": 8,
    "box": {
     "x": 106,
     "y": 100,
     "w": 1068,
     "h": 479
    },
-   "screen": "s-acf6678075287e1b.webp"
+   "screen": "s-30001bb3da836fb0.webp"
   },
   {
    "caption": "Press Write it. The action is now first in the company's Activity. In a real vault, it is one change you can see in its history.",
-   "seconds": 7,
+   "seconds": 10,
    "box": {
     "x": 124,
     "y": 212,
     "w": 1050,
     "h": 24
    },
-   "screen": "s-a45f4382484c12d6.webp"
+   "screen": "s-c55eae74454c3b8f.webp"
   },
   {
    "caption": "Now the next step. Edit stage, owner and next step keeps the lead row up to date.",
-   "seconds": 5,
+   "seconds": 7,
    "box": {
     "x": 106,
     "y": 236,
     "w": 1068,
     "h": 394
    },
-   "screen": "s-fd398725c3a35533.webp"
+   "screen": "s-3c095fae6f9c9b6c.webp"
   },
   {
    "caption": "The next step becomes: wait for their decision, due 30 November.",
@@ -115,29 +115,29 @@
     "w": 1068,
     "h": 394
    },
-   "screen": "s-036e7ba5de36ed22.webp"
+   "screen": "s-61499c3daa022063.webp"
   },
   {
    "caption": "Show what will be written, then Write it. The company now shows the new next step.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 212,
+    "y": 349,
     "w": 1068,
     "h": 60
    },
-   "screen": "s-91757e0a5338f64e.webp"
+   "screen": "s-bb0c3cdefe2776c8.webp"
   },
   {
-   "caption": "Back on Today, Example Ventures is no longer overdue. Do this for each card, every day.",
-   "seconds": 6,
+   "caption": "Back on Today, overdue is down from 2 to 1: Example Ventures is no longer overdue. Do this for each card, every day.",
+   "seconds": 9,
    "box": {
     "x": 106,
-    "y": 408,
+    "y": 558,
     "w": 1068,
-    "h": 308
+    "h": 158
    },
-   "screen": "s-cfe2f958b3e03199.webp"
+   "screen": "s-5f14153a733c2552.webp"
   },
   {
    "caption": "Next: follow-ups.",

@@ -1,16 +1,16 @@
 {
   "slug": "e06-log-in",
-  "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+  "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 10,
   "screens": {
-    "s-6e5fd61a09db7cb7.webp": "dc7743176d1ab83c318338f81d61962be8b2dc637b3e681081ffd0fe965cf44d",
-    "s-f52694ea5e3829f2.webp": "c52d0526e8579bac0e1b7a268a9c69180c8df4e6cd616fa80448a155f74267d3",
-    "s-20de02a2cfb0da7d.webp": "c8bd6abeeb711764e58bf4aaf78fdc3b61f78f07ed718cf889145d0636fd7b80",
-    "s-6cc60e8cea9978df.webp": "66c7d24155c9d62fe9bbf6f299c3fe16dffba028d4b90e8cc3eda32173b31d6e",
-    "s-85a89b82e17d16fc.webp": "5ebe30a2d1485c44ad35f06861fdd507cbede0a8aff860c45fbfde5f18c1011d"
+    "s-becef6bc27c45062.webp": "b66c7624c30678791bf8347b80d1e5d8ec09e6bd776757dfbbb5c6cb8dee3d15",
+    "s-06681d110af0ed92.webp": "c23878850e0ff117bfd53fe06a7e69535df8d06f94cb7f0a3a7e2d48d5e83294",
+    "s-cdc0a6eccc51b1f4.webp": "ddd7086b2d00dcc3fc48ead26723dfc4946ab03ab216b8752a18309060c42707",
+    "s-b62e0ae0f343daed.webp": "c22ed34cfc51b60b4fd5c39a3e3c2a12a011b78ff247b8de4bd7f27cbacd20bc",
+    "s-ea860b372ffd02fd.webp": "85b855d0d40e643d06691dd16f47e9aa6603486b273f88b544f5a3917a98132a"
   },
-  "scenes_json_sha256": "05339cbe11be832ce0ccca4ed4352042c4e5b06e6b2c838afa9a756a251c955e",
+  "scenes_json_sha256": "b81141bb0ebdc69fb1868142e59af06fbed40b52b76acd50b6a60f1c153953b8",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

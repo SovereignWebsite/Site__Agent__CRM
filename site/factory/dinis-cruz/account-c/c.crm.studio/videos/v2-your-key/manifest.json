@@ -1,19 +1,19 @@
 {
   "slug": "v2-your-key",
-  "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+  "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 11,
   "screens": {
-    "s-6e5fd61a09db7cb7.webp": "dc7743176d1ab83c318338f81d61962be8b2dc637b3e681081ffd0fe965cf44d",
-    "s-8ac2d75c67f091e2.webp": "24cbe09a8f8f6395a2ade22f6b94b3dabe59ca2b04a67dfcdfd32fc29cae65f0",
-    "s-e72ecc8545bbe4a9.webp": "9dacf07e0856543652a19f5b7b1cce72f598c4d66e76a784070f38e9fa549cf0",
-    "s-77c3374dda01e581.webp": "d8d707903fc75bc1054b6c745c81d50b9776e99df15ec5e867f6bd995ae0d5eb",
-    "s-d07a216ceab78172.webp": "153acce17e7bcb760a6b9486f150e3a91d08c4e5a433f87e832179bfe16c10d4",
-    "s-513a777ada0318e6.webp": "f3b52b3f55f22efc0c4a65f0dc491be514f31aa1c933d6d4019c3e141e01be3f",
-    "s-a6d43dd93806503f.webp": "7c4cddb47950e8c077f3c72e08e303f2e5d2e6407ba2d9e5c9de620ee4536519",
-    "s-72d8771c4ae8ad7e.webp": "bde8e945f5595de9f6174eada28dfe23c60dd973d4eb1fbf8c577ac401c56fb6"
+    "s-becef6bc27c45062.webp": "b66c7624c30678791bf8347b80d1e5d8ec09e6bd776757dfbbb5c6cb8dee3d15",
+    "s-0279929ccc120d5e.webp": "13027ff5d7561dbf42930959a6f40e8181f3896690a99c16bb33313c7a466d84",
+    "s-a5a0ba173af76322.webp": "3f060445c19eb69602fd0b11070dc0dd7f6b07927db6961c3ac5054001527b5c",
+    "s-d6f0a4436261973f.webp": "8a08a059b147f263de6acf06ab97bcdc7019e55fe08d53838146b586d36b9d15",
+    "s-58800e3d66c10c34.webp": "5ef391b393129f56a6a76415161b6e099acfd79e5f91ba08aac83a0609ca0472",
+    "s-ed30c879c11e2dbb.webp": "c7dee7d3257f2fec06b1bc5b113190da51b3d4b386a54b9f15f97ded62038540",
+    "s-17264b053d20616c.webp": "2764b32eafb555362eae1aa3a199fe35316f2982b3aa1157baaab0043e623359",
+    "s-949b7900e5859bdb.webp": "3d4922b6118218615b1c14a990417e1f19c4d8ae3e91013c1acedc38fa59a92b"
   },
-  "scenes_json_sha256": "e531cfb637d0be9f4c870ad0c4b64308c73cef5ba8c70360cacc4e968e9c13af",
+  "scenes_json_sha256": "eb5d4e3a8c0c18083decf4e855e32753a8a70c0d0c2c662bb98b2b7aa5f260ad",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

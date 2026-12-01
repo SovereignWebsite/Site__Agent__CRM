@@ -2,7 +2,7 @@
  "slug": "e04-import",
  "title": "Importing a spreadsheet",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.59 · a47f30f · 2026-11-30",
+ "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -23,77 +23,77 @@
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 280,
     "w": 1068,
     "h": 60
    },
-   "screen": "s-65703996d962aacc.webp"
+   "screen": "s-de54e67b202c5d2b.webp"
   },
   {
    "caption": "Start from the template: every column, including where we met, and type and twin for the People page. Only the company is required; nothing is guessed.",
    "seconds": 7,
    "box": {
     "x": 953,
-    "y": 250,
+    "y": 358,
     "w": 174,
     "h": 20
    },
-   "screen": "s-65703996d962aacc.webp"
+   "screen": "s-de54e67b202c5d2b.webp"
   },
   {
    "caption": "Paste it, or choose the file. Here, four lines: two people at a new company, one person at a company we already have, and a line with no company.",
    "seconds": 8,
    "box": {
     "x": 106,
-    "y": 502,
+    "y": 511,
     "w": 560,
-    "h": 210
+    "h": 205
    },
-   "screen": "s-a8e8a7f5b4a99ee6.webp"
+   "screen": "s-849308335acf88d8.webp"
   },
   {
    "caption": "Show what will be written says what it will add: 1 new company, 3 new people, 1 contact logged as an action.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 280,
     "w": 1068,
     "h": 252
    },
-   "screen": "s-d4fbef5994328dbb.webp"
+   "screen": "s-f2f0e571238e74ff.webp"
   },
   {
    "caption": "And any line it cannot use, with the reason: line 5 has no company, so it is skipped.",
    "seconds": 6,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 280,
     "w": 1068,
     "h": 252
    },
-   "screen": "s-d4fbef5994328dbb.webp"
+   "screen": "s-f2f0e571238e74ff.webp"
   },
   {
    "caption": "Example Ventures was already here, matched by its domain: its person is added, and nothing already there is changed.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 172,
+    "y": 280,
     "w": 1068,
     "h": 252
    },
-   "screen": "s-d4fbef5994328dbb.webp"
+   "screen": "s-f2f0e571238e74ff.webp"
   },
   {
    "caption": "Press Write it. The new company is on the lead board, with its stage, owner, last contact and next step from the sheet.",
    "seconds": 7,
    "box": {
     "x": 106,
-    "y": 427,
+    "y": 654,
     "w": 1068,
     "h": 61
    },
-   "screen": "s-f8dd41817e188c09.webp"
+   "screen": "s-5be0485f9d39b72a.webp"
   },
   {
    "caption": "One rule: enter only people you have a reason to keep in touch with, and only what they shared with you.",
