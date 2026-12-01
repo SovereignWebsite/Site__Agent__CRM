@@ -2,7 +2,7 @@
  "slug": "e04-import",
  "title": "Importing a spreadsheet",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1068,
     "h": 60
    },
-   "screen": "s-de54e67b202c5d2b.webp"
+   "screen": "s-c2f41259bc5b15f1.webp"
   },
   {
    "caption": "Start from the template: every column, including where we met, and type and twin for the People page. Only the company is required; nothing is guessed.",
@@ -38,7 +38,7 @@
     "w": 174,
     "h": 20
    },
-   "screen": "s-de54e67b202c5d2b.webp"
+   "screen": "s-c2f41259bc5b15f1.webp"
   },
   {
    "caption": "Paste it, or choose the file. Here, four lines: two people at a new company, one person at a company we already have, and a line with no company.",
@@ -49,7 +49,7 @@
     "w": 560,
     "h": 205
    },
-   "screen": "s-849308335acf88d8.webp"
+   "screen": "s-1ae0db85b1b87542.webp"
   },
   {
    "caption": "Show what will be written says what it will add: 1 new company, 3 new people, 1 contact logged as an action.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 252
    },
-   "screen": "s-f2f0e571238e74ff.webp"
+   "screen": "s-63174427a3fefc95.webp"
   },
   {
    "caption": "And any line it cannot use, with the reason: line 5 has no company, so it is skipped.",
@@ -71,7 +71,7 @@
     "w": 1068,
     "h": 252
    },
-   "screen": "s-f2f0e571238e74ff.webp"
+   "screen": "s-63174427a3fefc95.webp"
   },
   {
    "caption": "Example Ventures was already here, matched by its domain: its person is added, and nothing already there is changed.",
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": 252
    },
-   "screen": "s-f2f0e571238e74ff.webp"
+   "screen": "s-63174427a3fefc95.webp"
   },
   {
    "caption": "Press Write it. The new company is on the lead board, with its stage, owner, last contact and next step from the sheet.",
@@ -93,7 +93,7 @@
     "w": 1068,
     "h": 61
    },
-   "screen": "s-5be0485f9d39b72a.webp"
+   "screen": "s-1a8ef50fb4e07fd1.webp"
   },
   {
    "caption": "One rule: enter only people you have a reason to keep in touch with, and only what they shared with you.",

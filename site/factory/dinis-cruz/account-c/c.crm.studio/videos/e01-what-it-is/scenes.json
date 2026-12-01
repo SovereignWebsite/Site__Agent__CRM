@@ -2,7 +2,7 @@
  "slug": "e01-what-it-is",
  "title": "The CRM, and its demo",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1272,
     "h": 35
    },
-   "screen": "s-b618d27e83bb1f67.webp"
+   "screen": "s-965b9ca4918b27fd.webp"
   },
   {
    "caption": "The vault button, and the title under the menu, say which vault is open: here, the demo. Nothing you do in the demo is saved anywhere.",
@@ -38,7 +38,7 @@
     "w": 117,
     "h": 44
    },
-   "screen": "s-b618d27e83bb1f67.webp"
+   "screen": "s-965b9ca4918b27fd.webp"
   },
   {
    "caption": "Today opens on what needs you: overdue steps, follow-ups and drafts waiting, each linked to its company.",
@@ -49,7 +49,7 @@
     "w": 1068,
     "h": 192
    },
-   "screen": "s-b618d27e83bb1f67.webp"
+   "screen": "s-965b9ca4918b27fd.webp"
   },
   {
    "caption": "Then the numbers: open leads, overdue, due this week, waiting on a reply, and drafts to review.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 182
    },
-   "screen": "s-50f48377090b2a61.webp"
+   "screen": "s-0ce8bc3ac8b06c10.webp"
   },
   {
    "caption": "Further down, Everyone, today: one card per company. Overdue first: here, a next step that was due on 21 November.",
@@ -71,7 +71,7 @@
     "w": 1068,
     "h": 120
    },
-   "screen": "s-b964c53786d4bffe.webp"
+   "screen": "s-6a0eed5eb9b8ee06.webp"
   },
   {
    "caption": "Next, follow-ups: we wrote and have had no reply for 5 days or more.",
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": -35
    },
-   "screen": "s-27408de3e106492b.webp"
+   "screen": "s-8fd64e43d99b5215.webp"
   },
   {
    "caption": "Each card has its action. Log the follow-up records what you did next.",
@@ -93,7 +93,7 @@
     "w": 172,
     "h": 16
    },
-   "screen": "s-77010615e358c68f.webp"
+   "screen": "s-f1d301c0638c654b.webp"
   },
   {
    "caption": "The lead board: one row per company, with its stage, owner, draft, last contact and next step.",
@@ -104,7 +104,7 @@
     "w": 1068,
     "h": 98
    },
-   "screen": "s-2bbf1c37becbddc2.webp"
+   "screen": "s-fa54215da48400bd.webp"
   },
   {
    "caption": "Follow-ups: everyone we reached out to who has not replied in 5 days or more. Check it every day.",
@@ -115,7 +115,7 @@
     "w": 1068,
     "h": 211
    },
-   "screen": "s-19dc3d95382a58d9.webp"
+   "screen": "s-18a93bc6d101e4c0.webp"
   },
   {
    "caption": "Contacts: everyone, with their company and when we were last in touch. Demo emails use reserved example domains.",
@@ -126,7 +126,7 @@
     "w": 1068,
     "h": 339
    },
-   "screen": "s-5c434d96af9cdb5b.webp"
+   "screen": "s-8a20a3c98e66d192.webp"
   },
   {
    "caption": "Open a company to see its stage, owner, next step, its people with where we met them, and every action logged with them.",
@@ -137,7 +137,7 @@
     "w": 1068,
     "h": 60
    },
-   "screen": "s-26d73bbac0bfc3b9.webp"
+   "screen": "s-08ebf02d2207f1e1.webp"
   },
   {
    "caption": "That is the demo. Next: how to use the CRM.",

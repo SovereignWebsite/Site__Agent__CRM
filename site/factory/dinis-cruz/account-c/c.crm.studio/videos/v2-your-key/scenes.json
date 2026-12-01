@@ -2,7 +2,7 @@
  "slug": "v2-your-key",
  "title": "Adding your key",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 560,
     "h": 128
    },
-   "screen": "s-becef6bc27c45062.webp"
+   "screen": "s-41f57e65d7ed07a3.webp"
   },
   {
    "caption": "The key lives in this browser. Its private half never leaves it, and cannot be copied out. Its fingerprint is hidden here.",
@@ -38,7 +38,7 @@
     "w": 1068,
     "h": 20
    },
-   "screen": "s-0279929ccc120d5e.webp"
+   "screen": "s-13993d10a1f09b55.webp"
   },
   {
    "caption": "Its public half is this QR code (hidden here). Copy it as an image or text, and send it to whoever keeps the team's vault.",
@@ -49,7 +49,7 @@
     "w": 522,
     "h": 606
    },
-   "screen": "s-a5a0ba173af76322.webp"
+   "screen": "s-5706cce8b3631836.webp"
   },
   {
    "caption": "It works the other way too: record each person's key once you have it from them directly.",
@@ -69,7 +69,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-d6f0a4436261973f.webp"
+   "screen": "s-812bed8690595aa5.webp"
   },
   {
    "caption": "Drop the QR code they sent you, or paste its text (hidden here), and choose which of the two you used.",
@@ -80,7 +80,7 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-58800e3d66c10c34.webp"
+   "screen": "s-cc6f5c8dfd71a970.webp"
   },
   {
    "caption": "The page shows what will be written: their key, signed for by you. You need not read the file.",
@@ -91,7 +91,7 @@
     "w": 1068,
     "h": 407
    },
-   "screen": "s-ed30c879c11e2dbb.webp"
+   "screen": "s-b29eccf182440d94.webp"
   },
   {
    "caption": "Write it, and Rui shows Verified key. In the demo, nothing is saved.",
@@ -102,7 +102,7 @@
     "w": 162,
     "h": 22
    },
-   "screen": "s-17264b053d20616c.webp"
+   "screen": "s-6f28f047235b8bd9.webp"
   },
   {
    "caption": "On Contacts, each person's key shows in their row: Rui now has a verified key, most others have none yet.",
@@ -113,7 +113,7 @@
     "w": 1068,
     "h": 65
    },
-   "screen": "s-949b7900e5859bdb.webp"
+   "screen": "s-a2a4fd09057348df.webp"
   },
   {
    "caption": "Only record a key you got from them directly: then you know which key is theirs.",

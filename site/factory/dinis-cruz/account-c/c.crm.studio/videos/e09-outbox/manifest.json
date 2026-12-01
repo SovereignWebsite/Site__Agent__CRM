@@ -1,17 +1,17 @@
 {
   "slug": "e09-outbox",
-  "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+  "site_version": "v0.1.71 · 7818799 · 2026-12-01",
   "clock": "2026-11-24T10:00:00Z",
   "scenes": 8,
   "screens": {
-    "s-a1afdd2a4f389c35.webp": "a86ceb9bfbb9978cc07758b1920310f6e8d784e0dd1665748b44a4fed1cce114",
-    "s-3cc0ce9ea2ae9bf8.webp": "e07317023e2ef43af0f6eb27a9328bb7dcf3114a47b7285bc5088d2ef37d81f1",
-    "s-9ee6d85ab4620446.webp": "07dbe35486a2b4818292b5f07cf8cad3e76a50906f4a828ae5890b051802e4fc",
-    "s-bc65ac80f0ddf51e.webp": "bf92480dfd65643b5222d488f9860f765f4b838325f5f7b2c317da9b2840fde5",
-    "s-1e06621fdeb3ce25.webp": "2cdddd8eb365774d0a324de7cf44dd3e4b42f0759408ce8322eeca494801ee8c",
-    "s-1d31097f7a819a3d.webp": "d8c78df5e26757ff412da44c551f9e6912cbeb66b089d45ed286f067491ef0f4"
+    "s-859a111715e7774c.webp": "5df2c8adda0ce0c77273523e85496caa02122b68deb2123de3393edaa5f52961",
+    "s-51d1d54313969889.webp": "9ff7bb17edeaba067dd638a929098754974e072d1389bb73c25774a49f8f5558",
+    "s-562220a76b9ff919.webp": "7cdc1236ac7ec64968817a24b75384de19cf8ac10d62c4b75dbdc6de6f111f13",
+    "s-dbae20c375cdd469.webp": "6f2062cb06c2fb6f1dbe3bc4d83a455e24f23dce44bf7c8d27e25c68fef50b5a",
+    "s-f386ad16fb1cb8c4.webp": "a3e9cb198a741046edfb7c9f4a30cf49aeec6894ca6258b0cad10c90c0583c6a",
+    "s-667389c7a7456de3.webp": "6dc3e8cb839a3e352658ad5a72718bd6cceec05de946cb1947fa903d077ef2eb"
   },
-  "scenes_json_sha256": "9919cdd38e3cfc2b9081dc75e52938048f09dbb7bbd419f6c85f9a54d9f23d14",
+  "scenes_json_sha256": "29bfeb2b32e087253ecd98ad2720deffb5120d07bfaca6610d77c505b279d01c",
   "made_by": "c.crm.studio@SovereignWebsite.dinis",
   "tool": "studio/capture.mjs"
 }

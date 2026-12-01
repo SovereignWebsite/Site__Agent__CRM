@@ -2,7 +2,7 @@
  "slug": "e07-verified-keys",
  "title": "Verified keys on people",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1068,
     "h": 60
    },
-   "screen": "s-0279929ccc120d5e.webp"
+   "screen": "s-13993d10a1f09b55.webp"
   },
   {
    "caption": "On a company's page, each person shows No key yet, or their verified key. Rui Kowalski has none.",
@@ -38,7 +38,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-ece18cba0c463201.webp"
+   "screen": "s-01c5e42f49b9fc1a.webp"
   },
   {
    "caption": "Add their key: drop the QR code Rui sent you from their You page, or paste its text. Only add a key you got from them directly.",
@@ -49,7 +49,7 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-9ef583a382ba8db7.webp"
+   "screen": "s-23945e0688d41179.webp"
   },
   {
    "caption": "Here, Rui's key text, pasted and hidden, and how it reached you: their key text.",
@@ -60,7 +60,7 @@
     "w": 1050,
     "h": 458
    },
-   "screen": "s-53152db7934c2a1d.webp"
+   "screen": "s-81a9f7a60572c6b4.webp"
   },
   {
    "caption": "The page checks it and shows what will be written: Rui's key and its fingerprint, signed for by you. The file's contents are hidden here.",
@@ -71,7 +71,7 @@
     "w": 1068,
     "h": 407
    },
-   "screen": "s-c7d0b4198d5b4708.webp"
+   "screen": "s-ed1ae4bd988f5616.webp"
   },
   {
    "caption": "Write it, and Rui shows Verified key, with the start of its fingerprint.",
@@ -82,7 +82,7 @@
     "w": 162,
     "h": 22
    },
-   "screen": "s-2340fc916886eab5.webp"
+   "screen": "s-00fa559a05f77ca9.webp"
   },
   {
    "caption": "Contacts has a Key column: who has a verified key, and who has none yet.",
@@ -93,7 +93,7 @@
     "w": 1068,
     "h": 65
    },
-   "screen": "s-f71fea17d8a86504.webp"
+   "screen": "s-16f2a41a1bb23528.webp"
   },
   {
    "caption": "A key you verified yourself is how you know who you are sending to, without trusting anyone in between.",

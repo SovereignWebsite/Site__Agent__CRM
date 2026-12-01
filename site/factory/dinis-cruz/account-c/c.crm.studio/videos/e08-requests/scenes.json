@@ -2,7 +2,7 @@
  "slug": "e08-requests",
  "title": "Asking the CRM's agent for something",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -60,7 +60,7 @@
     "w": 560,
     "h": 370
    },
-   "screen": "s-371b49790ce2ab95.webp"
+   "screen": "s-23cc1ab36a03823a.webp"
   },
   {
    "caption": "Sign, seal and send. In this explainer nothing is sent: a request is a real message, so the capture stops here.",
@@ -71,7 +71,7 @@
     "w": 180,
     "h": 34
    },
-   "screen": "s-371b49790ce2ab95.webp"
+   "screen": "s-23cc1ab36a03823a.webp"
   },
   {
    "caption": "The keeper answers on this page, and only this browser can read the answer.",
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": 24
    },
-   "screen": "s-1c693bca3742e988.webp"
+   "screen": "s-60c452adc875ae6c.webp"
   },
   {
    "caption": "Next: For you, the questions the agents ask you.",

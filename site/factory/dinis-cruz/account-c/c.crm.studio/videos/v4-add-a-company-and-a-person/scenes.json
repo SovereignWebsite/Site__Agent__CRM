@@ -2,7 +2,7 @@
  "slug": "v4-add-a-company-and-a-person",
  "title": "Adding a company and a person",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 560,
     "h": 412
    },
-   "screen": "s-fe3d1a293d3c3f1d.webp"
+   "screen": "s-9ed235a8d556e8e2.webp"
   },
   {
    "caption": "Here, a made-up investor: Example Harbour (demo), at harbour.example.com, next step: send the deck.",
@@ -38,7 +38,7 @@
     "w": 560,
     "h": 412
    },
-   "screen": "s-15377537d6b88428.webp"
+   "screen": "s-a52aea25b48d20ef.webp"
   },
   {
    "caption": "Show what will be written shows two small files: the company, and its lead-board row at stage New. Write it is below.",
@@ -49,7 +49,7 @@
     "w": 1068,
     "h": 436
    },
-   "screen": "s-fcfbd866367083b1.webp"
+   "screen": "s-d437ce71b1bb9410.webp"
   },
   {
    "caption": "Write it, and the company is on the lead board.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 61
    },
-   "screen": "s-a90179b26e73bbc5.webp"
+   "screen": "s-ec1af7dd735d2b7d.webp"
   },
   {
    "caption": "Press the company's name to open its page. Then open Add a person: name, email, role, and where we met.",
@@ -71,7 +71,7 @@
     "w": 560,
     "h": 596
    },
-   "screen": "s-b1324929f96002c9.webp"
+   "screen": "s-bd0a7170da14653b.webp"
   },
   {
    "caption": "Where we met is optional, and worth filling in: here, Web Summit 2026.",
@@ -82,7 +82,7 @@
     "w": 560,
     "h": 596
    },
-   "screen": "s-c2e1dc2b5a16c673.webp"
+   "screen": "s-1690bd8f15c2fc99.webp"
   },
   {
    "caption": "One small file for the person, linked to the company. In the demo it is marked Owner A until you set your name.",
@@ -93,7 +93,7 @@
     "w": 1068,
     "h": 407
    },
-   "screen": "s-ac191ee4014905b7.webp"
+   "screen": "s-b909b87743b584aa.webp"
   },
   {
    "caption": "The person is on the company's page, with met: Web Summit 2026, and No key yet until you add theirs.",
@@ -104,7 +104,7 @@
     "w": 1050,
     "h": 32
    },
-   "screen": "s-9fc15d24b51e0477.webp"
+   "screen": "s-91bbe9d631e26c46.webp"
   },
   {
    "caption": "Enter only people you have a reason to keep in touch with, and only what they shared with you.",

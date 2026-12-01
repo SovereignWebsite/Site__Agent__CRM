@@ -2,7 +2,7 @@
  "slug": "e03-follow-ups",
  "title": "Follow-ups",
  "site": "https://crm.tool.sovereignweb.site",
- "site_version": "v0.1.63 · ef9c61a · 2026-12-01",
+ "site_version": "v0.1.71 · 7818799 · 2026-12-01",
  "clock": "2026-11-24T10:00:00Z",
  "width": 1280,
  "height": 720,
@@ -27,7 +27,7 @@
     "w": 1068,
     "h": 211
    },
-   "screen": "s-607ac53f265edbe7.webp"
+   "screen": "s-bfe904293f3c232f.webp"
   },
   {
    "caption": "Example Data Lab: we sent the draft agreement on 8 November, and there has been no reply for 15 days.",
@@ -38,7 +38,7 @@
     "w": 1068,
     "h": 44
    },
-   "screen": "s-607ac53f265edbe7.webp"
+   "screen": "s-bfe904293f3c232f.webp"
   },
   {
    "caption": "Say Bruno has just called back. Log the follow-up opens the company on Log an action.",
@@ -49,7 +49,7 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-b5a53506170213ea.webp"
+   "screen": "s-df085128eb8eb96f.webp"
   },
   {
    "caption": "A call, they replied, Bruno Teixeira, and one line on what happened.",
@@ -60,7 +60,7 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-5596f497a60d9578.webp"
+   "screen": "s-300efae3dee0e506.webp"
   },
   {
    "caption": "Show what will be written shows the file. Then Write it.",
@@ -71,7 +71,7 @@
     "w": 1068,
     "h": 479
    },
-   "screen": "s-8ffd435f8f32a07b.webp"
+   "screen": "s-0bb9ac4cacb545dd.webp"
   },
   {
    "caption": "Back on Follow-ups, Example Data Lab has gone: a logged reply clears it.",
@@ -82,7 +82,7 @@
     "w": 1068,
     "h": 167
    },
-   "screen": "s-d7d05233699d4fe5.webp"
+   "screen": "s-2ed1a5c9d583788d.webp"
   },
   {
    "caption": "Example Security: our email on their question about pricing, 9 days without a reply. This time we chase them.",
@@ -93,7 +93,7 @@
     "w": 1068,
     "h": 43
    },
-   "screen": "s-d7d05233699d4fe5.webp"
+   "screen": "s-2ed1a5c9d583788d.webp"
   },
   {
    "caption": "We chase by email: an email, we reached out, to Hugo Brandt.",
@@ -104,7 +104,7 @@
     "w": 1068,
     "h": 196
    },
-   "screen": "s-5b901578bc3effc4.webp"
+   "screen": "s-ebd21fbe4864ca16.webp"
   },
   {
    "caption": "Example Security leaves Follow-ups too. Our new email restarts the clock: if they stay quiet, it comes back in 5 days.",
@@ -115,7 +115,7 @@
     "w": 1068,
     "h": 124
    },
-   "screen": "s-186ea641d87c5c9e.webp"
+   "screen": "s-b1196eaf50e790e7.webp"
   },
   {
    "caption": "Next: writing an email, and signing it off.",

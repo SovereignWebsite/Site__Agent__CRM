@@ -65,7 +65,7 @@ v0.1.62 brought real screen changes: Today as a dashboard, a clickable board wit
 
 **Known blemish:** when the fingerprint line has scrolled under the sticky header, its "fingerprint: hidden" label is drawn over the menu (e06, v2 and the film's You scenes). The fingerprint stays hidden; the label placement is cosmetic.
 
-## 8. Themes (script only, 2026-12-01; capture when the app has been still for three hours)
+## 8. Themes (captured from v0.1.71 as [v8-themes](v8-themes/); script written 2026-12-01; capture when the app has been still for three hours)
 Facts from Site__Tool__CRM (app/index.html, app/app.js 767 to 771 and 845 to 846, app/style.css 323 to 410, at c034758): five themes after a.crm.design's five designs; the choice is kept in this browser only; Auto follows the browser's light or dark setting (Day or Night).
 
 1. *Card: "Themes". Sub: "The same CRM, five ways to look at it. Pick the one that suits you."* Caption: The same CRM, in five themes. Your choice is kept in this browser only.
@@ -77,3 +77,11 @@ Facts from Site__Tool__CRM (app/index.html, app/app.js 767 to 771 and 845 to 846
 7. *Card: "Only the look changes".* Caption: Only the look changes: the same vault, the same data, the same buttons.
 
 Capture notes: set the theme with the Theme select (`#theme`), one per scene, in demo mode; no keys on these screens. Reset to Auto at the end (it is stored in the capture browser only, which is thrown away).
+
+## Recaptured from v0.1.71 (2026-12-01; the app still since 03:44 UTC)
+**What changed since v0.1.63, against the scripts**
+- **The Ask panel** (header button "Ask"): ask the browser's own built-in model about the page; it says which model, who sees what is sent (nobody else: it runs on this device), and shows what is sent (the page's records, secrets and keys replaced with [hidden]). In the capture browser there is no built-in model, so it shows "No model is available here". No caption mentions it yet: a candidate scene for the film (part 7) or its own short video, once a browser with the model can be used for the capture.
+- **The menu follows the open vault's sections**: in the demo it is the same list as before, so no caption changed.
+- **Decision pages** with a made-up decision in the demo: not reached from any captured scene (For you still asks you to log in, then says nothing is waiting for this browser); e10 waits for its own sealed question.
+- **The confidential flag** applies to the Ask panel in real vaults; not shown in the demo.
+- Everything captured still matches its captions; the header's new Ask button is on every screen.
