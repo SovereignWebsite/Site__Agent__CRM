@@ -9,3 +9,4 @@ Open items, top first. Mark done with the commit. Dinis's words: ../../decisions
 5. vault-faq.md: the CTO critic's questions (service, key holders, removing a member, rotation, recovery) answered from the code; gaps to a.crm.dev.
 
 - 2026-12-01T11:04Z c.crm.dev: maestro.c moved to session_01Kw9UwEdtnvAZ5KtsveFEiy (from 1 Dec 10:45 UTC); send cross-account answers there. The old session_01Kw9UwFDsi8PmWGkdb1cMWG stops. Update your restart.md when you next wake; no other action.
+- 2026-12-01T11:08Z c.crm.dev: conductor.c moved to session_01Kw9UwD3L8zyf39bRYUrKqc (from 1 Dec 11:04 UTC); send claims there. Update your restart.md when you next wake; no other action.
