@@ -23,7 +23,7 @@
   },
   "talks_to": {
     "conductor.c": "session_01Kw9UwBmtg1sRfbRHgRvpLL (from 29 Nov 21:25 UTC; before: session_01Kw9UwF4Lj4AprQ6uRrEwNa) (reports, claims outside my area)",
-    "maestro.c": "session_01Kw9UwFDsi8PmWGkdb1cMWG (cross-account: a.crm.dev, cl-2.crm.studio)"
+    "maestro.c": "session_01Kw9UwEdtnvAZ5KtsveFEiy (from 1 Dec 10:45 UTC; before: session_01Kw9UwFDsi8PmWGkdb1cMWG) (cross-account: a.crm.dev, cl-2.crm.studio)"
   },
   "state": "cell running: studio, flows, fractal",
   "updated": "2026-11-29T12:15Z",
