@@ -1,6 +1,6 @@
 # c.crm.dev: now
 
-Updated 2026-11-30T17:15Z. Live CRM v0.1.60 (Site__Tool__CRM fd22010, 30 Nov 16:22 UTC: footer names the keeper, cl-2.crm.dev). The cell's captures are from v0.1.59 (65c060d); a footer-only change is not worth a full recapture, so the studio recaptures at the next change to screens it shows.
+Updated 2026-12-01T01:15Z. The live CRM footer now names the keeper as cl-1.conductor.crm (Site__Tool__CRM 18cb824, 1 Dec); before, cl-2.crm.dev. The cell's captures are from v0.1.59 (65c060d); footer-only changes do not need a recapture.
 
 ## Done today
 - Cell started 11:10 UTC; roles c.crm.studio, c.crm.flows, c.crm.fractal; hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW.
