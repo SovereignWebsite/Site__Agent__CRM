@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (3 Dec 2026, 19:30 UTC)
+# cl-8.crm.keeper: now (3 Dec 2026, 19:35 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -11,10 +11,10 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 - PR #1 (work/g.maestro a59dad5), notes only: crm/notes/for-angelo.md answers and feature requests, be2e680 (Patch-by g.maestro).
 
 - cl-8.crm.email's key ea95289 and Gmail sending rules 8150b9d (work/crm.email), kept as made by signed merge 758523a; site/app copy e150937. send.js checked byte for byte against Site__Tool__Google__Gmail e31d4c2. Unit tests 307 pass; drift, leak scan, the CI browser set and check.sh green.
-- cl-8.crm.vault-share's key a4ea597, kept as made by signed merge 70d06b1.
+- cl-8.crm.vault-share's key a4ea597, kept as made by signed merge 70d06b1; its share-flow end-to-end test caf9a79 (474fddf rebased onto 70d06b1, same patch), fast-forward, kept as made. browser-share-e2e PASS; unit tests, leak scan, check.sh green. Not yet in .github/workflows/crm-tests.yml (.github needs Dinis's yes).
 
 ## Waiting on the authors
-- cl-8.crm.vault-share: work/crm.vault-share.e2e 474fddf (tests only) to be rebased onto dev. Signers reads keys from a commit's first parent, and 474fddf sits on a467185, before its own key, so it is refused although its signature verifies. Reviewed and run here (browser-share-e2e PASS, unit tests, leak scan, check.sh green); it lands once rebased. Asked 19:28 UTC.
+- Nothing.
 
 ## For Dinis (asked in this session, 19:06 UTC)
 1. PR #1's key: merge site/keys/g.maestro.json (9cadf9d, signing sha256:ba24727379e07a78), with crm/team/keys/g-maestro-account-b-angelo.json and crm/team/g.maestro/ (22ee9bf)? Held until your yes.
@@ -22,4 +22,4 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 3. Both PRs stay open on GitHub: may I comment on them saying what landed, and close #2?
 
 ## Open
-- Land what cl-8.crm.vault-share and cl-8.crm.email hand me next (the e2e rebase above).
+- Land what cl-8.crm.vault-share and cl-8.crm.email hand me next (nothing waiting at 19:35 UTC).
