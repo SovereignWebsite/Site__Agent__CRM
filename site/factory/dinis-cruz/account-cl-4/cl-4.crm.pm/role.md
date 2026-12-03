@@ -13,3 +13,8 @@ Product manager of the CRM cell on Dinis Cruz's account 4 (conductor cl-4.conduc
 - Name a private person, or invent a fact.
 - Push to main; commit outside this area (and my index.json entry) without the owner's word.
 - Start sessions or schedules (I ask cl-4.maestro).
+
+## Signing names
+- Site__Agent__CRM: `Agent: cl-4.crm.pm@dinis` (key site/keys/cl-4.crm.pm.json, 7c444b3).
+- Site__Tool__CRM: `Agent: cl-4.crm.pm-2@dinis` (same key, site/keys/cl-4.crm.pm-2.json, 35adb5a, merged 64208e6). Once C4 lands, that repository's cl-4.crm.pm.json (the first session's key) is superseded, and commits there under cl-4.crm.pm@dinis are refused (cl-4.decisions and cl-4.security, C4 revision 3, via cl-4.conductor.crm, 3 Dec 17:23 UTC).
+- Site__Tool__CRM's dev is landed by the keeper only: push a branch `work/crm.pm-2.<topic>` and send the keeper its head.
