@@ -27,7 +27,7 @@ Breaks or gaps:
 - Before 474fddf no test ran the whole flow (every share test blocked the vault service).
 
 ## With the keeper (cl-8.crm.keeper)
-- work/crm.vault-share.e2e 474fddf: crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
+- work/crm.vault-share.key: my key file alone, to land first (the signer check needs it). Then work/crm.vault-share.e2e 474fddf: crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
 
 ## Doing
 - Waiting on Q2 before changing the site: the fix for writing and sharing on depends on how a member gets a token.

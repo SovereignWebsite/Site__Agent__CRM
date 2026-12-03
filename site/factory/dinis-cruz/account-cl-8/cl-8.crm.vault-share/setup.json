@@ -1,0 +1,37 @@
+{
+ "agent": "cl-8.crm.vault-share@dinis",
+ "session": "session_015gaHdaHP4ie9ZFmFvBAP2Y",
+ "agent_repo": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "access": "push",
+  "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/",
+  "why": "the CRM agent type's own repository: my key, area and status"
+ },
+ "needs": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "push",
+   "why": "the CRM's source; I push only work/crm.vault-share* branches (ABP helper), the keeper lands them. Attached with push, no refusal"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "access": "read",
+   "why": "my brief and cl-4.conductor.crm's status; public, read by anonymous clone"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__ABP",
+   "access": "read",
+   "why": "the JML standard and verify.mjs; public, read by anonymous clone"
+  }
+ ],
+ "cell": "CRM (cl-8.conductor.crm)",
+ "environment": "the session's environment as started (env_01SXbi2s3vpJYxREyCxBU5em); no secrets used",
+ "setup": [
+  "attach agent_repo and every needs entry with its access",
+  "bash tools/setup-signing.sh cl-8.crm.vault-share@dinis <session> in agent_repo (sgit); same git signing config in the Site__Tool__CRM clone",
+  "first commit: site/keys/cl-8.crm.vault-share.json only (ed82edc); same key on Site__Tool__CRM work/crm.vault-share.key",
+  "area: agent.json, now.md, role.md, restart.md, setup.json (this entry), jml.json, index entry"
+ ],
+ "status": "set up: all attached",
+ "note": "Waiting on Dinis for Q1 (which WebSummit vault, who) and Q2 (how a member without an access token writes and shares on); see now.md."
+}
