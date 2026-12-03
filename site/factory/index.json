@@ -64,6 +64,11 @@
               "agent": "cl-8.crm.email@dinis",
               "role": "cl-8.crm.email",
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
+            },
+            {
+              "agent": "cl-8.crm.keeper@dinis",
+              "role": "cl-8.crm.keeper",
+              "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.keeper/agent.json"
             }
           ]
         }

@@ -1,0 +1,43 @@
+{
+  "agent": "cl-8.crm.keeper@dinis",
+  "account": "account-cl-8",
+  "owner": "dinis-cruz",
+  "role": "CRM worker on account cl-8 that lands the CRM cell's work on SovereignWebsite/Site__Tool__CRM dev, under its CLAUDE.md and site/policy/abp.json (keeper role).",
+  "session": "https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG",
+  "started": "2026-12-03T18:56Z",
+  "started_by": {
+    "agent": "cl-8.conductor.crm",
+    "session": "https://claude.ai/code/session_015gaHdcZVV6eJMcbsqMd5rM",
+    "basis": "Dinis's word in cl-8.conductor.crm's session, 3 Dec 2026: \"yes start those 3, and I think all crm.* agents need to have access to the Site__Tool__CRM since that is how they all coordinate and sync the work they are doing\"",
+    "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.keeper.md"
+  },
+  "instructs": "Dinis Cruz, in this session, or a signed cl-8.decisions record. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:69ec2abafc40c68c",
+    "signing_fingerprint": "sha256:b61122cb368f4cfc",
+    "published": [
+      "Site__Agent__CRM site/keys/cl-8.crm.keeper.json (265b21d)",
+      "Site__Tool__CRM site/keys/cl-8.crm.keeper.json (a467185)"
+    ],
+    "note": "A session key: it ends with this session. A successor takes a new name (cl-8.crm.keeper-2)."
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM (dev): push, attached with add_repo; I land work there as keeper"
+  },
+  "reports_to": {
+    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "cell": "CRM"
+  },
+  "works_with": ["cl-8.crm.vault-share", "cl-8.crm.email", "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"],
+  "state": "joined; PR #2 landed; PR #1 notes landed, its key held for Dinis",
+  "waiting_on": [
+    {
+      "what": "Merge of g.maestro's key (PR #1: site/keys/g.maestro.json, crm/team/keys/g-maestro-account-b-angelo.json, crm/team/g.maestro/) and answers to its three questions",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T19:05Z"
+    }
+  ],
+  "wake": "none (reactive)",
+  "updated": "2026-12-03T19:06Z"
+}
