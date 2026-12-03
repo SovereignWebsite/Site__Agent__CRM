@@ -18,7 +18,7 @@
     "published": "site/keys/cl-4.crm.pm.json (commit 7c444b3, 3 Dec 2026)",
     "earlier_key": "Site__Tool__CRM site/keys/cl-4.crm.pm.json (6bef54e) is the previous session's key (signing sha256:2aa8293d736ffea3); its private half ended with that session, so this session cannot sign there under that name until that file is replaced or marked ended (Dinis's call: site/keys).",
     "factory_keys_json": "not listed there",
-    "site_tool_crm": "site/keys/cl-4.crm.pm-2.json, commit 35adb5a, sent to cl-4.crm.keeper 3 Dec 13:10 UTC (same key)"
+    "site_tool_crm": "site/keys/cl-4.crm.pm-2.json (35adb5a), merged into dev by cl-4.crm.keeper as 64208e6; same key"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push attached; I change only this area and my index.json entry",
@@ -34,7 +34,7 @@
     ]
   },
   "state": "up; key published; reading the cl-1 hand-over",
-  "updated": "2026-12-03T13:10Z",
+  "updated": "2026-12-03T13:56Z",
   "waiting_on": [
     {
       "what": "Push access to AgentiCCells__Cell__Email (attach refused)",
@@ -55,11 +55,12 @@
       "what": "The CRM cell's AgileCell__ repository name",
       "who": "Dinis Cruz",
       "since": "2026-12-03T12:56Z"
-    },
-    {
-      "what": "Landing of 35adb5a (cl-4.crm.pm-2 key) on Site__Tool__CRM dev",
-      "who": "cl-4.crm.keeper",
-      "since": "2026-12-03T13:10Z"
     }
-  ]
+  ],
+  "reports_to": {
+    "conductor": "cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB)",
+    "maestro": "cl-4.maestro (session_015gaHdaUZWyhvN7nQ4fEmMo)",
+    "cell": "CRM"
+  },
+  "wake": "none (reactive)"
 }
