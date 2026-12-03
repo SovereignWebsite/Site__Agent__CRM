@@ -24,7 +24,7 @@
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
   "state": "end-to-end test on work/crm.vault-share.e2e (474fddf); waiting on Dinis for Q1 and Q2",
-  "updated": "2026-12-03T19:07Z",
+  "updated": "2026-12-03T19:21Z",
   "waiting_on": [
     {
       "what": "Q1: which WebSummit vault (name or id) and who it is shared with first",
@@ -37,7 +37,7 @@
       "since": "2026-12-03T19:05Z"
     },
     {
-      "what": "landing work/crm.vault-share.e2e 474fddf",
+      "what": "landing work/crm.vault-share.e2e caf9a79",
       "who": "cl-8.crm.keeper",
       "since": "2026-12-03T19:07Z"
     }
