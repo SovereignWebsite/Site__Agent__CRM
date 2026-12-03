@@ -16,3 +16,6 @@
 - Product choices carried from cl-1, for Dinis: a public Ask on the live site (admin-dev's ask-how2, 81707ee, held); real-contacts condition 4 (lawful basis, removal route, retention 12 months, key holders); Requests lane retention (90 days) and removal route; who issues the shared team token (org-dec00046); relay B (org-dec00007, due 4 Dec); the CRM spec page and /api/v1/crm.mjs (waiting on go).
 - For the keeper first: admin-dev's share-known (1cfdb9c), Dinis's three Share it fixes.
 - AgentiCCells__Cell__Email is the wrong repository (Dinis's correction via cl-4.maestro, about 12:56 UTC): not to be attached; the cell's repository will be a new SovereignWebsite AgileCell__ repository, name pending Dinis.
+- Key on Site__Tool__CRM: cl-4.decisions ruled (crm-cell C2, f812430) it is not a decision for Dinis. Commit 35adb5a (on dev 4766333) adds only site/keys/cl-4.crm.pm-2.json, signed by this key, Agent: cl-4.crm.pm-2@dinis; Signers green locally. Sent to cl-4.crm.keeper as patches/2026-12-03-pm-2-key.bundle (keeps my signature) and .mbox.
+- AgentiCCells__Cell__Email is open source: read-only clone allowed for reference; nobody pushes there (Dinis via cl-4.conductor.crm).
+- Decisions for Dinis now go via cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), Dinis 13:04:56Z.

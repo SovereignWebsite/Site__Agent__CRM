@@ -5,7 +5,7 @@
   "account": "cl-4",
   "cell": "CRM",
   "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
-  "at": "2026-12-03T12:57Z",
+  "at": "2026-12-03T13:09Z",
   "checks": [
     {
       "group": "identity",
@@ -29,7 +29,7 @@
       "label": "Own signing key published",
       "status": "partial",
       "evidence": "https://github.com/SovereignWebsite/Site__Agent__CRM/commit/7c444b3 (signing sha256:cdc43ae7c6377da5)",
-      "note": "Published on Site__Agent__CRM. Not on Site__Tool__CRM: its site/keys/cl-4.crm.pm.json (6bef54e) is the previous session's dead key; a new name (cl-4.crm.pm-2) waits on Dinis."
+      "note": "Published on Site__Agent__CRM. On Site__Tool__CRM: commit 35adb5a adds site/keys/cl-4.crm.pm-2.json alone (cl-4.decisions crm-cell C2), sent to cl-4.crm.keeper to land; the old file (6bef54e) is left untouched."
     },
     {
       "group": "identity",
