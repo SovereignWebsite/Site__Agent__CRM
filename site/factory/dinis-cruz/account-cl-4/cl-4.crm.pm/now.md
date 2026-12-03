@@ -6,7 +6,9 @@
 - Read the cl-1 hand-over (Site__Tool__CRM crm/handover/now.md, crm/team/*/now.md).
 
 ## Open
-- Previous session's notes received 12:51 UTC. The m330f3fd seal never reached its key; I sent my new key (7c444b3) to the start session ("CRM team account handover cl-4") at 12:53 UTC to pass to cl-1.maestro.
+- Previous session's notes received 12:51 UTC. The m330f3fd seal never reached its key; I sent my new key (7c444b3) to the start session ("CRM team account handover cl-4") at 12:53 UTC to pass to cl-1.maestro. That session is now archived; cl-4.maestro asked cl-1.maestro for the seal itself (12:55 UTC) and told it 6bef54e is dead.
+- The 12:21 CRM session set is archived (cl-4.maestro, 12:55 UTC): this set is the only one.
+- The Site__Tool__CRM key-file question (cl-4.crm.pm-2) is with Dinis, via cl-4.maestro.
 - site/policy/abp.json on Site__Tool__CRM has no pm role (keeper, helper, factory only): what the pm may change there is not yet set.
 - Decision pages for Dinis are this role's job now (d.decisions could not make them). Reactive mode, no scheduled wakes.
 - Site__Tool__CRM site/keys/cl-4.crm.pm.json holds the previous session's key (6bef54e); this session cannot sign there under that name. A change in site/keys is Dinis's call.

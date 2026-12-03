@@ -30,10 +30,10 @@
     "cell": ["cl-4.crm.keeper", "cl-4.crm.admin-dev"]
   },
   "state": "up; key published; reading the cl-1 hand-over",
-  "updated": "2026-12-03T12:53Z",
+  "updated": "2026-12-03T12:56Z",
   "waiting_on": [
     {"what": "Push access to AgentiCCells__Cell__Email (attach refused)", "who": "cl-4.maestro, then Dinis", "since": "2026-12-03T12:49Z"},
     {"what": "The CRM team vault key (m330f3fd) shared to this session's new key", "who": "Dinis Cruz", "since": "2026-12-03T12:52Z"},
-    {"what": "The m330f3fd seal to my new key (asked via the start session, for cl-1.maestro)", "who": "cl-1.maestro", "since": "2026-12-03T12:53Z"}
+    {"what": "The m330f3fd seal to my new key (asked by cl-4.maestro, 12:55 UTC)", "who": "cl-1.maestro", "since": "2026-12-03T12:53Z"}
   ]
 }
