@@ -19,3 +19,4 @@
 - Key on Site__Tool__CRM: cl-4.decisions ruled (crm-cell C2, f812430) it is not a decision for Dinis. Commit 35adb5a (on dev 4766333) adds only site/keys/cl-4.crm.pm-2.json, signed by this key, Agent: cl-4.crm.pm-2@dinis; Signers green locally. Sent to cl-4.crm.keeper as patches/2026-12-03-pm-2-key.bundle (keeps my signature) and .mbox.
 - AgentiCCells__Cell__Email is open source: read-only clone allowed for reference; nobody pushes there (Dinis via cl-4.conductor.crm).
 - Decisions for Dinis now go via cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), Dinis 13:04:56Z.
+- To post to the board once m330f3fd is sealed to me: org-task0030 status from cl-4.crm.ontologist (13:09 UTC): notes graph rebuilt, 206 links; /app/#/me gap closed; open: no page record for /app/#/open and /app/. Source: https://github.com/SovereignWebsite/Site__Agent__Ontologist/blob/dev/site/factory/dinis-cruz/cl-4/cl-4.crm.ontologist/notes-graph/README.md
