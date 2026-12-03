@@ -1,0 +1,33 @@
+{
+ "agent": "cl-8.crm.email@dinis",
+ "session": "session_015gaHdbb8gkq5EEmUCCKJVC",
+ "agent_repo": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "access": "push",
+  "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/",
+  "why": "the CRM agent type's own repository: my key, area and status"
+ },
+ "needs": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "push",
+   "why": "the CRM's source; I push only work/crm.email* branches (ABP helper), the keeper lands them. Attached with push, no refusal"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Google__Gmail",
+   "access": "read",
+   "why": "the Gmail tool whose APIs the CRM sends through; public, read by anonymous clone"
+  }
+ ],
+ "cell": "CRM (cl-8.conductor.crm)",
+ "environment": "the session's environment as started (env_01SXbi2s3vpJYxREyCxBU5em); no secrets used",
+ "setup": [
+  "attach agent_repo and every needs entry with its access",
+  "bash tools/setup-signing.sh cl-8.crm.email@dinis <session> in agent_repo (sgit)",
+  "first commit: site/keys/cl-8.crm.email.json only (7afdb60); same key on Site__Tool__CRM work/crm.email.key (ea95289)",
+  "area: agent.json, now.md, role.md, restart.md, setup.json (this entry), index entry",
+  "JML joiner: jml.json"
+ ],
+ "status": "set up: all attached",
+ "note": "Gmail tool API answers are with Dinis via cl-8.conductor.gmail (Site__Agent__Conductor 24552d2); docs/api is material, not a confirmed contract."
+}

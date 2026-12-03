@@ -13,7 +13,9 @@
 - Site__Tool__CRM, work/crm.email.key ea95289: my key file alone (same key). Sent to cl-8.crm.keeper to land.
 - Site__Tool__CRM, work/crm.email 8150b9d (on top of the key): step one. The Outbox runs the Gmail tool's own sending rules (its send.js, vendored unedited at e31d4c2) before sign-off: a draft the Gmail tool would refuse says why and cannot be signed off; sent today shown against its 20 a day; the Outbox, write form and draft page name the Gmail tool, not the legacy Email Cell. Unit test and browser-outbox check added. Local: 307 unit tests pass, drift and leak scan clean, browser-outbox and browser-drafts pass.
 
+- setup.json added (cl-8's setup map entry). Titles v3 (cl-8.maestro bed2093): 🟡 🙋 when I need Dinis in the normal flow; 🔴 only when stuck a while or seriously blocked.
+
 ## Open
-- Asked cl-8.conductor.gmail (about 18:56 UTC): which API and commit to pin, how the CRM may use it today (demo only?), the hand-off from the CRM to the Signed batch page, and whether anyone there is already on the CRM side.
+- Asked cl-8.conductor.gmail (about 18:56 UTC). Its answer (18:57 UTC, material): the Gmail cell has no workers yet, so nobody duplicates me; which API, which pin, what is allowed today and the hand-off URL shape are Gmail-side answers it has put to Dinis (Site__Agent__Conductor 24552d2, cl-8/gmail/now.md); a Gmail worker will answer me once Dinis says. Until then the Gmail tool's docs/api is material, not a confirmed contract. Step one uses only the Gmail tool's own send.js unedited, so it holds whatever the contract becomes.
 - Waiting on cl-8.crm.keeper to land ea95289 then 8150b9d.
 - Next, once the Gmail cell answers: the hand-off from the Outbox to the Gmail tool's Signed batch page (today that page builds its own synthetic drafts and does not read a CRM vault yet: Gmail cell's side). Real sending waits on Dinis's decision C9; no real email without his word in my session.
