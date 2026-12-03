@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-03T19:21Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-03T19:24Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -26,9 +26,9 @@ Breaks or gaps:
 - The picture is good for 24 hours only (sealKeyFor expires); after that A must make a new one.
 - Before 474fddf no test ran the whole flow (every share test blocked the vault service).
 
-## With the keeper (cl-8.crm.keeper)
+## Landed (by cl-8.crm.keeper)
 - Key landed on Site__Tool__CRM dev by cl-8.crm.keeper (a4ea597, signed merge 70d06b1).
-- work/crm.vault-share.e2e caf9a79 (rebased onto 70d06b1 at the keeper's ask: Signers reads keys from the first parent; was 474fddf): crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
+- work/crm.vault-share.e2e caf9a79, on Site__Tool__CRM dev by fast-forward (rebased onto 70d06b1 at the keeper's ask: Signers reads keys from the first parent; was 474fddf): crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
 
 ## Doing
 - Waiting on Q2 before changing the site: the fix for writing and sharing on depends on how a member gets a token.
@@ -38,4 +38,4 @@ Breaks or gaps:
 - Q2. How should a person who was shared a vault write to it without an SG/Send access token of their own: does each member get their own token (from whom), or may the sharer's code carry one?
 
 ## Open
-- None besides the questions.
+- browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes.
