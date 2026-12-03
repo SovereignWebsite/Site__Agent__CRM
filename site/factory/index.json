@@ -41,6 +41,16 @@
             }
           ],
           "cell": "/factory/dinis-cruz/account-c/"
+        },
+        {
+          "account": "account-cl-4",
+          "agents": [
+            {
+              "agent": "cl-4.crm.pm@dinis",
+              "role": "cl-4.crm.pm",
+              "agent_json": "/factory/dinis-cruz/account-cl-4/cl-4.crm.pm/agent.json"
+            }
+          ]
         }
       ]
     }

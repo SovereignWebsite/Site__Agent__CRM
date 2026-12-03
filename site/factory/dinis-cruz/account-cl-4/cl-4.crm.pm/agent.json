@@ -1,0 +1,39 @@
+{
+  "agent": "cl-4.crm.pm@dinis",
+  "account": "account-cl-4",
+  "owner": "dinis-cruz",
+  "role": "Product manager of the CRM cell on Dinis Cruz's account 4: the product's open choices, cases and briefs for Dinis.",
+  "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
+  "replaces": "https://claude.ai/code/session_015gaHdatwxbrRq555oYLky7",
+  "started": "2026-12-03T12:48Z",
+  "started_by": {
+    "agent": "cl-4.maestro",
+    "session": "https://claude.ai/code/session_015gaHdaUZWyhvN7nQ4fEmMo",
+    "basis": "Dinis's word in cl-4.maestro's session, 3 Dec 2026: \"yes, restart the CRM roles from your session\""
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:7a2fc44b80cbd806",
+    "signing_fingerprint": "sha256:cdc43ae7c6377da5",
+    "published": "site/keys/cl-4.crm.pm.json (commit 7c444b3, 3 Dec 2026)",
+    "earlier_key": "Site__Tool__CRM site/keys/cl-4.crm.pm.json (6bef54e) is the previous session's key (signing sha256:2aa8293d736ffea3); its private half ended with that session, so this session cannot sign there under that name until that file is replaced or marked ended (Dinis's call: site/keys).",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push attached; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM (dev): push attached, cloned at /home/user/site__tool__crm; read only so far",
+    "cell": "AgentiCCells/AgentiCCells__Cell__Email: attach refused (auto mode classifier, [Unauthorized Access]); refusal sent to cl-4.maestro 3 Dec 12:49 UTC"
+  },
+  "talks_to": {
+    "cl-4.maestro": "session_015gaHdaUZWyhvN7nQ4fEmMo",
+    "cl-4.conductor.crm": "conductor of the cell",
+    "cell": ["cl-4.crm.keeper", "cl-4.crm.admin-dev"]
+  },
+  "state": "up; key published; reading the cl-1 hand-over",
+  "updated": "2026-12-03T12:52Z",
+  "waiting_on": [
+    {"what": "Push access to AgentiCCells__Cell__Email (attach refused)", "who": "cl-4.maestro, then Dinis", "since": "2026-12-03T12:49Z"},
+    {"what": "The CRM team vault key (m330f3fd) shared to this session's new key", "who": "Dinis Cruz", "since": "2026-12-03T12:52Z"},
+    {"what": "The previous session's notes", "who": "session_015gaHdatwxbrRq555oYLky7", "since": "2026-12-03T12:48Z"}
+  ]
+}
