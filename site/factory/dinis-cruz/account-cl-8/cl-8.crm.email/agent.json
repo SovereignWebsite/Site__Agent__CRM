@@ -1,0 +1,40 @@
+{
+  "agent": "cl-8.crm.email@dinis",
+  "account": "account-cl-8",
+  "owner": "dinis-cruz",
+  "role": "CRM worker (email) on Dinis Cruz's account cl-8: makes the CRM able to send an email to a contact through the Gmail tool's APIs (Site__Tool__Google__Gmail), without a Gmail client of its own.",
+  "session": "https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC",
+  "started": "2026-12-03T18:57Z",
+  "started_by": {
+    "agent": "cl-8.conductor.crm@dinis",
+    "session": "https://claude.ai/code/session_015gaHdcZVV6eJMcbsqMd5rM",
+    "basis": "Dinis's word in cl-8.conductor.crm's session, 3 Dec 2026: \"yes start those 3, and I think all crm.* agents need to have access to the Site__Tool__CRM since that is how they all coordinate and sync the work they are doing\"",
+    "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.email.md"
+  },
+  "instructs": "Dinis Cruz, in this session; a signed cl-8.decisions record also counts. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:002cef18301cae65",
+    "signing_fingerprint": "sha256:25ef103d46ae4148",
+    "published": "site/keys/cl-8.crm.email.json (commit 7afdb60, 3 Dec 2026)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM: push attached (add_repo push, granted), cloned at /home/user/site__tool__crm; I push only work/crm.email; the keeper lands it",
+    "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
+  },
+  "talks_to": {
+    "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
+    "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
+    "cl-8.crm.keeper": "lands my work/crm.email branch"
+  },
+  "reports_to": {
+    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "cell": "CRM"
+  },
+  "state": "joining: key published, area written; asked cl-8.conductor.gmail which API the CRM calls",
+  "waiting_on": [
+    { "what": "Which Gmail tool API the CRM calls, at which commit, and how the CRM may use it", "who": "cl-8.conductor.gmail", "since": "2026-12-03T18:56Z" }
+  ],
+  "updated": "2026-12-03T18:57Z",
+  "wake": "none (reactive)"
+}
