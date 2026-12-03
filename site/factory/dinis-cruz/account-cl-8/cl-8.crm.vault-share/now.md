@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-03T19:00Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-03T19:07Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -18,14 +18,19 @@ Works (tested, service blocked):
 4. B opens the picture on You: refused if sealed to another browser; "Check who shared this" with A's fingerprint to compare; on yes the vault is in B's vaults, marked shared by A.
 5. B opens the vault and reads it (reads need no token).
 
-Breaks or gaps (from the code; to be proved by an end-to-end test against a stand-in vault service):
+End to end, proved (Site__Tool__CRM work/crm.vault-share.e2e 474fddf, browser-share-e2e.cjs, 3 of 3 passes against an in-memory stand-in for the vault service): Pat makes a vault, adds Sam by Sam's key picture, Sam opens the share picture (the dense level-L picture decodes), compares Pat's key, opens and reads the vault on Contacts. Sam's write is refused with no access token, lands with Sam's own token, and Pat reads it back.
+
+Breaks or gaps:
 - B cannot add anything. Writing needs B's own SG/Send access token as well as the vault key (vault library: "Write batches need writeKey + access token"; app.js asks "SG/Send access token, for this write"). A share from a person carries no token (only a trusted keeper's code does, me.js receive). A WebSummit contact has no token, so "using" the vault stops at reading. Not checked against the live service.
-- B cannot share it on: a vault made on #/create holds no crm.key/1 for A or B, and crm/holders.json keeps fingerprints without key codes, so B's Share it step 2 lists none of the vault's people ("Nobody yet" again, for every vault shared this way). Only /team/ keys and pictures work.
+- B cannot share it on (proved by a probe on 474fddf): Share it needs an access token to write crm/holders.json before it seals anything, and refuses with "This browser has no access token yet. It comes with the QR picture you were sent: ask for a new one.", which is wrong for a person-to-person share: Pat's picture never carries a token. Step 2 also says "Nobody yet": the vault holds no crm.key/1 for its people and crm/holders.json keeps fingerprints without key codes, so only /team/ keys and pictures are offered.
 - The picture is good for 24 hours only (sealKeyFor expires); after that A must make a new one.
-- No test runs the whole flow: every share test blocks the vault service, so no test has B open, read and write a vault A made.
+- Before 474fddf no test ran the whole flow (every share test blocked the vault service).
+
+## With the keeper (cl-8.crm.keeper)
+- work/crm.vault-share.e2e 474fddf: crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
 
 ## Doing
-- A stand-in vault service for browser tests (read, write, batch, write-if-match, as the vendored library calls them) and an end-to-end test: A makes, shares; B receives, opens, reads, writes. Branch work/crm.vault-share.e2e.
+- Waiting on Q2 before changing the site: the fix for writing and sharing on depends on how a member gets a token.
 
 ## Questions for Dinis (only he can answer)
 - Q1. Which vault is the WebSummit one (its name or id only), and who should it be shared with first?

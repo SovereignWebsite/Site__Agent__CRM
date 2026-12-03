@@ -23,9 +23,25 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "joined; reading Share it, keys, members and onboarding",
-  "updated": "2026-12-03T18:57Z",
-  "waiting_on": [],
+  "state": "end-to-end test on work/crm.vault-share.e2e (474fddf); waiting on Dinis for Q1 and Q2",
+  "updated": "2026-12-03T19:07Z",
+  "waiting_on": [
+    {
+      "what": "Q1: which WebSummit vault (name or id) and who it is shared with first",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T19:05Z"
+    },
+    {
+      "what": "Q2: how a member who was shared a vault writes and shares on without an access token of their own",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T19:05Z"
+    },
+    {
+      "what": "landing work/crm.vault-share.e2e 474fddf",
+      "who": "cl-8.crm.keeper",
+      "since": "2026-12-03T19:07Z"
+    }
+  ],
   "reports_to": {
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "CRM",
