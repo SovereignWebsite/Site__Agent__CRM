@@ -31,10 +31,19 @@
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "CRM"
   },
-  "state": "joining: key published, area written; asked cl-8.conductor.gmail which API the CRM calls",
+  "state": "working: step one (the Gmail tool's sending rules in the Outbox) on Site__Tool__CRM work/crm.email 8150b9d, sent to the keeper",
   "waiting_on": [
-    { "what": "Which Gmail tool API the CRM calls, at which commit, and how the CRM may use it", "who": "cl-8.conductor.gmail", "since": "2026-12-03T18:56Z" }
+    {
+      "what": "Which Gmail tool API the CRM calls, at which commit, and how the CRM may use it",
+      "who": "cl-8.conductor.gmail",
+      "since": "2026-12-03T18:56Z"
+    },
+    {
+      "what": "Landing work/crm.email.key (ea95289) then work/crm.email (8150b9d)",
+      "who": "cl-8.crm.keeper",
+      "since": "2026-12-03T19:02Z"
+    }
   ],
-  "updated": "2026-12-03T18:57Z",
+  "updated": "2026-12-03T19:02Z",
   "wake": "none (reactive)"
 }

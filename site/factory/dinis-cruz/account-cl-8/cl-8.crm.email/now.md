@@ -1,4 +1,4 @@
-# cl-8.crm.email: now (3 Dec 2026, 18:57 UTC)
+# cl-8.crm.email: now (3 Dec 2026, 19:02 UTC)
 
 ## Done
 - Joined: dev checked out; read CLAUDE.md and START.md here.
@@ -9,6 +9,11 @@
 ## What the CRM already has (read, 3 Dec)
 - Outbox drafts in the signed-batch format (crm/model/crm.mjs outboxDraftFile, approvalFile, outbox()), the Outbox page and sign-off with the browser key (crm/site/app.js). Sending is described as "the Email Cell" (legacy) and waits on Dinis's decision C9.
 
+- Joined here: area and JML joiner 6afdaa2 (verify.mjs: 19 checks, 0 failed). Told cl-8.conductor.crm.
+- Site__Tool__CRM, work/crm.email.key ea95289: my key file alone (same key). Sent to cl-8.crm.keeper to land.
+- Site__Tool__CRM, work/crm.email 8150b9d (on top of the key): step one. The Outbox runs the Gmail tool's own sending rules (its send.js, vendored unedited at e31d4c2) before sign-off: a draft the Gmail tool would refuse says why and cannot be signed off; sent today shown against its 20 a day; the Outbox, write form and draft page name the Gmail tool, not the legacy Email Cell. Unit test and browser-outbox check added. Local: 307 unit tests pass, drift and leak scan clean, browser-outbox and browser-drafts pass.
+
 ## Open
 - Asked cl-8.conductor.gmail (about 18:56 UTC): which API and commit to pin, how the CRM may use it today (demo only?), the hand-off from the CRM to the Signed batch page, and whether anyone there is already on the CRM side.
-- Next: my key on Site__Tool__CRM (first commit on work/crm.email), then the CRM side with tests once the Gmail cell answers.
+- Waiting on cl-8.crm.keeper to land ea95289 then 8150b9d.
+- Next, once the Gmail cell answers: the hand-off from the Outbox to the Gmail tool's Signed batch page (today that page builds its own synthetic drafts and does not read a CRM vault yet: Gmail cell's side). Real sending waits on Dinis's decision C9; no real email without his word in my session.
