@@ -51,6 +51,16 @@
               "agent_json": "/factory/dinis-cruz/account-cl-4/cl-4.crm.pm/agent.json"
             }
           ]
+        },
+        {
+          "account": "account-cl-8",
+          "agents": [
+            {
+              "agent": "cl-8.crm.vault-share@dinis",
+              "role": "cl-8.crm.vault-share",
+              "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/agent.json"
+            }
+          ]
         }
       ]
     }

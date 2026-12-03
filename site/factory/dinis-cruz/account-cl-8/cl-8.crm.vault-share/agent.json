@@ -1,0 +1,35 @@
+{
+  "agent": "cl-8.crm.vault-share@dinis",
+  "account": "account-cl-8",
+  "owner": "dinis-cruz",
+  "role": "CRM worker on Dinis Cruz's account 8: makes vault sharing work end to end in Site__Tool__CRM (one user shares a vault, another opens and uses it).",
+  "session": "https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y",
+  "started": "2026-12-03T18:55Z",
+  "started_by": {
+    "agent": "cl-8.conductor.crm@dinis",
+    "session": "https://claude.ai/code/session_015gaHdcZVV6eJMcbsqMd5rM",
+    "basis": "Dinis's word in cl-8.conductor.crm's session, 3 Dec 2026: \"yes start those 3, and I think all crm.* agents need to have access to the Site__Tool__CRM since that is how they all coordinate and sync the work they are doing\""
+  },
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.vault-share.md",
+  "instructs": "Dinis Cruz, in this session, or a signed cl-8.decisions record. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:787441c4c3555c25",
+    "signing_fingerprint": "sha256:aa533069f0dca6fb",
+    "published": "site/keys/cl-8.crm.vault-share.json (commit ed82edc, 3 Dec 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
+    "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
+  },
+  "state": "joined; reading Share it, keys, members and onboarding",
+  "updated": "2026-12-03T18:57Z",
+  "waiting_on": [],
+  "reports_to": {
+    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "cell": "CRM",
+    "lands_my_work": "cl-8.crm.keeper"
+  },
+  "wake": "none (reactive)"
+}
