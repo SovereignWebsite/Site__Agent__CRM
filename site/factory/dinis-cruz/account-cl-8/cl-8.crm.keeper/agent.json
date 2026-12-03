@@ -29,8 +29,12 @@
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "CRM"
   },
-  "works_with": ["cl-8.crm.vault-share", "cl-8.crm.email", "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"],
-  "state": "joined; PR #2 landed; PR #1 notes landed, its key held for Dinis",
+  "works_with": [
+    "cl-8.crm.vault-share",
+    "cl-8.crm.email",
+    "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
+  ],
+  "state": "joined; landed PR #2, PR #1 notes, cl-8.crm.email key and Gmail rules; PR #1 key held for Dinis",
   "waiting_on": [
     {
       "what": "Merge of g.maestro's key (PR #1: site/keys/g.maestro.json, crm/team/keys/g-maestro-account-b-angelo.json, crm/team/g.maestro/) and answers to its three questions",
@@ -39,5 +43,5 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-03T19:06Z"
+  "updated": "2026-12-03T19:20Z"
 }
