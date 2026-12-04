@@ -24,7 +24,7 @@
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
   "state": "gen 2: done; follow-ups a966301 with the keeper; stopped",
-  "updated": "2026-12-04T04:50Z",
+  "updated": "2026-12-04T04:47Z",
   "waiting_on": [
     {
       "what": "landing work/crm.vault-share.followups at a966301 (with key2 f8a079b under it)",
@@ -43,7 +43,7 @@
     }
   ],
   "reports_to": {
-    "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)",
+    "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), from 2026-12-04T04:46Z; gen 2 session_015gaHddpBJatmvaSUYJtvHE leaving",
     "cell": "CRM",
     "lands_my_work": "cl-8.crm.keeper"
   },
