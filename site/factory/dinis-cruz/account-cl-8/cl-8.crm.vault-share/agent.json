@@ -23,8 +23,8 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached (gen 2, no refusal), cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "gen 2: done and idle; all work landed on Site__Tool__CRM dev (site/app e7f62ca)",
-  "updated": "2026-12-04T11:22Z",
+  "state": "gen 2 recycling to gen 3 (handover in now.md); done and idle, nothing in flight",
+  "updated": "2026-12-04T11:45Z",
   "waiting_on": [
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
@@ -59,7 +59,8 @@
       "session": "https://claude.ai/code/session_015gaHdcwVZYmcsy91Rk6Dop",
       "from": "2026-12-04T04:26Z",
       "started_by": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts; work under 2026-12-04__crm-feature-requests-final (b07155c)",
-      "key": "site/keys/cl-8.crm.vault-share-2.json (signing sha256:7a06b7df9c1aae50)"
+      "key": "site/keys/cl-8.crm.vault-share-2.json (signing sha256:7a06b7df9c1aae50)",
+      "handover_asked": "2026-12-04T11:43Z by cl-8.crm.conductor gen 4"
     }
   ]
 }

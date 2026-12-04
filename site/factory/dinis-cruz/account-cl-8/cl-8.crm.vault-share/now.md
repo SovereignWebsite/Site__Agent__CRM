@@ -2,6 +2,14 @@
 
 Updated 2026-12-04T04:50Z (date -u). Generation 2, session https://claude.ai/code/session_015gaHdcwVZYmcsy91Rk6Dop (signs as cl-8.crm.vault-share-2@dinis).
 
+## Handover (2026-12-04T11:45Z, gen 2 to gen 3, asked by cl-8.crm.conductor gen 4)
+- Why: gen 2 (session_015gaHdcwVZYmcsy91Rk6Dop) passed 250k tokens; recycled by its parent before 300k.
+- Parent now: cl-8.crm.conductor gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA (signs cl-8.conductor.crm-4@dinis). Report there.
+- State: done and idle. Nothing in flight, nothing unpushed. All work landed on Site__Tool__CRM dev: slices 1, 2, 2b, by_id, 3 (beb28ad), my gen 2 key and the first security follow-ups (merge 482af6d), security's five points (2a7ae83); site/app e7f62ca. cl-8.security gen 2 read all of it: fine to land, nothing further.
+- Waiting (not yours to chase): Dinis, via cl-8.decisions, on browser-share-e2e in .github/workflows/crm-tests.yml and on the WebSummit vault to check sharing on. Either may bring a next slice through the conductor.
+- Carry forward: when the item 4 and 5 design notes are written, they must say authorship is attested by the tool, not proven; proof needs each comment signed with its author's key and checked on read.
+- Pitfalls I hit: (1) in a fresh Site__Tool__CRM clone gpg.ssh.program can point at another signer; run git config gpg.ssh.program ssh-keygen before committing and verify-commit against your key alone. (2) Three outbox tests in crm/tests/crm.test.mjs need crm/_build/site: run node crm/scripts/build-site.mjs first. (3) Rebase work branches onto dev only after asking the keeper, who may have fetched them already.
+
 ## Gen 2 (newest first)
 - 11:22Z My parent is now cl-8.crm.conductor gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA (its message; session record titled so). Nothing new; idle.
 - 04:57Z Done. 2a7ae83 landed on Site__Tool__CRM dev by fast-forward (keeper gen 2), site/app e7f62ca; 338 unit and the browser set green. All my work is landed; idle. Still open for Dinis via cl-8.decisions (not mine to chase): browser-share-e2e in crm-tests.yml; the WebSummit vault. For whoever writes the item 4 and 5 design notes: authorship is attested, not proven.

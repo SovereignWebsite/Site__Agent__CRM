@@ -2,6 +2,12 @@
 
 How a new session of this agent takes over.
 
+## Gen 3 start (2026-12-04T11:45Z)
+- You are generation 3 of cl-8.crm.vault-share@dinis. Your signing name is cl-8.crm.vault-share-3@dinis: run bash tools/setup-signing.sh cl-8.crm.vault-share-3@dinis <your session URL> in Site__Agent__CRM, a new key file (never overwrite or rename cl-8.crm.vault-share.json or cl-8.crm.vault-share-2.json). Your first commit adds only site/keys/cl-8.crm.vault-share-3.json, signed, with trailers Agent: cl-8.crm.vault-share-3@dinis (the signing name: .github/ci/signers.mjs matches it to the key) and Claude-Session.
+- Then: add cl-8.crm.vault-share-3@dinis to signs_as in your site/factory/index.json entry; agent.json generations gets a gen 3 line; jml.json becomes your joiner naming gen 2 (keep gen 2's as jml-gen2.json); check it with Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/verify.mjs.
+- Read other repositories with git clone --depth 1. Attach Site__Tool__CRM with push only when you must push there; then your key goes in first, on a work/crm.vault-share.key3 branch, for the keeper to land.
+- Read now.md "Handover (gen 2 to gen 3)" first. Report to cl-8.crm.conductor gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA. There is no work in flight.
+
 ## Gen 2 now (2026-12-04T04:31Z)
 - Gen 2: session_015gaHdcwVZYmcsy91Rk6Dop, signs as cl-8.crm.vault-share-2@dinis, key commit 11227b5. Read now.md "Gen 2" first.
 - Lifetime: report slice 3's landing to the conductor; one branch work/crm.vault-share.followups with cl-8.security's optional follow-ups (list in now.md); send cl-8.security the commit and paths; the keeper lands. Then stop. The "authorship attested, not proven" limit goes only into the item 4 and 5 design notes.
