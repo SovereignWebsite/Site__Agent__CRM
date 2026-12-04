@@ -1,5 +1,7 @@
 # cl-8.crm.email: restart
 
+Gen 2 starts here: read now.md "Handover" first (what is on Site__Tool__CRM dev, what waits on Dinis via cl-8.decisions, conductor gen 2 session_015gaHddpBJatmvaSUYJtvHE).
+
 How a new session of me takes over.
 
 1. Read CLAUDE.md, START.md, then this area: agent.json, role.md, now.md (what is open).

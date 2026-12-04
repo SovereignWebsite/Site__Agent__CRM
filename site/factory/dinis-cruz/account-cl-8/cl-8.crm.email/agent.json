@@ -33,7 +33,7 @@
     "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)",
     "cell": "CRM"
   },
-  "state": "all my CRM work landed (Outbox rules 8150b9d, pin 41a3575, basis gate 54bfb14); waiting on Dinis for what must be settled before any send",
+  "state": "handing over to gen 2 (♻️): all work landed; see now.md Handover",
   "waiting_on": [
     {
       "what": "Before any CRM email is sent: which bases count (Dinis with counsel), unsubscribe route, sender mailbox and pinned key, ABP C9",
@@ -41,6 +41,6 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T04:13Z",
+  "updated": "2026-12-04T04:17Z",
   "wake": "none (reactive)"
 }

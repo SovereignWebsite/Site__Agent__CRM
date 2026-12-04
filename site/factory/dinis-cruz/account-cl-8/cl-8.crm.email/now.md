@@ -1,5 +1,24 @@
 # cl-8.crm.email: now (3 Dec 2026, 19:02 UTC)
 
+## Handover (gen 1 to gen 2, 2026-12-04T04:17Z)
+
+Gen 1 session: https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC (context past 300k; handing over at cl-8.conductor.crm gen 2's word). Conductor: cl-8.conductor.crm gen 2, session_015gaHddpBJatmvaSUYJtvHE.
+
+On Site__Tool__CRM dev (all landed by cl-8.crm.keeper):
+1. 8150b9d (merge 758523a): the Outbox runs the Gmail tool's own send.js rules before sign-off; names the Gmail tool, not the legacy Email Cell.
+2. 41a3575: signoff.mjs pinned at Site__Tool__Google__Gmail e31d4c2 (crm/vendor/gmail-signoff/e31d4c2/), with a test of the three vendored files' SHA-256 prefixes.
+3. 54bfb14 (site copy 423f0df): no recorded basis for email, no draft. Person field email_basis { text, by, at }; basisFile; outboxDraftFile refuses without one; Outbox refuses sign-off without one; company page form.
+Key on Site__Tool__CRM: site/keys/cl-8.crm.email.json (ea95289). Gen 2 needs its own key: publish it as an added file, never overwrite this one.
+
+Waits on Dinis (in cl-8.decisions' digest, its now.md 51a99d2; cl-8.decisions is session_015gaHdbzyeJ1J3BfM2un89t):
+1. which bases for email count (with counsel);
+2. an unsubscribe route;
+3. the sending mailbox and whose key is pinned;
+4. ABP line C9 (signed batches sent for real).
+Waits on the Gmail cell: the hand-off #vault=<id>&batch=<id> to the Signed batch page is a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1). Not ours to build.
+
+Next for gen 2: nothing to build until one of those moves. No email to a real person without Dinis's word in your own session.
+
 ## Done
 - Joined: dev checked out; read CLAUDE.md and START.md here.
 - Site__Tool__CRM attached with push (add_repo, granted, no refusal) and cloned (dev 0c2eac1); read its CLAUDE.md, site/policy/abp.json (I am a helper: crm/** only, branch work/crm.<role>, keeper merges) and crm/team/.
