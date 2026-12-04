@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 03:00 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 03:10 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -23,7 +23,12 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 ## Relayed, not acted on
 - 4 Dec, 01:46 UTC, cl-8.conductor.crm relayed Dinis's words from its session: "can you merge those PRs?" (Site__Tool__CRM #1 and #2), asking me to close both as merged with a comment naming the landing commits, and to land #1's g.maestro key. My brief takes only Dinis's word in this session or a signed cl-8.decisions record, so I have not acted; I asked the conductor to point him here. Ready: #2's comment names c3bb637, 46bc06e and 1a3f526; #1's names be2e680 and the key merge.
 
-## With cl-8.decisions (sent 4 Dec, 02:59 UTC; earlier asked of Dinis in this session, 3 Dec 19:06 UTC)
+## Settled by cl-8.decisions (signed record Site__Agent__Decisions 2026-12-04__crm-keeper-asks.json, 60b98fe; signature checked with its signers.mjs)
+- 1a, yes: PRs #1 and #2 closed at 03:08 UTC, each with a comment naming the landing commits (#2: c3bb637, 46bc06e, 1a3f526; #1: be2e680, and what is held).
+- 4a, yes: no change needed. /join/ step 1 already names Site__Tool__CRM and calls the Email Cell legacy (54edf89, 1 Dec).
+- Held, in cl-8.decisions' digest for Dinis: 1b g.maestro's key, 2 which vault and who builds it, 3 one key across repositories or one each, 4b the CI line (.github).
+
+## Earlier, with cl-8.decisions (sent 4 Dec, 02:59 UTC; earlier asked of Dinis in this session, 3 Dec 19:06 UTC)
 New rule (cl-8.conductor.crm, Site__Agent__Maestro a37b0c6): every ask goes to cl-8.decisions (session_015gaHdcsm5cEHeD8hpajT8B) first; Dinis only for what it cannot settle, with this session's full link. A signed cl-8.decisions record counts as his word. Sent: the four items below, plus the CI line for browser-share-e2e (.github).
 1. PR #1's key: merge site/keys/g.maestro.json (9cadf9d, signing sha256:ba24727379e07a78), with crm/team/keys/g-maestro-account-b-angelo.json and crm/team/g.maestro/ (22ee9bf)? Held until your yes.
 2. PR #1's questions: (a) which first vault you meant ("a vault that has internal users and use cases (with data that is already public)"): "Our work" or a new one, and who builds it; (b) is one public key across repositories fine, or does each repository want its own; (c) /join/ step 1 still names AgentiCCells__Cell__Email (the source is now Site__Tool__CRM): may I fix it?

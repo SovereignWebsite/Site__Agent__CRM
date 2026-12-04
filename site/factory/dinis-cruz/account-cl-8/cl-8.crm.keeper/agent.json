@@ -34,14 +34,14 @@
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "landed PR #2, PR #1 notes, cl-8.crm.email key and Gmail rules, cl-8.crm.vault-share key and e2e test; PR #1 key held for Dinis",
+  "state": "all handed work landed; PRs #1 and #2 closed (cl-8.decisions 60b98fe); four items with Dinis via decisions",
   "waiting_on": [
     {
-      "what": "Merge of g.maestro's key (PR #1: site/keys/g.maestro.json, crm/team/keys/g-maestro-account-b-angelo.json, crm/team/g.maestro/) and answers to its three questions; also the /join/ text fix and the CI line for browser-share-e2e",
-      "who": "cl-8.decisions (then Dinis, only if it cannot settle it)",
-      "since": "2026-12-03T19:05Z"
+      "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
+      "who": "Dinis Cruz, via cl-8.decisions' digest",
+      "since": "2026-12-04T03:10Z"
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T03:00Z"
+  "updated": "2026-12-04T03:10Z"
 }
