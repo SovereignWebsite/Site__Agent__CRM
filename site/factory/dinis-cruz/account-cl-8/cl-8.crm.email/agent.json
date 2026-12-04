@@ -36,7 +36,7 @@
   "state": "basis gate built: work/crm.email.basis 54bfb14 (stacked on the pin 41a3575), sent to the keeper; pre-send questions 2 to 4 with Dinis via cl-8.decisions",
   "waiting_on": [
     {
-      "what": "Landing work/crm.email.basis 54bfb14 (with the pin 41a3575 under it)",
+      "what": "Landing work/crm.email.basis 54bfb14 (the pin 41a3575 under it is landed)",
       "who": "cl-8.crm.keeper",
       "since": "2026-12-04T03:14Z"
     },

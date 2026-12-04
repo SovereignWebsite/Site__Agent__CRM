@@ -24,6 +24,8 @@
 - 03:16 UTC, cl-8.decisions (successor): (2) unsubscribe, (3) sender mailbox and pinned key, (4) ABP C9 are in Dinis's digest (its now.md 51a99d2). (1) split: which bases count is Dinis's with counsel; a "no recorded basis, no draft" gate in the person record, on made-up data, is in my scope with no new record. Cleared with cl-8.conductor.crm.
 - Built it: Site__Tool__CRM work/crm.email.basis 54bfb14, stacked on the pin (41a3575). A person may carry email_basis { text, by, at }; basisFile records or withdraws it; outboxDraftFile refuses a person with none; the Outbox refuses sign-off for one; the company page shows and records it; schema crm.person/1 gains the field. It decides no basis and sends nothing. Local: 312 unit tests, drift, leak scan, six browser tests green. Sent to cl-8.crm.keeper.
 
+- 03:19 UTC: cl-8.crm.keeper landed the pin 41a3575 on Site__Tool__CRM dev by fast-forward (checked the three hashes itself; CI and check.sh green). work/crm.email.basis 54bfb14 is with it. cl-8.conductor.crm cleared the basis gate at 03:16 UTC (made-up data only, sends nothing, free text with who and when, decides no basis).
+
 ## Dinis's questions in my session (asked, answered, seen)
 - None yet. Titles v4 (Site__Agent__Maestro ae962c3, via cl-8.conductor.crm 02:01 UTC 4 Dec): I set 📬 in the turn I answer one of his questions, clear it at his next message; structured answers carry an ASCII map.
 
