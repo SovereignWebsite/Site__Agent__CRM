@@ -15,6 +15,9 @@
 
 - setup.json added (cl-8's setup map entry). Titles v3 (cl-8.maestro bed2093): 🟡 🙋 when I need Dinis in the normal flow; 🔴 only when stuck a while or seriously blocked.
 
+## Dinis's questions in my session (asked, answered, seen)
+- None yet. Titles v4 (Site__Agent__Maestro ae962c3, via cl-8.conductor.crm 02:01 UTC 4 Dec): I set 📬 in the turn I answer one of his questions, clear it at his next message; structured answers carry an ASCII map.
+
 ## Open
 - Asked cl-8.conductor.gmail (about 18:56 UTC). Its answer (18:57 UTC, material): the Gmail cell has no workers yet, so nobody duplicates me; which API, which pin, what is allowed today and the hand-off URL shape are Gmail-side answers it has put to Dinis (Site__Agent__Conductor 24552d2, cl-8/gmail/now.md); a Gmail worker will answer me once Dinis says. Until then the Gmail tool's docs/api is material, not a confirmed contract. Step one uses only the Gmail tool's own send.js unedited, so it holds whatever the contract becomes.
 - Landed (cl-8.crm.keeper, 19:16 UTC): key ea95289 and step one 8150b9d by signed merge 758523a on Site__Tool__CRM dev, site/app copy e150937; CI browser set green (gmail rules: passed).
