@@ -23,14 +23,9 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "slice 2 (tasks and initiatives) with the keeper (917f7f9)",
-  "updated": "2026-12-04T03:41Z",
+  "state": "slices 1 and 2 landed; stopped as scoped; waiting for the conductor, Dinis (via cl-8.decisions) on CI, and the WebSummit vault",
+  "updated": "2026-12-04T03:49Z",
   "waiting_on": [
-    {
-      "what": "landing work/crm.vault-share.crud 917f7f9",
-      "who": "cl-8.crm.keeper",
-      "since": "2026-12-04T03:41Z"
-    },
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
       "who": "Dinis Cruz",
