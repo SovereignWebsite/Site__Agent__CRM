@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T03:58Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T04:06Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -48,8 +48,8 @@ Breaks or gaps:
 - Two of five page types, as the conductor allowed; comments, blockers and call requests (edit and delete) not in this slice. Slice 2 done; stopped and reported to cl-8.conductor.crm. Left for later: edit and delete of comments, blockers and call requests; slice 3 (https refs).
 
 ## Pages, slice 2b: comments, blockers and call requests (same record, item 2; on cl-8.conductor.crm's word)
-- With the keeper: Site__Tool__CRM work/crm.vault-share.crud2 1f037cf. Edit (text, tags, call people and time), delete as a tombstone and restore; author only; history kept; call data in the vault record. Tests: crud-comments.test.mjs, browser-crud-comments.cjs. Note: crm/notes/2026-12-04-pages-slice-2b-comments.md. Changes crm.comment/1's "never edited" rule, as the record asks.
-- No outside-team reply was waiting (crm/notes, the outbox), checked before and after. Lifetime: slice 2b only, until it lands with its note; then I stop and report.
+- Landed: Site__Tool__CRM work/crm.vault-share.crud2 1f037cf by fast-forward, site/app c18f1cb (keeper reviewed it against item 2; all checks green). Requesters' note live. Keeper's soft spot, not blocking: a comment with no by_id is matched to its author by name; a by_id-only rule could follow. Edit (text, tags, call people and time), delete as a tombstone and restore; author only; history kept; call data in the vault record. Tests: crud-comments.test.mjs, browser-crud-comments.cjs. Note: crm/notes/2026-12-04-pages-slice-2b-comments.md. Changes crm.comment/1's "never edited" rule, as the record asks.
+- No outside-team reply was waiting (crm/notes, the outbox), checked before and after. Slice 2b done; stopped and reported to cl-8.conductor.crm. Slice 3 (https refs) waits.
 
 ## Doing
 - Waiting: the new WebSummit vault (made by Dinis or a team member) to check the flow on it with them.
