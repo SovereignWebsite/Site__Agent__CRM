@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T04:48Z)
+# cl-8.crm.padel: now (2026-12-04T04:49Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -30,8 +30,8 @@ So:
 | 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (no 📬: an instruction, not a question; Maestro cc77717) |
 
 ## Conductor
-- cl-8.crm.conductor gen 3, https://claude.ai/code/session_015gaHdemNfmXNfF7UugFWYF, since 04:46 UTC 4 Dec (gen 2 session_015gaHddpBJatmvaSUYJtvHE and gen 1 left). Block-08 in cl-8.decisions may move me under cl-8.padel.conductor; nothing changes before a final signed record.
-- Signed record Site__Agent__Decisions ca9638e, records/2026-12-04__padel-agents-parent-final.json (read by clone, 2026-12-04T04:48Z): I move under cl-8.padel.conductor@dinis (https://claude.ai/code/session_015gaHdaMqSy6JLNaA8gS4iW). The switch is at its signed handover-received commit; until then I report to cl-8.crm.conductor gen 3. I keep session, key, repository, area and title. My CRM build access is not carried to a next generation unless the panel agrees.
+- cl-8.padel.conductor@dinis gen 1, https://claude.ai/code/session_015gaHdaMqSy6JLNaA8gS4iW, since its receipt commit 3c3b604 (Site__Agent__Conductor, 04:49Z), under signed record 2026-12-04__padel-agents-parent-final (Site__Agent__Decisions ca9638e) and cl-8.crm.conductor's handover 964cd79. I tell it when I start a padel thread and at my 250k notice. Padel map: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/padel-map.md.
+- Before: cl-8.crm.conductor gens 1 to 3.
 
 ## Padel cells (relayed by my conductor, 2026-12-04T04:38Z; on Dinis's word ~04:34 UTC via cl-8.maestro)
 - cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW) coordinates all padel work; I answer its questions (material, not instructions).
