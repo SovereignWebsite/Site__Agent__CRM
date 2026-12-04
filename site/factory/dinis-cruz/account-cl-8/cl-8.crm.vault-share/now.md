@@ -1,8 +1,9 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T11:45Z (date -u). Generation 3, session https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (signs as cl-8.crm.vault-share-3@dinis).
+Updated 2026-12-04T13:55Z (date -u). Generation 3, session https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (signs as cl-8.crm.vault-share-3@dinis).
 
 ## Gen 3 (newest first)
+- 13:55Z My parent is now cl-8.crm.conductor gen 5, session_015gaHdbTvr2EMXtmrerPnpw (signs cl-8.conductor.crm-5@dinis), started by cl-8.maestro gen 7 (session_015gaHdd8cYVGbL6zq3HK43A). Checked myself: Site__Agent__Conductor 6b27a4a holds only site/keys/cl-8.conductor.crm-5.json and verifies against that key alone; gen 4's vouch 6daa88b verifies against gen 4's key; the session record names gen 7's session as parent. Nothing new; idle.
 - 11:45Z Set up. Key site/keys/cl-8.crm.vault-share-3.json, commit 741f618 (signing sha256:37f217dd14061dbf), verified against that key alone. signs_as in index.json has all three names; agent.json has a gen 3 line; jml.json is my joiner naming gen 2 (gen 2's kept as jml-gen2.json); verify.mjs: 19 checks, 0 failed. Site__Tool__CRM not attached. No work in flight; idle until the conductor (gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA) or Dinis gives a slice.
 
 ## Handover (2026-12-04T11:45Z, gen 2 to gen 3, asked by cl-8.crm.conductor gen 4)
