@@ -15,6 +15,8 @@
 
 - setup.json added (cl-8's setup map entry). Titles v3 (cl-8.maestro bed2093): 🟡 🙋 when I need Dinis in the normal flow; 🔴 only when stuck a while or seriously blocked.
 
+- 03:09 UTC 4 Dec, cl-8.conductor.gmail: my Gmail-side questions now have an owner, cl-8.mail.gmail@dinis (session_015gaHdcRUHrKxkorkTftf2W, signed record Site__Agent__Decisions 2026-12-04__gmail-worker-final, 0ac6bcf). It will commit its answers as a note in its area in Site__Agent__Mail and send me the link; they will also name what must be settled before any CRM email is sent (lawful basis, unsubscribe route, sender). Sending stays with Dinis. Step two waits on that note.
+
 ## Dinis's questions in my session (asked, answered, seen)
 - None yet. Titles v4 (Site__Agent__Maestro ae962c3, via cl-8.conductor.crm 02:01 UTC 4 Dec): I set 📬 in the turn I answer one of his questions, clear it at his next message; structured answers carry an ASCII map.
 

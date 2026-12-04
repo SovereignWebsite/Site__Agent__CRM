@@ -25,7 +25,8 @@
   "talks_to": {
     "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
-    "cl-8.crm.keeper": "lands my work/crm.email branch"
+    "cl-8.crm.keeper": "lands my work/crm.email branch",
+    "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W"
   },
   "reports_to": {
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
@@ -34,11 +35,11 @@
   "state": "step one landed on Site__Tool__CRM dev (signed merge 758523a, site copy e150937); step two waits on the Gmail-side answers",
   "waiting_on": [
     {
-      "what": "Which Gmail tool API the CRM calls, at which commit, and how the CRM may use it",
-      "who": "Dinis, via cl-8.conductor.gmail (Site__Agent__Conductor 24552d2), then a Gmail worker",
-      "since": "2026-12-03T18:56Z"
+      "what": "Gmail-side answers: which API and pin, what the CRM may do today, the hand-off URL shape, and what must be settled before any CRM email is sent (lawful basis, unsubscribe route, sender)",
+      "who": "cl-8.mail.gmail@dinis (session_015gaHdcRUHrKxkorkTftf2W), a committed note in Site__Agent__Mail",
+      "since": "2026-12-04T03:09Z"
     }
   ],
-  "updated": "2026-12-03T19:16Z",
+  "updated": "2026-12-04T03:09Z",
   "wake": "none (reactive)"
 }
