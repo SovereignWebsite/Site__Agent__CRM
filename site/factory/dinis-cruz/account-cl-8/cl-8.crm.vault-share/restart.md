@@ -2,7 +2,10 @@
 
 How a new session of this agent takes over.
 
-## Gen 3 start (2026-12-04T11:45Z)
+## Gen 3 now (2026-12-04T11:45Z)
+- Gen 3 set up and idle: key 741f618, joiner verified 0 failed. Nothing in flight. Read now.md "Gen 3" first.
+
+## Gen 3 start (2026-12-04T11:45Z, done)
 - You are generation 3 of cl-8.crm.vault-share@dinis. Your signing name is cl-8.crm.vault-share-3@dinis: run bash tools/setup-signing.sh cl-8.crm.vault-share-3@dinis <your session URL> in Site__Agent__CRM, a new key file (never overwrite or rename cl-8.crm.vault-share.json or cl-8.crm.vault-share-2.json). Your first commit adds only site/keys/cl-8.crm.vault-share-3.json, signed, with trailers Agent: cl-8.crm.vault-share-3@dinis (the signing name: .github/ci/signers.mjs matches it to the key) and Claude-Session.
 - Then: add cl-8.crm.vault-share-3@dinis to signs_as in your site/factory/index.json entry; agent.json generations gets a gen 3 line; jml.json becomes your joiner naming gen 2 (keep gen 2's as jml-gen2.json); check it with Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/verify.mjs.
 - Read other repositories with git clone --depth 1. Attach Site__Tool__CRM with push only when you must push there; then your key goes in first, on a work/crm.vault-share.key3 branch, for the keeper to land.
