@@ -24,7 +24,7 @@
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
   "state": "gen 2: done and idle; all work landed on Site__Tool__CRM dev (site/app e7f62ca)",
-  "updated": "2026-12-04T04:57Z",
+  "updated": "2026-12-04T11:22Z",
   "waiting_on": [
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
@@ -38,7 +38,7 @@
     }
   ],
   "reports_to": {
-    "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), from 2026-12-04T04:46Z; gen 2 session_015gaHddpBJatmvaSUYJtvHE leaving",
+    "conductor": "cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA, signs cl-8.conductor.crm-4@dinis), from 2026-12-04T11:20Z; gen 3 archived",
     "cell": "CRM",
     "lands_my_work": "cl-8.crm.keeper"
   },

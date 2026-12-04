@@ -3,6 +3,7 @@
 Updated 2026-12-04T04:50Z (date -u). Generation 2, session https://claude.ai/code/session_015gaHdcwVZYmcsy91Rk6Dop (signs as cl-8.crm.vault-share-2@dinis).
 
 ## Gen 2 (newest first)
+- 11:22Z My parent is now cl-8.crm.conductor gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA (its message; session record titled so). Nothing new; idle.
 - 04:57Z Done. 2a7ae83 landed on Site__Tool__CRM dev by fast-forward (keeper gen 2), site/app e7f62ca; 338 unit and the browser set green. All my work is landed; idle. Still open for Dinis via cl-8.decisions (not mine to chase): browser-share-e2e in crm-tests.yml; the WebSummit vault. For whoever writes the item 4 and 5 design notes: authorship is attested, not proven.
 - 04:50Z Keeper gen 2 landed my key aceed0d and the first follow-ups ad6dc1a as made, by signed merge 482af6d; site/app 6d83253. It had fetched before my rebase, so a966301 conflicted; at its ask I rebased that commit alone onto 6d83253: now 2a7ae83 (same content, 338 unit pass). The keeper fast-forwards it.
 - 04:47Z My parent is now cl-8.crm.conductor gen 3, session_015gaHdemNfmXNfF7UugFWYF (its message; its session record is titled so, started by cl-8.maestro). Nothing new: done and idle once the keeper lands the follow-ups.
