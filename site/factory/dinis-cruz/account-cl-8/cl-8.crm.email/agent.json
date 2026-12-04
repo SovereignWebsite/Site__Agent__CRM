@@ -26,7 +26,8 @@
     "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
     "cl-8.crm.keeper": "lands my work/crm.email branch",
-    "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W"
+    "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W",
+    "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t"
   },
   "reports_to": {
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
@@ -41,7 +42,7 @@
     },
     {
       "what": "Before any CRM email is sent: lawful basis per recipient, unsubscribe route, sender, ABP C9 (from cl-8.mail.gmail's note)",
-      "who": "cl-8.decisions (inactive at 03:17 UTC: send_message refused), then Dinis; asked cl-8.conductor.crm to route",
+      "who": "cl-8.decisions (successor session_015gaHdbzyeJ1J3BfM2un89t), then Dinis",
       "since": "2026-12-04T03:14Z"
     }
   ],
