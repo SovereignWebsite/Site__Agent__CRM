@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T02:01Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T02:02Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -42,6 +42,9 @@ Breaks or gaps:
 ## Answers from Dinis (relayed by cl-8.conductor.crm, 4 Dec 2026; material, quoted)
 - Q1: "we should be creating a vault, either me or [a team member], for this" (name left out): the WebSummit vault is a new one, made by Dinis or a team member, not by an agent.
 - Q2: "a member with no token cannot write to shared vault": read-only is the rule for a member without a token; the site should say so plainly (6e82850).
+
+## Dinis's questions in this session (titles v4: asked, answered, seen)
+- None asked yet. (When I answer one, the title carries 📬 until his next message here.)
 
 ## Open
 - browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes; still open with him.
