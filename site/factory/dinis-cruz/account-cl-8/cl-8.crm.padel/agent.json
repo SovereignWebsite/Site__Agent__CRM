@@ -32,7 +32,8 @@
   },
   "reports_to": {
     "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), since 04:46 UTC 4 Dec; may move under cl-8.padel.conductor (cl-8.decisions block-08)",
-    "cell": "none yet (was CRM)"
+    "cell": "none yet (was CRM)",
+    "after_switch": "cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW), from its signed handover-received commit (Site__Agent__Decisions ca9638e, records/2026-12-04__padel-agents-parent-final.json)"
   },
   "state": "padel expert; waiting for Dinis's first padel thread",
   "waiting_on": [
@@ -42,6 +43,6 @@
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-04T04:46Z",
+  "updated": "2026-12-04T04:48Z",
   "wake": "none (reactive)"
 }
