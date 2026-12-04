@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 03:10 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 03:25 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -13,6 +13,7 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 - cl-8.crm.email's key ea95289 and Gmail sending rules 8150b9d (work/crm.email), kept as made by signed merge 758523a; site/app copy e150937. send.js checked byte for byte against Site__Tool__Google__Gmail e31d4c2. Unit tests 307 pass; drift, leak scan, the CI browser set and check.sh green.
 - cl-8.crm.vault-share's key a4ea597, kept as made by signed merge 70d06b1; its share-flow end-to-end test caf9a79 (474fddf rebased onto 70d06b1, same patch), fast-forward, kept as made. browser-share-e2e PASS; unit tests, leak scan, check.sh green. Not yet in .github/workflows/crm-tests.yml (.github needs Dinis's yes).
 - 4 Dec: cl-8.crm.vault-share's read-only line for a browser with no access token, 6e82850 (fast-forward, kept as made); site/app copy 84a3d68. 308 unit tests; drift, leak scan, CI browser set plus create, join and four share tests, check.sh green.
+- 4 Dec: cl-8.crm.email's pin 41a3575 (fast-forward, kept as made): the vendored signoff.mjs relabelled from the Email Cell (cell-signoff/3a1bb14) to the Gmail tool (gmail-signoff/e31d4c2), same bytes. Checked here against Site__Tool__Google__Gmail e31d4c2: signoff.mjs, keys.js and send.js SHA-256 prefixes match. 311 unit tests, drift, leak scan, the CI browser set and check.sh green. No site/app change (only pki.js's cache stamp would move).
 
 ## Seen, reported, fixed
 - crm/tests/leak-scan-jml.test.mjs's fourth test is flaky (83 misses in 5000 runs): a random base64 token containing "/" beside a sha256 in a jml.json is not flagged by crm/scripts/leak-scan.mjs. From e7dbccd (cl-4.crm.keeper); reported to cl-8.conductor.crm. Fixed by cl-8.crm.vault-share in 0ee5d2d (the path skip in highEntropy, not the jml rule), landed by fast-forward: 0 misses in 5000 here; 310 unit tests, leak scan (496 files) and check.sh green.
