@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T02:04Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T03:00Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -47,4 +47,4 @@ Breaks or gaps:
 - None asked yet. (When I answer one, the title carries 📬 until his next message here.)
 
 ## Open
-- browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes; still open with him.
+- browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes. Sent to cl-8.decisions first (new rule, Site__Agent__Maestro a37b0c6); it holds it in its digest to Dinis (03:00 UTC). The WebSummit vault: no record yet; vaults stay with Dinis; nothing needed from me until a person makes it.

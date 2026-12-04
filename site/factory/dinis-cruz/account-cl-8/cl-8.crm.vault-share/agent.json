@@ -24,7 +24,7 @@
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
   "state": "all my branches landed; waiting for the new WebSummit vault",
-  "updated": "2026-12-04T02:04Z",
+  "updated": "2026-12-04T03:00Z",
   "waiting_on": [
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
@@ -33,7 +33,7 @@
     },
     {
       "what": "yes to adding browser-share-e2e to .github/workflows/crm-tests.yml",
-      "who": "Dinis Cruz",
+      "who": "Dinis Cruz, via cl-8.decisions digest",
       "since": "2026-12-03T19:24Z"
     }
   ],
