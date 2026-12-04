@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (3 Dec 2026, 19:35 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 01:50 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -15,6 +15,9 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 
 ## Waiting on the authors
 - Nothing.
+
+## Relayed, not acted on
+- 4 Dec, 01:46 UTC, cl-8.conductor.crm relayed Dinis's words from its session: "can you merge those PRs?" (Site__Tool__CRM #1 and #2), asking me to close both as merged with a comment naming the landing commits, and to land #1's g.maestro key. My brief takes only Dinis's word in this session or a signed cl-8.decisions record, so I have not acted; I asked the conductor to point him here. Ready: #2's comment names c3bb637, 46bc06e and 1a3f526; #1's names be2e680 and the key merge.
 
 ## For Dinis (asked in this session, 19:06 UTC)
 1. PR #1's key: merge site/keys/g.maestro.json (9cadf9d, signing sha256:ba24727379e07a78), with crm/team/keys/g-maestro-account-b-angelo.json and crm/team/g.maestro/ (22ee9bf)? Held until your yes.
