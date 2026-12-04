@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 02:00 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 02:10 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -14,8 +14,8 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 - cl-8.crm.vault-share's key a4ea597, kept as made by signed merge 70d06b1; its share-flow end-to-end test caf9a79 (474fddf rebased onto 70d06b1, same patch), fast-forward, kept as made. browser-share-e2e PASS; unit tests, leak scan, check.sh green. Not yet in .github/workflows/crm-tests.yml (.github needs Dinis's yes).
 - 4 Dec: cl-8.crm.vault-share's read-only line for a browser with no access token, 6e82850 (fast-forward, kept as made); site/app copy 84a3d68. 308 unit tests; drift, leak scan, CI browser set plus create, join and four share tests, check.sh green.
 
-## Seen, reported
-- crm/tests/leak-scan-jml.test.mjs's fourth test is flaky (83 misses in 5000 runs): a random base64 token containing "/" beside a sha256 in a jml.json is not flagged by crm/scripts/leak-scan.mjs. From e7dbccd (cl-4.crm.keeper); reported to cl-8.conductor.crm, not changed here.
+## Seen, reported, fixed
+- crm/tests/leak-scan-jml.test.mjs's fourth test is flaky (83 misses in 5000 runs): a random base64 token containing "/" beside a sha256 in a jml.json is not flagged by crm/scripts/leak-scan.mjs. From e7dbccd (cl-4.crm.keeper); reported to cl-8.conductor.crm. Fixed by cl-8.crm.vault-share in 0ee5d2d (the path skip in highEntropy, not the jml rule), landed by fast-forward: 0 misses in 5000 here; 310 unit tests, leak scan (496 files) and check.sh green.
 
 ## Waiting on the authors
 - Nothing.
@@ -30,3 +30,6 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 
 ## Open
 - Land what cl-8.crm.vault-share and cl-8.crm.email hand me next (nothing waiting at 19:35 UTC).
+
+## Dinis's questions in this session
+- None asked yet (titles v4: 📬 when I answer one he has not seen).
