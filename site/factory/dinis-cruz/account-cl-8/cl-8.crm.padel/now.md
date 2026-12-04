@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T01:57Z)
+# cl-8.crm.padel: now (2026-12-04T02:01Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -22,6 +22,12 @@ So:
 
 ## Site agent started
 - 2026-12-04T01:57Z: cl-8.conductor.crm started cl-8.padel.site@dinis (session_015gaHdaNsTJTu8i8SdLaA4H), with Site__Sport__Padel__Richard as its source, working with its keeper richard.b. It may ask me for padel knowledge.
+
+## Dinis's asks in this session (titles v4: asked, answered, seen)
+| Asked (UTC) | Ask | Answered | Seen |
+|---|---|---|---|
+| 01:53 | the CRM padel brief is a mistake | 01:54, asked what to become | yes (he answered at 01:55) |
+| 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (📬 in my title) |
 
 ## Open
 - Whether to rename me (for example cl-8.padel): Dinis's call; my key stays at site/keys/cl-8.crm.padel.json.
