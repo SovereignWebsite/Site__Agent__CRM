@@ -70,6 +70,7 @@
             {
               "agent": "cl-8.crm.keeper@dinis",
               "role": "cl-8.crm.keeper",
+              "signs_as": ["cl-8.crm.keeper@dinis", "cl-8.crm.keeper-2@dinis"],
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.keeper/agent.json"
             },
             {

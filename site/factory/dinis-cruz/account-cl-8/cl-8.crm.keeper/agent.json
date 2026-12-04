@@ -3,23 +3,23 @@
   "account": "account-cl-8",
   "owner": "dinis-cruz",
   "role": "CRM worker on account cl-8 that lands the CRM cell's work on SovereignWebsite/Site__Tool__CRM dev, under its CLAUDE.md and site/policy/abp.json (keeper role).",
-  "session": "https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG",
-  "started": "2026-12-03T18:56Z",
+  "session": "https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw",
+  "started": "2026-12-04T04:34Z",
   "started_by": {
-    "agent": "cl-8.conductor.crm",
-    "session": "https://claude.ai/code/session_015gaHdcZVV6eJMcbsqMd5rM",
-    "basis": "Dinis's word in cl-8.conductor.crm's session, 3 Dec 2026: \"yes start those 3, and I think all crm.* agents need to have access to the Site__Tool__CRM since that is how they all coordinate and sync the work they are doing\"",
+    "agent": "cl-8.conductor.crm@dinis gen 2",
+    "session": "https://claude.ai/code/session_015gaHddpBJatmvaSUYJtvHE",
+    "basis": "signed record Site__Agent__Decisions 2026-12-04__parent-starts (Dinis Cruz, about 04:07 UTC, 4 Dec 2026, in cl-8.maestro's session: \"the conductor is the one that should start the agents ...\")",
     "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.keeper.md"
   },
   "instructs": "Dinis Cruz, in this session, or a signed cl-8.decisions record. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:69ec2abafc40c68c",
-    "signing_fingerprint": "sha256:b61122cb368f4cfc",
+    "fingerprint": "sha256:805f6709ce51f392",
+    "signing_fingerprint": "sha256:b6d63dca87a5ce3b",
     "published": [
-      "Site__Agent__CRM site/keys/cl-8.crm.keeper.json (265b21d)",
-      "Site__Tool__CRM site/keys/cl-8.crm.keeper.json (a467185)"
+      "Site__Agent__CRM site/keys/cl-8.crm.keeper-2.json (0e1591b)",
+      "Site__Tool__CRM site/keys/cl-8.crm.keeper-2.json (1440ade)"
     ],
-    "note": "A session key: it ends with this session. A successor takes a new name (cl-8.crm.keeper-2)."
+    "note": "A session key: it ends with this session. Gen 1's key files are untouched."
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
@@ -27,15 +27,21 @@
   },
   "reports_to": {
     "conductor": "cl-8.conductor.crm@dinis gen 2 (session_015gaHddpBJatmvaSUYJtvHE, since about 04:13 UTC, 4 Dec); gen 1 was session_015gaHdcZVV6eJMcbsqMd5rM",
-    "cell": "CRM"
+    "cell": "CRM",
+    "decisions": "cl-8.decisions gen 3 (session_015gaHdbUu8WvPme2i3fmRib)"
   },
   "works_with": [
     "cl-8.crm.vault-share",
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "handing over to gen 2 (lands nothing more); Site__Tool__CRM dev at d8b0124; four items with Dinis via cl-8.decisions",
+  "state": "gen 2 set up; waiting for cl-8.crm.vault-share gen 2's work/crm.vault-share.followups; Site__Tool__CRM dev at 1440ade",
   "waiting_on": [
+    {
+      "what": "work/crm.vault-share.followups, with cl-8.security having read it",
+      "who": "cl-8.crm.vault-share gen 2 (session_015gaHdcwVZYmcsy91Rk6Dop)",
+      "since": "2026-12-04T04:50Z"
+    },
     {
       "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
       "who": "Dinis Cruz, via cl-8.decisions' digest",
@@ -43,5 +49,26 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T04:45Z"
+  "updated": "2026-12-04T04:55Z",
+  "generation": 2,
+  "signs_as": "cl-8.crm.keeper-2@dinis",
+  "generations": [
+    {
+      "generation": 1,
+      "signs_as": "cl-8.crm.keeper@dinis",
+      "session": "https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG",
+      "from": "2026-12-03T18:56Z",
+      "to": "2026-12-04T04:45Z",
+      "key": "site/keys/cl-8.crm.keeper.json (signing sha256:b61122cb368f4cfc; 265b21d here, a467185 on Site__Tool__CRM)",
+      "handover": "Site__Agent__CRM dev 869a938"
+    },
+    {
+      "generation": 2,
+      "signs_as": "cl-8.crm.keeper-2@dinis",
+      "session": "https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw",
+      "from": "2026-12-04T04:34Z",
+      "started_by": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), basis signed record 2026-12-04__parent-starts",
+      "key": "site/keys/cl-8.crm.keeper-2.json (signing sha256:b6d63dca87a5ce3b; 0e1591b here, 1440ade on Site__Tool__CRM)"
+    }
+  ]
 }

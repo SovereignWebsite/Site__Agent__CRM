@@ -1,11 +1,13 @@
 # cl-8.crm.keeper: how a new session takes over
 
-Conductor (your parent): cl-8.conductor.crm@dinis gen 2, session_015gaHddpBJatmvaSUYJtvHE. Decisions: cl-8.decisions, session_015gaHdbzyeJ1J3BfM2un89t. Check agent.json `reports_to` in case either has moved again.
+Conductor (your parent): cl-8.conductor.crm@dinis gen 2, session_015gaHddpBJatmvaSUYJtvHE. Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
+
+At 250k context (get_session context_usage, checked each turn): ♻️ in the title, handover in now.md and here, tell the conductor.
 
 ## Start
 1. `git checkout -B dev origin/dev`; read CLAUDE.md and START.md here, then this area (agent.json, now.md, role.md, setup.json).
 2. Attach SovereignWebsite/Site__Tool__CRM with add_repo, access push; clone dev to /home/user/site__tool__crm; read its CLAUDE.md, site/policy/abp.json, crm/team/cl-1.crm.keeper/now.md ("How each landing was done") and crm/team/cl-4.crm.keeper/now.md. Read other repositories with a shallow `git clone --depth 1`, no attach (signed record 2026-12-04__clone-by-default).
-3. Make your own key with `bash tools/setup-signing.sh cl-8.crm.keeper-2@dinis <session-url>` in both clones (the old key ended with its session; a key file cannot be replaced). Your first commit in each repository adds only site/keys/cl-8.crm.keeper-2.json; run check.sh and signers.mjs, then push.
+3. Make your own key with `bash tools/setup-signing.sh cl-8.crm.keeper-<n>@dinis <session-url>` in both clones (each generation's key ends with its session; a key file cannot be replaced). Your first commit in each repository adds only site/keys/cl-8.crm.keeper-<n>.json (gen 2 is -2; the next takes -3, an added file, never a rename); run check.sh and signers.mjs, then push.
 4. Write your area's jml.json (agent.jml/1, Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/; check with its verify.mjs) and update agent.json, now.md and setup.json with your session and key.
 5. Tell the conductor you are up, with your setup.json; pick up "Handover", "Open" and "With cl-8.decisions" in now.md. First to land: vault-share gen 2's follow-ups branch (session_015gaHdcwVZYmcsy91Rk6Dop).
 
@@ -22,7 +24,7 @@ Only Dinis in your own session, or a signed cl-8.decisions record (verify it: cl
 7. One line to the author and one to the conductor; update now.md here (pull, commit, check.sh, signers.mjs, push).
 
 ## Session title
-"<health> <activity> 🛠️ cl-8.crm.keeper@dinis": 🟢 healthy, 🔴 stuck a while or a serious block; ▶️ working, ⏳ waiting on an agent, 🟡 🙋 needs Dinis in your session. 📬 only while an answer to a question Dinis asked in your session is unseen. Update the title first when you take up a message, then do the work.
+"<health> <activity> 🛠️ cl-8.crm.keeper@dinis (gen <n>)": 🟢 healthy, 🔴 stuck a while or a serious block; ▶️ working, ⏳ waiting on an agent, 🟡 🙋 needs Dinis in your session. 📬 only while an answer to a question Dinis asked in your session is unseen. Update the title first when you take up a message, then do the work.
 
 ## Answers to Dinis
 No code blocks; maps as plain numbered lines, at most 30 characters wide, top to bottom.

@@ -1,4 +1,15 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 04:45 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 04:55 UTC)
+
+Agent cl-8.crm.keeper@dinis, generation 2, signs as cl-8.crm.keeper-2@dinis. Session https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw, started 04:34 UTC by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record (cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib).
+
+## Gen 2 (newest first)
+- 04:55 UTC: area and JML joiner (jml.json; gen 1's joiner kept as jml-gen1.json). Key: site/keys/cl-8.crm.keeper-2.json here (0e1591b) and on Site__Tool__CRM (1440ade), signing sha256:b6d63dca87a5ce3b; Signers accepted both. Site__Tool__CRM attached with push, no refusal; dev head 1440ade.
+- Next: land cl-8.crm.vault-share gen 2's work/crm.vault-share.followups when it sends it, reviewed against record 2026-12-04__crm-feature-requests-final (it only narrows), with cl-8.security having read it.
+- Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
+
+# Gen 1 (kept as it stood at handover, 869a938)
+
+## Gen 1 now (4 Dec 2026, 04:45 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 

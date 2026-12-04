@@ -1,6 +1,6 @@
 {
  "agent": "cl-8.crm.keeper@dinis",
- "session": "session_015gaHddP7RoPk3QurNh7zcG",
+ "session": "session_015gaHdaZyD3rVj3oZUxB9Yw",
  "agent_repo": {
   "repo": "SovereignWebsite/Site__Agent__CRM",
   "access": "push",
@@ -28,10 +28,11 @@
  "environment": "the session's environment as started (env_01SXbi2s3vpJYxREyCxBU5em); no secrets used",
  "setup": [
   "attach agent_repo and every needs entry with its access",
-  "bash tools/setup-signing.sh cl-8.crm.keeper@dinis <session> in both clones (sgit)",
-  "first commit in each: site/keys/cl-8.crm.keeper.json only (265b21d here, a467185 on Site__Tool__CRM)",
+  "bash tools/setup-signing.sh cl-8.crm.keeper-2@dinis <session> in both clones (sgit)",
+  "first commit in each: site/keys/cl-8.crm.keeper-2.json only (0e1591b here, 1440ade on Site__Tool__CRM)",
   "area: agent.json, now.md, role.md, restart.md, setup.json (this entry), index entry",
   "JML joiner: jml.json"
  ],
- "status": "set up: all attached"
+ "status": "set up (gen 2): Site__Tool__CRM attached with push, no refusal",
+ "generation": 2
 }
