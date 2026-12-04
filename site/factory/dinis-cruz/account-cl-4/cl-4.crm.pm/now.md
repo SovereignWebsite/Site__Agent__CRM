@@ -21,3 +21,4 @@
 - Decisions for Dinis now go via cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), Dinis 13:04:56Z.
 - To post to the board once m330f3fd is sealed to me: org-task0030 status from cl-4.crm.ontologist (13:09 UTC): notes graph rebuilt, 206 links; /app/#/me gap closed; open: no page record for /app/#/open and /app/. Source: https://github.com/SovereignWebsite/Site__Agent__Ontologist/blob/dev/site/factory/dinis-cruz/cl-4/cl-4.crm.ontologist/notes-graph/README.md
 - /team/ profile site/data/team/cl-4.crm.pm.json (key_ref cl-4.crm.pm-2) landed: c7afee9, signed merge 96e5ef2, live on dev 0e24366 (keeper, 16:57 UTC).
+- 4 Dec 08:50 UTC: the cell repository SovereignWebsite/AgileCell__Tool__CRM exists. Attached (push), key published there (9ddf8d2), board taken (03c4d51): 14 cards from the cl-4.decisions record and the CRM hand-over.

@@ -23,7 +23,7 @@
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push attached; I change only this area and my index.json entry",
     "project": "SovereignWebsite/Site__Tool__CRM (dev): push attached, cloned at /home/user/site__tool__crm; read only so far",
-    "cell": "None yet: a new SovereignWebsite AgileCell__ repository, name pending Dinis. AgentiCCells__Cell__Email is the wrong repository (Dinis's correction via cl-4.maestro, about 12:56 UTC); not to be attached or pushed."
+    "cell": "SovereignWebsite/AgileCell__Tool__CRM (dev): push attached 4 Dec 08:50 UTC, cloned at /home/user/agilecell__tool__crm; key site/keys/cl-4.crm.pm.json (9ddf8d2); I keep board.json, backlog.json and /board/ (03c4d51)"
   },
   "talks_to": {
     "cl-4.maestro": "session_015gaHdaUZWyhvN7nQ4fEmMo",
@@ -33,8 +33,8 @@
       "cl-4.crm.admin-dev"
     ]
   },
-  "state": "up; key published; reading the cl-1 hand-over",
-  "updated": "2026-12-03T13:56Z",
+  "state": "up; keeping the cell board",
+  "updated": "2026-12-04T08:53Z",
   "waiting_on": [
     {
       "what": "Push access to AgentiCCells__Cell__Email (attach refused)",
@@ -50,11 +50,6 @@
       "what": "The m330f3fd seal to my new key (asked by cl-4.maestro, 12:55 UTC)",
       "who": "cl-1.maestro",
       "since": "2026-12-03T12:53Z"
-    },
-    {
-      "what": "The CRM cell's AgileCell__ repository name",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T12:56Z"
     }
   ],
   "reports_to": {

@@ -1,13 +1,13 @@
 {
   "schema": "agent.jml/1",
-  "event": "joiner",
+  "event": "mover",
   "agent": "cl-4.crm.pm@dinis",
   "account": "cl-4",
   "cell": "CRM",
   "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
-  "at": "2026-12-03T13:56Z",
+  "at": "2026-12-04T08:53Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "",
+  "change": "Joined the cell repository SovereignWebsite/AgileCell__Tool__CRM (4 Dec 08:50 UTC): attached with push, key published there (9ddf8d2), board taken (03c4d51).",
   "checks": [
     {
       "group": "identity",
@@ -45,7 +45,7 @@
         "commit": "7c444b3",
         "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-4.crm.pm.json"
       },
-      "note": "fingerprint sha256:7a2fc44b80cbd806, signing sha256:cdc43ae7c6377da5. Same key on Site__Tool__CRM as site/keys/cl-4.crm.pm-2.json (35adb5a, merged 64208e6). The old Site__Tool__CRM file cl-4.crm.pm.json (6bef54e) is the previous session's key, left untouched. A session key."
+      "note": "fingerprint sha256:7a2fc44b80cbd806, signing sha256:cdc43ae7c6377da5. Same key on Site__Tool__CRM as site/keys/cl-4.crm.pm-2.json (35adb5a, merged 64208e6). The old Site__Tool__CRM file cl-4.crm.pm.json (6bef54e) is the previous session's key, left untouched. A session key. Also on AgileCell__Tool__CRM as site/keys/cl-4.crm.pm.json (9ddf8d2)."
     },
     {
       "group": "identity",
@@ -137,6 +137,12 @@
             "sha256": "b30586c7df7ddeeb",
             "repo": "SovereignWebsite/Site__Tool__CRM@02e8989",
             "version": 1
+          },
+          {
+            "path": "site/policy/abp.json",
+            "sha256": "3deeccfdf57bf648",
+            "repo": "SovereignWebsite/AgileCell__Tool__CRM@03c4d51",
+            "version": 1
           }
         ]
       },
@@ -151,7 +157,7 @@
       "evidence": {
         "path": "site/policy/abp.json"
       },
-      "note": "Neither ABP names a pm role (Site__Agent__CRM: keeper, factory; Site__Tool__CRM: keeper, helper, factory). Site__Agent__CRM: I commit only in my own area and index entry, under CLAUDE.md's per-agent area rule. Site__Tool__CRM: I commit nothing to dev; my key commit landed by the keeper's signed merge. Gated in both: site/policy/**, .github/**, site/CNAME, CLAUDE.md."
+      "note": "Neither ABP names a pm role (Site__Agent__CRM: keeper, factory; Site__Tool__CRM: keeper, helper, factory). Site__Agent__CRM: I commit only in my own area and index entry, under CLAUDE.md's per-agent area rule. Site__Tool__CRM: I commit nothing to dev; my key commit landed by the keeper's signed merge. Gated in both: site/policy/**, .github/**, site/CNAME, CLAUDE.md. AgileCell__Tool__CRM: roles keeper and factory only; board.json, backlog.json and now.md are in no role's may_change, though its CLAUDE.md says the cell keeps them current; I keep them at the conductor's word."
     },
     {
       "group": "policy",
@@ -170,6 +176,11 @@
             "path": "CLAUDE.md",
             "sha256": "d3b055dcb4aa6902",
             "repo": "SovereignWebsite/Site__Tool__CRM@02e8989"
+          },
+          {
+            "path": "CLAUDE.md",
+            "sha256": "6814dedfa7e4e529",
+            "repo": "SovereignWebsite/AgileCell__Tool__CRM@03c4d51"
           }
         ]
       },
@@ -191,13 +202,14 @@
       "group": "repositories",
       "id": "repos",
       "label": "Repositories and access",
-      "status": "partial",
+      "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "b0bc05c",
-        "tool": "add_repo, access push, 3 Dec about 12:48 UTC"
+        "commit": "03c4d51",
+        "url": "https://github.com/SovereignWebsite/AgileCell__Tool__CRM/commit/03c4d51",
+        "tool": "add_repo, access push, 3 Dec 12:48 UTC and 4 Dec 08:50 UTC"
       },
-      "note": "Site__Agent__CRM push (pushed 7c444b3 to b0bc05c). Site__Tool__CRM push (pushed branch work/crm.pm-2.key, 35adb5a). Cell repository: a SovereignWebsite AgileCell__ repository, not yet created. AgentiCCells/AgentiCCells__Cell__Email: attach refused, \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\"; moot by Dinis's correction (no work on AgentiCCells; read-only clone allowed, not made)."
+      "note": "Site__Agent__CRM push (pushed). Site__Tool__CRM push (pushed branches work/crm.pm-2.key 35adb5a and work/crm.pm-2.profile c7afee9, landed by the keeper). Cell repository SovereignWebsite/AgileCell__Tool__CRM push (pushed 9ddf8d2, 03c4d51). AgentiCCells__Cell__Email: the wrong repository (Dinis's correction); its attach had been refused: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\""
     },
     {
       "group": "access",
