@@ -32,14 +32,19 @@
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "CRM"
   },
-  "state": "step one landed on Site__Tool__CRM dev (signed merge 758523a, site copy e150937); step two waits on the Gmail-side answers",
+  "state": "Gmail answers in (Site__Agent__Mail b7a2da1); pin relabelled on work/crm.email.pin 41a3575, sent to the keeper; the pre-send questions are for cl-8.decisions",
   "waiting_on": [
     {
-      "what": "Gmail-side answers: which API and pin, what the CRM may do today, the hand-off URL shape, and what must be settled before any CRM email is sent (lawful basis, unsubscribe route, sender)",
-      "who": "cl-8.mail.gmail@dinis (session_015gaHdcRUHrKxkorkTftf2W), a committed note in Site__Agent__Mail",
-      "since": "2026-12-04T03:09Z"
+      "what": "Landing work/crm.email.pin (41a3575)",
+      "who": "cl-8.crm.keeper",
+      "since": "2026-12-04T03:14Z"
+    },
+    {
+      "what": "Before any CRM email is sent: lawful basis per recipient, unsubscribe route, sender, ABP C9 (from cl-8.mail.gmail's note)",
+      "who": "cl-8.decisions (inactive at 03:17 UTC: send_message refused), then Dinis; asked cl-8.conductor.crm to route",
+      "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T03:09Z",
+  "updated": "2026-12-04T03:14Z",
   "wake": "none (reactive)"
 }

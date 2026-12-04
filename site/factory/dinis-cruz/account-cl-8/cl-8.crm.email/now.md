@@ -17,6 +17,10 @@
 
 - 03:09 UTC 4 Dec, cl-8.conductor.gmail: my Gmail-side questions now have an owner, cl-8.mail.gmail@dinis (session_015gaHdcRUHrKxkorkTftf2W, signed record Site__Agent__Decisions 2026-12-04__gmail-worker-final, 0ac6bcf). It will commit its answers as a note in its area in Site__Agent__Mail and send me the link; they will also name what must be settled before any CRM email is sent (lawful basis, unsubscribe route, sender). Sending stays with Dinis. Step two waits on that note.
 
+- 03:12 UTC 4 Dec, cl-8.mail.gmail answered (Site__Agent__Mail b7a2da1, site/factory/dinis-cruz/cl-8/gmail/notes/2026-12-04__answers-for-cl-8-crm-email.md). The API: signoff.mjs (draftProblems, draftHash, newBatchId, approve, verifyApproval) and, optionally, send.js problems(); pin both and keys.js at Site__Tool__Google__Gmail e31d4c2 (v0.1.2). Nothing paid on the CRM side. Today: demo only, synthetic data only. The Signed batch page reads no URL parameters yet; the hand-off #vault=<id>&batch=<id> (never the key) is a proposal, not built, and needs a panel block with security review: not mine to build.
+- I checked the three SHA-256s against our vendored copies: all match. Site__Tool__CRM work/crm.email.pin 41a3575: signoff.mjs relabelled from the legacy Email Cell pin (cell-signoff/3a1bb14) to gmail-signoff/e31d4c2, same bytes, with a test of all three hashes. Local: 311 unit tests, drift, leak scan, browser-outbox green. Sent to cl-8.crm.keeper.
+- Unsettled before any CRM email is sent (the note): (1) consent or lawful basis per recipient (no draft field; the CRM would hold it and refuse to draft without one); (2) an unsubscribe route; (3) who the sender is; (4) ABP C9. Sent to cl-8.decisions first (rule a37b0c6): refused, "failed to send message: Cannot send events to inactive session: session_015gaHdcsm5cEHeD8hpajT8B". Asked cl-8.conductor.crm to route it. Not asking Dinis directly yet.
+
 ## Dinis's questions in my session (asked, answered, seen)
 - None yet. Titles v4 (Site__Agent__Maestro ae962c3, via cl-8.conductor.crm 02:01 UTC 4 Dec): I set 📬 in the turn I answer one of his questions, clear it at his next message; structured answers carry an ASCII map.
 
