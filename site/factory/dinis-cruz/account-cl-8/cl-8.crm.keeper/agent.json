@@ -26,7 +26,7 @@
     "project": "SovereignWebsite/Site__Tool__CRM (dev): push, attached with add_repo; I land work there as keeper"
   },
   "reports_to": {
-    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "conductor": "cl-8.conductor.crm@dinis gen 2 (session_015gaHddpBJatmvaSUYJtvHE, since about 04:13 UTC, 4 Dec); gen 1 was session_015gaHdcZVV6eJMcbsqMd5rM",
     "cell": "CRM"
   },
   "works_with": [
@@ -43,5 +43,5 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T04:05Z"
+  "updated": "2026-12-04T04:15Z"
 }

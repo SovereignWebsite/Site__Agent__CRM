@@ -1,6 +1,8 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 04:05 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 04:15 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
+
+Conductor since about 04:13 UTC, 4 Dec: cl-8.conductor.crm gen 2, session_015gaHddpBJatmvaSUYJtvHE (gen 1 handed over).
 
 ## Joined
 - Key: site/keys/cl-8.crm.keeper.json here (265b21d) and on Site__Tool__CRM (a467185); signing sha256:b61122cb368f4cfc.
