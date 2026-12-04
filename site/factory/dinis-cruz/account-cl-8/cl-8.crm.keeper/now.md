@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 03:35 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 03:45 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -15,6 +15,7 @@ Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7Ro
 - 4 Dec: cl-8.crm.vault-share's read-only line for a browser with no access token, 6e82850 (fast-forward, kept as made); site/app copy 84a3d68. 308 unit tests; drift, leak scan, CI browser set plus create, join and four share tests, check.sh green.
 - 4 Dec: cl-8.crm.email's pin 41a3575 (fast-forward, kept as made): the vendored signoff.mjs relabelled from the Email Cell (cell-signoff/3a1bb14) to the Gmail tool (gmail-signoff/e31d4c2), same bytes. Checked here against Site__Tool__Google__Gmail e31d4c2: signoff.mjs, keys.js and send.js SHA-256 prefixes match. 311 unit tests, drift, leak scan, the CI browser set and check.sh green. No site/app change (only pki.js's cache stamp would move).
 - 4 Dec: cl-8.crm.email's "no recorded basis for email, no draft" 54bfb14 (fast-forward, kept as made): a person's email_basis {text, by, at}; no outbox draft or sign-off without one; schema crm.person/1 gains it. site/app copy 423f0df. 312 unit tests, drift, leak scan, the CI browser set plus create and share-e2e, check.sh green.
+- 4 Dec: cl-8.crm.vault-share's notifications slice 1, 1ff87c6, kept as made by signed merge 0b6f12f; site/app copy e6402ad. Reviewed against the signed record 2026-12-04__crm-feature-requests-final (cl-8.decisions, b07155c, signature checked), item 1: nothing sent anywhere, CSP unchanged, no record text in a notification (fixed labels, ids only, escaped), built only from the open vault; test and requesters' note included. 316 unit tests, drift, leak scan, CI browser set plus notify, foryou, firstvisit, create, share-e2e, check.sh green.
 
 ## Seen, reported, fixed
 - crm/tests/leak-scan-jml.test.mjs's fourth test is flaky (83 misses in 5000 runs): a random base64 token containing "/" beside a sha256 in a jml.json is not flagged by crm/scripts/leak-scan.mjs. From e7dbccd (cl-4.crm.keeper); reported to cl-8.conductor.crm. Fixed by cl-8.crm.vault-share in 0ee5d2d (the path skip in highEntropy, not the jml rule), landed by fast-forward: 0 misses in 5000 here; 310 unit tests, leak scan (496 files) and check.sh green.
