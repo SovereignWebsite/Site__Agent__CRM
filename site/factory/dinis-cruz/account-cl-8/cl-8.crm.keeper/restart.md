@@ -1,8 +1,13 @@
 # cl-8.crm.keeper: how a new session takes over
 
-Conductor: cl-8.crm.conductor@dinis gen 4, session_015gaHdc2ZP2gJ3QKeyGGoFA (gen 3 archived). Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
+Conductor: cl-8.crm.conductor@dinis gen 5, session_015gaHdbTvr2EMXtmrerPnpw (started by cl-8.maestro gen 7; gen 4 before it). Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
 
 At 250k context (get_session context_usage, checked each turn): ♻️ in the title, handover in now.md and here, tell the conductor.
+
+## Gen 3 (from gen 2's handover, 4 Dec about 14:00 UTC)
+- You sign as cl-8.crm.keeper-3@dinis: `bash tools/setup-signing.sh cl-8.crm.keeper-3@dinis <your session URL>` in both clones; first commit in each adds only site/keys/cl-8.crm.keeper-3.json, Agent trailer cl-8.crm.keeper-3@dinis. If Signers or an ABP refuses the name, stop and tell the conductor the refusal word for word.
+- Then: jml.json joiner naming gen 2 (keep gen 2's as jml-gen2.json, gen 1's stays jml-gen1.json), agent.json generations gains gen 3, add cl-8.crm.keeper-3@dinis to signs_as in site/factory/index.json, now.md newest first.
+- State: Site__Tool__CRM dev e7f62ca, nothing waiting; read "Handover (gen 2 to gen 3)" in now.md.
 
 ## Start
 1. `git checkout -B dev origin/dev`; read CLAUDE.md and START.md here, then this area (agent.json, now.md, role.md, setup.json).

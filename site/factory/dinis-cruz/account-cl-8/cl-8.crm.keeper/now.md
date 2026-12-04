@@ -1,14 +1,23 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 11:21 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 14:00 UTC)
 
 Agent cl-8.crm.keeper@dinis, generation 2, signs as cl-8.crm.keeper-2@dinis. Session https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw, started 04:34 UTC by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record (cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib).
 
+## Handover (gen 2 to gen 3, 4 Dec 2026, about 14:00 UTC)
+Asked by cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw, started by cl-8.maestro gen 7), at about 223k context. Gen 2 takes no new work.
+- Site__Tool__CRM dev head e7f62ca. Everything handed to gen 2 is landed: vault-share gen 2's aceed0d and ad6dc1a (signed merge 482af6d, site/app 6d83253), then 2a7ae83 (fast-forward, site/app e7f62ca). Nothing half done; no unpushed commits in either clone.
+- Waiting on authors: nothing. The cell's other agents had nothing for me since 05:25 UTC.
+- Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
+- Gen 3 signs as cl-8.crm.keeper-3@dinis, a new key file site/keys/cl-8.crm.keeper-3.json in both repositories (an added file, never a rename; Agent trailer = the signing name). Gen 2 vouches for it once the conductor has checked it.
+- Gen 1's and gen 2's key files stay as they are; marking them retired is a change to an existing key file (see gen 1's note below), for the archive step if cl-8.decisions wants it.
+- Lessons from gen 2: (1) when an author rebases a branch after you fetched it, range-diff before merging; a duplicate patch merge can conflict, so ask the author to rebase the new commit alone onto dev and then fast-forward. (2) The conductor moves often (gen 2, 3, 4, 5 in one day): reply to the session that last said it is your parent; if send_message says "inactive session", report to the newest one. (3) crm/scripts/leak-scan.mjs needs crm/_build/site built first, or it fails with "not built".
+
 ## Gen 2 (newest first)
+- 14:00 UTC: ♻️ recycle asked by cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw); handover above. Takes no new work.
 - 11:21 UTC: cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA) is my parent now (its message; gen 3 archived). Nothing new; idle.
 - 05:25 UTC: landed vault-share's 2a7ae83 (a966301 rebased onto 6d83253, range-diff equal; cl-8.security gen 2's five points) by fast-forward, kept as made; site/app copy e7f62ca, Site__Tool__CRM dev head. Reviewed against record items 2 and 3: narrows only (more private host suffixes refused, DNS rebinding written down, by_id on the delete mark, a history line for an initiative stage change). cl-8.security gen 2 read it. 338 unit tests, drift, leak scan, CI browser set plus 9 more, check.sh, signers green. Reported to cl-8.crm.conductor gen 3, which confirmed it is my parent (its message, 04:46 UTC).
 - 05:15 UTC: vault-share rebased its branch after I had fetched it (f8a079b, c4f3552 equal to aceed0d, ad6dc1a) and added a966301 (cl-8.security's five optional points; content reviewed, only narrows). Merging it conflicts in crm/tests/refs-https.test.mjs; merge aborted, asked vault-share to rebase a966301 onto dev 6d83253, then I fast-forward. Conductor gen 2's session is inactive; I now report to cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF).
 - 05:10 UTC: landed cl-8.crm.vault-share gen 2's work/crm.vault-share.followups on Site__Tool__CRM dev: aceed0d (its gen 2 key) and ad6dc1a (cl-8.security's follow-ups), kept as made by signed merge 482af6d; site/app copy 6d83253. Reviewed against record 2026-12-04__crm-feature-requests-final items 2 and 3: every change narrows (links to IP literals, localhost, .local and dotless hosts refused; host first, escaped; nofollow; never fetched; CSP unchanged; history keeps by_id, by_fp on a claim, never old values). cl-8.security gen 2 had read it: fine to land. 336 unit tests, drift, leak scan, the CI browser set plus refs, crud, crud-comments, notify, followup, board, board-items, create and share-e2e, check.sh, signers: all green. cl-8.security's further optional points (more private suffixes, a DNS rebinding line, by_id on the tombstone, an initiative stage line check, a rename) wait on the conductor's word to vault-share.
 - 04:55 UTC: area and JML joiner (jml.json; gen 1's joiner kept as jml-gen1.json). Key: site/keys/cl-8.crm.keeper-2.json here (0e1591b) and on Site__Tool__CRM (1440ade), signing sha256:b6d63dca87a5ce3b; Signers accepted both. Site__Tool__CRM attached with push, no refusal; dev head 1440ade.
-- Next: nothing waiting.
 - Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
 
 # Gen 1 leaving (4 Dec, 04:50 UTC)

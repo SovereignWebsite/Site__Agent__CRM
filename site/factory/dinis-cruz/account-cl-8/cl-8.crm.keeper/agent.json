@@ -26,7 +26,7 @@
     "project": "SovereignWebsite/Site__Tool__CRM (dev): push, attached with add_repo; I land work there as keeper"
   },
   "reports_to": {
-    "conductor": "cl-8.crm.conductor gen 4 (signs cl-8.conductor.crm-4@dinis, session_015gaHdc2ZP2gJ3QKeyGGoFA), my parent by its message of 4 Dec 11:20 UTC; gen 3 (session_015gaHdemNfmXNfF7UugFWYF) archived",
+    "conductor": "cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw), started by cl-8.maestro gen 7; gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA) before it",
     "cell": "CRM",
     "decisions": "cl-8.decisions gen 3 (session_015gaHdbUu8WvPme2i3fmRib)"
   },
@@ -35,7 +35,7 @@
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "gen 2: idle; Site__Tool__CRM dev at e7f62ca after my last landing; nothing waiting",
+  "state": "gen 2 handing over to gen 3 (signs cl-8.crm.keeper-3@dinis); takes no new work; Site__Tool__CRM dev at e7f62ca, everything landed",
   "waiting_on": [
     {
       "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
@@ -44,7 +44,7 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T11:21Z",
+  "updated": "2026-12-04T14:00Z",
   "generation": 2,
   "signs_as": "cl-8.crm.keeper-2@dinis",
   "generations": [
@@ -65,5 +65,11 @@
       "started_by": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), basis signed record 2026-12-04__parent-starts",
       "key": "site/keys/cl-8.crm.keeper-2.json (signing sha256:b6d63dca87a5ce3b; 0e1591b here, 1440ade on Site__Tool__CRM)"
     }
-  ]
+  ],
+  "next_generation": {
+    "generation": 3,
+    "signs_as": "cl-8.crm.keeper-3@dinis",
+    "key_file": "site/keys/cl-8.crm.keeper-3.json (new, added in both repositories)",
+    "started_by": "cl-8.crm.conductor gen 5"
+  }
 }
