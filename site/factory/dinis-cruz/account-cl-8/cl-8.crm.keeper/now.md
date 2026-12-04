@@ -7,6 +7,10 @@ Agent cl-8.crm.keeper@dinis, generation 2, signs as cl-8.crm.keeper-2@dinis. Ses
 - Next: land cl-8.crm.vault-share gen 2's work/crm.vault-share.followups when it sends it, reviewed against record 2026-12-04__crm-feature-requests-final (it only narrows), with cl-8.security having read it.
 - Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
 
+# Gen 1 leaving (4 Dec, 04:50 UTC)
+- Leaver checklist: jml-leaver-gen1.json. Title "⚫ [archived] cl-8.crm.keeper@dinis (gen 1), now gen 2"; the conductor archives the session.
+- For cl-8.decisions: gen 1's key, site/keys/cl-8.crm.keeper.json (Site__Agent__CRM 265b21d, Site__Tool__CRM a467185, signing sha256:b61122cb368f4cfc), is still "active". Its private half ends with the session. Marking it retired or superseded (superseded_by cl-8.crm.keeper-2) is a change to an existing key file, which Signers accepts only when signed by that same key; so it needs a decision on how, and was not routed round the check.
+
 # Gen 1 (kept as it stood at handover, 869a938)
 
 ## Gen 1 now (4 Dec 2026, 04:45 UTC)
