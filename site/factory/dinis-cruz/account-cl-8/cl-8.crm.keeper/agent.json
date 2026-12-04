@@ -34,7 +34,7 @@
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "all handed work landed; PRs #1 and #2 closed (cl-8.decisions 60b98fe); four items with Dinis via decisions",
+  "state": "handing over to gen 2 (lands nothing more); Site__Tool__CRM dev at d8b0124; four items with Dinis via cl-8.decisions",
   "waiting_on": [
     {
       "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
@@ -43,5 +43,5 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T04:40Z"
+  "updated": "2026-12-04T04:45Z"
 }

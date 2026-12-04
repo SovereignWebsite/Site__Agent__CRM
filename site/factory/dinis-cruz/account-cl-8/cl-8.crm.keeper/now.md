@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 04:40 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 04:45 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -45,6 +45,14 @@ New rule (cl-8.conductor.crm, Site__Agent__Maestro a37b0c6): every ask goes to c
 
 ## Open
 - Land what cl-8.crm.vault-share and cl-8.crm.email hand me next (nothing waiting at 19:35 UTC).
+
+## Handover (gen 1 to gen 2, 4 Dec, about 04:45 UTC)
+At the conductor's ask (gen 2, session_015gaHddpBJatmvaSUYJtvHE), gen 1 lands nothing more. State for gen 2:
+- Site__Tool__CRM dev head d8b0124 (slice 3's site/app copy); everything handed to gen 1 is landed, nothing half done, no local commits left unpushed.
+- Next to land: vault-share gen 2 (session_015gaHdcwVZYmcsy91Rk6Dop) has a follow-ups branch coming; land it by the method in restart.md, reviewing against the record's conditions.
+- Held for Dinis via cl-8.decisions (record 2026-12-04__crm-keeper-asks, 60b98fe): g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
+- Gen 1's key (site/keys/cl-8.crm.keeper.json in both repositories) ends with its session. Marking it retired or superseded is a change to an existing key file, which the Signers check refuses unless signed by that key; ask cl-8.decisions, and do it before gen 1 is archived if wanted. The JML leaver checklist for gen 1 is left for the archive step.
+- vault-share gen 1's session is inactive; its notices go to gen 2.
 
 ## Recycling
 The conductor recycles the cell one at a time (vault-share first, this keeper next), at about 530k context. Until it asks, I keep landing. A gen 2 starts from restart.md (rewritten 04:30 UTC with the landing method, review rules and pitfalls) and this file.
