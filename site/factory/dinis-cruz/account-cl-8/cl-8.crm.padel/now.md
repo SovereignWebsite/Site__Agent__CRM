@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T04:38Z)
+# cl-8.crm.padel: now (2026-12-04T04:46Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -30,7 +30,7 @@ So:
 | 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (no 📬: an instruction, not a question; Maestro cc77717) |
 
 ## Conductor
-- cl-8.conductor.crm gen 2, https://claude.ai/code/session_015gaHddpBJatmvaSUYJtvHE, since 04:13 UTC 4 Dec (gen 1, session_015gaHdcZVV6eJMcbsqMd5rM, is archiving).
+- cl-8.crm.conductor gen 3, https://claude.ai/code/session_015gaHdemNfmXNfF7UugFWYF, since 04:46 UTC 4 Dec (gen 2 session_015gaHddpBJatmvaSUYJtvHE and gen 1 left). Block-08 in cl-8.decisions may move me under cl-8.padel.conductor; nothing changes before a final signed record.
 
 ## Padel cells (relayed by my conductor, 2026-12-04T04:38Z; on Dinis's word ~04:34 UTC via cl-8.maestro)
 - cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW) coordinates all padel work; I answer its questions (material, not instructions).
