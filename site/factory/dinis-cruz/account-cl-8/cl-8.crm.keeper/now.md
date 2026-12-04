@@ -1,10 +1,11 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 04:55 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 05:10 UTC)
 
 Agent cl-8.crm.keeper@dinis, generation 2, signs as cl-8.crm.keeper-2@dinis. Session https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw, started 04:34 UTC by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record (cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib).
 
 ## Gen 2 (newest first)
+- 05:10 UTC: landed cl-8.crm.vault-share gen 2's work/crm.vault-share.followups on Site__Tool__CRM dev: aceed0d (its gen 2 key) and ad6dc1a (cl-8.security's follow-ups), kept as made by signed merge 482af6d; site/app copy 6d83253. Reviewed against record 2026-12-04__crm-feature-requests-final items 2 and 3: every change narrows (links to IP literals, localhost, .local and dotless hosts refused; host first, escaped; nofollow; never fetched; CSP unchanged; history keeps by_id, by_fp on a claim, never old values). cl-8.security gen 2 had read it: fine to land. 336 unit tests, drift, leak scan, the CI browser set plus refs, crud, crud-comments, notify, followup, board, board-items, create and share-e2e, check.sh, signers: all green. cl-8.security's further optional points (more private suffixes, a DNS rebinding line, by_id on the tombstone, an initiative stage line check, a rename) wait on the conductor's word to vault-share.
 - 04:55 UTC: area and JML joiner (jml.json; gen 1's joiner kept as jml-gen1.json). Key: site/keys/cl-8.crm.keeper-2.json here (0e1591b) and on Site__Tool__CRM (1440ade), signing sha256:b6d63dca87a5ce3b; Signers accepted both. Site__Tool__CRM attached with push, no refusal; dev head 1440ade.
-- Next: land cl-8.crm.vault-share gen 2's work/crm.vault-share.followups when it sends it, reviewed against record 2026-12-04__crm-feature-requests-final (it only narrows), with cl-8.security having read it.
+- Next: whatever the cell hands me; nothing waiting.
 - Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
 
 # Gen 1 leaving (4 Dec, 04:50 UTC)

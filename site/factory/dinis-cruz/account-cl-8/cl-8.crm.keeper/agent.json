@@ -35,13 +35,8 @@
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "gen 2 set up; waiting for cl-8.crm.vault-share gen 2's work/crm.vault-share.followups; Site__Tool__CRM dev at 1440ade",
+  "state": "gen 2: vault-share's follow-ups landed (482af6d, site/app 6d83253); Site__Tool__CRM dev at 6d83253; nothing waiting",
   "waiting_on": [
-    {
-      "what": "work/crm.vault-share.followups, with cl-8.security having read it",
-      "who": "cl-8.crm.vault-share gen 2 (session_015gaHdcwVZYmcsy91Rk6Dop)",
-      "since": "2026-12-04T04:50Z"
-    },
     {
       "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
       "who": "Dinis Cruz, via cl-8.decisions' digest",
@@ -49,7 +44,7 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T04:55Z",
+  "updated": "2026-12-04T05:10Z",
   "generation": 2,
   "signs_as": "cl-8.crm.keeper-2@dinis",
   "generations": [
