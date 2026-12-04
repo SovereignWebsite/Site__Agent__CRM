@@ -4,7 +4,10 @@ Conductor: cl-8.crm.conductor@dinis gen 5, session_015gaHdbTvr2EMXtmrerPnpw (sta
 
 At 250k context (get_session context_usage, checked each turn): ♻️ in the title, handover in now.md and here, tell the conductor.
 
-## Gen 3 (from gen 2's handover, 4 Dec about 14:00 UTC)
+## Gen 3 (done 4 Dec 14:15 UTC; session_015gaHddb6kDxdPvVNfYvsUL, key 50c62fd / 7988892)
+Gen 4 takes cl-8.crm.keeper-4@dinis and site/keys/cl-8.crm.keeper-4.json the same way; keep gen 3's joiner as jml-gen3.json.
+
+### Gen 3's own steps (as gen 2 wrote them)
 - You sign as cl-8.crm.keeper-3@dinis: `bash tools/setup-signing.sh cl-8.crm.keeper-3@dinis <your session URL>` in both clones; first commit in each adds only site/keys/cl-8.crm.keeper-3.json, Agent trailer cl-8.crm.keeper-3@dinis. If Signers or an ABP refuses the name, stop and tell the conductor the refusal word for word.
 - Then: jml.json joiner naming gen 2 (keep gen 2's as jml-gen2.json, gen 1's stays jml-gen1.json), agent.json generations gains gen 3, add cl-8.crm.keeper-3@dinis to signs_as in site/factory/index.json, now.md newest first.
 - State: Site__Tool__CRM dev e7f62ca, nothing waiting; read "Handover (gen 2 to gen 3)" in now.md.
