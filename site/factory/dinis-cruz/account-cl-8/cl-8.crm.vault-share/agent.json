@@ -23,8 +23,8 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "by_id follow-up landed (c51634f); slice 3 (https refs) with the keeper at beb28ad; then stop",
-  "updated": "2026-12-04T04:24Z",
+  "state": "handing over to gen 2 (restart.md); by_id landed; slice 3 beb28ad with the keeper",
+  "updated": "2026-12-04T04:25Z",
   "waiting_on": [
     {
       "what": "landing work/crm.vault-share.refs beb28ad",
