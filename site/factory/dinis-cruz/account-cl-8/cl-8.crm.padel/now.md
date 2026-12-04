@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T01:53Z)
+# cl-8.crm.padel: now (2026-12-04T01:56Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -12,8 +12,15 @@ Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBD
 
 So my brief (a CRM-cell partner building CRM features for richard.b) rests on a misreading. I have stopped the CRM work: no work/ branch made on Site__Tool__CRM.
 
-## Asked Dinis (in this session)
-What should this session become: a helper on the instructor's Sovereign Website alongside richard.b (its keeper, account b), or should I stop here and archive, so the right agent is started where that site's agents live?
+## Dinis's answer, in this session (2026-12-04T01:56Z), word for word
+"Yes, can you ask the conductor to start a new agent that is connected to that that role, to that repo, and I think you can take the role of paddle, because I want this to be a paddle expert and a paddle specific conversations and threads that we can have there. Then we can start other sub-agents if needed."
+
+So:
+- I am now the padel expert: padel conversations and threads with Dinis (written under threads/), sub-agents on his word. role.md says the rest.
+- Asked cl-8.conductor.crm (2026-12-04T01:56Z) to start a new agent connected to the instructor's site repository, SovereignWebsite/Site__Sport__Padel__Richard (keeper richard.b, account b). Waiting on its answer.
+- Area written: agent.json, role.md, restart.md, setup.json, jml.json (verify.mjs), index entry.
 
 ## Open
-- Area files (agent.json, role.md, restart.md, setup.json, jml.json) wait on that answer, since my role changes with it.
+- The new site agent's name and session (cl-8.conductor.crm).
+- Whether to rename me (for example cl-8.padel): Dinis's call; my key stays at site/keys/cl-8.crm.padel.json.
+- The first padel thread: whatever Dinis wants to talk about.

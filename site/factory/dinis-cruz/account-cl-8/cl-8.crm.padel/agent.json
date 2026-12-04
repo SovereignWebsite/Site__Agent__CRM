@@ -1,0 +1,49 @@
+{
+  "agent": "cl-8.crm.padel@dinis",
+  "account": "account-cl-8",
+  "owner": "dinis-cruz",
+  "role": "Padel expert on Dinis Cruz's account cl-8: padel-specific conversations and threads with Dinis, and sub-agents for padel work when needed. Not a CRM builder (Dinis, 4 Dec 2026, in this session: the CRM padel brief was a mistake).",
+  "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
+  "started": "2026-12-04T01:52Z",
+  "started_by": {
+    "agent": "cl-8.conductor.crm@dinis",
+    "session": "https://claude.ai/code/session_015gaHdcZVV6eJMcbsqMd5rM",
+    "basis": "Dinis's word in its session, 4 Dec 2026: \"can you create an agent here that us going to collaborate with the [instructor's name] padel instructor agent\"",
+    "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.padel.md"
+  },
+  "role_basis": "Dinis, in this session, 4 Dec 2026: \"Yes, can you ask the conductor to start a new agent that is connected to that that role, to that repo, and I think you can take the role of paddle, because I want this to be a paddle expert and a paddle specific conversations and threads that we can have there. Then we can start other sub-agents if needed.\"",
+  "instructs": "Dinis Cruz, in this session; a signed cl-8.decisions record also counts. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:3588a93564fb5df6",
+    "signing_fingerprint": "sha256:24fb62552abed7e7",
+    "published": "site/keys/cl-8.crm.padel.json (commit fd53c81, 4 Dec 2026)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
+    "crm": "SovereignWebsite/Site__Tool__CRM: push attached (add_repo push, granted), cloned at /home/user/site__tool__crm; unused since the role changed",
+    "reference": "SovereignWebsite/Site__Sport__Padel__Richard: read (public clone, dev 62c36cc); never pushed: only its keeper richard.b changes it"
+  },
+  "talks_to": {
+    "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
+    "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first"
+  },
+  "reports_to": {
+    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "cell": "none yet (was CRM)"
+  },
+  "state": "role changed to padel expert; asked the conductor for a new agent on the instructor's site",
+  "waiting_on": [
+    {
+      "what": "A new agent connected to the instructor's site repository (Site__Sport__Padel__Richard)",
+      "who": "cl-8.conductor.crm, on Dinis's word",
+      "since": "2026-12-04T01:56Z"
+    },
+    {
+      "what": "The first padel conversation or thread",
+      "who": "Dinis Cruz",
+      "since": "2026-12-04T01:56Z"
+    }
+  ],
+  "updated": "2026-12-04T01:56Z",
+  "wake": "none (reactive)"
+}

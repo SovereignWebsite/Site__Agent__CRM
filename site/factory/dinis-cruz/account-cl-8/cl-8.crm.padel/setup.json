@@ -1,0 +1,30 @@
+{
+ "agent": "cl-8.crm.padel@dinis",
+ "session": "session_015gaHddwycBDMoA4tbDqXAW",
+ "agent_repo": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "access": "push",
+  "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/",
+  "why": "the agent type's repository where I was started: my key, area and status"
+ },
+ "needs": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "push",
+   "why": "started as a crm.* worker; attached with push, no refusal. Unused since Dinis changed my role"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Sport__Padel__Richard",
+   "access": "read",
+   "why": "the instructor's site, for padel context; public, read by anonymous clone; only richard.b changes it"
+  }
+ ],
+ "environment": "the session's environment as started (env_01SXbi2s3vpJYxREyCxBU5em); no secrets used",
+ "setup": [
+  "git checkout -B dev origin/dev",
+  "bash tools/setup-signing.sh cl-8.crm.padel@dinis <session> (sgit)",
+  "first commit: site/keys/cl-8.crm.padel.json only (fd53c81)",
+  "area: agent.json, now.md, role.md, restart.md, setup.json, jml.json, index entry"
+ ],
+ "status": "set up: all attached"
+}
