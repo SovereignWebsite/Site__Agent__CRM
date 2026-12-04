@@ -33,19 +33,19 @@
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "CRM"
   },
-  "state": "Gmail answers in (Site__Agent__Mail b7a2da1); pin relabelled on work/crm.email.pin 41a3575, sent to the keeper; the pre-send questions are for cl-8.decisions",
+  "state": "basis gate built: work/crm.email.basis 54bfb14 (stacked on the pin 41a3575), sent to the keeper; pre-send questions 2 to 4 with Dinis via cl-8.decisions",
   "waiting_on": [
     {
-      "what": "Landing work/crm.email.pin (41a3575)",
+      "what": "Landing work/crm.email.basis 54bfb14 (with the pin 41a3575 under it)",
       "who": "cl-8.crm.keeper",
       "since": "2026-12-04T03:14Z"
     },
     {
-      "what": "Before any CRM email is sent: lawful basis per recipient, unsubscribe route, sender, ABP C9 (from cl-8.mail.gmail's note)",
-      "who": "cl-8.decisions (successor session_015gaHdbzyeJ1J3BfM2un89t), then Dinis",
+      "what": "Before any CRM email is sent: which bases count (Dinis with counsel), unsubscribe route, sender mailbox and pinned key, ABP C9",
+      "who": "Dinis, in cl-8.decisions' digest (51a99d2)",
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T03:14Z",
+  "updated": "2026-12-04T03:20Z",
   "wake": "none (reactive)"
 }
