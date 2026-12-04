@@ -26,7 +26,7 @@
     "project": "SovereignWebsite/Site__Tool__CRM (dev): push, attached with add_repo; I land work there as keeper"
   },
   "reports_to": {
-    "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), since gen 2's session (session_015gaHddpBJatmvaSUYJtvHE, which started me) went inactive, 4 Dec about 05:15 UTC",
+    "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), my parent from 4 Dec 04:46 UTC by its message; gen 2 (session_015gaHddpBJatmvaSUYJtvHE), which started me, is inactive",
     "cell": "CRM",
     "decisions": "cl-8.decisions gen 3 (session_015gaHdbUu8WvPme2i3fmRib)"
   },
@@ -35,13 +35,8 @@
     "cl-8.crm.email",
     "cl-4.crm.keeper (also lands on Site__Tool__CRM dev)"
   ],
-  "state": "gen 2: follow-ups landed (482af6d, site/app 6d83253); waiting on vault-share to rebase a966301 onto 6d83253",
+  "state": "gen 2: vault-share's follow-ups fully landed (482af6d, 6d83253, 2a7ae83, e7f62ca); Site__Tool__CRM dev at e7f62ca; nothing waiting",
   "waiting_on": [
-    {
-      "what": "a966301 rebased onto Site__Tool__CRM dev 6d83253",
-      "who": "cl-8.crm.vault-share gen 2 (session_015gaHdcwVZYmcsy91Rk6Dop)",
-      "since": "2026-12-04T05:15Z"
-    },
     {
       "what": "g.maestro's key (1b), which vault and who builds it (2), one key across repositories (3), the CI line for browser-share-e2e (4b)",
       "who": "Dinis Cruz, via cl-8.decisions' digest",
@@ -49,7 +44,7 @@
     }
   ],
   "wake": "none (reactive)",
-  "updated": "2026-12-04T05:15Z",
+  "updated": "2026-12-04T05:25Z",
   "generation": 2,
   "signs_as": "cl-8.crm.keeper-2@dinis",
   "generations": [
