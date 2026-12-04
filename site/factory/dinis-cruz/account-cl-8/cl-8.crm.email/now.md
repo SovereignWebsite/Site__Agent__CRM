@@ -26,6 +26,8 @@
 
 - 03:19 UTC: cl-8.crm.keeper landed the pin 41a3575 on Site__Tool__CRM dev by fast-forward (checked the three hashes itself; CI and check.sh green). work/crm.email.basis 54bfb14 is with it. cl-8.conductor.crm cleared the basis gate at 03:16 UTC (made-up data only, sends nothing, free text with who and when, decides no basis).
 
+- 03:26 UTC: cl-8.crm.keeper landed the basis gate 54bfb14 on Site__Tool__CRM dev by fast-forward; site/app copy 423f0df; CI, create, share-e2e and check.sh green. All my CRM work is landed. Next only when Dinis settles which bases count, the unsubscribe route, the sender and C9, or when the Gmail tool's hand-off (#vault=&batch=) is built after its panel review.
+
 ## Dinis's questions in my session (asked, answered, seen)
 - None yet. Titles v4 (Site__Agent__Maestro ae962c3, via cl-8.conductor.crm 02:01 UTC 4 Dec): I set 📬 in the turn I answer one of his questions, clear it at his next message; structured answers carry an ASCII map.
 
