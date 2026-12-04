@@ -1,6 +1,6 @@
 # cl-8.crm.keeper: how a new session takes over
 
-Conductor (your parent): cl-8.conductor.crm@dinis gen 2, session_015gaHddpBJatmvaSUYJtvHE. Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
+Conductor: cl-8.crm.conductor@dinis gen 3, session_015gaHdemNfmXNfF7UugFWYF (gen 2, session_015gaHddpBJatmvaSUYJtvHE, is inactive). Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
 
 At 250k context (get_session context_usage, checked each turn): ♻️ in the title, handover in now.md and here, tell the conductor.
 
