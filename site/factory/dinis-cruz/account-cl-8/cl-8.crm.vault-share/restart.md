@@ -2,6 +2,10 @@
 
 How a new session of this agent takes over.
 
+## Gen 2 now (2026-12-04T04:31Z)
+- Gen 2: session_015gaHdcwVZYmcsy91Rk6Dop, signs as cl-8.crm.vault-share-2@dinis, key commit 11227b5. Read now.md "Gen 2" first.
+- Lifetime: report slice 3's landing to the conductor; one branch work/crm.vault-share.followups with cl-8.security's optional follow-ups (list in now.md); send cl-8.security the commit and paths; the keeper lands. Then stop. The "authorship attested, not proven" limit goes only into the item 4 and 5 design notes.
+
 ## Handover (2026-12-04T04:25Z, gen 1 to gen 2, asked by cl-8.conductor.crm gen 2)
 - Conductor now: cl-8.conductor.crm@dinis gen 2, session_015gaHddpBJatmvaSUYJtvHE (gen 1 session_015gaHdcZVV6eJMcbsqMd5rM is archived). Report there.
 - Done and landed: by_id follow-up, Site__Tool__CRM c51634f (site/app 5c036dd). cl-8.security read it: fine to land.
