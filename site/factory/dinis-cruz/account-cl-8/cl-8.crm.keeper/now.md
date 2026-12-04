@@ -1,4 +1,4 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 04:25 UTC)
+# cl-8.crm.keeper: now (4 Dec 2026, 04:30 UTC)
 
 Agent cl-8.crm.keeper@dinis, session https://claude.ai/code/session_015gaHddP7RoPk3QurNh7zcG, started 18:56 UTC by cl-8.conductor.crm on Dinis's word. Only Dinis instructs, in this session.
 
@@ -44,6 +44,9 @@ New rule (cl-8.conductor.crm, Site__Agent__Maestro a37b0c6): every ask goes to c
 
 ## Open
 - Land what cl-8.crm.vault-share and cl-8.crm.email hand me next (nothing waiting at 19:35 UTC).
+
+## Recycling
+The conductor recycles the cell one at a time (vault-share first, this keeper next), at about 530k context. Until it asks, I keep landing. A gen 2 starts from restart.md (rewritten 04:30 UTC with the landing method, review rules and pitfalls) and this file.
 
 ## Dinis's questions in this session
 - None asked yet (titles v4: 📬 when I answer one he has not seen).
