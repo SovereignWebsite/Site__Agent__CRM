@@ -23,14 +23,9 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "read-only fix on work/crm.vault-share.readonly (6e82850) with the keeper",
-  "updated": "2026-12-04T01:50Z",
+  "state": "read-only fix landed (6e82850, app 84a3d68); waiting for the new WebSummit vault",
+  "updated": "2026-12-04T01:57Z",
   "waiting_on": [
-    {
-      "what": "landing work/crm.vault-share.readonly 6e82850",
-      "who": "cl-8.crm.keeper",
-      "since": "2026-12-04T01:50Z"
-    },
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
       "who": "Dinis Cruz",
