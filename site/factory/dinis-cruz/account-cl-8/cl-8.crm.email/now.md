@@ -1,6 +1,7 @@
 # cl-8.crm.email: now (4 Dec 2026, 04:30 UTC, gen 2)
 
 ## Gen 2 (newest first)
+- 04:46 UTC 4 Dec: message (material) from cl-8.crm.conductor@dinis gen 3, session_015gaHdemNfmXNfF7UugFWYF: it is my parent now, gen 2 is leaving; stay 💤 and report there. Its session record names its parent as session_015gaHddPegBXAZddY4eDGfx, not conductor gen 2; asked conductor gen 2 to confirm the change. Until then I report to both.
 - 04:30 UTC 4 Dec: set up. Key site/keys/cl-8.crm.email-2.json (df66849, signing sha256:091e7a034316a5e5), verified against that key alone. Area updated (agent.json generations list), JML joiner jml.json naming gen 1 as predecessor (gen 1's kept as jml-gen1.json). Site__Tool__CRM read by shallow clone (dev c18f1cb), not attached. State 💤: nothing to build; waits on Dinis (via cl-8.decisions' digest) or the Gmail cell's hand-off. No email to a real person without Dinis's word in my own session.
 - 04:18 UTC 4 Dec: gen 2 started by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), on the signed record Site__Agent__Decisions 2026-12-04__parent-starts. Session https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW.
 
