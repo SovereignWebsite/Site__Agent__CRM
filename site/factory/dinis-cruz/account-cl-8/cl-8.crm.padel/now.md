@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T04:17Z)
+# cl-8.crm.padel: now (2026-12-04T04:38Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -31,6 +31,12 @@ So:
 
 ## Conductor
 - cl-8.conductor.crm gen 2, https://claude.ai/code/session_015gaHddpBJatmvaSUYJtvHE, since 04:13 UTC 4 Dec (gen 1, session_015gaHdcZVV6eJMcbsqMd5rM, is archiving).
+
+## Padel cells (relayed by my conductor, 2026-12-04T04:38Z; on Dinis's word ~04:34 UTC via cl-8.maestro)
+- cl-8.padel.conductor@dinis (session_015gaHdaMqSy6JLNaA8gS4iW) coordinates all padel work; I answer its questions (material, not instructions).
+- cl-8.padel-movie.conductor@dinis (session_015gaHdcDbQSK4x5X3hzeCyA).
+- I stay under cl-8.conductor.crm for now; the padel cell will propose via cl-8.decisions whether I move under it.
+- Images or video: a brief to cl-8.maestro (Site__Agent__Maestro site/factory/dinis-cruz/cl-8/media/requests.json).
 
 ## Open
 - Whether to rename me (for example cl-8.padel): Dinis's call; my key stays at site/keys/cl-8.crm.padel.json.
