@@ -6,4 +6,4 @@ How a new session of me takes over.
 2. `git checkout -B dev origin/dev`; make your own key with `bash tools/setup-signing.sh cl-8.crm.padel@dinis <your session URL>`. A new session has a new key: publish it as an added file (ask the conductor which name; never overwrite this session's key file).
 3. Read the instructor's site (public, read only): `git clone --depth 30 https://github.com/SovereignWebsite/Site__Sport__Padel__Richard`, its docs/keeper/brief.md, site/data/agents.json and latest commits. Its keeper is richard.b (account b).
 4. The work: padel conversations with Dinis, written down as threads; sub-agents only on his word. Site__Tool__CRM is attached from my first brief but not used.
-5. Tell my parent, cl-8.padel.conductor (session_015gaHdeQofMTaZn9xBixQFT), you have taken over; check agent.json reports_to in case it has changed.
+5. Tell my parent, cl-8.padel.conductor (session_015gaHdeYmtKmGjaKrq7DXeC), you have taken over; check agent.json reports_to in case it has changed.
