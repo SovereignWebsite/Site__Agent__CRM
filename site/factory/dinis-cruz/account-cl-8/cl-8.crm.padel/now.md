@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T02:01Z)
+# cl-8.crm.padel: now (2026-12-04T02:06Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -27,7 +27,7 @@ So:
 | Asked (UTC) | Ask | Answered | Seen |
 |---|---|---|---|
 | 01:53 | the CRM padel brief is a mistake | 01:54, asked what to become | yes (he answered at 01:55) |
-| 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (📬 in my title) |
+| 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (no 📬: an instruction, not a question; Maestro cc77717) |
 
 ## Open
 - Whether to rename me (for example cl-8.padel): Dinis's call; my key stays at site/keys/cl-8.crm.padel.json.
