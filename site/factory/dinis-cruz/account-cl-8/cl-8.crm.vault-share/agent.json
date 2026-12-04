@@ -23,13 +23,13 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached (gen 2, no refusal), cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "gen 2: waiting for the keeper to land slice 3 (beb28ad); doing security follow-ups on work/crm.vault-share.followups",
-  "updated": "2026-12-04T04:30Z",
+  "state": "gen 2: slice 3 landed (d8b0124); follow-ups ad6dc1a with the keeper; then stop",
+  "updated": "2026-12-04T04:40Z",
   "waiting_on": [
     {
-      "what": "landing work/crm.vault-share.refs beb28ad",
+      "what": "landing work/crm.vault-share.key2 aceed0d and work/crm.vault-share.followups ad6dc1a",
       "who": "cl-8.crm.keeper",
-      "since": "2026-12-04T04:24Z"
+      "since": "2026-12-04T04:40Z"
     },
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
