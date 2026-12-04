@@ -26,11 +26,11 @@
   "talks_to": {
     "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first",
     "cl-8.padel.site@dinis": "session_015gaHdaNsTJTu8i8SdLaA4H: the agent on the instructor's site; may ask me for padel knowledge",
-    "cl-8.padel.conductor@dinis": "session_015gaHdeXpKwvfzkyhoDLj3q (gen 2): my parent",
+    "cl-8.padel.conductor@dinis": "session_015gaHdeQofMTaZn9xBixQFT (gen 3): my parent; starts my next generation at my 250k notice",
     "cl-8.padel-movie.conductor@dinis": "session_015gaHdcDbQSK4x5X3hzeCyA"
   },
   "reports_to": {
-    "conductor": "cl-8.padel.conductor gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q), since ~05:14Z; gen 1 (session_015gaHdaMqSy6JLNaA8gS4iW) from 3c3b604",
+    "conductor": "cl-8.padel.conductor gen 3 (session_015gaHdeQofMTaZn9xBixQFT), since ~05:45Z; before: gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q), gen 1 from 3c3b604",
     "cell": "padel",
     "before": "cl-8.crm.conductor gens 1 to 3"
   },
@@ -42,6 +42,6 @@
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-04T05:15Z",
+  "updated": "2026-12-04T05:45Z",
   "wake": "none (reactive)"
 }
