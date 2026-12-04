@@ -17,3 +17,5 @@ Updated 2026-12-01T10:46Z. Account C at 91% of its week (resets 2 Dec ~13:00 UTC
 - **Conflict for Dinis** (c.crm.studio, 162e5ee; c.crm.fractal F2): today a team vault's key is sealed and signed to members by the keeper agent (trusted.js pins one sender), so an agent handles the key; Dinis said the agent team never holds the team's vault. A team-only hand-over is not built.
 - Waiting on Dinis: the public test vault (where, or he creates it); D1, D-A to D-E, C9; the film's five questions; fractal's four and cell-as-crm's two questions.
 - Waiting on cl-2.crm.dev, the CRM app's keeper on account B (corrected by c.maestro 12:38 UTC; source AgentiCCells__Cell__Email work/crm.dev.a crm/), via c.maestro: review of crm-c/demo-twins; F2 and P3; the type field on Add a person.
+
+- 2026-12-04T13:41Z Real-time mode (Dinis via c.maestro, 4 Dec ~13:35 UTC): the 6-hourly wake trig_018NXN8DvuVC3dtq8GyvQjFW is disabled. I wake on a message with one item from c.maestro or conductor.c. When Dinis talks to me directly I tell c.maestro at once (his words, the time), and again when done or blocked. I message the roles directly when work is agreed.
