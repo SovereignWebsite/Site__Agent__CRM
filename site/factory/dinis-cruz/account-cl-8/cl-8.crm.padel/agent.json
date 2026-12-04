@@ -24,12 +24,12 @@
     "reference": "SovereignWebsite/Site__Sport__Padel__Richard: read (public clone, dev 62c36cc); never pushed: only its keeper richard.b changes it"
   },
   "talks_to": {
-    "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
+    "cl-8.conductor.crm": "session_015gaHddpBJatmvaSUYJtvHE (gen 2)",
     "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first",
     "cl-8.padel.site@dinis": "session_015gaHdaNsTJTu8i8SdLaA4H: the agent on the instructor's site; may ask me for padel knowledge"
   },
   "reports_to": {
-    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), since 04:13 UTC 4 Dec; gen 1 was session_015gaHdcZVV6eJMcbsqMd5rM",
     "cell": "none yet (was CRM)"
   },
   "state": "padel expert; waiting for Dinis's first padel thread",
@@ -40,6 +40,6 @@
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-04T01:57Z",
+  "updated": "2026-12-04T04:13Z",
   "wake": "none (reactive)"
 }
