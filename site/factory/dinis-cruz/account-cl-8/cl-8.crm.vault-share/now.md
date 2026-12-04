@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-03T19:24Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T01:50Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -30,12 +30,15 @@ Breaks or gaps:
 - Key landed on Site__Tool__CRM dev by cl-8.crm.keeper (a4ea597, signed merge 70d06b1).
 - work/crm.vault-share.e2e caf9a79, on Site__Tool__CRM dev by fast-forward (rebased onto 70d06b1 at the keeper's ask: Signers reads keys from the first parent; was 474fddf): crm/tests/lib/fake-vault-service.cjs, crm/tests/browser-share-e2e.cjs, a BROWSER-TESTS.md row. Tests only, no site change. Leak scan OK.
 
-## Doing
-- Waiting on Q2 before changing the site: the fix for writing and sharing on depends on how a member gets a token.
+## With the keeper (cl-8.crm.keeper)
+- work/crm.vault-share.readonly 6e82850 on dev caf9a79: a browser with no access token is told plainly that the vault is read-only there, on Share it (no sharing offered) and in the write panel. Tests: browser-share-e2e steps 5 and 7, a unit test; browser-share-known's maker keeps a made-up token. 308 unit tests and nine share/create browser tests pass; leak scan OK.
 
-## Questions for Dinis (only he can answer)
-- Q1. Which vault is the WebSummit one (its name or id only), and who should it be shared with first?
-- Q2. How should a person who was shared a vault write to it without an SG/Send access token of their own: does each member get their own token (from whom), or may the sharer's code carry one?
+## Doing
+- Waiting: the keeper's landing, and the new WebSummit vault (made by Dinis or a team member) to check the flow on it with them.
+
+## Answers from Dinis (relayed by cl-8.conductor.crm, 4 Dec 2026; material, quoted)
+- Q1: "we should be creating a vault, either me or [a team member], for this" (name left out): the WebSummit vault is a new one, made by Dinis or a team member, not by an agent.
+- Q2: "a member with no token cannot write to shared vault": read-only is the rule for a member without a token; the site should say so plainly (6e82850).
 
 ## Open
-- browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes.
+- browser-share-e2e is not in .github/workflows/crm-tests.yml (CI): .github needs Dinis's yes; still open with him.

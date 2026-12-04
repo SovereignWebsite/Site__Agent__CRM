@@ -23,18 +23,23 @@
     "project": "SovereignWebsite/Site__Tool__CRM: push attached, cloned at /home/user/site__tool__crm; I push only work/crm.vault-share* branches, the keeper lands them",
     "read": "SovereignWebsite/Site__Agent__Conductor and Site__Agent__ABP, public read clones"
   },
-  "state": "end-to-end share test landed (caf9a79); waiting on Dinis for Q1 and Q2 before changing the site",
-  "updated": "2026-12-03T19:24Z",
+  "state": "read-only fix on work/crm.vault-share.readonly (6e82850) with the keeper",
+  "updated": "2026-12-04T01:50Z",
   "waiting_on": [
     {
-      "what": "Q1: which WebSummit vault (name or id) and who it is shared with first",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T19:05Z"
+      "what": "landing work/crm.vault-share.readonly 6e82850",
+      "who": "cl-8.crm.keeper",
+      "since": "2026-12-04T01:50Z"
     },
     {
-      "what": "Q2: how a member who was shared a vault writes and shares on without an access token of their own",
+      "what": "the new WebSummit vault, made by Dinis or a team member",
       "who": "Dinis Cruz",
-      "since": "2026-12-03T19:05Z"
+      "since": "2026-12-04T01:50Z"
+    },
+    {
+      "what": "yes to adding browser-share-e2e to .github/workflows/crm-tests.yml",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T19:24Z"
     }
   ],
   "reports_to": {
