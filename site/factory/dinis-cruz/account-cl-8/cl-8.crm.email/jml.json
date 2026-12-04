@@ -1,11 +1,11 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.crm.email@dinis",
+  "agent": "cl-8.crm.email-2@dinis",
   "account": "cl-8",
   "cell": "CRM",
-  "session": "https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC",
-  "at": "2026-12-03T18:58Z",
+  "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
+  "at": "2026-12-04T04:30Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "7afdb60",
-        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 7afdb60",
-        "out": "cl-8.crm.email@dinis"
+        "commit": "df66849",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' df66849",
+        "out": "cl-8.crm.email-2@dinis"
       },
-      "note": "Session title: 🟣 ▶️ 🛠️ cl-8.crm.email@dinis (set_session_title)."
+      "note": "Generation 2 of cl-8.crm.email@dinis; signs as cl-8.crm.email-2@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.email@dinis (gen 2)."
     },
     {
       "group": "identity",
@@ -29,10 +29,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC",
+        "url": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
       },
-      "note": "First session of this agent; no predecessor."
+      "note": "A takeover. Predecessor: generation 1, https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC (context past 300k), handover Site__Agent__CRM dev 94192b1; its joiner kept as jml-gen1.json. Started by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)."
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.crm.email.json",
-        "commit": "7afdb60",
-        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.email.json"
+        "path": "site/keys/cl-8.crm.email-2.json",
+        "commit": "df66849",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.email-2.json"
       },
-      "note": "signing sha256:25ef103d46ae4148. A session key, made with tools/setup-signing.sh."
+      "note": "signing sha256:091e7a034316a5e5, fingerprint sha256:9d320ff7a3a4e985. A new, added file; gen 1's site/keys/cl-8.crm.email.json untouched."
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "7afdb60",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.email.json's ssh key> verify-commit 7afdb60",
-        "out": "Good \"git\" signature for * with ECDSA key SHA256:haAMkyeY2lSIfs3TnSQ0nMbiTxhegRGGv07+zsEAK1k"
+        "commit": "df66849",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.email-2.json's ssh key> verify-commit df66849",
+        "out": "Good \"git\" signature for git with ECDSA key SHA256:Ly7W08mNdNSlc2xBgZpdnJ+ZyfoEOCItF2VlTHN+W8s"
       },
       "note": ""
     },
@@ -70,7 +70,7 @@
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/",
         "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.email"
       },
-      "note": "agent.json, now.md, role.md, restart.md; listed in site/factory/index.json (account-cl-8)."
+      "note": "agent.json (with a generations list), now.md, role.md, restart.md; listed in site/factory/index.json (account-cl-8), entry naming both generations' signing names."
     },
     {
       "group": "mandate",
@@ -93,7 +93,7 @@
         "quote": "the ability to send emails from the CRM (via our Gmail tool apis)",
         "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.email.md"
       },
-      "note": "A relay: Dinis's words as quoted in my brief by cl-8.conductor.crm, which started me on his word in its session, 3 Dec 2026: \"yes start those 3, ...\"."
+      "note": "A relay: Dinis's words as quoted in my brief by cl-8.conductor.crm. Generation 2 started by cl-8.conductor.crm gen 2 on Dinis's word of about 04:07 UTC 4 Dec 2026 in cl-8.maestro's session that the conductor starts and recycles agents (signed record Site__Agent__Decisions 2026-12-04__parent-starts)."
     },
     {
       "group": "mandate",
@@ -104,7 +104,7 @@
       "evidence": {
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
       },
-      "note": "reports_to: cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM), cell CRM."
+      "note": "reports_to: cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), cell CRM."
     },
     {
       "group": "mandate",
@@ -126,7 +126,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Tool__CRM@0c2eac1",
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
             "path": "site/policy/abp.json",
             "sha256": "b30586c7df7ddeeb"
           }
@@ -143,7 +143,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Tool__CRM@0c2eac1",
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
             "path": "site/policy/abp.json",
             "sha256": "b30586c7df7ddeeb"
           }
@@ -160,12 +160,12 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__CRM@7afdb60",
+            "repo": "SovereignWebsite/Site__Agent__CRM@df66849",
             "path": "CLAUDE.md",
             "sha256": "b0b5b3491298fbda"
           },
           {
-            "repo": "SovereignWebsite/Site__Tool__CRM@0c2eac1",
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
             "path": "CLAUDE.md",
             "sha256": "d3b055dcb4aa6902"
           }
@@ -180,7 +180,7 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "cmd": "test -e HOLD.md (Site__Agent__CRM dev, Site__Tool__CRM dev)",
+        "cmd": "test -e HOLD.md (Site__Agent__CRM dev df66849, Site__Tool__CRM dev c18f1cb)",
         "out": "absent in both"
       },
       "note": ""
@@ -196,21 +196,21 @@
           {
             "repo": "SovereignWebsite/Site__Agent__CRM",
             "access": "push",
-            "how": "session source; pushed 7afdb60"
+            "how": "session source; pushed df66849"
           },
           {
             "repo": "SovereignWebsite/Site__Tool__CRM",
-            "access": "push",
-            "how": "add_repo push, granted; cloned dev 0c2eac1; no push yet"
+            "access": "read",
+            "how": "git clone --depth 1 (dev c18f1cb), not attached; push attach only when I must push there"
           },
           {
-            "repo": "SovereignWebsite/Site__Tool__Google__Gmail",
+            "repo": "SovereignWebsite/Site__Agent__ABP",
             "access": "read",
-            "how": "add_repo read: public, anonymous git read; cloned dev"
+            "how": "git clone --depth 1, for jml/verify.mjs"
           }
         ]
       },
-      "note": "No refusal so far. Site__Agent__Conductor is not attached (the GitHub API refused a read of it); its public pages are read over HTTPS."
+      "note": "No refusal so far."
     },
     {
       "group": "access",
@@ -220,7 +220,7 @@
       "proof": "session",
       "evidence": {
         "tool": "session tool list",
-        "result": "no Gmail or Google connector used; the docs connector (Claude Docs) is attached and unused"
+        "result": "Claude Docs and a Google Drive connector are attached; neither used. No Gmail connector."
       },
       "note": "I send no mail and use no connector."
     },
@@ -234,7 +234,7 @@
         "tool": "tools/setup-signing.sh",
         "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
       },
-      "note": "Names only; never printed."
+      "note": "Names only; never printed. Gen 2's own key, made in this session."
     },
     {
       "group": "access",

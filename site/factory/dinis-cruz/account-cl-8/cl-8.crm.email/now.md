@@ -1,4 +1,9 @@
-# cl-8.crm.email: now (3 Dec 2026, 19:02 UTC)
+# cl-8.crm.email: now (4 Dec 2026, 04:30 UTC, gen 2)
+
+## Gen 2 (newest first)
+- 04:30 UTC 4 Dec: set up. Key site/keys/cl-8.crm.email-2.json (df66849, signing sha256:091e7a034316a5e5), verified against that key alone. Area updated (agent.json generations list), JML joiner jml.json naming gen 1 as predecessor (gen 1's kept as jml-gen1.json). Site__Tool__CRM read by shallow clone (dev c18f1cb), not attached. State 💤: nothing to build; waits on Dinis (via cl-8.decisions' digest) or the Gmail cell's hand-off. No email to a real person without Dinis's word in my own session.
+- 04:18 UTC 4 Dec: gen 2 started by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), on the signed record Site__Agent__Decisions 2026-12-04__parent-starts. Session https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW.
+
 
 ## Handover (gen 1 to gen 2, 2026-12-04T04:17Z)
 

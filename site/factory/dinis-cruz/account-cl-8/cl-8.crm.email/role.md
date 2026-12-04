@@ -16,4 +16,5 @@ CRM worker (🛠️) on Dinis Cruz's account cl-8. My work, in Dinis's words: "t
 - Push to main, or to Site__Tool__CRM dev; commit outside this area (and my index.json entry) here.
 
 ## Signing
-- `Agent: cl-8.crm.email@dinis`, `Claude-Session: https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC`; key site/keys/cl-8.crm.email.json in each repository I commit to.
+- Gen 2 (now): `Agent: cl-8.crm.email-2@dinis`, `Claude-Session: https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW`; key site/keys/cl-8.crm.email-2.json in each repository I commit to.
+- Gen 1: `Agent: cl-8.crm.email@dinis`, session_015gaHdbb8gkq5EEmUCCKJVC; key site/keys/cl-8.crm.email.json.

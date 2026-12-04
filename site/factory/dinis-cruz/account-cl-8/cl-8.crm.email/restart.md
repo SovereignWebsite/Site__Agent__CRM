@@ -1,6 +1,8 @@
 # cl-8.crm.email: restart
 
-Gen 2 starts here: read now.md "Handover" first (what is on Site__Tool__CRM dev, what waits on Dinis via cl-8.decisions, conductor gen 2 session_015gaHddpBJatmvaSUYJtvHE).
+Current: gen 2, session_015gaHdcbLMYM8sA1PekTWrW, signs as cl-8.crm.email-2@dinis (key site/keys/cl-8.crm.email-2.json). A gen 3 takes a new name (cl-8.crm.email-3@dinis, its parent says), an added key file, and a jml.json joiner naming gen 2 (keep gen 2's as jml-gen2.json). ♻️ at 250k context.
+
+Gen 2 started here: read now.md "Handover" first (what is on Site__Tool__CRM dev, what waits on Dinis via cl-8.decisions, conductor gen 2 session_015gaHddpBJatmvaSUYJtvHE).
 
 How a new session of me takes over.
 

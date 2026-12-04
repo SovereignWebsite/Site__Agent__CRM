@@ -3,7 +3,7 @@
   "account": "account-cl-8",
   "owner": "dinis-cruz",
   "role": "CRM worker (email) on Dinis Cruz's account cl-8: makes the CRM able to send an email to a contact through the Gmail tool's APIs (Site__Tool__Google__Gmail), without a Gmail client of its own.",
-  "session": "https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC",
+  "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
   "started": "2026-12-03T18:57Z",
   "started_by": {
     "agent": "cl-8.conductor.crm@dinis",
@@ -13,13 +13,13 @@
   },
   "instructs": "Dinis Cruz, in this session; a signed cl-8.decisions record also counts. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:002cef18301cae65",
-    "signing_fingerprint": "sha256:25ef103d46ae4148",
-    "published": "site/keys/cl-8.crm.email.json (commit 7afdb60, 3 Dec 2026)"
+    "fingerprint": "sha256:9d320ff7a3a4e985",
+    "signing_fingerprint": "sha256:091e7a034316a5e5",
+    "published": "site/keys/cl-8.crm.email-2.json (commit df66849, 4 Dec 2026)"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
-    "project": "SovereignWebsite/Site__Tool__CRM: push attached (add_repo push, granted), cloned at /home/user/site__tool__crm; I push only work/crm.email; the keeper lands it",
+    "project": "SovereignWebsite/Site__Tool__CRM: read by git clone --depth 1; attach with push only when I must push work/crm.email; the keeper lands it",
     "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
   },
   "talks_to": {
@@ -33,7 +33,7 @@
     "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)",
     "cell": "CRM"
   },
-  "state": "handing over to gen 2 (♻️): all work landed; see now.md Handover",
+  "state": "💤 set up as gen 2; nothing to build: waits on Dinis (via cl-8.decisions' digest) or on the Gmail cell's hand-off",
   "waiting_on": [
     {
       "what": "Before any CRM email is sent: which bases count (Dinis with counsel), unsubscribe route, sender mailbox and pinned key, ABP C9",
@@ -41,6 +41,26 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T04:17Z",
-  "wake": "none (reactive)"
+  "updated": "2026-12-04T04:30Z",
+  "wake": "none (reactive)",
+  "generation": 2,
+  "generations": [
+    {
+      "generation": 1,
+      "signs_as": "cl-8.crm.email@dinis",
+      "session": "https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC",
+      "from": "2026-12-03T18:57Z",
+      "to": "2026-12-04T04:17Z",
+      "key": "site/keys/cl-8.crm.email.json (signing sha256:25ef103d46ae4148)",
+      "handover": "Site__Agent__CRM dev 94192b1"
+    },
+    {
+      "generation": 2,
+      "signs_as": "cl-8.crm.email-2@dinis",
+      "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
+      "from": "2026-12-04T04:18Z",
+      "started_by": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts",
+      "key": "site/keys/cl-8.crm.email-2.json (signing sha256:091e7a034316a5e5)"
+    }
+  ]
 }
