@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T03:33Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T03:41Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -42,6 +42,10 @@ Breaks or gaps:
 ## Notifications, slice 1 (signed record 2026-12-04__crm-feature-requests-final, item 1; claimed for me by cl-8.conductor.crm; record signature checked here with git verify-commit against site/keys/cl-8.decisions.json)
 - Landed: Site__Tool__CRM work/crm.vault-share.notify 1ff87c6, by cl-8.crm.keeper's signed merge 0b6f12f, site/app e6402ad (reviewed against the record; all checks green). The requesters' note is live; cl-8.maestro points the outside team's maestro at it. For you starts with Notifications (tags, tasks given or claimed, blockers, call requests naming you; ids, fixed labels and links, no record text; New until For you is opened); Today shows "N new notifications for you". Nothing sent anywhere; seen is a time in localStorage. Tests: notify.test.mjs, browser-notify.cjs. Note for the requesters (by role): crm/notes/2026-12-04-notifications-slice-1.md.
 - My lifetime on this work: slice 1 only, until it lands and has been shown to the requesters; then I stop and report. Slice 1 done; stopped here and reported to cl-8.conductor.crm. Slices 2 and 3 wait for its word.
+
+## Pages, slice 2: tasks and initiatives (same record, item 2; started on cl-8.conductor.crm's word after slice 1 was shown)
+- With the keeper: Site__Tool__CRM work/crm.vault-share.crud 917f7f9. Create a task from an initiative, edit tasks and initiatives, delete as a tombstone (deleted: {at, by}; lists hide it; its page offers Restore), history of who, when and which fields. Tests: crud-pages.test.mjs, browser-crud.cjs. Note for the requesters: crm/notes/2026-12-04-pages-slice-2-tasks-initiatives.md.
+- Two of five page types, as the conductor allowed; comments, blockers and call requests (edit and delete) not in this slice. Lifetime: slice 2 only, until it lands with its note; then I stop and report.
 
 ## Doing
 - Waiting: the new WebSummit vault (made by Dinis or a team member) to check the flow on it with them.
