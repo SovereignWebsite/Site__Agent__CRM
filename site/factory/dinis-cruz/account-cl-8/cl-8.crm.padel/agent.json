@@ -25,25 +25,21 @@
   },
   "talks_to": {
     "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
-    "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first"
+    "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first",
+    "cl-8.padel.site@dinis": "session_015gaHdaNsTJTu8i8SdLaA4H: the agent on the instructor's site; may ask me for padel knowledge"
   },
   "reports_to": {
     "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cell": "none yet (was CRM)"
   },
-  "state": "role changed to padel expert; asked the conductor for a new agent on the instructor's site",
+  "state": "padel expert; waiting for Dinis's first padel thread",
   "waiting_on": [
-    {
-      "what": "A new agent connected to the instructor's site repository (Site__Sport__Padel__Richard)",
-      "who": "cl-8.conductor.crm, on Dinis's word",
-      "since": "2026-12-04T01:56Z"
-    },
     {
       "what": "The first padel conversation or thread",
       "who": "Dinis Cruz",
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-04T01:56Z",
+  "updated": "2026-12-04T01:57Z",
   "wake": "none (reactive)"
 }
