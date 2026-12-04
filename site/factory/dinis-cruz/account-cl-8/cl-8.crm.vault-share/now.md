@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T04:06Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T04:24Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -50,6 +50,13 @@ Breaks or gaps:
 ## Pages, slice 2b: comments, blockers and call requests (same record, item 2; on cl-8.conductor.crm's word)
 - Landed: Site__Tool__CRM work/crm.vault-share.crud2 1f037cf by fast-forward, site/app c18f1cb (keeper reviewed it against item 2; all checks green). Requesters' note live. Keeper's soft spot, not blocking: a comment with no by_id is matched to its author by name; a by_id-only rule could follow. Edit (text, tags, call people and time), delete as a tombstone and restore; author only; history kept; call data in the vault record. Tests: crud-comments.test.mjs, browser-crud-comments.cjs. Note: crm/notes/2026-12-04-pages-slice-2b-comments.md. Changes crm.comment/1's "never edited" rule, as the record asks.
 - No outside-team reply was waiting (crm/notes, the outbox), checked before and after. Slice 2b done; stopped and reported to cl-8.conductor.crm. Slice 3 (https refs) waits.
+
+## By person id only, follow-up to 2b (cl-8.conductor.crm's call, with cl-8.security's addition: "A display name is not an identity")
+- Landed: Site__Tool__CRM c51634f by fast-forward, site/app 5c036dd. Comment edit, delete and restore by by_id only; no by_id means read-only with a plain line; the vault's owner (owner_fp only) can say whose an old comment is, once, kept in its history. One line added to the slice-2b note. Files and commit sent to cl-8.security.
+
+## Links, slice 3: https refs (same record, item 3; on cl-8.conductor.crm's word)
+- With the keeper: work/crm.vault-share.refs beb28ad (on dev 5c036dd). https only, escaped, rel="noopener noreferrer", no referrer, never fetched; lead, task and initiative pages; note crm/notes/2026-12-04-links-slice-3.md. Sent to cl-8.security to read.
+- Lifetime: these two pieces; when slice 3 lands, I stop and report.
 
 ## Doing
 - Waiting: the new WebSummit vault (made by Dinis or a team member) to check the flow on it with them.
