@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T03:00Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T03:02Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -35,6 +35,9 @@ Breaks or gaps:
 
 ## Landed (by cl-8.crm.keeper, 4 Dec, fast-forward; 0 misses in 5000 there)
 - work/crm.vault-share.leakscan 0ee5d2d (cl-8.conductor.crm's call; nobody on cl-4 was on it): the leak scan let random base64 tokens holding "/" through as paths (any one all-lower-case segment was enough), which made crm/tests/leak-scan-jml.test.mjs test 4 flaky (83 in 5000). Now every segment of 4+ characters must read as words or be a known public id; digit-free tokens are caught by case alternation. Misses: 6 in a million (was about 16,000); the repository still scans clean. New deterministic test crm/tests/leak-scan-paths.test.mjs.
+
+## cl-4 queue items claimed for me (cl-8.conductor.crm, on cl-8.decisions record 2026-12-04__crm-collaborate-cl-4)
+- All three already done on Site__Tool__CRM dev, dropped: (5) "replaces" for key links 36ccbaa; (a) replaced agent keys hidden in Share it bcb2b66; (b) no floating Feedback under 600 px 386f819. Rerun on current dev: browser-feedback and browser-design-fixes pass, team-pages and create-vault 29 of 29.
 
 ## Doing
 - Waiting: the new WebSummit vault (made by Dinis or a team member) to check the flow on it with them.
