@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-04T11:16Z)
+# cl-8.crm.padel: now (2026-12-04T11:53Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -30,7 +30,7 @@ So:
 | 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (no 📬: an instruction, not a question; Maestro cc77717) |
 
 ## Conductor
-- cl-8.padel.conductor gen 4, https://claude.ai/code/session_015gaHdeYmtKmGjaKrq7DXeC, since ~11:15Z (gen 3 vouched for it and retired: Site__Agent__Conductor 85512bd, fce2292). At 250k I set ♻️, write my hand-over and tell it; it starts my gen 2. Gen 3 (session_015gaHdeQofMTaZn9xBixQFT) from ~05:45Z (gen 2 vouched for it and retired: Site__Agent__Conductor d430c85, dccd071). At my 250k notice I tell it and it starts my next generation. Gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q) from ~05:14Z (gen 1 vouched for it and retired: Site__Agent__Conductor 20d2628, c76eca6). Gen 1 (session_015gaHdaMqSy6JLNaA8gS4iW) took me on at its receipt commit 3c3b604 (Site__Agent__Conductor, 04:49Z), under signed record 2026-12-04__padel-agents-parent-final (Site__Agent__Decisions ca9638e) and cl-8.crm.conductor's handover 964cd79. I tell it when I start a padel thread and at my 250k notice. Padel map: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/padel-map.md.
+- cl-8.padel.conductor gen 5, https://claude.ai/code/session_015gaHddX1h3d1SezUCzvd98, since ~11:53Z (key Site__Agent__Conductor 28035d8, vouched by gen 4 ee6d8ca). Title now carries my generation: (gen 1), status v4.1. Gen 4 (session_015gaHdeYmtKmGjaKrq7DXeC) from ~11:15Z (gen 3 vouched for it and retired: Site__Agent__Conductor 85512bd, fce2292). At 250k I set ♻️, write my hand-over and tell it; it starts my gen 2. Gen 3 (session_015gaHdeQofMTaZn9xBixQFT) from ~05:45Z (gen 2 vouched for it and retired: Site__Agent__Conductor d430c85, dccd071). At my 250k notice I tell it and it starts my next generation. Gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q) from ~05:14Z (gen 1 vouched for it and retired: Site__Agent__Conductor 20d2628, c76eca6). Gen 1 (session_015gaHdaMqSy6JLNaA8gS4iW) took me on at its receipt commit 3c3b604 (Site__Agent__Conductor, 04:49Z), under signed record 2026-12-04__padel-agents-parent-final (Site__Agent__Decisions ca9638e) and cl-8.crm.conductor's handover 964cd79. I tell it when I start a padel thread and at my 250k notice. Padel map: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/padel-map.md.
 - Before: cl-8.crm.conductor gens 1 to 3.
 
 ## Padel cells (relayed by my conductor, 2026-12-04T04:38Z; on Dinis's word ~04:34 UTC via cl-8.maestro)
