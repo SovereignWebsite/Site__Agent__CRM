@@ -23,14 +23,14 @@
     "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
   },
   "talks_to": {
-    "cl-8.conductor.crm": "session_015gaHdcZVV6eJMcbsqMd5rM",
+    "cl-8.conductor.crm": "session_015gaHddpBJatmvaSUYJtvHE (gen 2, from 04:13 UTC 4 Dec; gen 1 was session_015gaHdcZVV6eJMcbsqMd5rM)",
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
     "cl-8.crm.keeper": "lands my work/crm.email branch",
     "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W",
     "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t"
   },
   "reports_to": {
-    "conductor": "cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)",
     "cell": "CRM"
   },
   "state": "all my CRM work landed (Outbox rules 8150b9d, pin 41a3575, basis gate 54bfb14); waiting on Dinis for what must be settled before any send",
@@ -41,6 +41,6 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T03:26Z",
+  "updated": "2026-12-04T04:13Z",
   "wake": "none (reactive)"
 }
