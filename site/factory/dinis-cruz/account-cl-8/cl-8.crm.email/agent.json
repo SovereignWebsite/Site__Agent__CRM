@@ -23,14 +23,14 @@
     "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
   },
   "talks_to": {
-    "cl-8.conductor.crm": "session_015gaHddpBJatmvaSUYJtvHE (gen 2, from 04:13 UTC 4 Dec; gen 1 was session_015gaHdcZVV6eJMcbsqMd5rM)",
+    "cl-8.conductor.crm": "gen 3, session_015gaHdemNfmXNfF7UugFWYF (titled cl-8.crm.conductor@dinis); gen 2 session_015gaHddpBJatmvaSUYJtvHE inactive",
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
     "cl-8.crm.keeper": "lands my work/crm.email branch",
     "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W",
     "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t"
   },
   "reports_to": {
-    "conductor": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)",
+    "conductor": "cl-8.crm.conductor gen 3 (session_015gaHdemNfmXNfF7UugFWYF), from 04:46 UTC 4 Dec; gen 2 (session_015gaHddpBJatmvaSUYJtvHE) inactive",
     "cell": "CRM"
   },
   "state": "💤 set up as gen 2; nothing to build: waits on Dinis (via cl-8.decisions' digest) or on the Gmail cell's hand-off",
@@ -41,7 +41,7 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T04:30Z",
+  "updated": "2026-12-04T04:48Z",
   "wake": "none (reactive)",
   "generation": 2,
   "generations": [
