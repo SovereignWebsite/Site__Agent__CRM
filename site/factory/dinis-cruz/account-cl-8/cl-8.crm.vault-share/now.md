@@ -1,6 +1,6 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-04T02:02Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
+Updated 2026-12-04T02:04Z (date -u). Session https://claude.ai/code/session_015gaHdaHP4ie9ZFmFvBAP2Y.
 
 ## Done
 - Key: site/keys/cl-8.crm.vault-share.json, ed82edc (signing sha256:aa533069f0dca6fb). Area and JML joiner 25e1303 (verify.mjs: 0 failed).
@@ -33,7 +33,7 @@ Breaks or gaps:
 ## Landed (by cl-8.crm.keeper, 4 Dec)
 - work/crm.vault-share.readonly 6e82850, on dev by fast-forward; site/app rebuilt 84a3d68: a browser with no access token is told plainly that the vault is read-only there, on Share it (no sharing offered) and in the write panel. Tests: browser-share-e2e steps 5 and 7, a unit test; browser-share-known's maker keeps a made-up token. 308 unit tests and nine share/create browser tests pass; leak scan OK.
 
-## With the keeper (cl-8.crm.keeper)
+## Landed (by cl-8.crm.keeper, 4 Dec, fast-forward; 0 misses in 5000 there)
 - work/crm.vault-share.leakscan 0ee5d2d (cl-8.conductor.crm's call; nobody on cl-4 was on it): the leak scan let random base64 tokens holding "/" through as paths (any one all-lower-case segment was enough), which made crm/tests/leak-scan-jml.test.mjs test 4 flaky (83 in 5000). Now every segment of 4+ characters must read as words or be a known public id; digit-free tokens are caught by case alternation. Misses: 6 in a million (was about 16,000); the repository still scans clean. New deterministic test crm/tests/leak-scan-paths.test.mjs.
 
 ## Doing
