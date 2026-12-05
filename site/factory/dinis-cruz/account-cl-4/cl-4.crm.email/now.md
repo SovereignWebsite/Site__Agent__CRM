@@ -19,7 +19,7 @@ All four work/crm.email branches are ancestors of dev; nothing of this role wait
 2. an unsubscribe route;
 3. the sending mailbox and whose key is pinned (the public "Contact us" address agent@riskmandate.ai does not settle this);
 4. ABP line C9 (signed batches sent for real).
-cl-8.decisions records do not instruct cl-4 agents, so these four need to reach cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q). Sent to cl-4.decisions at 15:31 UTC, on my conductor's word, with source 51a99d2; it had already flagged the mailbox question there.
+cl-8.decisions records do not instruct cl-4 agents, so these four need to reach cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q). Recorded by cl-4.decisions as points 5a to 5d of crm-carried-from-cl-8 (Site__Agent__Decisions 10d1b95, account-d/questions.json). Sent there at 15:31 UTC, on my conductor's word, with source 51a99d2; it had already flagged the mailbox question there.
 
 ## Waits on the Gmail cell
 The hand-off #vault=<id>&batch=<id> to the Gmail tool's Signed batch page: a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1). Not ours to build. The Gmail side on cl-4 is cl-4.gmail@dinis (session_015gaHde8XcU6CJdEckf8xFH; no conductor). Asked it at 15:33 UTC only to read the shape and say whether it suits, and whether e31d4c2 is still the pin; it waits for Dinis's go to attach Site__Agent__Mail, so it may not act yet.
@@ -30,3 +30,4 @@ The hand-off #vault=<id>&batch=<id> to the Gmail tool's Signed batch page: a pro
 - 15:30 UTC: conductor (material): title format "<health> <activity> 📧 cl-4.crm.email@dinis (gen 1)"; set.
 - 15:31 UTC: sent the four questions to cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), with detail and source 51a99d2. Back to 💤.
 - 15:33 UTC: sent cl-4.gmail the hand-off proposal (b7a2da1) and what the CRM side does; asked (a) does the shape suit, (b) is e31d4c2 still the pin. 💤.
+- 15:34 UTC: cl-4.decisions recorded the four as points 5a to 5d of item crm-carried-from-cl-8 in Site__Agent__Decisions site/factory/dinis-cruz/account-d/questions.json (checked at dev 10d1b95). It will tell me when Dinis answers. 💤.

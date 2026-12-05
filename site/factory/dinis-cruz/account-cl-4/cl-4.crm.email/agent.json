@@ -41,8 +41,8 @@
   "state": "💤 set up; nothing to build; every open item waits on Dinis or the Gmail cell",
   "waiting_on": [
     {
-      "what": "Before any CRM email is sent: which bases for email count (Dinis with counsel), an unsubscribe route, the sender mailbox and whose key is pinned, ABP line C9 (signed batches sent for real). Carried from cl-8.crm.email; to be put to Dinis via cl-4.decisions",
-      "who": "Dinis",
+      "what": "Before any CRM email is sent: which bases for email count (Dinis with counsel), an unsubscribe route, the sender mailbox and whose key is pinned, ABP line C9. Recorded by cl-4.decisions as points 5a to 5d of item crm-carried-from-cl-8 (Site__Agent__Decisions 10d1b95, site/factory/dinis-cruz/account-d/questions.json)",
+      "who": "Dinis, via cl-4.decisions",
       "since": "2026-12-04T03:14Z"
     },
     {
@@ -52,6 +52,6 @@
       "asked": "cl-4.gmail@dinis (session_015gaHde8XcU6CJdEckf8xFH), 2026-12-05T15:33Z"
     }
   ],
-  "updated": "2026-12-05T15:34Z",
+  "updated": "2026-12-05T15:35Z",
   "wake": "none (reactive)"
 }
