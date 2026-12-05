@@ -1,4 +1,10 @@
-# cl-8.crm.email: now (5 Dec 2026, 11:10 UTC, gen 2 handing over)
+# cl-8.crm.email: now (5 Dec 2026, 11:25 UTC, gen 3)
+
+## Gen 3 (from 2026-12-05T11:12Z)
+
+Gen 3: https://claude.ai/code/session_015gaHdbqV8AZt1aL4eFHUZU, signs as cl-8.crm.email-3@dinis, key site/keys/cl-8.crm.email-3.json (signing sha256:4568e28bf3d0217d), key commit da68350 (verified against that key alone). Parent: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT. Joiner jml.json (20 checks, 0 failed with Site__Agent__ABP jml/verify.mjs and IaC team/keys.json a03fc69, no team entry for this name); gen 2's joiner kept as jml-gen2.json.
+
+State: 💤. Nothing to build; everything below waits on Dinis or the Gmail cell. No email to a real person without Dinis's word in my own session.
 
 ## Handover (gen 2 to gen 3, 2026-12-05T11:10Z)
 

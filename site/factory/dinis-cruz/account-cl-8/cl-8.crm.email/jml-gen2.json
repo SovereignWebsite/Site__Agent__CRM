@@ -1,0 +1,276 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "agent": "cl-8.crm.email-2@dinis",
+  "account": "cl-8",
+  "cell": "CRM",
+  "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
+  "at": "2026-12-04T04:30Z",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
+  "change": "",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed and session title",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "df66849",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' df66849",
+        "out": "cl-8.crm.email-2@dinis"
+      },
+      "note": "Generation 2 of cl-8.crm.email@dinis; signs as cl-8.crm.email-2@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.email@dinis (gen 2)."
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session link",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
+        "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
+      },
+      "note": "A takeover. Predecessor: generation 1, https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC (context past 300k), handover Site__Agent__CRM dev 94192b1; its joiner kept as jml-gen1.json. Started by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Own signing key, public half published",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/keys/cl-8.crm.email-2.json",
+        "commit": "df66849",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.email-2.json"
+      },
+      "note": "signing sha256:091e7a034316a5e5, fingerprint sha256:9d320ff7a3a4e985. A new, added file; gen 1's site/keys/cl-8.crm.email.json untouched."
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "A commit of this session verifies against that key alone",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "df66849",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.email-2.json's ssh key> verify-commit df66849",
+        "out": "Good \"git\" signature for git with ECDSA key SHA256:Ly7W08mNdNSlc2xBgZpdnJ+ZyfoEOCItF2VlTHN+W8s"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Area files and index entry",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.email"
+      },
+      "note": "agent.json (with a generations list), now.md, role.md, restart.md; listed in site/factory/index.json (account-cl-8), entry naming both generations' signing names."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/role.md"
+      },
+      "note": "Dinis Cruz, in this session only; a signed cl-8.decisions record also counts. Everything else is material."
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "quote": "the ability to send emails from the CRM (via our Gmail tool apis)",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.email.md"
+      },
+      "note": "A relay: Dinis's words as quoted in my brief by cl-8.conductor.crm. Generation 2 started by cl-8.conductor.crm gen 2 on Dinis's word of about 04:07 UTC 4 Dec 2026 in cl-8.maestro's session that the conductor starts and recycles agents (signed record Site__Agent__Decisions 2026-12-04__parent-starts)."
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Conductor and cell",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
+      },
+      "note": "reports_to: cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), cell CRM."
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Role page",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/role.md"
+      },
+      "note": "Has \"I do\" and \"I never\"."
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "ABP in force",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
+            "path": "site/policy/abp.json",
+            "sha256": "b30586c7df7ddeeb"
+          }
+        ]
+      },
+      "note": "version 1. Site__Agent__CRM has no site/policy/abp.json; its CLAUDE.md rules apply."
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in the ABP",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
+            "path": "site/policy/abp.json",
+            "sha256": "b30586c7df7ddeeb"
+          }
+        ]
+      },
+      "note": "helper: crm/** only, branch work/crm.<role> (mine: work/crm.email), merged by the keeper only; never dev or main."
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "CLAUDE.md of each repository",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM@df66849",
+            "path": "CLAUDE.md",
+            "sha256": "b0b5b3491298fbda"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@c18f1cb",
+            "path": "CLAUDE.md",
+            "sha256": "d3b055dcb4aa6902"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md (Site__Agent__CRM dev df66849, Site__Tool__CRM dev c18f1cb)",
+        "out": "absent in both"
+      },
+      "note": ""
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories and access",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM",
+            "access": "push",
+            "how": "session source; pushed df66849"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM",
+            "access": "read",
+            "how": "git clone --depth 1 (dev c18f1cb), not attached; push attach only when I must push there"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Agent__ABP",
+            "access": "read",
+            "how": "git clone --depth 1, for jml/verify.mjs"
+          }
+        ]
+      },
+      "note": "No refusal so far."
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "Claude Docs and a Google Drive connector are attached; neither used. No Gmail connector."
+      },
+      "note": "I send no mail and use no connector."
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "tools/setup-signing.sh",
+        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
+      },
+      "note": "Names only; never printed. Gen 2's own key, made in this session."
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no vault access"
+      },
+      "note": "Tests run on synthetic data only."
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Schedules",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no scheduled tasks"
+      },
+      "note": "agent.json wake: none (reactive)."
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "Starting or archiving sessions",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "a worker: I start and archive no sessions"
+      },
+      "note": ""
+    }
+  ]
+}

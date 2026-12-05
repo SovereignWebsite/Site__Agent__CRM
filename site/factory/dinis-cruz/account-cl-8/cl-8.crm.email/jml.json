@@ -1,11 +1,11 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.crm.email-2@dinis",
+  "agent": "cl-8.crm.email-3@dinis",
   "account": "cl-8",
   "cell": "CRM",
-  "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
-  "at": "2026-12-04T04:30Z",
+  "session": "https://claude.ai/code/session_015gaHdbqV8AZt1aL4eFHUZU",
+  "at": "2026-12-05T11:15Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "df66849",
-        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' df66849",
-        "out": "cl-8.crm.email-2@dinis"
+        "commit": "da68350",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' da68350",
+        "out": "cl-8.crm.email-3@dinis"
       },
-      "note": "Generation 2 of cl-8.crm.email@dinis; signs as cl-8.crm.email-2@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.email@dinis (gen 2)."
+      "note": "Generation 3 of cl-8.crm.email@dinis; signs as cl-8.crm.email-3@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.email@dinis (gen 3)."
     },
     {
       "group": "identity",
@@ -29,10 +29,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
+        "url": "https://claude.ai/code/session_015gaHdbqV8AZt1aL4eFHUZU",
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
       },
-      "note": "A takeover. Predecessor: generation 1, https://claude.ai/code/session_015gaHdbb8gkq5EEmUCCKJVC (context past 300k), handover Site__Agent__CRM dev 94192b1; its joiner kept as jml-gen1.json. Started by cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE)."
+      "note": "A takeover. Predecessor: generation 2, https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW, handover Site__Agent__CRM dev 205d513; its joiner kept as jml-gen2.json (gen 1's as jml-gen1.json). Started by cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT)."
     },
     {
       "group": "identity",
@@ -41,11 +41,25 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.crm.email-2.json",
-        "commit": "df66849",
-        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.email-2.json"
+        "path": "site/keys/cl-8.crm.email-3.json",
+        "commit": "da68350",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.email-3.json"
       },
-      "note": "signing sha256:091e7a034316a5e5, fingerprint sha256:9d320ff7a3a4e985. A new, added file; gen 1's site/keys/cl-8.crm.email.json untouched."
+      "note": "signing sha256:4568e28bf3d0217d, fingerprint sha256:06795a798a74e083. A new, added file; gen 1's and gen 2's key files untouched."
+    },
+    {
+      "group": "identity",
+      "id": "team-key",
+      "label": "Live entry in the Factory's team/keys.json",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "repo": "SovereignWebsite/SovereignWebsite__IaC@a03fc69",
+        "path": "team/keys.json",
+        "cmd": "grep -c crm.email team/keys.json",
+        "out": "0"
+      },
+      "note": "No entry: site/keys/cl-8.crm.email-3.json is the only key for this name."
     },
     {
       "group": "identity",
@@ -54,9 +68,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "df66849",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.email-2.json's ssh key> verify-commit df66849",
-        "out": "Good \"git\" signature for git with ECDSA key SHA256:Ly7W08mNdNSlc2xBgZpdnJ+ZyfoEOCItF2VlTHN+W8s"
+        "commit": "da68350",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.email-3.json's ssh key> verify-commit da68350",
+        "out": "Good \"git\" signature for git with ECDSA key SHA256:EBtCVE9TRez5pgPXbBht57KeO/8kuMgOE9jli44xZ4E"
       },
       "note": ""
     },
@@ -70,7 +84,7 @@
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/",
         "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.email"
       },
-      "note": "agent.json (with a generations list), now.md, role.md, restart.md; listed in site/factory/index.json (account-cl-8), entry naming both generations' signing names."
+      "note": "agent.json (generations list), now.md, role.md, restart.md; listed in site/factory/index.json (account-cl-8), entry naming all three generations' signing names."
     },
     {
       "group": "mandate",
@@ -93,7 +107,7 @@
         "quote": "the ability to send emails from the CRM (via our Gmail tool apis)",
         "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.email.md"
       },
-      "note": "A relay: Dinis's words as quoted in my brief by cl-8.conductor.crm. Generation 2 started by cl-8.conductor.crm gen 2 on Dinis's word of about 04:07 UTC 4 Dec 2026 in cl-8.maestro's session that the conductor starts and recycles agents (signed record Site__Agent__Decisions 2026-12-04__parent-starts)."
+      "note": "A relay: Dinis's words as quoted in my brief by cl-8.conductor.crm. Generation 3 started by cl-8.crm.conductor gen 6 under the signed record Site__Agent__Decisions 2026-12-04__parent-starts (parent starts and recycles agents)."
     },
     {
       "group": "mandate",
@@ -104,7 +118,7 @@
       "evidence": {
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
       },
-      "note": "reports_to: cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), cell CRM."
+      "note": "reports_to: cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT), cell CRM."
     },
     {
       "group": "mandate",
@@ -171,7 +185,7 @@
           }
         ]
       },
-      "note": ""
+      "note": "Read at gen 3 start (Site__Agent__CRM dev 205d513); hashes as recorded by gen 2."
     },
     {
       "group": "policy",
@@ -180,8 +194,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "cmd": "test -e HOLD.md (Site__Agent__CRM dev df66849, Site__Tool__CRM dev c18f1cb)",
-        "out": "absent in both"
+        "cmd": "test -e HOLD.md (Site__Agent__CRM dev 205d513)",
+        "out": "absent"
       },
       "note": ""
     },
@@ -196,7 +210,7 @@
           {
             "repo": "SovereignWebsite/Site__Agent__CRM",
             "access": "push",
-            "how": "session source; pushed df66849"
+            "how": "session source; pushed da68350"
           },
           {
             "repo": "SovereignWebsite/Site__Tool__CRM",
@@ -210,7 +224,7 @@
           }
         ]
       },
-      "note": "No refusal so far."
+      "note": "Gen 3: only Site__Agent__CRM touched so far."
     },
     {
       "group": "access",
@@ -234,7 +248,7 @@
         "tool": "tools/setup-signing.sh",
         "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
       },
-      "note": "Names only; never printed. Gen 2's own key, made in this session."
+      "note": "Names only; never printed. Gen 3's own key, made in this session."
     },
     {
       "group": "access",
