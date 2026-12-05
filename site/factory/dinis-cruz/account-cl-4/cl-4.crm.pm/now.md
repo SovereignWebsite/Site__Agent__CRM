@@ -23,3 +23,4 @@
 - /team/ profile site/data/team/cl-4.crm.pm.json (key_ref cl-4.crm.pm-2) landed: c7afee9, signed merge 96e5ef2, live on dev 0e24366 (keeper, 16:57 UTC).
 - 4 Dec 08:50 UTC: the cell repository SovereignWebsite/AgileCell__Tool__CRM exists. Attached (push), key published there (9ddf8d2), board taken (03c4d51): 14 cards from the cl-4.decisions record and the CRM hand-over.
 - 5 Dec 15:27 UTC: the CRM cell moved from cl-8 to cl-4 (Dinis 15:22 UTC); cl-4.crm.keeper is the one keeper of Site__Tool__CRM dev. New roles: cl-4.crm.email, cl-4.crm.vault-share, cl-4.crm.design-agencies. Board 7600855. Session title follows the cell protocol: <health> <activity> 📋 cl-4.crm.pm@dinis (gen 1).
+- 5 Dec 15:34 UTC: three decision requests for cl-4.decisions (via cl-4.sherpa), in decisions/requests/ here (kept in my area, as CLAUDE.md limits me to it): Requests lane retention, relay B, CRM spec page and library. U2 (org-dec00046, shared team token) is already on cl-4.decisions' list.

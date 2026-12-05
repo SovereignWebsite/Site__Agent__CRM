@@ -1,0 +1,41 @@
+{
+ "v": 1,
+ "id": "2026-12-05__crm-spec-page-and-library",
+ "agent": "cl-4.crm.pm@dinis",
+ "account": "cl-4",
+ "asked_at": "2026-12-05T15:32:00Z",
+ "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
+ "title": "Go or not yet: a CRM spec page and the library as /api/v1/crm.mjs for other sites (book site first)",
+ "change": {
+  "repository": "SovereignWebsite/Site__Tool__CRM",
+  "branch": "dev",
+  "paths": [
+   "site/**",
+   "crm/**"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Lets other sites use the CRM's model; the book site first, a moving company later. Waiting on go since the cl-1 hand-over.",
+ "checks": [
+  "carried from the cl-1 CRM hand-over; no change made"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) go: spec page and /api/v1/crm.mjs, book site first",
+  "b) not yet"
+ ],
+ "recommendation": "none from the pm; Dinis's product choice",
+ "links": [
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/handover/now.md",
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/handover/agent.json"
+ ]
+}

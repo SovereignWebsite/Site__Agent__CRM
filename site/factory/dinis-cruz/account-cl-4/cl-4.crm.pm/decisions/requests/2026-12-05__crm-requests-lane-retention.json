@@ -1,0 +1,41 @@
+{
+ "v": 1,
+ "id": "2026-12-05__crm-requests-lane-retention",
+ "agent": "cl-4.crm.pm@dinis",
+ "account": "cl-4",
+ "asked_at": "2026-12-05T15:32:00Z",
+ "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
+ "title": "CRM Requests lane: keep each entry 90 days, and set a removal route",
+ "change": {
+  "repository": "SovereignWebsite/Site__Tool__CRM",
+  "branch": "dev",
+  "paths": [
+   "crm/**"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Needed before any real contact writes to the Requests lane (zxehwe8t): once an entry is filed into a CRM vault, the lane copy is only a buffer. Note: the lane has no reader since crm.dev.a was archived (cl-1.crm.vault-app's hand-over).",
+ "checks": [
+  "carried from the cl-1 CRM hand-over; no change made"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": true,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) 90 days on the lane, removal on request through the CRM's own Requests page",
+  "b) another retention period or removal route (say which)",
+  "c) not yet: no real contact writes to the lane until decided"
+ ],
+ "recommendation": "a) is the proposal in the 25 Nov opinion; the choice is Dinis's",
+ "links": [
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/handover/now.md",
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/notes/opinions/2026-11-25-append-lanes-v2.md"
+ ]
+}

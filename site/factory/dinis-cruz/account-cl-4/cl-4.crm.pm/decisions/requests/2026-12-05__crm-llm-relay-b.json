@@ -1,0 +1,43 @@
+{
+ "v": 1,
+ "id": "2026-12-05__crm-llm-relay-b",
+ "agent": "cl-4.crm.pm@dinis",
+ "account": "cl-4",
+ "asked_at": "2026-12-05T15:32:00Z",
+ "session": "https://claude.ai/code/session_015gaHdcgomdrixDZEQ3t8JT",
+ "title": "CRM Ask panel: run relay B (an OpenRouter relay with per-person caps and a ledger) outside the site, or keep the vault app only",
+ "change": {
+  "repository": "SovereignWebsite/Site__Tool__CRM",
+  "branch": "dev",
+  "paths": [
+   "crm/llm/**",
+   "site CSP connect-src (one host)"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Most browsers have no on-device model, so on the site they get a search, not an agent. The ABP forbids this site a server, so B would run elsewhere (for example by the SG/Send team) and add one connect-src host. Was org-dec00007, due 4 Dec.",
+ "checks": [
+  "carried from the cl-1 CRM hand-over; no change made"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": true,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "a) A only: the panel points to SG/Vault, where sg.llm holds the key, caps and ledger (works today, no cost)",
+  "b) B: a relay run outside Site__Tool__CRM; Dinis names where it runs, who holds the key and the cap per person",
+  "c) C (a key typed into the page) is not proposed: it breaks 'no API key in the page'"
+ ],
+ "recommendation": "none from the pm; cl-1.crm.llm shipped A as the pointer and left B to Dinis",
+ "needed_by": "2026-12-04T23:59:00Z",
+ "links": [
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/notes/2026-12-01-llm-agent-on-every-page.md",
+  "https://github.com/SovereignWebsite/Site__Tool__CRM/blob/dev/crm/handover/llm.md"
+ ]
+}
