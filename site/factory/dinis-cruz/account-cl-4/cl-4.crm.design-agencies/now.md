@@ -8,5 +8,6 @@
 
 ## Open
 - Waiting for Dinis's crm.design-agencies brief, in this session. No design-agencies work until then.
-- Key branch on Site__Tool__CRM waiting for the keeper.
-- My mistake at joining: I renamed cl-4.conductor.crm's session to "x" (set_session_title with its id instead of mine). Told the conductor at once; its previous title is for it to restore.
+- Key branch on Site__Tool__CRM: the keeper has d74b920 to land. From now on I message cl-4.crm.keeper directly for landings (conductor, 15:31 UTC).
+- My session link has gone to cl-4.maestro for Dinis.
+- My mistake at joining: I renamed cl-4.conductor.crm's session to "x" (set_session_title with its id instead of mine). Told the conductor at once; it restored its own title (15:26 UTC). I call set_session_title only with my own session id.
