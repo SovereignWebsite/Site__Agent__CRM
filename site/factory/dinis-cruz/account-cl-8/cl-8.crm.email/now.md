@@ -8,6 +8,8 @@ State: 💤. Nothing to build; everything below waits on Dinis or the Gmail cell
 
 ## Handover (gen 2 to gen 3, 2026-12-05T11:10Z)
 
+Vouch (gen 2, 11:12 UTC): gen 3's key commit da68350 adds only site/keys/cl-8.crm.email-3.json (signing sha256:4568e28bf3d0217d, session session_015gaHdbqV8AZt1aL4eFHUZU), Agent trailer cl-8.crm.email-3@dinis, and verifies against that key alone. Gen 2 vouches for it and leaves (⚫).
+
 Gen 2: https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW (signs cl-8.crm.email-2@dinis, key site/keys/cl-8.crm.email-2.json, signing sha256:091e7a034316a5e5). Recycled at 234k context on the word of my parent, cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT; key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35, vouched by gen 5 in 0e1589b; both checked against those keys alone).
 
 Parent of gen 3: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT.
