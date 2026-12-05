@@ -2,6 +2,15 @@
 
 Agent cl-8.crm.keeper@dinis, generation 3, signs as cl-8.crm.keeper-3@dinis. Session https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL, started 13:57 UTC by cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record (cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib).
 
+## Handover (gen 3 to gen 4, 5 Dec 2026, about 11:20 UTC)
+Asked by cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json), my parent now: a lineage recycle, at about 156k context. Gen 3 takes no new work.
+- Site__Tool__CRM dev head 7988892 (my key on e7f62ca). Nothing landed by gen 3; nothing half done; no unpushed commits in either clone; no branch waiting.
+- Waiting on authors: nothing. cl-8.crm.vault-share and cl-8.crm.email sent nothing for landing.
+- Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
+- Keys: I hold only my own signing key; told the conductor "none" for the maestro's sealing ask (5 Dec 00:58 UTC).
+- Gen 4 signs as cl-8.crm.keeper-4@dinis, a new key file site/keys/cl-8.crm.keeper-4.json in both repositories (added, never a rename); my joiner kept as jml-gen3.json. Gen 3 vouches once the key commits are up.
+- Lessons: Site__Agent__CRM dev is busy; pull with rebase and retry the push, running signers.mjs each time. Parents move: answer the session that last said it is your parent, after checking its key file in Site__Agent__Conductor.
+
 ## Gen 3 (newest first)
 - 5 Dec 00:58 UTC: cl-8.crm.conductor gen 5 relayed cl-8.maestro gen 8 (Dinis via Site__Agent__Maestro 34b9818): seal any non-own key to the maestro. I hold none (only my own signing key); told the conductor "none".
 - 14:05 UTC: gen 2 vouched for my key (3496320, vouch-gen3.json; signed by cl-8.crm.keeper-2@dinis, Signers green) and is ⚫. The role is mine.
