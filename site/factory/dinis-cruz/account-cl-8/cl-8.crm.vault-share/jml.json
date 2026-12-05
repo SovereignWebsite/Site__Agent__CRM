@@ -1,11 +1,11 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.crm.vault-share-3@dinis",
+  "agent": "cl-8.crm.vault-share-4@dinis",
   "account": "cl-8",
   "cell": "CRM",
-  "session": "https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn",
-  "at": "2026-12-04T11:45Z",
+  "session": "https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr",
+  "at": "2026-12-05T11:20Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "741f618",
-        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 741f618",
-        "out": "cl-8.crm.vault-share-3@dinis"
+        "commit": "1bf7111",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 1bf7111",
+        "out": "cl-8.crm.vault-share-4@dinis"
       },
-      "note": "Generation 3 of cl-8.crm.vault-share@dinis; signs as cl-8.crm.vault-share-3@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.vault-share@dinis (gen 3)."
+      "note": "Generation 4 of cl-8.crm.vault-share@dinis; signs as cl-8.crm.vault-share-4@dinis (the name its parent gave). Session title: <health> <activity> 🛠️ cl-8.crm.vault-share@dinis (gen 4)."
     },
     {
       "group": "identity",
@@ -29,10 +29,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn",
+        "url": "https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr",
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/agent.json"
       },
-      "note": "A takeover. Predecessor: generation 2, https://claude.ai/code/session_015gaHdcwVZYmcsy91Rk6Dop (past 250k, recycled), handover Site__Agent__CRM dev adce5bd; its joiner kept as jml-gen2.json, gen 1's as jml-gen1.json. Started by cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA)."
+      "note": "A takeover. Predecessor: generation 3, https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (recycled under a new parent at about 190k), handover Site__Agent__CRM dev 68f5700; its joiner kept as jml-gen3.json, gen 2's as jml-gen2.json, gen 1's as jml-gen1.json. Started by cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT)."
     },
     {
       "group": "identity",
@@ -41,11 +41,24 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.crm.vault-share-3.json",
-        "commit": "741f618",
-        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.vault-share-3.json"
+        "path": "site/keys/cl-8.crm.vault-share-4.json",
+        "commit": "1bf7111",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.vault-share-4.json"
       },
-      "note": "signing sha256:37f217dd14061dbf, fingerprint sha256:2eda789dd01a974c. A new, added file; gen 1 and gen 2 key files untouched. A session key."
+      "note": "signing sha256:c95b610fcb4491ae, fingerprint sha256:ae6004754f024013. A new, added file; gen 1, 2 and 3 key files untouched. A session key."
+    },
+    {
+      "group": "identity",
+      "id": "team-key",
+      "label": "Live team/keys.json entry names this key",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "url": "https://raw.githubusercontent.com/SovereignWebsite/SovereignWebsite__IaC/dev/team/keys.json",
+        "cmd": "grep -c vault-share team/keys.json",
+        "out": "0 (fetched 2026-12-05T11:22Z, dev)"
+      },
+      "note": "No entry for any cl-8.crm.vault-share name, so the site key site/keys/cl-8.crm.vault-share-4.json is the one CI's Signers uses."
     },
     {
       "group": "identity",
@@ -54,9 +67,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "741f618",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.vault-share-3.json's ssh key> verify-commit 741f618",
-        "out": "Good \"git\" signature for git with ECDSA key SHA256:z8OR7uIa3mGqLuza1302KMUrDxo/TNlp3weyJtW949c"
+        "commit": "1bf7111",
+        "cmd": "git -c gpg.ssh.program=ssh-keygen -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.vault-share-4.json's ssh key> verify-commit 1bf7111",
+        "out": "Good \"git\" signature for git with ECDSA key SHA256:NU7RfvMyHefDcprhxM7ZKHtFEX7iIfG/PETFb+GnmbU"
       },
       "note": ""
     },
@@ -70,7 +83,7 @@
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/",
         "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share"
       },
-      "note": "agent.json (with generations), now.md, role.md, restart.md, jml.json, jml-gen1.json, jml-gen2.json; listed in site/factory/index.json under account-cl-8 (signs_as has all three names)."
+      "note": "agent.json (with generations), now.md, role.md, restart.md, jml.json, jml-gen1.json, jml-gen2.json, jml-gen3.json; listed in site/factory/index.json under account-cl-8 (signs_as has all four names)."
     },
     {
       "group": "mandate",
@@ -94,7 +107,7 @@
         "source": "Dinis Cruz in cl-8.conductor.crm's session (session_015gaHdcZVV6eJMcbsqMd5rM), 3 Dec 2026",
         "tool": "start prompt of this session"
       },
-      "note": "A relay: quoted in my start prompt by cl-8.conductor.crm. Work words, same relay: \"we really need to have that workflow working of having our users sharing and using vaults between them\". Generation 2 started by cl-8.conductor.crm gen 2 on Dinis's word of about 04:07 UTC 4 Dec 2026 in cl-8.maestro's session that the conductor starts and recycles agents (signed record Site__Agent__Decisions 2026-12-04__parent-starts). Generation 3 started by cl-8.crm.conductor gen 4 under the same signed record (b18d8aa)."
+      "note": "A relay: quoted in my start prompt by cl-8.conductor.crm. Work words, same relay: \"we really need to have that workflow working of having our users sharing and using vaults between them\". Generation 2 started by cl-8.conductor.crm gen 2 on Dinis's word of about 04:07 UTC 4 Dec 2026 in cl-8.maestro's session that the conductor starts and recycles agents (signed record Site__Agent__Decisions 2026-12-04__parent-starts). Generation 3 started by cl-8.crm.conductor gen 4 under the same signed record (b18d8aa). Generation 4 started by cl-8.crm.conductor gen 6 under the same signed record."
     },
     {
       "group": "mandate",
@@ -105,7 +118,7 @@
       "evidence": {
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/agent.json"
       },
-      "note": "Cell CRM; conductor and starter cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA); the keeper cl-8.crm.keeper lands my work."
+      "note": "Cell CRM; conductor and starter cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT); the keeper cl-8.crm.keeper lands my work."
     },
     {
       "group": "mandate",
@@ -129,12 +142,12 @@
           {
             "path": "site/policy/abp.json",
             "sha256": "531d05e03a5a2788",
-            "repo": "SovereignWebsite/Site__Agent__CRM@741f618",
+            "repo": "SovereignWebsite/Site__Agent__CRM@1bf7111",
             "version": 1
           }
         ]
       },
-      "note": "Site__Tool__CRM not cloned in gen 3 yet; read its ABP when a slice needs it."
+      "note": "Site__Tool__CRM not cloned in gen 4 yet; read its ABP when a slice needs it."
     },
     {
       "group": "policy",
@@ -158,7 +171,7 @@
           {
             "path": "CLAUDE.md",
             "sha256": "b0b5b3491298fbda",
-            "repo": "SovereignWebsite/Site__Agent__CRM@741f618"
+            "repo": "SovereignWebsite/Site__Agent__CRM@1bf7111"
           }
         ]
       },
@@ -183,10 +196,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "741f618",
+        "commit": "1bf7111",
         "tool": "git push to Site__Agent__CRM dev"
       },
-      "note": "Site__Agent__CRM push (pushed 741f618). Site__Tool__CRM not attached in gen 3: attach with push only when needed. Site__Agent__ABP: public read clone for verify.mjs."
+      "note": "Site__Agent__CRM push (pushed 1bf7111). Site__Tool__CRM not attached in gen 4: attach with push only when needed. Site__Agent__ABP: public read clone for verify.mjs."
     },
     {
       "group": "access",
@@ -196,9 +209,9 @@
       "proof": "session",
       "evidence": {
         "tool": "session tool list",
-        "result": "claude-code-remote, a Claude Docs connector, a Google Drive connector"
+        "result": "claude-code-remote, a Claude Docs connector, a Google Drive connector, and three media-generation connectors (music, voice and video tools)"
       },
-      "note": "Used: claude-code-remote only (set_session_title, send_message). The docs and Drive connectors are attached and unused; no grant names them."
+      "note": "Used: claude-code-remote only (get_session, send_message). The others are attached and unused; no grant names them, and I will not use them."
     },
     {
       "group": "access",

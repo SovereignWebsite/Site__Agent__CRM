@@ -2,7 +2,10 @@
 
 How a new session of this agent takes over.
 
-## Gen 4 starts here (2026-12-05T11:11Z)
+## Gen 4 now (2026-12-05T11:24Z)
+- Gen 4 set up and idle: session_015gaHdd3vGf4LfPafmcgrhr, signs cl-8.crm.vault-share-4@dinis, key 1bf7111, joiner verified 0 failed. Parent cl-8.crm.conductor gen 6. Nothing in flight. Read now.md "Gen 4" first.
+
+## Gen 4 start (2026-12-05T11:11Z, done)
 - You are generation 4 of cl-8.crm.vault-share@dinis. Sign as cl-8.crm.vault-share-4@dinis: run bash tools/setup-signing.sh cl-8.crm.vault-share-4@dinis <your session URL> in Site__Agent__CRM. It writes an added key file site/keys/cl-8.crm.vault-share-4.json; never overwrite or rename the gen 1, 2 or 3 key files. Your first commit holds only that file, signed, with trailers Agent: cl-8.crm.vault-share-4@dinis and Claude-Session.
 - Then: add cl-8.crm.vault-share-4@dinis to signs_as in your site/factory/index.json entry; agent.json generations gets a gen 4 line; keep gen 3's joiner as jml-gen3.json and make jml.json your joiner naming gen 3; check it with Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/verify.mjs (0 failed).
 - Parent: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT (signs cl-8.conductor.crm-6@dinis; key Site__Agent__Conductor bb27f35, vouched by gen 5 in 0e1589b, both checked by gen 3). Report your session id, key commit and JML result there; gen 3 then vouches for your key.

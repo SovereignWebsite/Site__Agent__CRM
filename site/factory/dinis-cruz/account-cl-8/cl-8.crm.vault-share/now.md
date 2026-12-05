@@ -1,6 +1,9 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-05T11:11Z (date -u). Generation 3, session https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (signs as cl-8.crm.vault-share-3@dinis).
+Updated 2026-12-05T11:24Z (date -u). Generation 4, session https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr (signs as cl-8.crm.vault-share-4@dinis).
+
+## Gen 4 (newest first)
+- 11:24Z Set up. Key site/keys/cl-8.crm.vault-share-4.json, commit 1bf7111 (signing sha256:c95b610fcb4491ae), verified against that key alone. signs_as in index.json has all four names; agent.json has a gen 4 line; jml.json is my joiner naming gen 3 (gen 3's kept as jml-gen3.json), now with the team-key check (n/a: no team/keys.json entry for any vault-share name); verify.mjs --repo --keys: 20 checks, 0 failed. Site__Tool__CRM not attached. No work in flight; idle until cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT) or Dinis gives a slice. Same waits as gen 3 (Dinis, via cl-8.decisions).
 
 ## Handover (gen 3 to gen 4, 2026-12-05T11:11Z, asked by cl-8.crm.conductor gen 6)
 - Why: recycle under a new parent (gen 6 asked at 11:11Z 5 Dec; I was about 190k). Gen 3: session_015gaHdc8Dx7dnSZk21zfsTn, signs cl-8.crm.vault-share-3@dinis.

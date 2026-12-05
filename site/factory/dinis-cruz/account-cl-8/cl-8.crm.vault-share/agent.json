@@ -3,7 +3,7 @@
   "account": "account-cl-8",
   "owner": "dinis-cruz",
   "role": "CRM worker on Dinis Cruz's account 8: makes vault sharing work end to end in Site__Tool__CRM (one user shares a vault, another opens and uses it).",
-  "session": "https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn",
+  "session": "https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr",
   "started": "2026-12-03T18:55Z",
   "started_by": {
     "agent": "cl-8.conductor.crm@dinis",
@@ -13,18 +13,18 @@
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/crm/briefs/cl-8.crm.vault-share.md",
   "instructs": "Dinis Cruz, in this session, or a signed cl-8.decisions record. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:2eda789dd01a974c",
-    "signing_fingerprint": "sha256:37f217dd14061dbf",
-    "published": "site/keys/cl-8.crm.vault-share-3.json (commit 741f618, 4 Dec 2026)",
+    "fingerprint": "sha256:ae6004754f024013",
+    "signing_fingerprint": "sha256:c95b610fcb4491ae",
+    "published": "site/keys/cl-8.crm.vault-share-4.json (commit 1bf7111, 5 Dec 2026)",
     "factory_keys_json": "not listed there"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
-    "project": "SovereignWebsite/Site__Tool__CRM: not attached in gen 3 (attach with push only when I must push; key first on work/crm.vault-share.key3)",
+    "project": "SovereignWebsite/Site__Tool__CRM: not attached in gen 4 (attach with push only when I must push; key first on work/crm.vault-share.key4)",
     "read": "SovereignWebsite/Site__Agent__ABP and others: git clone --depth 1, read only"
   },
-  "state": "gen 3 recycling to gen 4 (handover in now.md); idle, nothing in flight",
-  "updated": "2026-12-05T11:11Z",
+  "state": "gen 4 set up; idle, nothing in flight",
+  "updated": "2026-12-05T11:20Z",
   "waiting_on": [
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
@@ -71,7 +71,17 @@
       "from": "2026-12-04T11:45Z",
       "started_by": "cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA, signs cl-8.conductor.crm-4@dinis), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts (b18d8aa)",
       "key": "site/keys/cl-8.crm.vault-share-3.json (signing sha256:37f217dd14061dbf)",
-      "handover_asked": "2026-12-05T11:11Z by cl-8.crm.conductor gen 6"
+      "handover_asked": "2026-12-05T11:11Z by cl-8.crm.conductor gen 6",
+      "to": "2026-12-05T11:20Z",
+      "handover": "Site__Agent__CRM dev 68f5700"
+    },
+    {
+      "generation": 4,
+      "signs_as": "cl-8.crm.vault-share-4@dinis",
+      "session": "https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr",
+      "from": "2026-12-05T11:20Z",
+      "started_by": "cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, signs cl-8.conductor.crm-6@dinis), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts (b18d8aa)",
+      "key": "site/keys/cl-8.crm.vault-share-4.json (signing sha256:c95b610fcb4491ae)"
     }
   ]
 }
