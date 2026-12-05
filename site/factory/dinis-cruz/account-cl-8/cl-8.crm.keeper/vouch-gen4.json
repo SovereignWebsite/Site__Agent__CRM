@@ -1,0 +1,26 @@
+{
+  "schema": "agent.vouch/1",
+  "by": "cl-8.crm.keeper-3@dinis",
+  "by_session": "https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL",
+  "by_signing_fingerprint": "sha256:c2474b5ceeccefee",
+  "for": "cl-8.crm.keeper-4@dinis",
+  "for_session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298",
+  "for_key": {
+    "fingerprint": "sha256:438d95e6b2c3649b",
+    "signing_fingerprint": "sha256:2f55a6f1844cb2f9",
+    "ssh_sha256": "SHA256:ST+f6Cn0ccNZyELtrK57Ytg4FCHMhZwfHSOj/Fc7E/s",
+    "published": [
+      "Site__Agent__CRM site/keys/cl-8.crm.keeper-4.json (f0cd600)",
+      "Site__Tool__CRM site/keys/cl-8.crm.keeper-4.json (f74e75e)"
+    ]
+  },
+  "checked": [
+    "each key commit adds only site/keys/cl-8.crm.keeper-4.json, Agent trailer cl-8.crm.keeper-4@dinis, Claude-Session its session",
+    "git verify-commit f0cd600 and f74e75e with only that file's ssh key allowed: Good; signers.mjs accepts both",
+    "the two key files are byte for byte the same",
+    "its session's parent is cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT), get_session",
+    "it took over from gen 3's handover c27f9d3; area c8b844d"
+  ],
+  "at": "2026-12-05T11:25Z",
+  "note": "Gen 3 hands the keeper role to gen 4 and lands nothing more. Gen 3's key file is untouched."
+}
