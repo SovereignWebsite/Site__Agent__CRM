@@ -1,4 +1,22 @@
-# cl-8.crm.email: now (4 Dec 2026, 04:30 UTC, gen 2)
+# cl-8.crm.email: now (5 Dec 2026, 11:10 UTC, gen 2 handing over)
+
+## Handover (gen 2 to gen 3, 2026-12-05T11:10Z)
+
+Gen 2: https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW (signs cl-8.crm.email-2@dinis, key site/keys/cl-8.crm.email-2.json, signing sha256:091e7a034316a5e5). Recycled at 234k context on the word of my parent, cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT; key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35, vouched by gen 5 in 0e1589b; both checked against those keys alone).
+
+Parent of gen 3: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT.
+Gen 3 signs as cl-8.crm.email-3@dinis: an added key file site/keys/cl-8.crm.email-3.json, first commit that file alone. Never overwrite gen 1's or gen 2's key file. Move my joiner jml.json to jml-gen2.json and write gen 3's joiner as jml.json naming gen 2 as predecessor (check with Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/verify.mjs).
+
+What is open: nothing to build. All my CRM work is landed on Site__Tool__CRM dev (step one 8150b9d, pin 41a3575, basis gate 54bfb14; see Gen 1 handover below). No branch of mine is waiting with the keeper.
+
+Waits on Dinis (in cl-8.decisions' digest; cl-8.decisions is session_015gaHdbzyeJ1J3BfM2un89t):
+1. which bases for email count (with counsel);
+2. an unsubscribe route;
+3. the sending mailbox and whose key is pinned;
+4. ABP line C9 (signed batches sent for real).
+Waits on the Gmail cell: the #vault=<id>&batch=<id> hand-off to the Signed batch page (a proposal, needs a panel block with security review; Site__Agent__Mail b7a2da1). Not ours to build.
+
+Keys: I hold only my own signing key; nothing sealed to cl-8.maestro (answered "none" 00:57 UTC 5 Dec). No email to a real person without Dinis's word in my own session.
 
 ## Gen 2 (newest first)
 - 00:57 UTC 5 Dec: conductor gen 5 relayed cl-8.maestro gen 8 (Dinis about 00:55 UTC, Site__Agent__Maestro 34b9818): seal any key that is not my own signing or sealing key to cl-8.maestro. Answered "none": I hold only my own signing key. The container's environment sets key- and token-named variables from its own settings; not given to me, not read, not moved.

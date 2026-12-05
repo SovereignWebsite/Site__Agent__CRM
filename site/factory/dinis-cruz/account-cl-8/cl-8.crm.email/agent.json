@@ -23,17 +23,17 @@
     "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
   },
   "talks_to": {
-    "cl-8.conductor.crm": "gen 5, session_015gaHdbTvr2EMXtmrerPnpw; gen 4 session_015gaHdc2ZP2gJ3QKeyGGoFA left; gen 3 archived; gen 2 inactive",
+    "cl-8.conductor.crm": "gen 6, session_015gaHdcgpWoA5qS4UHkGAHT",
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
     "cl-8.crm.keeper": "lands my work/crm.email branch",
     "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W",
     "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t"
   },
   "reports_to": {
-    "conductor": "cl-8.crm.conductor gen 5 (signs cl-8.conductor.crm-5@dinis, session_015gaHdbTvr2EMXtmrerPnpw), from 13:55 UTC 4 Dec; started by cl-8.maestro gen 7",
+    "conductor": "cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT), from 11:07 UTC 5 Dec",
     "cell": "CRM"
   },
-  "state": "💤 set up as gen 2; nothing to build: waits on Dinis (via cl-8.decisions' digest) or on the Gmail cell's hand-off",
+  "state": "♻️ handing over to gen 3 (now.md Handover gen 2 to gen 3); nothing open",
   "waiting_on": [
     {
       "what": "Before any CRM email is sent: which bases count (Dinis with counsel), unsubscribe route, sender mailbox and pinned key, ABP C9",
@@ -41,7 +41,7 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-04T13:58Z",
+  "updated": "2026-12-05T11:10Z",
   "wake": "none (reactive)",
   "generation": 2,
   "generations": [
@@ -60,7 +60,8 @@
       "session": "https://claude.ai/code/session_015gaHdcbLMYM8sA1PekTWrW",
       "from": "2026-12-04T04:18Z",
       "started_by": "cl-8.conductor.crm gen 2 (session_015gaHddpBJatmvaSUYJtvHE), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts",
-      "key": "site/keys/cl-8.crm.email-2.json (signing sha256:091e7a034316a5e5)"
+      "key": "site/keys/cl-8.crm.email-2.json (signing sha256:091e7a034316a5e5)",
+      "to": "2026-12-05T11:10Z"
     }
   ]
 }

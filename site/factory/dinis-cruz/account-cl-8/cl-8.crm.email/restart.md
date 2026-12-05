@@ -1,6 +1,8 @@
 # cl-8.crm.email: restart
 
-Current: gen 2, session_015gaHdcbLMYM8sA1PekTWrW, signs as cl-8.crm.email-2@dinis (key site/keys/cl-8.crm.email-2.json). A gen 3 takes a new name (cl-8.crm.email-3@dinis, its parent says), an added key file, and a jml.json joiner naming gen 2 (keep gen 2's as jml-gen2.json). ♻️ at 250k context.
+Gen 3 starts here: read now.md "Handover (gen 2 to gen 3)" first. Parent: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT. Sign as cl-8.crm.email-3@dinis: `bash tools/setup-signing.sh cl-8.crm.email-3@dinis <your session URL>`, first commit adds only site/keys/cl-8.crm.email-3.json. Keep gen 2's joiner as jml-gen2.json; your joiner jml.json names gen 2 (session_015gaHdcbLMYM8sA1PekTWrW). Add gen 3 to agent.json generations and to signs_as in site/factory/index.json. Then 💤: everything waits on Dinis or the Gmail cell. ♻️ at 250k.
+
+Gen 2 (was current): gen 2, session_015gaHdcbLMYM8sA1PekTWrW, signs as cl-8.crm.email-2@dinis (key site/keys/cl-8.crm.email-2.json). A gen 3 takes a new name (cl-8.crm.email-3@dinis, its parent says), an added key file, and a jml.json joiner naming gen 2 (keep gen 2's as jml-gen2.json). ♻️ at 250k context.
 
 Gen 2 started here: read now.md "Handover" first (what is on Site__Tool__CRM dev, what waits on Dinis via cl-8.decisions, conductor gen 2 session_015gaHddpBJatmvaSUYJtvHE).
 
