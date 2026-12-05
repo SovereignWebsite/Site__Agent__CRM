@@ -29,14 +29,9 @@
     "project": "SovereignWebsite/Site__Tool__CRM: attached with push 2026-12-05T15:31Z (no refusal); I push only work/crm.vault-share* branches. cl-4.crm.keeper lands on dev; I never push dev there.",
     "read": "Site__Agent__Conductor, Site__Agent__ABP: git clone --depth 1, read only"
   },
-  "state": "idle; two branches with cl-4.crm.keeper to land (key-cl4 d499b9d, no-token e1168ba)",
-  "updated": "2026-12-05T15:50Z",
+  "state": "idle; nothing in flight",
+  "updated": "2026-12-05T16:00Z",
   "waiting_on": [
-    {
-      "what": "landing of work/crm.vault-share.key-cl4 d499b9d and work/crm.vault-share.no-token e1168ba",
-      "who": "cl-4.crm.keeper",
-      "since": "2026-12-05T15:48Z"
-    },
     {
       "what": "yes or no to adding browser-share-e2e to .github/workflows/crm-tests.yml in Site__Tool__CRM (carried over from cl-8)",
       "who": "Dinis Cruz, via cl-4.decisions",
