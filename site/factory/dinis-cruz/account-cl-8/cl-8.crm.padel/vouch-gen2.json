@@ -1,0 +1,12 @@
+{
+  "vouch": "cl-8.crm.padel@dinis (gen 1) vouches for its successor's key",
+  "by": {"agent": "cl-8.crm.padel@dinis", "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW", "key": "site/keys/cl-8.crm.padel.json"},
+  "for": {"agent": "cl-8.crm.padel-2@dinis", "session": "https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS", "key": "site/keys/cl-8.crm.padel-2.json", "key_commit": "49fa16f", "fingerprint": "sha256:b1c46c49e6b7556b", "signing_fingerprint": "sha256:7deb4a7c0774f2de", "ssh": "SHA256:tJpVddIMRPIzNlenZTjeaFbrYwFcDpyeIrecnXwcl6M"},
+  "checked": [
+    "49fa16f adds only site/keys/cl-8.crm.padel-2.json, trailers Agent: cl-8.crm.padel-2@dinis and Claude-Session naming the session above",
+    "49fa16f and joiner e17e444 verify against that key alone (Good signature, SHA256:tJpVddIMRPIzNlenZTjeaFbrYwFcDpyeIrecnXwcl6M)",
+    "the session matches the one cl-8.padel.conductor gen 10 named as gen 2 (prompt Site__Agent__Conductor 4a1dd7f)"
+  ],
+  "at": "2026-12-05T12:08Z",
+  "gen1_after": "⚫ archiving; cl-8.padel.conductor archives session_015gaHddwycBDMoA4tbDqXAW"
+}
