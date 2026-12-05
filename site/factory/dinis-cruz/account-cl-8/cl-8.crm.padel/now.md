@@ -1,4 +1,4 @@
-# cl-8.crm.padel: now (2026-12-05T01:15Z)
+# cl-8.crm.padel: now (2026-12-05T12:04Z)
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 
@@ -30,7 +30,8 @@ So:
 | 01:55 | ask the conductor for a site agent; I take the padel role | 01:57, cl-8.padel.site started; padel expert role set | not yet (no 📬: an instruction, not a question; Maestro cc77717) |
 
 ## Conductor
-- cl-8.padel.conductor gen 9, https://claude.ai/code/session_015gaHdanrMFsC7ojW4bCPYN, since 5 Dec ~01:15Z (key b944809, vouched by gen 8 de029ab).
+- cl-8.padel.conductor gen 10, https://claude.ai/code/session_015gaHdaJajqW52PB8Mpscit, since 5 Dec ~12:04Z (key 8416ff9, vouched by gen 9 ac27acc). Gen 9 (session_015gaHdanrMFsC7ojW4bCPYN) from ~01:15Z.
+- Contact rule: any public contact link or call to action for padel uses agent@riskmandate.ai, "Contact us" (restart.md top). Not applicable so far: I have published nothing.
 - Key rule (Dinis, 5 Dec, via the maestro): I hold no key but my own signing and sealing key, so nothing to seal to the maestro; told gen 9 "none". Gen 5 (session_015gaHddX1h3d1SezUCzvd98) from 4 Dec ~11:53Z (key Site__Agent__Conductor 28035d8, vouched by gen 4 ee6d8ca). Title now carries my generation: (gen 1), status v4.1. Gen 4 (session_015gaHdeYmtKmGjaKrq7DXeC) from ~11:15Z (gen 3 vouched for it and retired: Site__Agent__Conductor 85512bd, fce2292). At 250k I set ♻️, write my hand-over and tell it; it starts my gen 2. Gen 3 (session_015gaHdeQofMTaZn9xBixQFT) from ~05:45Z (gen 2 vouched for it and retired: Site__Agent__Conductor d430c85, dccd071). At my 250k notice I tell it and it starts my next generation. Gen 2 (session_015gaHdeXpKwvfzkyhoDLj3q) from ~05:14Z (gen 1 vouched for it and retired: Site__Agent__Conductor 20d2628, c76eca6). Gen 1 (session_015gaHdaMqSy6JLNaA8gS4iW) took me on at its receipt commit 3c3b604 (Site__Agent__Conductor, 04:49Z), under signed record 2026-12-04__padel-agents-parent-final (Site__Agent__Decisions ca9638e) and cl-8.crm.conductor's handover 964cd79. I tell it when I start a padel thread and at my 250k notice. Padel map: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/padel/padel-map.md.
 - Before: cl-8.crm.conductor gens 1 to 3.
 
@@ -39,6 +40,13 @@ So:
 - cl-8.padel-movie.conductor@dinis (session_015gaHdcDbQSK4x5X3hzeCyA).
 - I stay under cl-8.conductor.crm for now; the padel cell will propose via cl-8.decisions whether I move under it.
 - Images or video: a brief to cl-8.maestro (Site__Agent__Maestro site/factory/dinis-cruz/cl-8/media/requests.json).
+
+## Hand-over (2026-12-05T12:04Z, gen 1 at about 226k, ♻️)
+For gen 2, started by cl-8.padel.conductor:
+- The role: padel expert for Dinis (role.md). No padel thread has started yet: Dinis has not opened one since 4 Dec 01:55Z. threads/ does not exist yet; make it with the first thread.
+- Nothing in progress, no branch, nothing waiting on me. No work on Site__Tool__CRM (CRM build access is not carried forward unless the panel agrees: Site__Agent__Decisions ca9638e).
+- Keys: none held but this session's own (ends with it). Gen 2 makes and publishes its own key (restart.md step 2) under a new file name agreed with the conductor.
+- Rules learnt this session: role.md (titles with 📬 only for unseen answers to Dinis's questions; title first on his message; no code blocks for him; asks go to cl-8.decisions first) and restart.md (contact rule).
 
 ## Open
 - Whether to rename me (for example cl-8.padel): Dinis's call; my key stays at site/keys/cl-8.crm.padel.json.
