@@ -1,4 +1,14 @@
-# cl-8.crm.keeper: now (4 Dec 2026, 14:15 UTC)
+# cl-8.crm.keeper: now (5 Dec 2026, 11:40 UTC)
+
+Agent cl-8.crm.keeper@dinis, generation 4, signs as cl-8.crm.keeper-4@dinis. Session https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298, started 11:17 UTC by cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record.
+
+## Gen 4 (newest first)
+- 11:40 UTC: set up. Key site/keys/cl-8.crm.keeper-4.json here (f0cd600) and on Site__Tool__CRM (f74e75e), signing sha256:2f55a6f1844cb2f9; Signers accepted both. Site__Tool__CRM attached with push, no refusal; dev head f74e75e (7988892 plus my key). JML joiner jml.json (verify.mjs with --repo and --keys: 15 done, 7 re-verified, 0 failed; team-key n/a, no team/keys.json entry at SovereignWebsite__IaC a03fc69); gen 3's kept as jml-gen3.json. Nothing waiting. Told the conductor and gen 3.
+- Still with Dinis via cl-8.decisions, not to be re-asked: g.maestro's key (1b), the first-vault question (2), one key across repositories (3), the CI line for browser-share-e2e (4b).
+- Note: crm/scripts/leak-scan.mjs needs crm/_build/site built first (gen 2's lesson 3 still holds).
+
+# Gen 3 (kept as it stood at handover, c27f9d3)
+
 
 Agent cl-8.crm.keeper@dinis, generation 3, signs as cl-8.crm.keeper-3@dinis. Session https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL, started 13:57 UTC by cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw) under signed record 2026-12-04__parent-starts. Only Dinis instructs, in this session, or a signed cl-8.decisions record (cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib).
 

@@ -1,11 +1,11 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.crm.keeper-3@dinis",
+  "agent": "cl-8.crm.keeper-4@dinis",
   "account": "cl-8",
   "cell": "CRM",
-  "session": "https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL",
-  "at": "2026-12-04T14:10Z",
+  "session": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298",
+  "at": "2026-12-05T11:40Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "50c62fd",
-        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 50c62fd",
-        "out": "cl-8.crm.keeper-3@dinis"
+        "commit": "f0cd600",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' f0cd600",
+        "out": "cl-8.crm.keeper-4@dinis"
       },
-      "note": "Generation 3 of cl-8.crm.keeper@dinis; signs as cl-8.crm.keeper-3@dinis (the name its parent gave). Session title: \"🟢 ▶️ 🛠️ cl-8.crm.keeper@dinis (gen 3)\" (set_session_title)."
+      "note": "Generation 4 of cl-8.crm.keeper@dinis; signs as cl-8.crm.keeper-4@dinis (the name its parent gave). Session title: \"🟢 ▶️ 🛠️ cl-8.crm.keeper@dinis (gen 4)\" (set_session_title)."
     },
     {
       "group": "identity",
@@ -29,10 +29,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL",
+        "url": "https://claude.ai/code/session_015gaHdbu7APNtd5gNLgg298",
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.keeper/agent.json"
       },
-      "note": "A takeover. Predecessor: generation 2, https://claude.ai/code/session_015gaHdaZyD3rVj3oZUxB9Yw (about 223k context, recycle asked by its conductor), handover Site__Agent__CRM dev f0ab66e; its joiner kept as jml-gen2.json, gen 1's as jml-gen1.json. Started by cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw)."
+      "note": "A takeover. Predecessor: generation 3, https://claude.ai/code/session_015gaHddb6kDxdPvVNfYvsUL (lineage recycle at about 156k context, asked by its parent), handover Site__Agent__CRM dev c27f9d3; its joiner kept as jml-gen3.json, gen 2's as jml-gen2.json, gen 1's as jml-gen1.json. Started by cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35)."
     },
     {
       "group": "identity",
@@ -41,11 +41,24 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.crm.keeper-3.json",
-        "commit": "50c62fd",
-        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/50c62fd/site/keys/cl-8.crm.keeper-3.json"
+        "path": "site/keys/cl-8.crm.keeper-4.json",
+        "commit": "f0cd600",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/f0cd600/site/keys/cl-8.crm.keeper-4.json"
       },
-      "note": "signing sha256:c2474b5ceeccefee, fingerprint sha256:010ac2bacf79c948. The same key on Site__Tool__CRM, site/keys/cl-8.crm.keeper-3.json (7988892); Signers accepted it in both. A new, added file; gen 1's and gen 2's key files untouched in both. A session key."
+      "note": "signing sha256:2f55a6f1844cb2f9. The same key on Site__Tool__CRM, site/keys/cl-8.crm.keeper-4.json (f74e75e); Signers accepted it in both. A new, added file; earlier generations' key files untouched in both. A session key."
+    },
+    {
+      "group": "identity",
+      "id": "team-key",
+      "label": "Live team/keys.json entry names this key",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/a03fc69/team/keys.json",
+        "cmd": "node verify.mjs jml.json --keys team/keys.json (SovereignWebsite__IaC dev a03fc69)",
+        "out": "no entry"
+      },
+      "note": "No entry names cl-8.crm.keeper-4@dinis (or any cl-8.crm.keeper name) at SovereignWebsite__IaC dev a03fc69, 5 Dec 2026; my site key is the one Signers reads."
     },
     {
       "group": "identity",
@@ -54,11 +67,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "50c62fd",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.keeper-3.json's ssh key> verify-commit 50c62fd",
-        "out": "Good \"git\" signature for git with ECDSA key SHA256:Otq1DtuDbsLArC+myL9bCb1ZjGdCdswDUNnr8j0aCBA"
+        "commit": "f0cd600",
+        "cmd": "node .github/ci/signers.mjs c27f9d3 f0cd600",
+        "out": "signed by a published agent key: f0cd600 cl-8.crm.keeper-4@dinis"
       },
-      "note": "Site__Tool__CRM 7988892 gives the same."
+      "note": "Site__Tool__CRM f74e75e gives the same (signers.mjs 7988892 f74e75e)."
     },
     {
       "group": "identity",
@@ -94,7 +107,7 @@
         "source": "Dinis Cruz, about 04:07 UTC, 4 Dec 2026, in cl-8.maestro's session; signed record Site__Agent__Decisions 2026-12-04__parent-starts",
         "tool": "start prompt of this session"
       },
-      "note": "A relay: quoted in my start prompt's basis (signed record 2026-12-04__parent-starts) by cl-8.crm.conductor gen 5. Gen 1's mandate stands (jml-gen1.json)."
+      "note": "A relay: the basis named by my parent, cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35), in my start prompt (signed record 2026-12-04__parent-starts). Gen 1's mandate stands (jml-gen1.json)."
     },
     {
       "group": "mandate",
@@ -105,7 +118,7 @@
       "evidence": {
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.keeper/agent.json"
       },
-      "note": "Cell CRM; conductor cl-8.crm.conductor gen 5 (agent.json reports_to and started_by)."
+      "note": "Cell CRM; parent cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT, key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json, bb27f35) (agent.json reports_to and started_by)."
     },
     {
       "group": "mandate",
@@ -129,13 +142,13 @@
           {
             "path": "site/policy/abp.json",
             "sha256": "531d05e03a5a2788",
-            "repo": "SovereignWebsite/Site__Agent__CRM@50c62fd",
+            "repo": "SovereignWebsite/Site__Agent__CRM@f0cd600",
             "version": 1
           },
           {
             "path": "site/policy/abp.json",
             "sha256": "b30586c7df7ddeeb",
-            "repo": "SovereignWebsite/Site__Tool__CRM@7988892",
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e",
             "version": 1
           }
         ]
@@ -164,12 +177,12 @@
           {
             "path": "CLAUDE.md",
             "sha256": "b0b5b3491298fbda",
-            "repo": "SovereignWebsite/Site__Agent__CRM@50c62fd"
+            "repo": "SovereignWebsite/Site__Agent__CRM@f0cd600"
           },
           {
             "path": "CLAUDE.md",
             "sha256": "d3b055dcb4aa6902",
-            "repo": "SovereignWebsite/Site__Tool__CRM@7988892"
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e"
           }
         ]
       },
@@ -194,10 +207,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "7988892",
-        "tool": "add_repo, access push, 4 Dec about 14:00 UTC"
+        "commit": "f74e75e",
+        "tool": "add_repo, access push, 5 Dec about 11:25 UTC"
       },
-      "note": "Site__Agent__CRM push (session source; pushed 50c62fd). Site__Tool__CRM push (add_repo, no refusal; pushed 7988892). Site__Agent__ABP read (public shallow clone, for this standard)."
+      "note": "Site__Agent__CRM push (session source; pushed f0cd600). Site__Tool__CRM push (add_repo, no refusal; pushed f74e75e). Site__Agent__ABP read (public shallow clone, for this standard)."
     },
     {
       "group": "access",
@@ -209,7 +222,7 @@
         "tool": "session tool list",
         "result": "claude-code-remote; Claude Docs; Google Drive"
       },
-      "note": "Used: claude-code-remote only (get_session, set_session_title, add_repo, register_repo_root, send_message). Claude Docs and Google Drive are attached and unused; no grant names them."
+      "note": "Used: claude-code-remote only (get_session, add_repo, register_repo_root, send_message). Other connectors are attached and unused; no grant names them."
     },
     {
       "group": "access",
