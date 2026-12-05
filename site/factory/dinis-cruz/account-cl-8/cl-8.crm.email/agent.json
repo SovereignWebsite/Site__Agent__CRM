@@ -27,7 +27,8 @@
     "cl-8.conductor.gmail": "session_015gaHdePq8A4TsnZ8vE948w",
     "cl-8.crm.keeper": "lands my work/crm.email branch",
     "cl-8.mail.gmail": "session_015gaHdcRUHrKxkorkTftf2W",
-    "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t"
+    "cl-8.decisions": "session_015gaHdbzyeJ1J3BfM2un89t",
+    "cl-8.maestro": "gen 13, session_015gaHdeRjibrU8Y2JS4TZkA (from the conductor, 5 Dec)"
   },
   "reports_to": {
     "conductor": "cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT), from 11:07 UTC 5 Dec",
@@ -41,7 +42,7 @@
       "since": "2026-12-04T03:14Z"
     }
   ],
-  "updated": "2026-12-05T11:20Z",
+  "updated": "2026-12-05T12:05Z",
   "wake": "none (reactive)",
   "generation": 3,
   "generations": [

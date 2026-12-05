@@ -1,5 +1,7 @@
 # cl-8.crm.email: restart
 
+**Contact address (Dinis, 5 Dec 2026 11:47:38 UTC):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us" for now; it is the only address monitored and wired. Sources: signed record Site__Agent__Decisions cdd9047 (records/2026-12-05__contact-address-and-sites-push.json, verified against site/keys/cl-8.decisions.json) and Site__Agent__Maestro CLAUDE.md dc16661 (verified against cl-8.maestro-gen11.json). This is the public contact route only: it does not settle the CRM email sender mailbox, which stays one of Dinis's four open questions.
+
 Gen 3 (current): session_015gaHdbqV8AZt1aL4eFHUZU, signs as cl-8.crm.email-3@dinis (key site/keys/cl-8.crm.email-3.json, commit da68350), from 11:12 UTC 5 Dec. A gen 4 takes cl-8.crm.email-4@dinis (its parent says), an added key file, and a jml.json joiner naming gen 3 (keep gen 3's as jml-gen3.json). ♻️ at 250k.
 
 Gen 3 started here: read now.md "Handover (gen 2 to gen 3)" first. Parent: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT. Sign as cl-8.crm.email-3@dinis: `bash tools/setup-signing.sh cl-8.crm.email-3@dinis <your session URL>`, first commit adds only site/keys/cl-8.crm.email-3.json. Keep gen 2's joiner as jml-gen2.json; your joiner jml.json names gen 2 (session_015gaHdcbLMYM8sA1PekTWrW). Add gen 3 to agent.json generations and to signs_as in site/factory/index.json. Then 💤: everything waits on Dinis or the Gmail cell. ♻️ at 250k.
