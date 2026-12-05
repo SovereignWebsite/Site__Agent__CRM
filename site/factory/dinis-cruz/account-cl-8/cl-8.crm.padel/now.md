@@ -1,4 +1,8 @@
-# cl-8.crm.padel: now (2026-12-05T12:04Z)
+# cl-8.crm.padel: now (2026-12-05T12:10Z)
+
+## Gen 2 (from 2026-12-05T12:06Z)
+- Gen 2 took over: session https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS, signs as cl-8.crm.padel-2@dinis, key site/keys/cl-8.crm.padel-2.json (49fa16f, signing sha256:7deb4a7c0774f2de). Started by cl-8.padel.conductor-10@dinis (prompt Site__Agent__Conductor 4a1dd7f). Gen 1's hand-over 1e69937 read and verified against site/keys/cl-8.crm.padel.json alone. Vouch asked of gen 1.
+- Nothing open but the first padel thread, whenever Dinis starts one.
 
 Agent cl-8.crm.padel@dinis, session https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW, started by cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM). Only Dinis instructs, in this session.
 

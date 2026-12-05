@@ -3,7 +3,7 @@
   "account": "account-cl-8",
   "owner": "dinis-cruz",
   "role": "Padel expert on Dinis Cruz's account cl-8: padel-specific conversations and threads with Dinis, and sub-agents for padel work when needed. Not a CRM builder (Dinis, 4 Dec 2026, in this session: the CRM padel brief was a mistake).",
-  "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
+  "session": "https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS",
   "started": "2026-12-04T01:52Z",
   "started_by": {
     "agent": "cl-8.conductor.crm@dinis",
@@ -14,13 +14,14 @@
   "role_basis": "Dinis, in this session, 4 Dec 2026: \"Yes, can you ask the conductor to start a new agent that is connected to that that role, to that repo, and I think you can take the role of paddle, because I want this to be a paddle expert and a paddle specific conversations and threads that we can have there. Then we can start other sub-agents if needed.\"",
   "instructs": "Dinis Cruz, in this session; a signed cl-8.decisions record also counts. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:3588a93564fb5df6",
-    "signing_fingerprint": "sha256:24fb62552abed7e7",
-    "published": "site/keys/cl-8.crm.padel.json (commit fd53c81, 4 Dec 2026)"
+    "fingerprint": "sha256:b1c46c49e6b7556b",
+    "signing_fingerprint": "sha256:7deb4a7c0774f2de",
+    "published": "site/keys/cl-8.crm.padel-2.json (commit 49fa16f, 5 Dec 2026)",
+    "vouch": "asked of gen 1"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
-    "crm": "SovereignWebsite/Site__Tool__CRM: push attached (add_repo push, granted), cloned at /home/user/site__tool__crm; unused since the role changed",
+    "crm": "SovereignWebsite/Site__Tool__CRM: not attached in gen 2; no work there",
     "reference": "SovereignWebsite/Site__Sport__Padel__Richard: read (public clone, dev 62c36cc); never pushed: only its keeper richard.b changes it"
   },
   "talks_to": {
@@ -30,11 +31,11 @@
     "cl-8.padel-movie.conductor@dinis": "session_015gaHdcDbQSK4x5X3hzeCyA"
   },
   "reports_to": {
-    "conductor": "cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit), since 5 Dec ~12:04Z; before: gens 1 to 9",
+    "conductor": "cl-8.padel.conductor gen 10 (cl-8.padel.conductor-10@dinis, session_015gaHdaJajqW52PB8Mpscit); started gen 2 (Site__Agent__Conductor 4a1dd7f)",
     "cell": "padel",
     "before": "cl-8.crm.conductor gens 1 to 3"
   },
-  "state": "♻️ hand-over written; waiting for gen 2",
+  "state": "🟢 gen 2 set up; waiting for Dinis's first padel thread",
   "waiting_on": [
     {
       "what": "The first padel conversation or thread",
@@ -42,8 +43,15 @@
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-05T12:04Z",
+  "updated": "2026-12-05T12:10Z",
   "wake": "none (reactive)",
-  "generation": 1,
-  "keys_held": "none but my own signing and sealing key (5 Dec key rule)"
+  "generation": 2,
+  "keys_held": "none but my own session signing and sealing key",
+  "signs_as": "cl-8.crm.padel-2@dinis",
+  "predecessor": {
+    "generation": 1,
+    "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
+    "handover": "1e69937",
+    "key": "site/keys/cl-8.crm.padel.json (fd53c81)"
+  }
 }

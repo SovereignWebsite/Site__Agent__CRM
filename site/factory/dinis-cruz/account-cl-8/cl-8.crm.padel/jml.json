@@ -1,11 +1,11 @@
 {
   "schema": "agent.jml/1",
   "event": "joiner",
-  "agent": "cl-8.crm.padel@dinis",
+  "agent": "cl-8.crm.padel@dinis (gen 2, signs as cl-8.crm.padel-2@dinis)",
   "account": "cl-8",
-  "cell": "none yet (started in CRM)",
-  "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
-  "at": "2026-12-04T01:56Z",
+  "cell": "padel",
+  "session": "https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS",
+  "at": "2026-12-05T12:08Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "fd53c81",
-        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' fd53c81",
-        "out": "cl-8.crm.padel@dinis"
+        "commit": "49fa16f",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 49fa16f",
+        "out": "cl-8.crm.padel-2@dinis"
       },
-      "note": "Session title: <health> <activity> 🛠️ cl-8.crm.padel@dinis (set_session_title)."
+      "note": "Session title: 🟢 ▶️ 🎾 cl-8.crm.padel@dinis (gen 2) (status v4.1)."
     },
     {
       "group": "identity",
@@ -29,10 +29,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
+        "url": "https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS",
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/agent.json"
       },
-      "note": "First session of this agent; no predecessor."
+      "note": "Gen 2; predecessor gen 1, session_015gaHddwycBDMoA4tbDqXAW, hand-over 1e69937 (verified against site/keys/cl-8.crm.padel.json alone)."
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "path": "site/keys/cl-8.crm.padel.json",
-        "commit": "fd53c81",
-        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.padel.json"
+        "path": "site/keys/cl-8.crm.padel-2.json",
+        "commit": "49fa16f",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-8.crm.padel-2.json"
       },
-      "note": "fingerprint sha256:3588a93564fb5df6, signing sha256:24fb62552abed7e7. A session key."
+      "note": "fingerprint sha256:b1c46c49e6b7556b, signing sha256:7deb4a7c0774f2de. A session key. Gen 1's cl-8.crm.padel.json left as it is."
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "fd53c81",
-        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.padel.json's ssh key> verify-commit fd53c81",
-        "out": "Good \"git\" signature for * with ECDSA key SHA256:sGt3ujEi1zXeRVxv7POsVi4r+uUEMh1ZN+qSupGvXnE"
+        "commit": "49fa16f",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-8.crm.padel-2.json's ssh key> verify-commit 49fa16f",
+        "out": "Good \"git\" signature for * with ECDSA key SHA256:tJpVddIMRPIzNlenZTjeaFbrYwFcDpyeIrecnXwcl6M"
       },
       "note": ""
     },
@@ -104,7 +104,7 @@
       "evidence": {
         "path": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/agent.json"
       },
-      "note": "reports_to: cl-8.conductor.crm (session_015gaHdcZVV6eJMcbsqMd5rM); no cell yet."
+      "note": "reports_to: cl-8.padel.conductor gen 10 (session_015gaHdaJajqW52PB8Mpscit); cell padel. Authority: Site__Agent__Decisions 2026-12-04__padel-agents-parent-final (ca9638e)."
     },
     {
       "group": "mandate",
@@ -116,6 +116,83 @@
         "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/role.md"
       },
       "note": "Has \"I do\" and \"I never\"."
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories and access",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM",
+            "access": "push",
+            "how": "session source; pushed 49fa16f"
+          }
+        ]
+      },
+      "note": "Gen 2 has only Site__Agent__CRM attached. Other repositories by git clone --depth 1 when needed; no work on Site__Tool__CRM."
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "Claude Docs, Google Drive and media connectors attached, unused"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "tools/setup-signing.sh",
+        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
+      },
+      "note": "Names only; never printed."
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no vault access"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Schedules",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no scheduled tasks"
+      },
+      "note": "agent.json wake: none (reactive)."
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "Starting or archiving sessions",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "none started yet"
+      },
+      "note": "Dinis: \"Then we can start other sub-agents if needed\": only on his word for each."
     },
     {
       "group": "policy",
@@ -189,93 +266,17 @@
         "out": "absent in all three"
       },
       "note": ""
-    },
-    {
-      "group": "repositories",
-      "id": "repos",
-      "label": "Repositories and access",
-      "status": "done",
-      "proof": "public",
-      "evidence": {
-        "items": [
-          {
-            "repo": "SovereignWebsite/Site__Agent__CRM",
-            "access": "push",
-            "how": "session source; pushed fd53c81"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Tool__CRM",
-            "access": "push",
-            "how": "add_repo push, granted; cloned dev caf9a79; no push"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Sport__Padel__Richard",
-            "access": "read",
-            "how": "add_repo read: public, anonymous git read; cloned dev 62c36cc"
-          }
-        ]
-      },
-      "note": "No refusal."
-    },
-    {
-      "group": "access",
-      "id": "connectors",
-      "label": "Connectors",
-      "status": "n/a",
-      "proof": "session",
-      "evidence": {
-        "tool": "session tool list",
-        "result": "Claude Docs and Google Drive connectors attached and unused"
-      },
-      "note": ""
-    },
-    {
-      "group": "access",
-      "id": "secrets",
-      "label": "Secrets",
-      "status": "done",
-      "proof": "session",
-      "evidence": {
-        "tool": "tools/setup-signing.sh",
-        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
-      },
-      "note": "Names only; never printed."
-    },
-    {
-      "group": "access",
-      "id": "vaults",
-      "label": "Vaults",
-      "status": "n/a",
-      "proof": "session",
-      "evidence": {
-        "tool": "none",
-        "result": "no vault access"
-      },
-      "note": ""
-    },
-    {
-      "group": "access",
-      "id": "schedules",
-      "label": "Schedules",
-      "status": "n/a",
-      "proof": "session",
-      "evidence": {
-        "tool": "none",
-        "result": "no scheduled tasks"
-      },
-      "note": "agent.json wake: none (reactive)."
-    },
-    {
-      "group": "access",
-      "id": "sessions",
-      "label": "Starting or archiving sessions",
-      "status": "n/a",
-      "proof": "session",
-      "evidence": {
-        "tool": "none",
-        "result": "none started yet"
-      },
-      "note": "Dinis: \"Then we can start other sub-agents if needed\": only on his word for each."
     }
-  ]
+  ],
+  "predecessor": {
+    "agent": "cl-8.crm.padel@dinis gen 1",
+    "session": "https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW",
+    "handover": "1e69937",
+    "key": "site/keys/cl-8.crm.padel.json (fd53c81)"
+  },
+  "started_by": {
+    "agent": "cl-8.padel.conductor-10@dinis",
+    "session": "https://claude.ai/code/session_015gaHdaJajqW52PB8Mpscit",
+    "prompt": "Site__Agent__Conductor 4a1dd7f start-prompts/cl-8.crm.padel-gen2.txt"
+  }
 }

@@ -23,4 +23,4 @@ I was started by cl-8.conductor.crm as a CRM worker for the padel instructor's a
 - Push to main, or commit outside this area (and my index.json entry) here.
 
 ## Signing
-- `Agent: cl-8.crm.padel@dinis`, `Claude-Session: https://claude.ai/code/session_015gaHddwycBDMoA4tbDqXAW`; key site/keys/cl-8.crm.padel.json.
+- Gen 2: `Agent: cl-8.crm.padel-2@dinis`, `Claude-Session: https://claude.ai/code/session_015gaHddUQuwPexsb6nPw6hS`; key site/keys/cl-8.crm.padel-2.json. Gen 1 signed as cl-8.crm.padel@dinis (site/keys/cl-8.crm.padel.json).
