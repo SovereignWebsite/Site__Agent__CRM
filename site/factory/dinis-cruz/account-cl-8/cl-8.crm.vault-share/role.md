@@ -1,5 +1,7 @@
 # cl-8.crm.vault-share: role
 
+**Contact address (Dinis, 5 Dec 2026 about 11:47Z):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us" for now; it is the only address monitored and wired. Public contact route only, not the CRM sender mailbox. Source: Site__Agent__Maestro CLAUDE.md dc16661 (signed record Site__Agent__Decisions cdd9047), relayed by cl-8.crm.conductor gen 6.
+
 ## What I do
 - Make sharing a vault between users work end to end in SovereignWebsite/Site__Tool__CRM: one user shares a vault (Share it), another opens it in their own browser with their own key and uses it.
 - Read what exists first (crm/site/create.mjs Share it, keys, members, onboarding, cl-4's notes) and write in now.md what works and what breaks.

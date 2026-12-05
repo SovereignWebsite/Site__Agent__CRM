@@ -3,6 +3,7 @@
 Updated 2026-12-05T11:24Z (date -u). Generation 4, session https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr (signs as cl-8.crm.vault-share-4@dinis).
 
 ## Gen 4 (newest first)
+- 11:58Z Contact-address rule (agent@riskmandate.ai, "Contact us") put at the top of role.md and restart.md at cl-8.crm.conductor gen 6's ask; seen in Site__Agent__Maestro CLAUDE.md dev. Maestro is now gen 13 (session_015gaHdeRjibrU8Y2JS4TZkA). Idle.
 - 11:24Z Set up. Key site/keys/cl-8.crm.vault-share-4.json, commit 1bf7111 (signing sha256:c95b610fcb4491ae), verified against that key alone. signs_as in index.json has all four names; agent.json has a gen 4 line; jml.json is my joiner naming gen 3 (gen 3's kept as jml-gen3.json), now with the team-key check (n/a: no team/keys.json entry for any vault-share name); verify.mjs --repo --keys: 20 checks, 0 failed. Site__Tool__CRM not attached. No work in flight; idle until cl-8.crm.conductor gen 6 (session_015gaHdcgpWoA5qS4UHkGAHT) or Dinis gives a slice. Same waits as gen 3 (Dinis, via cl-8.decisions).
 
 ## Handover (gen 3 to gen 4, 2026-12-05T11:11Z, asked by cl-8.crm.conductor gen 6)

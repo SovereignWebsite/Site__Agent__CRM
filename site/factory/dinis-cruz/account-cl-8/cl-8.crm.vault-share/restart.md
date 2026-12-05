@@ -1,5 +1,7 @@
 # cl-8.crm.vault-share: restart
 
+**Contact address (Dinis, 5 Dec 2026 about 11:47Z):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us" for now; it is the only address monitored and wired. Public contact route only, not the CRM sender mailbox. Source: Site__Agent__Maestro CLAUDE.md dc16661 (signed record Site__Agent__Decisions cdd9047), relayed by cl-8.crm.conductor gen 6.
+
 How a new session of this agent takes over.
 
 ## Gen 4 now (2026-12-05T11:24Z)
