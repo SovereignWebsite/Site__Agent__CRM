@@ -1,0 +1,30 @@
+{
+ "agent": "cl-4.crm.email@dinis",
+ "session": "session_015gaHdbc2kiHKfep88ZAMua",
+ "agent_repo": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "access": "push",
+  "area": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/",
+  "why": "the CRM agent type's own repository: my key, area and status"
+ },
+ "needs": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "read now; push only when I must push a work/crm.email branch",
+   "why": "the CRM's source; I push only work/crm.email* branches (ABP helper), cl-4.crm.keeper lands them"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__Google__Gmail",
+   "access": "read",
+   "why": "the Gmail tool whose APIs the CRM sends through; public, read by anonymous clone"
+  }
+ ],
+ "cell": "CRM (cl-4.conductor.crm)",
+ "environment": "the session's environment as started (env_01UjtHbpiH3iuDa2iHD4S7q2); no secrets used",
+ "setup": [
+  "bash tools/setup-signing.sh cl-4.crm.email@dinis <session> in agent_repo (sgit)",
+  "first commit: site/keys/cl-4.crm.email.json only (86595ab)",
+  "area: agent.json, now.md, role.md, restart.md, setup.json (this entry), jml.json, index entry"
+ ],
+ "status": "set up; Site__Tool__CRM read only, not attached"
+}

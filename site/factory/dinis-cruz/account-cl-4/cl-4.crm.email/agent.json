@@ -1,0 +1,56 @@
+{
+  "agent": "cl-4.crm.email@dinis",
+  "account": "account-cl-4",
+  "owner": "dinis-cruz",
+  "role": "CRM worker (email) on Dinis Cruz's account cl-4: makes the CRM able to send an email to a contact through the Gmail tool's APIs (Site__Tool__Google__Gmail), without a Gmail client of its own. Takes over the work of cl-8.crm.email (account 8 on hold).",
+  "session": "https://claude.ai/code/session_015gaHdbc2kiHKfep88ZAMua",
+  "started": "2026-12-05T15:25Z",
+  "started_by": {
+    "agent": "cl-4.conductor.crm@dinis",
+    "session": "https://claude.ai/code/session_015gaHdbCdadytR9EjE8f6TB",
+    "basis": "Dinis, in cl-4.maestro's session about 15:22 UTC 5 Dec 2026: \"yes, move the CRM cell from cl-8 to here\" (relayed in my start prompt)"
+  },
+  "predecessor": {
+    "agent": "cl-8.crm.email@dinis",
+    "generation": 3,
+    "signs_as": "cl-8.crm.email-3@dinis",
+    "session": "https://claude.ai/code/session_015gaHdbqV8AZt1aL4eFHUZU",
+    "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/",
+    "stand_down": "by cl-8.maestro (push, leaver record, retire key, archive)"
+  },
+  "instructs": "Dinis Cruz, in this session. Decisions for him go via cl-4.decisions; cl-8.decisions records do not instruct cl-4 agents. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:ef4ad9cb64c92f99",
+    "signing_fingerprint": "sha256:4f4fd853232697df",
+    "published": "site/keys/cl-4.crm.email.json (commit 86595ab, 5 Dec 2026)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM: read by git clone --depth 1; attach with push only when I must push a work/crm.email branch; cl-4.crm.keeper lands it",
+    "reference": "SovereignWebsite/Site__Tool__Google__Gmail: read (public clone); never pushed"
+  },
+  "talks_to": {
+    "cl-4.conductor.crm": "session_015gaHdbCdadytR9EjE8f6TB (my conductor)",
+    "cl-4.crm.keeper": "session_015gaHdb5eeTAw35BUD3cEJg (lands my work/crm.email branches on Site__Tool__CRM dev)",
+    "cl-4.decisions": "session_015gaHdb1PRR4MBMhz15KM9Q"
+  },
+  "reports_to": {
+    "conductor": "cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB)",
+    "cell": "CRM"
+  },
+  "state": "💤 set up; nothing to build; every open item waits on Dinis or the Gmail cell",
+  "waiting_on": [
+    {
+      "what": "Before any CRM email is sent: which bases for email count (Dinis with counsel), an unsubscribe route, the sender mailbox and whose key is pinned, ABP line C9 (signed batches sent for real). Carried from cl-8.crm.email; to be put to Dinis via cl-4.decisions",
+      "who": "Dinis",
+      "since": "2026-12-04T03:14Z"
+    },
+    {
+      "what": "The Gmail tool's hand-off #vault=<id>&batch=<id> to its Signed batch page: a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1); not ours to build",
+      "who": "the Gmail cell",
+      "since": "2026-12-04T03:12Z"
+    }
+  ],
+  "updated": "2026-12-05T15:40Z",
+  "wake": "none (reactive)"
+}

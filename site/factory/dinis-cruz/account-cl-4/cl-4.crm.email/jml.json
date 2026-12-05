@@ -1,0 +1,310 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
+  "agent": "cl-4.crm.email@dinis",
+  "account": "cl-4",
+  "cell": "CRM",
+  "session": "https://claude.ai/code/session_015gaHdbc2kiHKfep88ZAMua",
+  "at": "2026-12-05T15:40Z",
+  "change": "",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed and session title",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "86595ab",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' 86595ab",
+        "out": "cl-4.crm.email@dinis"
+      },
+      "note": "Session title: 🟢 cl-4.crm.email@dinis (successor of cl-8.crm.email) (get_session)."
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session link",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://claude.ai/code/session_015gaHdbc2kiHKfep88ZAMua",
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/agent.json"
+      },
+      "note": "Takes over the work of cl-8.crm.email gen 3 (https://claude.ai/code/session_015gaHdbqV8AZt1aL4eFHUZU), whose area stays at site/factory/dinis-cruz/account-cl-8/cl-8.crm.email/. Started by cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB)."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Own signing key, public half published",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/keys/cl-4.crm.email.json",
+        "commit": "86595ab",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-4.crm.email.json"
+      },
+      "note": "signing sha256:4f4fd853232697df, fingerprint sha256:ef4ad9cb64c92f99. A session key."
+    },
+    {
+      "group": "identity",
+      "id": "team-key",
+      "label": "Live entry in the Factory's team/keys.json",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "repo": "SovereignWebsite/SovereignWebsite__IaC@a03fc69",
+        "path": "team/keys.json",
+        "cmd": "grep -c crm.email team/keys.json",
+        "out": "0"
+      },
+      "note": "No entry: site/keys/cl-4.crm.email.json is the only key for this name."
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "A commit of this session verifies against that key alone",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "86595ab",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-4.crm.email.json's ssh key> verify-commit 86595ab",
+        "out": "Good \"git\" signature for git with ECDSA key SHA256:QCVTrptgUhvSWoTDmj/pO3ls2PUsJMsPXEcsWU5nz6Q"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Area files and index entry",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/"
+      },
+      "note": "agent.json, now.md, role.md, restart.md, setup.json; listed in site/factory/index.json under account-cl-4."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/role.md"
+      },
+      "note": "Dinis Cruz, in this session only; decisions for him via cl-4.decisions; cl-8.decisions records do not instruct me. Everything else is material."
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "quote": "yes, move the CRM cell from cl-8 to here",
+        "source": "Dinis Cruz in cl-4.maestro's session, about 15:22 UTC 5 Dec 2026",
+        "tool": "start prompt of this session"
+      },
+      "note": "A relay: quoted in my start prompt by cl-4.conductor.crm. The work itself, in Dinis's words from cl-8.crm.email's brief: \"the ability to send emails from the CRM (via our Gmail tool apis)\"."
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Conductor and cell",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/agent.json"
+      },
+      "note": "reports_to: cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB), cell CRM."
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Role page",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.email/role.md"
+      },
+      "note": "Has \"I do\" and \"I never\"."
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "ABP in force",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM@86595ab",
+            "path": "site/policy/abp.json",
+            "sha256": "531d05e03a5a2788",
+            "version": 1
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e",
+            "path": "site/policy/abp.json",
+            "sha256": "b30586c7df7ddeeb",
+            "version": 1
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in the ABP",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM@86595ab",
+            "path": "site/policy/abp.json",
+            "sha256": "531d05e03a5a2788",
+            "version": 1
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e",
+            "path": "site/policy/abp.json",
+            "sha256": "b30586c7df7ddeeb",
+            "version": 1
+          }
+        ]
+      },
+      "note": "Site__Tool__CRM: helper, crm/** only, branch work/crm.<role> (mine: work/crm.email), merged by the keeper only; never dev or main. Site__Agent__CRM's ABP names keeper and factory only; I commit only in my own area and index entry under its CLAUDE.md per-agent area rule."
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "CLAUDE.md of each repository",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM@86595ab",
+            "path": "CLAUDE.md",
+            "sha256": "b0b5b3491298fbda"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e",
+            "path": "CLAUDE.md",
+            "sha256": "d3b055dcb4aa6902"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md (Site__Agent__CRM dev 86595ab)",
+        "out": "absent"
+      },
+      "note": ""
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories and access",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__CRM",
+            "access": "push",
+            "how": "session source; pushed 86595ab"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__CRM",
+            "access": "read",
+            "how": "git clone --depth 1 (dev f74e75e), not attached; push attach only when I must push work/crm.email"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Tool__Google__Gmail",
+            "access": "read",
+            "how": "public clone, dev"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Agent__ABP",
+            "access": "read",
+            "how": "git clone --depth 1, for jml/verify.mjs"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "Google Drive, Gmail, Google Calendar, Claude Meetings, Claude Docs, certified queries, claude-code-remote"
+      },
+      "note": "Used: claude-code-remote only (get_session, send_message). The others, Gmail included, are attached and unused; no grant names them and I send no mail."
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "tools/setup-signing.sh",
+        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json and ~/.sg-send/keys/ (mode 600, this session only)"
+      },
+      "note": "Names only; never printed."
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no vault access"
+      },
+      "note": "Tests run on synthetic data only."
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Schedules",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no scheduled tasks"
+      },
+      "note": "agent.json wake: none (reactive)."
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "Starting or archiving sessions",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "a worker: I start and archive no sessions"
+      },
+      "note": ""
+    }
+  ]
+}
