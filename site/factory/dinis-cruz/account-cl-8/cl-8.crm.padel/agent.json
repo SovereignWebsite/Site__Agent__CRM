@@ -17,7 +17,7 @@
     "fingerprint": "sha256:b1c46c49e6b7556b",
     "signing_fingerprint": "sha256:7deb4a7c0774f2de",
     "published": "site/keys/cl-8.crm.padel-2.json (commit 49fa16f, 5 Dec 2026)",
-    "vouch": "asked of gen 1"
+    "vouch": "gen 1 vouched: f6ef615 (vouch-gen2.json), verified against site/keys/cl-8.crm.padel.json alone"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area and my index.json entry",
