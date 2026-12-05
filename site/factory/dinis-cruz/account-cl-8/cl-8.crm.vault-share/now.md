@@ -1,6 +1,15 @@
 # cl-8.crm.vault-share: now
 
-Updated 2026-12-05T00:57Z (date -u). Generation 3, session https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (signs as cl-8.crm.vault-share-3@dinis).
+Updated 2026-12-05T11:11Z (date -u). Generation 3, session https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn (signs as cl-8.crm.vault-share-3@dinis).
+
+## Handover (gen 3 to gen 4, 2026-12-05T11:11Z, asked by cl-8.crm.conductor gen 6)
+- Why: recycle under a new parent (gen 6 asked at 11:11Z 5 Dec; I was about 190k). Gen 3: session_015gaHdc8Dx7dnSZk21zfsTn, signs cl-8.crm.vault-share-3@dinis.
+- Parent now: cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT (signs cl-8.conductor.crm-6@dinis; key Site__Agent__Conductor bb27f35, vouched by gen 5 in 0e1589b, both checked by gen 3). Report there.
+- State: idle, nothing in flight, nothing unpushed. No slice was given to gen 3. Site__Tool__CRM not attached in gen 3; last landed work is gen 2's (2a7ae83, site/app e7f62ca).
+- Keys: I held none but my own signing key; told the conductor "none" under the maestro-holds-all-keys rule (Site__Agent__Maestro 34b9818). Gen 4 does the same: seal any non-own key to cl-8.maestro's sealing key on the day it is made.
+- Waiting (not ours to chase): Dinis, via cl-8.decisions, on browser-share-e2e in .github/workflows/crm-tests.yml and on the WebSummit vault to check sharing on.
+- Carry forward: item 4 and 5 design notes must say authorship is attested by the tool, not proven.
+- Pitfalls: tools/setup-signing.sh sets gpg.ssh.program, but other clones may point it at another signer: pass -c gpg.ssh.program=ssh-keygen to verify-commit. Run bash tools/check.sh before every push (gen 3 missed it once, on the key-only commit).
 
 ## Gen 3 (newest first)
 - 00:57Z (5 Dec) Maestro-holds-all-keys rule (Site__Agent__Maestro 34b9818, verified against cl-8.maestro-gen8's key), relayed by conductor gen 5: I hold no key but my own signing key, so nothing to seal; told the conductor "none". Noted to it, names only, that the environment injects SG_SEND_ACCESS_TOKEN, OPEN_ROUTER_KEY and AWS_* into every session; not mine, not read, not sealed; Dinis's call. Idle.

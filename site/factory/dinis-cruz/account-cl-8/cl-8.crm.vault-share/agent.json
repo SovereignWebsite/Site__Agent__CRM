@@ -23,8 +23,8 @@
     "project": "SovereignWebsite/Site__Tool__CRM: not attached in gen 3 (attach with push only when I must push; key first on work/crm.vault-share.key3)",
     "read": "SovereignWebsite/Site__Agent__ABP and others: git clone --depth 1, read only"
   },
-  "state": "gen 3: set up and idle, no work in flight; waiting for a slice from the conductor or Dinis",
-  "updated": "2026-12-04T13:55Z",
+  "state": "gen 3 recycling to gen 4 (handover in now.md); idle, nothing in flight",
+  "updated": "2026-12-05T11:11Z",
   "waiting_on": [
     {
       "what": "the new WebSummit vault, made by Dinis or a team member",
@@ -38,7 +38,7 @@
     }
   ],
   "reports_to": {
-    "conductor": "cl-8.crm.conductor gen 5 (session_015gaHdbTvr2EMXtmrerPnpw, signs cl-8.conductor.crm-5@dinis), from 2026-12-04T13:55Z; gen 4 leaving",
+    "conductor": "cl-8.crm.conductor gen 6, session_015gaHdcgpWoA5qS4UHkGAHT (signs cl-8.conductor.crm-6@dinis; key Site__Agent__Conductor bb27f35, vouched by gen 5 in 0e1589b, both checked by gen 3), from 2026-12-05T11:11Z",
     "cell": "CRM",
     "lands_my_work": "cl-8.crm.keeper"
   },
@@ -70,7 +70,8 @@
       "session": "https://claude.ai/code/session_015gaHdc8Dx7dnSZk21zfsTn",
       "from": "2026-12-04T11:45Z",
       "started_by": "cl-8.crm.conductor gen 4 (session_015gaHdc2ZP2gJ3QKeyGGoFA, signs cl-8.conductor.crm-4@dinis), basis signed record Site__Agent__Decisions 2026-12-04__parent-starts (b18d8aa)",
-      "key": "site/keys/cl-8.crm.vault-share-3.json (signing sha256:37f217dd14061dbf)"
+      "key": "site/keys/cl-8.crm.vault-share-3.json (signing sha256:37f217dd14061dbf)",
+      "handover_asked": "2026-12-05T11:11Z by cl-8.crm.conductor gen 6"
     }
   ]
 }
