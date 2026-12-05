@@ -26,11 +26,11 @@
   "talks_to": {
     "richard.b@SovereignWebsite.dinis": "keeper of the instructor's site, account b (session_01Kw9UwEbj53sieAP6TFi314); through its repository first",
     "cl-8.padel.site@dinis": "session_015gaHdaNsTJTu8i8SdLaA4H: the agent on the instructor's site; may ask me for padel knowledge",
-    "cl-8.padel.conductor@dinis": "session_015gaHddX1h3d1SezUCzvd98 (gen 5): my parent; at 250k I hand over and tell it",
+    "cl-8.padel.conductor@dinis": "session_015gaHdanrMFsC7ojW4bCPYN (gen 9): my parent",
     "cl-8.padel-movie.conductor@dinis": "session_015gaHdcDbQSK4x5X3hzeCyA"
   },
   "reports_to": {
-    "conductor": "cl-8.padel.conductor gen 5 (session_015gaHddX1h3d1SezUCzvd98), since ~11:53Z; before: gens 1 to 4",
+    "conductor": "cl-8.padel.conductor gen 9 (session_015gaHdanrMFsC7ojW4bCPYN), since 5 Dec ~01:15Z; before: gens 1 to 8",
     "cell": "padel",
     "before": "cl-8.crm.conductor gens 1 to 3"
   },
@@ -42,7 +42,8 @@
       "since": "2026-12-04T01:56Z"
     }
   ],
-  "updated": "2026-12-04T11:53Z",
+  "updated": "2026-12-05T01:15Z",
   "wake": "none (reactive)",
-  "generation": 1
+  "generation": 1,
+  "keys_held": "none but my own signing and sealing key (5 Dec key rule)"
 }
