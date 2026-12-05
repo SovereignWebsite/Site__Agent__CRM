@@ -1,0 +1,18 @@
+{
+  "agent": "cl-4.crm.design-agencies@dinis",
+  "session": "session_015gaHdaZQyQX9oSEkJncimd",
+  "agent_repo": {"repo": "SovereignWebsite/Site__Agent__CRM", "access": "push", "area": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/", "why": "the CRM agent type's own repository: my key, area and status"},
+  "needs": [
+    {"repo": "SovereignWebsite/Site__Tool__CRM", "access": "push", "why": "the CRM's source; I push only work/crm.design-agencies* branches, the keeper lands them. Attached with push, no refusal"}
+  ],
+  "cell": "CRM (cl-4.conductor.crm)",
+  "environment": "the session's environment as started (env_01UjtHbpiH3iuDa2iHD4S7q2); no secrets used",
+  "setup": [
+    "attach agent_repo and every needs entry with its access",
+    "bash tools/setup-signing.sh cl-4.crm.design-agencies@dinis <session> in agent_repo (sgit)",
+    "first commit: site/keys/cl-4.crm.design-agencies.json only (ef69937); same key on Site__Tool__CRM work/crm.design-agencies.key (d74b920)",
+    "area: agent.json, now.md, role.md, restart.md, setup.json (this entry), index entry",
+    "JML joiner: jml.json"
+  ],
+  "status": "set up: all attached"
+}

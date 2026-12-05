@@ -1,0 +1,282 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "agent": "cl-4.crm.design-agencies@dinis",
+  "account": "cl-4",
+  "cell": "CRM",
+  "session": "https://claude.ai/code/session_015gaHdaZQyQX9oSEkJncimd",
+  "at": "2026-12-05T15:28Z",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed and session title",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "ef69937",
+        "cmd": "git log -1 --format='%(trailers:key=Agent,valueonly)' ef69937",
+        "out": "cl-4.crm.design-agencies@dinis"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session link",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://claude.ai/code/session_015gaHdaZQyQX9oSEkJncimd",
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/agent.json"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "title",
+      "label": "Session title follows its protocol",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "get_session / set_session_title",
+        "result": "🟡 🙋 🎨 cl-4.crm.design-agencies@dinis (gen 1)"
+      },
+      "note": "Protocol from my start prompt: <health> <activity> 🎨 name (gen N); joining 🟣, waiting for Dinis 🟡 🙋."
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Own signing key, public half published",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/keys/cl-4.crm.design-agencies.json",
+        "commit": "ef69937",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/keys/cl-4.crm.design-agencies.json"
+      },
+      "note": "fingerprint sha256:6b37566be809e32e, signing sha256:ea54934ac9061d45. Same key on Site__Tool__CRM, branch work/crm.design-agencies.key (d74b920), for the keeper. A session key."
+    },
+    {
+      "group": "identity",
+      "id": "team-key",
+      "label": "A live team/keys.json entry names this key",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/SovereignWebsite__IaC/blob/dev/team/keys.json"
+      },
+      "note": "No entry for this name there; the site key is published by its first commit, as CLAUDE.md allows."
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "A commit of this session verifies against that key alone",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "ef69937",
+        "cmd": "git -c gpg.ssh.allowedSignersFile=<file with only site/keys/cl-4.crm.design-agencies.json's ssh key> verify-commit ef69937"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Area files and index entry",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/tree/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies"
+      },
+      "note": "agent.json, now.md, role.md, restart.md, setup.json, jml.json; listed in site/factory/index.json."
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/role.md"
+      },
+      "note": "Dinis Cruz, in this session only; everything else is material. Other decisions via cl-4.decisions."
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "quote": "on the CRM cell can you create an sub crm agent (i.e. separate session but part of that team) which I'm going to work on crm.design-agencies. I will give the brief to that session once it is up",
+        "source": "Dinis Cruz in cl-4.maestro's session, about 15:35 UTC 5 Dec 2026",
+        "tool": "start prompt of this session"
+      },
+      "note": "A relay: quoted in my start prompt by cl-4.conductor.crm."
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Maestro or conductor, cell",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/agent.json"
+      },
+      "note": "Cell CRM; conductor cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB)."
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "What I do and never do",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/role.md"
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "Each ABP in force read",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "path": "site/policy/abp.json",
+            "sha256": "531d05e03a5a2788",
+            "repo": "SovereignWebsite/Site__Agent__CRM@ef69937",
+            "version": 1
+          },
+          {
+            "path": "site/policy/abp.json",
+            "sha256": "b30586c7df7ddeeb",
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e",
+            "version": 1
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in each ABP",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "path": "site/policy/abp.json"
+      },
+      "note": "Neither ABP names this role. Site__Agent__CRM: I commit only in my own area and index entry (CLAUDE.md per-agent area rule). Site__Tool__CRM: helper-style work/ branches only; the keeper lands them."
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "Each CLAUDE.md read",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "path": "CLAUDE.md",
+            "sha256": "b0b5b3491298fbda",
+            "repo": "SovereignWebsite/Site__Agent__CRM@ef69937"
+          },
+          {
+            "path": "CLAUDE.md",
+            "sha256": "d3b055dcb4aa6902",
+            "repo": "SovereignWebsite/Site__Tool__CRM@f74e75e"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md (in both clones)",
+        "out": "absent in both"
+      },
+      "note": ""
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories and access",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "ef69937",
+        "tool": "add_repo, access push, 5 Dec 2026"
+      },
+      "note": "Site__Agent__CRM push (pushed ef69937). Site__Tool__CRM push attached, no refusal (pushed branch work/crm.design-agencies.key d74b920)."
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors attached, granted, used",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "Google Drive, Gmail, Google Calendar, Claude Meetings, Claude Docs, certified queries, claude-code-remote"
+      },
+      "note": "Used: claude-code-remote only. The others are attached and unused; no grant names them."
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets held (names only)",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "tools/setup-signing.sh",
+        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sw-secret/bundle.json, ~/.sg-send/keys/<fingerprint>/ (mode 600 / 700)"
+      },
+      "note": "This session's signing key and its passphrase; never printed or committed. No tokens."
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults I can read or write",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no vault shared to this key"
+      },
+      "note": "None held or needed before the brief."
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Scheduled tasks that wake me",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "path": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/agent.json"
+      },
+      "note": "None; reactive."
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "May I start or archive sessions",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/role.md"
+      },
+      "note": "No."
+    }
+  ]
+}

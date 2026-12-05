@@ -1,0 +1,39 @@
+{
+  "agent": "cl-4.crm.design-agencies@dinis",
+  "account": "account-cl-4",
+  "owner": "dinis-cruz",
+  "role": "Sub CRM agent of the CRM cell on Dinis Cruz's account 4, for crm.design-agencies. The brief comes from Dinis, in this session.",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_015gaHdaZQyQX9oSEkJncimd",
+  "started": "2026-12-05T15:25Z",
+  "started_by": {
+    "agent": "cl-4.conductor.crm",
+    "session": "https://claude.ai/code/session_015gaHdbCdadytR9EjE8f6TB",
+    "basis": "Dinis in cl-4.maestro's session, about 15:35 UTC 5 Dec 2026: \"on the CRM cell can you create an sub crm agent (i.e. separate session but part of that team) which I'm going to work on crm.design-agencies. I will give the brief to that session once it is up\""
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:6b37566be809e32e",
+    "signing_fingerprint": "sha256:ea54934ac9061d45",
+    "published": "site/keys/cl-4.crm.design-agencies.json (commit ef69937, 5 Dec 2026)",
+    "factory_keys_json": "not listed there",
+    "site_tool_crm": "site/keys/cl-4.crm.design-agencies.json on branch work/crm.design-agencies.key (d74b920), for cl-4.crm.keeper to land; same key"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push attached; I change only this area and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM (dev): push attached 5 Dec, cloned at /home/user/site__tool__crm; I push only work/crm.design-agencies* branches, the keeper lands them"
+  },
+  "reports_to": {
+    "conductor": "cl-4.conductor.crm (session_015gaHdbCdadytR9EjE8f6TB)",
+    "keeper": "cl-4.crm.keeper (session_015gaHdb5eeTAw35BUD3cEJg)",
+    "decisions": "cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q)",
+    "cell": "CRM"
+  },
+  "state": "joined; waiting for Dinis's brief",
+  "updated": "2026-12-05T15:28Z",
+  "waiting_on": [
+    {"what": "The crm.design-agencies brief", "who": "Dinis Cruz, in this session", "since": "2026-12-05T15:28Z"},
+    {"what": "Key branch work/crm.design-agencies.key (d74b920) landed on Site__Tool__CRM dev", "who": "cl-4.crm.keeper", "since": "2026-12-05T15:28Z"}
+  ],
+  "wake": "none (reactive)"
+}

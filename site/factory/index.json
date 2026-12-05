@@ -59,6 +59,11 @@
               "agent": "cl-4.crm.email@dinis",
               "role": "cl-4.crm.email",
               "agent_json": "/factory/dinis-cruz/account-cl-4/cl-4.crm.email/agent.json"
+            },
+            {
+              "agent": "cl-4.crm.design-agencies@dinis",
+              "role": "cl-4.crm.design-agencies",
+              "agent_json": "/factory/dinis-cruz/account-cl-4/cl-4.crm.design-agencies/agent.json"
             }
           ]
         },
