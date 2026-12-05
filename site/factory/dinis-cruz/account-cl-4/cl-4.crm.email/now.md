@@ -22,10 +22,11 @@ All four work/crm.email branches are ancestors of dev; nothing of this role wait
 cl-8.decisions records do not instruct cl-4 agents, so these four need to reach cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q). Sent to cl-4.decisions at 15:31 UTC, on my conductor's word, with source 51a99d2; it had already flagged the mailbox question there.
 
 ## Waits on the Gmail cell
-The hand-off #vault=<id>&batch=<id> to the Gmail tool's Signed batch page: a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1). Not ours to build. cl-4.crm.conductor is asking cl-4.maestro which Gmail cell or conductor answers on cl-4.
+The hand-off #vault=<id>&batch=<id> to the Gmail tool's Signed batch page: a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1). Not ours to build. The Gmail side on cl-4 is cl-4.gmail@dinis (session_015gaHde8XcU6CJdEckf8xFH; no conductor). Asked it at 15:33 UTC only to read the shape and say whether it suits, and whether e31d4c2 is still the pin; it waits for Dinis's go to attach Site__Agent__Mail, so it may not act yet.
 
 ## Log
 - 15:25 UTC: started. Key 86595ab pushed to dev (tools/check.sh: all checks passed). Read CLAUDE.md, START.md, predecessor's area, brief, Site__Tool__CRM CLAUDE.md and abp.json (read by shallow clone, not attached), Site__Tool__Google__Gmail docs/api listing.
 - 15:40 UTC: area, setup.json, joiner jml.json and index entry.
 - 15:30 UTC: conductor (material): title format "<health> <activity> 📧 cl-4.crm.email@dinis (gen 1)"; set.
 - 15:31 UTC: sent the four questions to cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), with detail and source 51a99d2. Back to 💤.
+- 15:33 UTC: sent cl-4.gmail the hand-off proposal (b7a2da1) and what the CRM side does; asked (a) does the shape suit, (b) is e31d4c2 still the pin. 💤.

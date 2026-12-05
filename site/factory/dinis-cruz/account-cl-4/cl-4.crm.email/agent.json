@@ -48,9 +48,10 @@
     {
       "what": "The Gmail tool's hand-off #vault=<id>&batch=<id> to its Signed batch page: a proposal, needs a panel block with security review (Site__Agent__Mail b7a2da1); not ours to build",
       "who": "the Gmail cell",
-      "since": "2026-12-04T03:12Z"
+      "since": "2026-12-04T03:12Z",
+      "asked": "cl-4.gmail@dinis (session_015gaHde8XcU6CJdEckf8xFH), 2026-12-05T15:33Z"
     }
   ],
-  "updated": "2026-12-05T15:40Z",
+  "updated": "2026-12-05T15:34Z",
   "wake": "none (reactive)"
 }
