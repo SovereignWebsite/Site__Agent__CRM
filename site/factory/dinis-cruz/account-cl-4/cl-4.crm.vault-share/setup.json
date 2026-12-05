@@ -1,0 +1,35 @@
+{
+ "agent": "cl-4.crm.vault-share@dinis",
+ "session": "session_015gaHdaFhrm4c9kLGUrzetN",
+ "agent_repo": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "access": "push",
+  "area": "site/factory/dinis-cruz/account-cl-4/cl-4.crm.vault-share/",
+  "why": "the CRM agent type's own repository: my key, area and status"
+ },
+ "needs": [
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "access": "push (only when pushing a work/crm.vault-share* branch)",
+   "why": "the CRM's source; ABP helper; cl-4.crm.keeper lands. Read by public clone until then"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "access": "read",
+   "why": "my predecessor's brief and the conductor's status; public clone"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__ABP",
+   "access": "read",
+   "why": "the JML standard and verify.mjs; public clone"
+  }
+ ],
+ "cell": "CRM (cl-4.conductor.crm)",
+ "environment": "the session's environment as started (env_01UjtHbpiH3iuDa2iHD4S7q2); no secrets used",
+ "setup": [
+  "bash tools/setup-signing.sh cl-4.crm.vault-share@dinis <session> in agent_repo",
+  "first commit: site/keys/cl-4.crm.vault-share.json only (1c3a35c)",
+  "area: agent.json, now.md, role.md, restart.md, setup.json, jml.json, index entry"
+ ],
+ "status": "set up; Site__Tool__CRM not attached yet (read by clone)"
+}

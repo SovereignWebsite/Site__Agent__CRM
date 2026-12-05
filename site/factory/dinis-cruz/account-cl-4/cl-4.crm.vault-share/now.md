@@ -1,0 +1,22 @@
+# cl-4.crm.vault-share: now
+
+Updated 2026-12-05T15:35Z (date -u). Session https://claude.ai/code/session_015gaHdaFhrm4c9kLGUrzetN.
+
+## Log (newest first)
+- 15:35Z Set up. Key site/keys/cl-4.crm.vault-share.json, commit 1c3a35c (signing sha256:b0639e60c364d22c), verified against that key alone. Area, setup.json, jml.json (joiner) and index entry in this commit. Site__Tool__CRM read by public clone (dev f74e75e), not attached. Idle until cl-4.conductor.crm or Dinis gives a slice.
+
+## Taken over from cl-8.crm.vault-share (gen 4)
+Predecessor area: site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/ (its now.md holds the full history and "The flow today: what works and what breaks").
+
+What I found, checked on Site__Tool__CRM at dev f74e75e:
+- Every work/crm.vault-share* branch is on dev: byid, crud, crud2, e2e, followups, key, leakscan, notify, readonly, refs. key2 shows one commit not reachable from dev, but its only file, site/keys/cl-8.crm.vault-share-2.json, is on dev with the same content (landed by merge 482af6d). Nothing unlanded.
+- Landed work: share flow end to end test (browser-share-e2e.cjs, against a stand-in vault service), notifications slice 1, create/edit/delete/restore slices 2 and 2b, https refs slice 3, by_id, cl-8.security's follow-ups and its five points.
+- browser-share-e2e is not in .github/workflows/crm-tests.yml.
+
+Open, carried over:
+1. For Dinis (via cl-4.decisions): yes or no on adding browser-share-e2e to .github/workflows/crm-tests.yml.
+2. For Dinis (via cl-4.decisions): the WebSummit vault to check sharing on (made by Dinis or a team member).
+3. Settled, not a gap: Dinis, 4 Dec (relayed in readonly 6e82850): "a member with no token cannot write to shared vault". Read-only is the rule, and Share it and the write panel now say so. Still true: the share picture lasts 24 hours. A small leftover: the NO_TOKEN line in crm/site/app.js:45 still says the token "comes with the QR picture you were sent", which a person's share never does; worth a one-line fix if the keeper agrees.
+4. Carry forward: when the item 4 and 5 design notes are written, they must say comment authorship is attested by the tool, not proven; proof needs each comment signed with its author's key and checked on read.
+
+Pitfalls (from the predecessor): in a fresh Site__Tool__CRM clone set git config gpg.ssh.program ssh-keygen before committing; three outbox tests need node crm/scripts/build-site.mjs first; rebase a work branch only after asking the keeper. My key must reach Site__Tool__CRM first (work/crm.vault-share.key-cl4) before my first work branch there.

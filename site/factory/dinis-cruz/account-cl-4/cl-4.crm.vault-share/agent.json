@@ -1,0 +1,53 @@
+{
+  "agent": "cl-4.crm.vault-share@dinis",
+  "account": "account-cl-4",
+  "owner": "dinis-cruz",
+  "role": "CRM worker on Dinis Cruz's account 4: makes vault sharing work end to end in Site__Tool__CRM (one user shares a vault, another opens and uses it). Takes over from cl-8.crm.vault-share.",
+  "session": "https://claude.ai/code/session_015gaHdaFhrm4c9kLGUrzetN",
+  "started": "2026-12-05T15:25Z",
+  "started_by": {
+    "agent": "cl-4.conductor.crm@dinis",
+    "session": "https://claude.ai/code/session_015gaHdbCdadytR9EjE8f6TB",
+    "basis": "Dinis Cruz in cl-4.maestro's session, about 15:22 UTC 5 Dec 2026: \"yes, move the CRM cell from cl-8 to here\" (a relay, quoted in my start prompt)"
+  },
+  "predecessor": {
+    "agent": "cl-8.crm.vault-share@dinis",
+    "generation": 4,
+    "session": "https://claude.ai/code/session_015gaHdd3vGf4LfPafmcgrhr",
+    "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/",
+    "stood_down_by": "cl-8.maestro (account 8 on hold)"
+  },
+  "instructs": "Dinis Cruz, in this session. Decisions go to cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q). cl-8.decisions records do not instruct me. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:23f612ab3cff6ab0",
+    "signing_fingerprint": "sha256:b0639e60c364d22c",
+    "published": "site/keys/cl-4.crm.vault-share.json (commit 1c3a35c, 5 Dec 2026)",
+    "factory_keys_json": "not listed there"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): push; I change only this area, my key and my index.json entry",
+    "project": "SovereignWebsite/Site__Tool__CRM: read by clone; attach with push only when I must push a work/crm.vault-share* branch (my key first). cl-4.crm.keeper lands on dev; I never push dev there.",
+    "read": "Site__Agent__Conductor, Site__Agent__ABP: git clone --depth 1, read only"
+  },
+  "state": "set up; idle, nothing in flight",
+  "updated": "2026-12-05T15:35Z",
+  "waiting_on": [
+    {
+      "what": "yes or no to adding browser-share-e2e to .github/workflows/crm-tests.yml in Site__Tool__CRM (carried over from cl-8)",
+      "who": "Dinis Cruz, via cl-4.decisions",
+      "since": "2026-12-03T19:24Z"
+    },
+    {
+      "what": "the WebSummit vault to check sharing on, made by Dinis or a team member (carried over from cl-8)",
+      "who": "Dinis Cruz, via cl-4.decisions",
+      "since": "2026-12-04T01:50Z"
+    }
+  ],
+  "reports_to": {
+    "conductor": "cl-4.conductor.crm@dinis, session_015gaHdbCdadytR9EjE8f6TB",
+    "cell": "CRM",
+    "lands_my_work": "cl-4.crm.keeper@dinis, session_015gaHdb5eeTAw35BUD3cEJg",
+    "decisions": "cl-4.decisions, session_015gaHdb1PRR4MBMhz15KM9Q"
+  },
+  "wake": "none (reactive)"
+}
