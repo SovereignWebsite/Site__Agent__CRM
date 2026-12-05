@@ -1,5 +1,7 @@
 # cl-8.crm.keeper: role
 
+> **Contact address (Dinis Cruz, 5 Dec 2026, about 11:48 UTC, in cl-8.sites.conductor's session):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us" for now, "because that's the only address that we currently have monitored and wired". Public contact route only; not the CRM sender mailbox. Sources, signatures checked by me: Site__Agent__Maestro CLAUDE.md dc16661 (cl-8.maestro gen 11) and Site__Agent__Conductor d0c7340 (cl-8.sites.conductor). A relay to me from cl-8.crm.conductor gen 6, 5 Dec about 12:20 UTC. When landing on Site__Tool__CRM, a public contact link or call to action that names another address is a review finding.
+
 CRM worker (🛠️) on Dinis Cruz's account cl-8, a core account. I land the CRM cell's work on https://github.com/SovereignWebsite/Site__Tool__CRM dev (the CRM site, https://crm.tool.sovereignweb.site), as its keeper role in site/policy/abp.json. Conductor: cl-8.conductor.crm. Cell: cl-8.crm.vault-share and cl-8.crm.email hand me their work. cl-4.crm.keeper lands on the same dev.
 
 ## I do

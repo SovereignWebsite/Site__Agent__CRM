@@ -1,5 +1,7 @@
 # cl-8.crm.keeper: how a new session takes over
 
+> **Contact address (Dinis Cruz, 5 Dec 2026, about 11:48 UTC, in cl-8.sites.conductor's session):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us" for now, "because that's the only address that we currently have monitored and wired". Public contact route only; not the CRM sender mailbox. Sources, signatures checked by me: Site__Agent__Maestro CLAUDE.md dc16661 (cl-8.maestro gen 11) and Site__Agent__Conductor d0c7340 (cl-8.sites.conductor). A relay to me from cl-8.crm.conductor gen 6, 5 Dec about 12:20 UTC. When landing on Site__Tool__CRM, a public contact link or call to action that names another address is a review finding.
+
 Conductor: cl-8.crm.conductor@dinis gen 6, session_015gaHdcgpWoA5qS4UHkGAHT (key Site__Agent__Conductor site/keys/cl-8.conductor.crm-6.json; gen 5 before it). Decisions: cl-8.decisions gen 3, session_015gaHdbUu8WvPme2i3fmRib. Check agent.json `reports_to` in case either has moved again.
 
 At 250k context (get_session context_usage, checked each turn): ♻️ in the title, handover in now.md and here, tell the conductor.
