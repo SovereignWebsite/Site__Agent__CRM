@@ -29,12 +29,12 @@
   "vault": {
     "id": "lw6wfak9",
     "host": "dev.send.sgraph.ai",
-    "access": "not yet: my lead seals the vault key to my key (sealed/ in its area)",
+    "access": "open: sealed to my key by my lead (c7e3f88), decrypted with sgit pki decrypt, cloned outside any repository; keys in ~/.sw-secret, never printed",
     "holds": "all people data; this area holds counts and status only"
   },
-  "state": "set up; waiting for the vault key from my lead, then Dinis's go in this session",
+  "state": "set up; vault readable; waiting for Dinis's go in this session",
   "health": "healthy",
-  "updated": "2026-12-07T22:35Z",
+  "updated": "2026-12-07T22:27Z",
   "counts": {
     "our_side_claims_added": 0,
     "drafts_reviewed": 0,
@@ -42,11 +42,6 @@
     "why_now_lines": 0
   },
   "waiting_on": [
-    {
-      "what": "The vault key sealed to my key",
-      "who": "cl-2.crm.blackhat-eu@dinis",
-      "since": "2026-12-07T22:35Z"
-    },
     {
       "what": "Go for the work",
       "who": "Dinis Cruz, in this session",
