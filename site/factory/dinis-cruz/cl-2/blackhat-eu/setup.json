@@ -63,7 +63,7 @@
   "successor_started_by": "cl-2.crm.conductor@dinis",
   "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
  },
- "updated_at": "2026-12-07T23:23Z",
+ "updated_at": "2026-12-07T23:25Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy) for clone and push",
@@ -71,7 +71,7 @@
    "vault lw6wfak9's key: opened 2026-12-07T23:23Z from Site__Agent__Conductor e1fa886 sealed/lw6wfak9.cl-2.crm.blackhat-eu-gen2.enc with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; used to clone the vault read-only (check) and to seal my own copy (sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc); ends with the session",
    "session tools: claude-code-remote (send_message, get_session, set_session_title) for messages, cost and title"
   ],
-  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai): present in the environment; gen 1 used it to make and push vault lw6wfak9; gen 2 has not used it and would use it only to push to vault lw6wfak9 (name only, value never read)",
+  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai), name only, value never read: gen 1 used it to make and push vault lw6wfak9, and at 23:15 UTC 7 Dec told the journalist child to use this environment's token to push to vault lw6wfak9 only; gen 2 has not used it and would use it only to push to vault lw6wfak9",
   "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Gmail, Drive and media connectors present but not used (names only, values never read)"
  },
  "memory": "never used",

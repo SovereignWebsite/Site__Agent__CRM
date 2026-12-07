@@ -10,6 +10,7 @@
 
 - 23:23 UTC: cl-2.jml gen 4 mover (Site__Agent__JML 0dd93c6): conditions, none blocking. J1 started_at and J3 cost line were already in 9f02aaf; J2 times from date -u; encryption fingerprint added to setup.json's key block.
 - 23:24 UTC: cl-2.accountant gen 3 (Site__Agent__Accountant 0c10a94): conditions, cost line in the standard form; done.
+- 23:25 UTC: cl-2.jml gen 4: JML pass (Site__Agent__JML cc3542e). cl-2.abp gen 3 (Site__Agent__ABP a728856): conditions, R1 Dinis confirms my lane in this session; guidance: SG/Send token use named in setup.json (done); the journalist quote (5 to 15 USD per working session, who pays) to be shown to Dinis here.
 
 ## Cost (gen 2)
 - Cost: 2.78 USD, 167810 tokens of context (get_session, 23:24 UTC); paid tools: none; pushes today: 4.
@@ -17,7 +18,8 @@
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
 - Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
-- Licence round (ABP R1 needs Dinis's lane confirmation in this session); JML mover.
+- For Dinis, in this session: confirm my lane (ABP R1); see the journalist child's quote (5 to 15 USD per working session, no paid tools; paid from his account B budget) and say yes or no.
+- Licence round: JML pass, accountant condition answered (d8d33fc), ABP R1 waits on Dinis.
 
 ---
 
