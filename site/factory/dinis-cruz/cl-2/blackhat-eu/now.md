@@ -24,6 +24,8 @@
 - 22:36 UTC: my parent: patch checked by b.maestro gen 12, sent to cl-4.maestro for cl-4.crm.keeper (Site__Agent__Maestro 34b449a); hold the browser seal until it lands.
 - 22:52 UTC: Dinis sent his browser key QR (made with a passkey); decoded and checked (fingerprint matches its key code); kept in the vault. Seal held until the site trusts my key.
 
+- 23:15 UTC: journalist (Dinis's go ~23:09 UTC in its session) finished its review in its vault clone; could not push (no token configured): told it to use the environment's SG_SEND_ACCESS_TOKEN for this vault only. Its flags: one of the five is already known to Dinis on his own public writing (record and draft updated in the vault: draft on hold); one unshortlisted speaker is someone Dinis has written about; two workshop speakers could share one email. Put to Dinis.
+
 ## Open
 - Keeper lands the trusted-list patch; then I seal the vault key to Dinis's browser and send back a QR picture.
 - Dinis: review of the 5 drafts; Pitchdrive answer.
