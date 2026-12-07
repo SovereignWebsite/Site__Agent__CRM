@@ -94,6 +94,16 @@
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/agent.json"
             }
           ]
+        },
+        {
+          "account": "cl-2",
+          "agents": [
+            {
+              "agent": "cl-2.crm.design-agencies@dinis",
+              "role": "cl-2.crm.design-agencies",
+              "agent_json": "/factory/dinis-cruz/cl-2/design-agencies/agent.json"
+            }
+          ]
         }
       ]
     }

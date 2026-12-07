@@ -1,0 +1,16 @@
+{
+  "agent": "cl-2.crm.design-agencies@dinis",
+  "session": "session_01Kw9UwF4VuHAtp1CbEBHw92",
+  "generation": 1,
+  "agent_repo": {"repo": "SovereignWebsite/Site__Agent__CRM", "access": "push", "area": "site/factory/dinis-cruz/cl-2/design-agencies/", "why": "the CRM agent type's own repository: key, area and status"},
+  "needs": [
+    {"repo": "SovereignWebsite/AgileCell__CRM__Design-Agencies", "access": "push", "why": "the design studios cell: the work, the lane tool, my key for lane signatures. Attached with push, no refusal"}
+  ],
+  "key": {"fingerprint": "sha256:dd3de7a50094ac49", "signing_fingerprint": "sha256:b0f877a4bb96fbb0"},
+  "parent": "cl-2.crm.conductor@dinis (session_01Kw9UwBbExvodxKdstb3zWA)",
+  "environment": "the session's environment as started (env_01WxEurXbBqMXHL23HJGgtdv)",
+  "credentials": "GitHub (session git proxy). SG/Send only if lane work needs it. No other.",
+  "paid_tools": "none",
+  "memory": "never used",
+  "status": "set up: both repositories attached"
+}

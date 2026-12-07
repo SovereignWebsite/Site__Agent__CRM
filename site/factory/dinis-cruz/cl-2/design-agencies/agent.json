@@ -1,0 +1,38 @@
+{
+  "agent": "cl-2.crm.design-agencies@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "Lead of the design studios (design agencies) cell on account B; twin of cl-4.crm.design-agencies and cl-3.crm.design-agencies.",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_01Kw9UwF4VuHAtp1CbEBHw92",
+  "started": "2026-12-07T14:01Z",
+  "started_by": {
+    "agent": "cl-2.crm.conductor@dinis gen 1",
+    "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
+    "basis": "Dinis Cruz in b.maestro gen 9's session, about 13:56 UTC 7 Dec 2026: \"Next can you start on this account the cells for CRM and Design Studios\"",
+    "start_prompt": "SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md (dev, dc60772)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "twins": [
+    {"agent": "cl-4.crm.design-agencies@dinis", "session": "https://claude.ai/code/session_015gaHdaZQyQX9oSEkJncimd"},
+    {"agent": "cl-3.crm.design-agencies@dinis", "note": "gen 1 (session_01Kw9UwChfxBBmWXE3U7w36H) recycled 6 Dec; gen 2 to be started by cl-3.maestro"}
+  ],
+  "key": {
+    "fingerprint": "sha256:dd3de7a50094ac49",
+    "signing_fingerprint": "sha256:b0f877a4bb96fbb0",
+    "published": "site/keys/cl-2.crm.design-agencies.json (a7798fb); same key in AgileCell__CRM__Design-Agencies site/keys/ (23b54e5)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
+    "work": "SovereignWebsite/AgileCell__CRM__Design-Agencies (dev, push attached)"
+  },
+  "state": "joined; licence to operate pending (account B reviewers); waiting for Dinis to say what account B's part is",
+  "health": "onboarding",
+  "updated": "2026-12-07T14:15Z",
+  "waiting_on": [
+    {"what": "Account B's part in the design studios cell", "who": "Dinis Cruz, in this session", "since": "2026-12-07T14:15Z"},
+    {"what": "Licence to Operate round", "who": "account B's reviewers", "since": "2026-12-07T14:15Z"}
+  ],
+  "wake": "none (reactive)",
+  "recycle": "hand-over in restart.md at 250k tokens, recycled by 300k"
+}
