@@ -17,6 +17,7 @@
 - Licence to Operate: gen 2 has its own round and licence (cl-2.licence-to-operate gen 4, 23:16 UTC); gen 1's passes carry only if each reviewer says so. Send it the swap commits and this area commit.
 
 ### Noted (gen 2)
+- 23:20 UTC: cl-2.security gen 4: conditions (Site__Agent__Security 6b6eb1b). (1) setup.json credentials_used now names my signing key, the vault key (how held, never printed), the session tools and SG_SEND_ACCESS_TOKEN (present, not used by gen 2 so far). (2) times from date -u: fixed in 7fb4b15. Guidance C6 kept in restart.md.
 - 23:16 UTC: cl-2.jml pointed out my first messages said 23:17 when date -u said 23:16. Every time from date -u, run before each message.
 
 ## Gen 1 record (session_01Kw9UwF4VuHAtp1CbEBHw92, 7 Dec 2026 14:01 to about 23:15 UTC)

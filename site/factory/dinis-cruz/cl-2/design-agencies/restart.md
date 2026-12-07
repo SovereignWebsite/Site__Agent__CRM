@@ -18,4 +18,5 @@ How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; gen 2 st
 ## Gen 2 (from 7 Dec 2026, 23:14 UTC)
 - Key swapped in place by gen 1 (88c8476 here, dff5063 in the cell); vault iyrukqrv's key sealed to gen 2 (dff5063) and opens.
 - The vault key, once opened, lives only in ~/.sw-secret in the session; it ends with the session. A successor gets its own sealed copy from the outgoing generation or the conductor.
+- Next key swap: only the key file and one retired copy in that commit (security guidance C6, 7 Dec).
 - Hand-over from gen 2: none yet.

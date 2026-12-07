@@ -61,12 +61,16 @@
   "note": "gen 2 has its own round and licence naming its key; gen 1's JML (Site__Agent__JML 8c851d4) and security (Site__Agent__Security ca423ad) passes carry only if each reviewer says so",
   "asked": "cl-2.licence-to-operate gen 4, 2026-12-07T23:16Z"
  },
- "updated_at": "2026-12-07T23:19Z",
+ "updated_at": "2026-12-07T23:20Z",
  "credentials_used": {
   "used": [
-   "GitHub (session git proxy)"
+   "GitHub (session git proxy, gh) for clone and push",
+   "my own signing key (gen 2, signing sha256:047c12dea7bfe6a1): private half only in ~/.sw-secret and ~/.sg-send in this session (mode 600), made by tools/setup-signing.sh, never printed or committed; ends with the session",
+   "vault iyrukqrv's key: opened 2026-12-07T23:18Z from cell sealed/cl-2/iyrukqrv-to-design-agencies-gen2.sealed with sgit pki decrypt into ~/.sw-secret (mode 600), never printed or committed; ends with the session",
+   "session tools: claude-code-remote (send_message, get_session, set_session_title) for messages, cost and title"
   ],
-  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, GH_TOKEN and GITHUB_TOKEN beyond the session's own git and gh use (names only, values never read); no SG/Send key"
+  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai): present in the environment; gen 1 used it at 23:13Z to make and load iyrukqrv; gen 2 has not used it so far and would use it only to read or write vault iyrukqrv, at Dinis's word (name only, value never read)",
+  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, GH_TOKEN and GITHUB_TOKEN beyond the session's own git and gh use (names only, values never read)"
  },
  "memory": "never used",
  "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to b.maestro)"
