@@ -10,7 +10,8 @@
     "agent": "cl-2.crm.conductor@dinis gen 1",
     "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
     "basis": "Dinis Cruz in cl-2.crm.conductor's session, about 15:53 UTC 7 Dec 2026: \"can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) ...\"",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)",
+    "parent_now": "cl-2.crm.conductor@dinis gen 2, session_01Kw9UwF5ZdrLLGP8LbvgGTY"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
@@ -29,14 +30,15 @@
       "dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)",
       "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)",
       "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)",
-      "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)"
+      "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)",
+      "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "Dinis's browser key received and checked; seal held until the CRM site trusts my key (patch with cl-4.crm.keeper via b.maestro and cl-4.maestro)",
+  "state": "♻️ recycling: hand-over in restart.md; vault sealed to parent gen 2; sealed QR for Dinis parked in the vault",
   "health": "healthy",
-  "updated": "2026-12-07T22:52Z",
+  "updated": "2026-12-07T23:17Z",
   "counts": {
     "people": 31,
     "organisations": 30,

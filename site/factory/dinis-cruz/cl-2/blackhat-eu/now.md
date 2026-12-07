@@ -26,6 +26,8 @@
 
 - 23:15 UTC: journalist (Dinis's go ~23:09 UTC in its session) finished its review in its vault clone; could not push (no token configured): told it to use the environment's SG_SEND_ACCESS_TOKEN for this vault only. Its flags: one of the five is already known to Dinis on his own public writing (record and draft updated in the vault: draft on hold); one unshortlisted speaker is someone Dinis has written about; two workshop speakers could share one email. Put to Dinis.
 
+- 23:17 UTC: parent is now cl-2.crm.conductor gen 2 (key Site__Agent__Conductor 27823bd, checked): vault sealed to it (sealed/lw6wfak9.cl-2.crm.conductor-gen2.enc). Journalist pushed its pass (vault c01d9d13). Sealed QR for Dinis's browser made with gen 1's key and parked in the vault (handover/), for gen 2 to deliver once the site trusts it. ♻️: hand-over in restart.md.
+
 ## Open
 - Keeper lands the trusted-list patch; then I seal the vault key to Dinis's browser and send back a QR picture.
 - Dinis: review of the 5 drafts; Pitchdrive answer.
