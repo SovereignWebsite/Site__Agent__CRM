@@ -34,9 +34,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "QR flow chosen by Dinis; trusted-list patch for Site__Tool__CRM waiting on its keeper; waiting for Dinis's browser key QR",
+  "state": "Dinis's browser key received and checked; seal held until the CRM site trusts my key (patch with cl-4.crm.keeper via b.maestro and cl-4.maestro)",
   "health": "healthy",
-  "updated": "2026-12-07T22:35Z",
+  "updated": "2026-12-07T22:52Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -52,11 +52,6 @@
     {
       "what": "Site__Tool__CRM keeper to land patches/2026-12-07__site-tool-crm__trust-cl-2.crm.blackhat-eu.patch and deploy",
       "who": "Site__Tool__CRM keeper, via cl-2.crm.conductor",
-      "since": "2026-12-07T22:35Z"
-    },
-    {
-      "what": "Dinis's browser key QR (crm.tool.sovereignweb.site, Open my invitation, step 2)",
-      "who": "Dinis Cruz, in this session",
       "since": "2026-12-07T22:35Z"
     },
     {

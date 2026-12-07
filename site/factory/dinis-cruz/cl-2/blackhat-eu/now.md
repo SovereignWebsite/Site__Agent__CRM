@@ -21,8 +21,11 @@
 
 - 22:35 UTC: Dinis: "go with the QR flow, ask for the trusted list". Patch for Site__Tool__CRM ready in patches/ (my public key bundle in crm/team/keys/, label added to TRUSTED in build-site.mjs; signed d08425f on its dev; its tests 350 pass, leak scan OK). Asked my parent to route it to the keeper.
 
+- 22:36 UTC: my parent: patch checked by b.maestro gen 12, sent to cl-4.maestro for cl-4.crm.keeper (Site__Agent__Maestro 34b449a); hold the browser seal until it lands.
+- 22:52 UTC: Dinis sent his browser key QR (made with a passkey); decoded and checked (fingerprint matches its key code); kept in the vault. Seal held until the site trusts my key.
+
 ## Open
-- Keeper lands the trusted-list patch; Dinis sends his browser key QR; I seal and send back a QR picture.
+- Keeper lands the trusted-list patch; then I seal the vault key to Dinis's browser and send back a QR picture.
 - Dinis: review of the 5 drafts; Pitchdrive answer.
 
 - Ask Dinis: who he knows; Gmail drafts or copy; the newsroom journalist for real.
