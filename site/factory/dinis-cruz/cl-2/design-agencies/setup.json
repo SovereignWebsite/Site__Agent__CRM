@@ -50,16 +50,17 @@
   "cost_line": "now.md"
  },
  "recycle": {
-  "mark": 250000,
-  "recycle_by": 300000,
+  "mark": 380000,
+  "recycle_by": "successor running soon after the mark, well before the autocompact threshold (get_session)",
   "handover_file": "restart.md",
-  "successor_started_by": "cl-2.crm.conductor@dinis"
+  "successor_started_by": "cl-2.crm.conductor@dinis",
+  "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md 037a7f0"
  },
  "licence": {
   "file": "Site__Agent__JML site/factory/dinis-cruz/cl-2/licence/cl-2.crm.design-agencies/jml.json (JML part)",
   "commit": "5e0835f (conditions)"
  },
- "updated_at": "2026-12-07T15:00Z",
+ "updated_at": "2026-12-07T15:18Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy)"

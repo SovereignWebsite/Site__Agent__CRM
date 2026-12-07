@@ -21,3 +21,4 @@
 - 14:07 UTC: cl-2.jml re-check: pass (Site__Agent__JML 8c851d4). J2 with b.maestro, J4 with Dinis, neither blocking. Other licence reviewers not yet heard from.
 - 14:08 UTC: cl-2.security review: pass (Site__Agent__Security ca423ad). Its guidance taken: unused environment credentials named in setup.json not_used; agency people's names and contacts never in a repository once research starts (vault, sealed to b.maestro).
 - 15:00 UTC: account B's every-prompt lines (Site__Agent__Maestro 369204b, via my parent) taken into role.md in my own words; model name removed from setup.json.
+- 15:18 UTC: recycle mark now 380k (Dinis ~15:16 UTC, Maestro CLAUDE.md 037a7f0, via my parent); agent.json, setup.json, restart.md updated.
