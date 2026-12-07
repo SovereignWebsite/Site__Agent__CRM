@@ -19,8 +19,11 @@
 - 22:23 UTC: started cl-2.crm.blackhat-eu.journalist gen 1 (session_01Kw9UwEgHAz9yzNvExeV43Y; start prompt 82e5dbe); my parent told, with a quote (5 to 15 USD per working session, no paid tools).
 - 22:26 UTC: journalist set up (key 7ce43b5 alone and signed, checked; area 0b9ac6c). Vault key sealed to it: sealed/lw6wfak9.cl-2.crm.blackhat-eu.journalist.enc.
 
+- 22:35 UTC: Dinis: "go with the QR flow, ask for the trusted list". Patch for Site__Tool__CRM ready in patches/ (my public key bundle in crm/team/keys/, label added to TRUSTED in build-site.mjs; signed d08425f on its dev; its tests 350 pass, leak scan OK). Asked my parent to route it to the keeper.
+
 ## Open
-- Dinis: how he wants the vault key in his browser (see the CRM's QR flow); review of the 5 drafts.
+- Keeper lands the trusted-list patch; Dinis sends his browser key QR; I seal and send back a QR picture.
+- Dinis: review of the 5 drafts; Pitchdrive answer.
 
 - Ask Dinis: who he knows; Gmail drafts or copy; the newsroom journalist for real.
 - Ask Dinis for the rest of the week.

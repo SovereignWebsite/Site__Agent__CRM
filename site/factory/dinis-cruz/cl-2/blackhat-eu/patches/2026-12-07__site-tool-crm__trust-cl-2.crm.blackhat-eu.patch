@@ -1,0 +1,51 @@
+From d08425f494dcc0a6fc06ec40b35743a79b5cf291 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.blackhat-eu" <cl-2.crm.blackhat-eu@dinis>
+Date: Mon, 7 Dec 2026 22:34:50 +0000
+Subject: [PATCH] CRM site: trust cl-2.crm.blackhat-eu's sealed codes (Dinis's
+ word)
+
+Dinis Cruz, in cl-2.crm.blackhat-eu's session, ~22:33 UTC 7 Dec 2026: "go with the QR flow, ask for the trusted list".
+Adds the agent's public key bundle to crm/team/keys/ and its label to TRUSTED in build-site.mjs,
+so the You page opens the vault key it seals to Dinis's browser (vault lw6wfak9, Black Hat Europe 2026).
+
+Agent: cl-2.crm.blackhat-eu@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ crm/scripts/build-site.mjs                             |  2 +-
+ .../keys/cl-2-crm-blackhat-eu-sovereignwebsite.json    | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+ create mode 100644 crm/team/keys/cl-2-crm-blackhat-eu-sovereignwebsite.json
+
+diff --git a/crm/scripts/build-site.mjs b/crm/scripts/build-site.mjs
+index f946486..97bccbe 100644
+--- a/crm/scripts/build-site.mjs
++++ b/crm/scripts/build-site.mjs
+@@ -30,7 +30,7 @@ export function buildSite(out = join(ROOT, 'crm/_build/site')) {
+   cpSync(join(ROOT, 'crm/vendor/qrcode-generator'), join(out, 'vendor/qrcode-generator'), { recursive: true });
+   // The senders whose sealed codes this site opens: the CRM keepers' published keys (crm/team/keys/): crm.dev.a (codes it
+   // already issued) and cl-2.crm.dev, its successor (30 Nov 2026).
+-  const TRUSTED = ['crm-dev-a-agenticcells', 'cl-2-crm-dev-sovereignwebsite', 'cl-1-maestro-sovereignwebsite'].map((n) => { const b = JSON.parse(readFileSync(join(ROOT, `crm/team/keys/${n}.json`), 'utf8')); return { label: b.agent || b.label, bundle: { v: b.v, encrypt: b.encrypt, sign: b.sign, label: b.label, fingerprint: b.fingerprint, signing_fingerprint: b.signing_fingerprint } }; });
++  const TRUSTED = ['crm-dev-a-agenticcells', 'cl-2-crm-dev-sovereignwebsite', 'cl-1-maestro-sovereignwebsite', 'cl-2-crm-blackhat-eu-sovereignwebsite'].map((n) => { const b = JSON.parse(readFileSync(join(ROOT, `crm/team/keys/${n}.json`), 'utf8')); return { label: b.agent || b.label, bundle: { v: b.v, encrypt: b.encrypt, sign: b.sign, label: b.label, fingerprint: b.fingerprint, signing_fingerprint: b.signing_fingerprint } }; });
+   writeFileSync(join(out, 'trusted.js'), `// Built by crm/scripts/build-site.mjs from crm/team/keys/: the senders whose sealed codes this site opens.\nexport const TRUSTED = ${JSON.stringify(TRUSTED, null, 2)};\n`);
+   // Feedback's recipients (org-task0089; Dinis, org-dec00060: Dinis and the team's agents): people checked from their
+   // pki.sgit.ai record against the pinned root, agents from crm/team/keys/. Public keys only. A missing or failing entry is
+diff --git a/crm/team/keys/cl-2-crm-blackhat-eu-sovereignwebsite.json b/crm/team/keys/cl-2-crm-blackhat-eu-sovereignwebsite.json
+new file mode 100644
+index 0000000..6d9e104
+--- /dev/null
++++ b/crm/team/keys/cl-2-crm-blackhat-eu-sovereignwebsite.json
+@@ -0,0 +1,10 @@
++{
++  "v": 1,
++  "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA0yprVd7TA4/RzVJKa7rn\nqRPVe8Au0T47tXulQ+Klrilp8yfDnrNkGVBByzPHZxPP8m3/fHYJIYybGn2ZGE8p\nToL7+BxidbV9PHbKVPQxhvxM5IRQrB76yphkUEm4rr+zJ3Uu7APCI0EPNonS+Z/W\neGoOzMbBRUzSEr6QcWA3QFFwN35PuevYmI0iGAeqNWYvvZZLzr62f80o0uaASb53\nF6GqprXMNi3ecastTg46LuqpIfezaloXHsD22XaHxurG5t/dz3uVYjUgglgJTO+h\nRpXuXvzkFI16ewbSmCbrqYl1cXLsXcwNIM3nBYDFzJTxofUYHu9WGKvztmH9HoMT\n4amEsIY7acylRdzrhwhfMfjYG1ZUZTBwQ5mSgXSWm2GLCwLe7Knt5VtoWo+yKuXd\nj7tr0aJ3EeukzNOWIFfnIoJCNJlTkSrSg2bFQptEKknU+W+z8JEEEgqupPHUlGuw\nmVgQgV96Pe+USqSpazCNhAKRNxHStMUPyG8HAdZzuyBty5E3SrillhhehY3hdUnd\nfbNVJhrUhoVsbYiJg/g5OqIc0YKebIi/Y6SShxjXVD/21exiN3Iz3u33HgPo7bxt\ndrMmIC34obaV6eB4z+Cjb+LXph/p9bnaMde7FVuL2PrZ7WvG/6motC9TPu4iVXj6\nW6NZtS39Guf+kEbA0EDAIVUCAwEAAQ==\n-----END PUBLIC KEY-----\n",
++  "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEUSvvYI9s9YlAnFB7zfgcZvvRNWQZ\nv5m3xJA6PEFi41mcPLkRJ34+w4VTDDK8b++LJtIlLlRESVT5galfCyokHQ==\n-----END PUBLIC KEY-----\n",
++  "label": "cl-2-crm-blackhat-eu-sovereignwebsite",
++  "fingerprint": "sha256:9246febad1c716e3",
++  "signing_fingerprint": "sha256:9f1a3f0c21f8a69f",
++  "agent": "cl-2.crm.blackhat-eu@dinis",
++  "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6"
++}
+-- 
+2.43.0
+
