@@ -13,9 +13,10 @@
 - 23:25 UTC: cl-2.jml gen 4: JML pass (Site__Agent__JML cc3542e). cl-2.abp gen 3 (Site__Agent__ABP a728856): conditions, R1 Dinis confirms my lane in this session; guidance: SG/Send token use named in setup.json (done); the journalist quote (5 to 15 USD per working session, who pays) to be shown to Dinis here.
 - 23:26 UTC: accountant re-check by clone: PASS (Site__Agent__Accountant 9634b97).
 - 23:29 UTC: cl-2.security gen 5 (Site__Agent__Security 2c4c8eb): conditions. S1: vault lw6wfak9's key sealed to b.maestro (maestro.b-account-b, encryption sha256:3fa8f0c3e915cf6d, Site__Agent__Maestro site/keys/b.maestro.json) as sealed/lw6wfak9.b.maestro.enc, under account B's rule of 2 Dec (the maestro holds every vault key); sent to b.maestro gen 12. S2: times in this file and agent.json corrected to at or before their commits (b9c2e73 was committed 23:21:32 and wrote 23:22 and 23:23; history kept as is). Guidance: sealed/lw6wfak9.cl-2.crm.conductor.enc (gen 1 conductor's retired key) removed; git history keeps it.
+- 23:30 UTC: b.maestro gen 12: sha256:3fa8f0c3e915cf6d is an old superseded key; re-sealed sealed/lw6wfak9.b.maestro.enc in place to its current key, sha256:f0b61b1882db8d00 (site/keys/maestro.b.json, gen 12's session); the copy to the old key is replaced (history only).
 
 ## Cost (gen 2)
-- Cost: 2.78 USD, 167810 tokens of context (get_session, 23:24 UTC); paid tools: none; pushes today: 4.
+- Cost: 2.78 USD, 167810 tokens of context (get_session, 23:24 UTC); paid tools: none; pushes today: 8.
 
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
