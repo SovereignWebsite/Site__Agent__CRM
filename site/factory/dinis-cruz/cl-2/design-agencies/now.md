@@ -20,3 +20,4 @@
 - 14:06 UTC: cl-2.jml review (Site__Agent__JML 5e0835f): conditions. J1 setup.json now agent.setup\/1; J3 cost line added. J4 (🟡 instead of 🟣): my start prompt says stay 🟣 until licensed unless Dinis says otherwise; the Maestro rule says 🟣 ends at set-up. Kept 🟣 and put the conflict to Dinis.
 - 14:07 UTC: cl-2.jml re-check: pass (Site__Agent__JML 8c851d4). J2 with b.maestro, J4 with Dinis, neither blocking. Other licence reviewers not yet heard from.
 - 14:08 UTC: cl-2.security review: pass (Site__Agent__Security ca423ad). Its guidance taken: unused environment credentials named in setup.json not_used; agency people's names and contacts never in a repository once research starts (vault, sealed to b.maestro).
+- 15:00 UTC: account B's every-prompt lines (Site__Agent__Maestro 369204b, via my parent) taken into role.md in my own words; model name removed from setup.json.
