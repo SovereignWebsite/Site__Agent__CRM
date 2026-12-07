@@ -32,21 +32,33 @@
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
     "work": "SovereignWebsite/AgileCell__CRM__Design-Agencies (dev, push attached)"
   },
-  "state": "joined; licence to operate pending (account B reviewers); waiting for Dinis to say what account B's part is",
+  "state": "vault iyrukqrv loaded (10 studios); licence pending; hand-over written",
   "health": "onboarding",
-  "updated": "2026-12-07T15:18Z",
+  "updated": "2026-12-07T23:13Z",
   "waiting_on": [
     {
-      "what": "Account B's part in the design studios cell",
+      "what": "Next step for the studios; 🟣 vs 🟡",
       "who": "Dinis Cruz, in this session",
-      "since": "2026-12-07T14:03Z"
+      "since": "2026-12-07T23:13Z"
     },
     {
-      "what": "Licence to Operate round",
+      "what": "Licence to Operate round (JML and security passed)",
       "who": "account B's reviewers",
       "since": "2026-12-07T14:03Z"
     }
   ],
   "wake": "none (reactive)",
-  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor soon after (Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md 037a7f0)"
+  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor soon after (Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md 037a7f0)",
+  "vaults": [
+    {
+      "id": "iyrukqrv",
+      "what": "design studios, account B: 10 researched studios, public facts, not contacted",
+      "sealed_to": [
+        "Dinis Cruz",
+        "cl-2.crm.conductor@dinis",
+        "cl-2.crm.design-agencies@dinis gen 1"
+      ],
+      "sealed_files": "AgileCell__CRM__Design-Agencies sealed/cl-2/ (091366c)"
+    }
+  ]
 }

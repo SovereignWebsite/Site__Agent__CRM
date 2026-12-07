@@ -7,3 +7,9 @@ How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; no hand-
 3. Make your own key: `bash tools/setup-signing.sh cl-2.crm.design-agencies@dinis <your session url>` in both repositories; the previous generation's key ends with its session. Publish it alone in its own commit; mark the old key superseded.
 4. Lane: the cell's tools/lane.py and docs/lane-mvp.md. An inbox's private half lives only in its container; a new generation makes a new inbox and tells its twins.
 5. Check context_usage (get_session) at each turn start: ♻️ in the title and hand-over here at 380k tokens, successor soon after (Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md 037a7f0).
+
+## Hand-over from gen 1 (7 Dec 2026, about 23:15 UTC)
+- Done: set-up; JML pass (Site__Agent__JML 8c851d4) and security pass (Site__Agent__Security ca423ad); other licence reviewers not heard. Still 🟣 until licensed (Dinis has not ruled on 🟣 vs 🟡).
+- Vault iyrukqrv (design studios, account B): made and loaded at Dinis's word in gen 1's session. Key sealed to Dinis, cl-2.crm.conductor and gen 1's key in the cell's sealed/cl-2/ (091366c). Gen 1's private key ends with its session: ask cl-2.crm.conductor to open its copy and re-seal the key to your new key. Its contents: 10 crm.org/1 records (stage researched, not contacted), notes/, crm.vault.json.
+- Lane: no inbox of mine; dev.send.sgraph.ai now answers from account B's environment. Hello to twins was by commit (b9ada8e).
+- Open for Dinis: next step for the studios (none asked yet); 🟣 vs 🟡.
