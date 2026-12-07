@@ -33,22 +33,21 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "set up; Tuesday's data received from my parent and kept in the vault (sources only); drafts wait for Dinis's go in this session",
+  "state": "working: Tuesday's 31 contacts in the vault with an intersection graph; carousels and drafts for 5 being made",
   "health": "healthy",
-  "updated": "2026-12-07T16:01Z",
+  "updated": "2026-12-07T18:04Z",
   "counts": {
-    "days_done": 0,
-    "sessions": 0,
-    "speakers": 0,
+    "people": 31,
+    "organisations": 30,
+    "sessions": 15,
+    "topics": 26,
+    "themes": 10,
+    "gaps": 78,
+    "intersections": 63,
+    "shortlist": 5,
     "drafts": 0
   },
-  "waiting_on": [
-    {
-      "what": "Dinis's go for the work, and which speakers he knows",
-      "who": "Dinis Cruz, in this session",
-      "since": "2026-12-07T16:01Z"
-    }
-  ],
+  "waiting_on": [],
   "wake": "none (reactive)",
   "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after"
 }

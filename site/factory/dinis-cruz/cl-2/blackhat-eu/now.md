@@ -8,8 +8,12 @@
 
 - 16:01 UTC: my parent's two messages read: Dinis's Tuesday data (13 summit slots, 16 speakers besides Dinis, one pending meeting request, his screenshot notes) kept in the vault only (sources/); and b.maestro's word, via my parent, that Dinis gives the go for the work in this session. setup.json given the JML fields (recycle_by, licence placeholder).
 
+- 16:02 UTC: my parent noted that "16:01" in my first report was not from date -u (it read 15:59). Every time from date -u.
+- ~17:55 UTC: Dinis's go in this session, with the workflow (workflow.md). Ontologist sub-agent (in this session) built the graph in the vault: 31 people, 30 organisations, 15 sessions, 26 topics, 10 of our themes, 63 intersections, 78 gaps (questions for Dinis). Outreach sub-agent making carousels, emails and LinkedIn notes for a top 5. Carousel renderer: tools/carousel.cjs (no people data).
+
 ## Open
-- Waiting for Dinis's go in this session, and which speakers he knows. Then: one vault record per Tuesday session and speaker, with a draft message each.
+- Outreach drafts for the top 5; then Dinis reviews and answers gaps.
+- Ask Dinis: who he knows; Gmail drafts or copy; the newsroom journalist for real.
 - Ask Dinis for the rest of the week.
 - Noted: cloning with the read key alone did not work in a first try; the vault key clone did. Not yet looked into.
 
