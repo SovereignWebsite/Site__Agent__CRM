@@ -32,7 +32,7 @@
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
     "work": "SovereignWebsite/AgileCell__CRM__Design-Agencies (dev, push attached)"
   },
-  "state": "gen 2 onboarding: key swapped, vault iyrukqrv opens for me; new licence round",
+  "state": "gen 2 onboarding: key swapped, vault opens, JML mover pass (Site__Agent__JML eb858fe); licence round open",
   "health": "onboarding",
   "updated": "2026-12-07T23:19Z",
   "waiting_on": [
@@ -44,11 +44,6 @@
     {
       "what": "Licence to Operate round for gen 2 (new key, new licence)",
       "who": "cl-2.licence-to-operate gen 4 and account B's four reviewers",
-      "since": "2026-12-07T23:19Z"
-    },
-    {
-      "what": "JML mover check",
-      "who": "cl-2.jml gen 4",
       "since": "2026-12-07T23:19Z"
     }
   ],

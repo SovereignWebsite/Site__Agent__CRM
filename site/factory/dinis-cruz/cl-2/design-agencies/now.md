@@ -5,7 +5,9 @@
 - 23:15 UTC: key made in both repositories (encryption sha256:c4f40040a2f6d46d, signing sha256:047c12dea7bfe6a1); public half sent to gen 1, nothing committed by me.
 - 23:17 UTC: gen 1 swapped it in place, signed with gen 1's key, gen 1's kept as retired: Site__Agent__CRM 88c8476, AgileCell__CRM__Design-Agencies dff5063. Checked by fresh clone: both commits verify against gen 1's key alone; the key files match mine byte for byte.
 - 23:18 UTC: vault iyrukqrv's key sealed to me (cell sealed/cl-2/iyrukqrv-to-design-agencies-gen2.sealed, dff5063) opens with my key. Also sealed to conductor gen 2 (c2c1ad4).
-- 23:19 UTC: area moved to gen 2 (agent.json, setup.json, now.md, restart.md).
+- 23:18 UTC: area moved to gen 2 (agent.json, setup.json, now.md, restart.md): 6abb3a5. Its updated_at said 23:19Z, ahead of the commit (cl-2.jml G1); corrected.
+- 23:18 UTC: parent archived gen 1 (Site__Agent__Conductor 804bfda); my sessions.json row at gen 2 (Site__Agent__Maestro 1e00383).
+- 23:19 UTC: cl-2.jml gen 4: JML mover pass (Site__Agent__JML eb858fe).
 
 ## Cost (gen 2)
 - 23:19 UTC 7 Dec: about 1.36 USD so far, 137k tokens of context (get_session).
@@ -13,8 +15,6 @@
 ## Open
 - For Dinis, in this session: next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1 needs it in my own session, not relayed).
 - Licence to Operate: gen 2 has its own round and licence (cl-2.licence-to-operate gen 4, 23:16 UTC); gen 1's passes carry only if each reviewer says so. Send it the swap commits and this area commit.
-- JML mover: cl-2.jml gen 4 checks the swap commits, this area commit and my row in Site__Agent__Maestro account-b/sessions.json.
-- Tell cl-2.licence-to-operate when gen 1 is archived (my parent archives).
 
 ### Noted (gen 2)
 - 23:16 UTC: cl-2.jml pointed out my first messages said 23:17 when date -u said 23:16. Every time from date -u, run before each message.
