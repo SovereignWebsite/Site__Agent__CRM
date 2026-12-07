@@ -36,6 +36,7 @@
  "key": {
   "file": "site/keys/cl-2.crm.blackhat-eu.json",
   "commit": "d8b4438",
+  "fingerprint": "sha256:f864fd473433ea2f",
   "signing_fingerprint": "sha256:059605775b394b41",
   "previous_generations": "gen 1: site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f)"
  },

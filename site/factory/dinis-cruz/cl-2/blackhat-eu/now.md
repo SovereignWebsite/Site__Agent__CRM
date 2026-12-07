@@ -8,6 +8,8 @@
 - 23:23 UTC: parent sealed vault lw6wfak9's key to my key (Site__Agent__Conductor e1fa886); opened it, cloned the vault (it opens), sealed my own copy in sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc (round trip checked; replaces gen 1's, which opened only with gen 1's retired key). Gen 1 archived 23:21 UTC by my parent.
 - 23:23 UTC: licence-to-operate gen 4: first round (gen 1 never licensed); setup.json given started_at, credentials_used and the cost line for it.
 
+- 23:23 UTC: cl-2.jml gen 4 mover (Site__Agent__JML 0dd93c6): conditions, none blocking. J1 started_at and J3 cost line were already in 9f02aaf; J2 times from date -u; encryption fingerprint added to setup.json's key block.
+
 ## Cost (gen 2)
 - 23:23 UTC 7 Dec: about 1.30 USD so far, 138k tokens of context (get_session).
 
