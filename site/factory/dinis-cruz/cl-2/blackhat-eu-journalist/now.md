@@ -7,11 +7,15 @@
 
 - 22:27 UTC: my lead sealed the vault key to my key (c7e3f88); opened with sgit pki decrypt, vault cloned outside any repository (5 drafts in outreach/, graph/ present). Keys in ~/.sw-secret, never printed.
 
+- 23:09 UTC: Dinis's go in this session ("yes go").
+- 23:14 UTC: work done in my clone of the vault, new files only, one sgit commit: our side (21 lines of what Dinis argues, 31 links to his pages), a review and sharper version beside each of the 5 drafts, why-now lines for 16 Tuesday speakers, a README with 5 flags for Dinis. Main finding: his own newsroom shows he already talks with his co-speaker, so one draft should not go as written.
+
 ## Open
-- Waiting on Dinis's go in this session for the three tasks: our side, draft reviews, why-now lines.
+- sgit push to the vault server: no access token configured in my session. Asked my lead how writes reach the server; I am not looking for a token myself.
+- Dinis reviews the sharper versions and the flags.
 
 ## Counts
-- Our-side claims added 0; drafts reviewed 0 of 5; journalist versions 0; why-now lines 0.
+- Our-side lines 21 (31 links); drafts reviewed 5 of 5; journalist versions 5; why-now lines 16; flags 5; vault commits pushed 0 of 1.
 
 ## Cost
 - No paid tool used. Session time only, on Dinis's account B.
