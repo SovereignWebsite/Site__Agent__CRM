@@ -33,9 +33,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "5 outreach drafts (carousel, email, LinkedIn note) in the vault for Dinis's review; nothing sent",
+  "state": "vault readable on crm.tool.sovereignweb.site; journalist started; waiting on Dinis for how he wants the vault key",
   "health": "healthy",
-  "updated": "2026-12-07T18:05Z",
+  "updated": "2026-12-07T22:23Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -49,9 +49,14 @@
   },
   "waiting_on": [
     {
-      "what": "Dinis's review of 5 drafts; who he knows; Gmail drafts or copy; newsroom journalist",
+      "what": "How Dinis opens the vault in his browser (sealed QR or other); his review of 5 drafts",
       "who": "Dinis Cruz, in this session",
-      "since": "2026-12-07T18:05Z"
+      "since": "2026-12-07T22:23Z"
+    },
+    {
+      "what": "Journalist's key, to seal the vault to it",
+      "who": "cl-2.crm.blackhat-eu.journalist@dinis",
+      "since": "2026-12-07T22:23Z"
     }
   ],
   "wake": "none (reactive)",
@@ -61,7 +66,9 @@
       "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
       "generation": 1,
       "start_prompt": "start-prompts/cl-2.crm.blackhat-eu.journalist.md",
-      "basis": "Dinis, this session, ~22:19 UTC 7 Dec 2026: \"yes bring in the newsroom journalist ... start a new session here in this account inside this crm\""
+      "basis": "Dinis, this session, ~22:19 UTC 7 Dec 2026: \"yes bring in the newsroom journalist ... start a new session here in this account inside this crm\"",
+      "session": "https://claude.ai/code/session_01Kw9UwEgHAz9yzNvExeV43Y",
+      "started": "2026-12-07T22:23Z"
     }
   ]
 }

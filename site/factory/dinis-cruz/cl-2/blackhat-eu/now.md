@@ -13,8 +13,14 @@
 
 - 18:05 UTC: outreach sub-agent done: 5 people drafted (4-slide carousel PNG and PDF, email under 150 words, LinkedIn note, notes tying each line to a source). Vault commits: structure, sources, graph, outreach (5 so far). PDFs shown to Dinis in this session. Nothing sent.
 
+- 18:41 UTC: wording from b.maestro via my parent: "infra" for site building and IaC, "factory" only for the services factory.
+- 22:19 UTC: Dinis: bring in the newsroom.sgit.ai journalist as a new session in this CRM; and asked how to see this CRM on crm.tool.sovereignweb.site.
+- 22:20 UTC: vault reshaped for the CRM tool (crm.vault/1 manifest, stages, 31 orgs, 31 people as crm.person/1, 29 leads; own records moved to bh/people/); Site__Tool__CRM's checkCrm: 0 errors; opened on the live site headless: the Today view lists all 29 leads.
+- 22:23 UTC: started cl-2.crm.blackhat-eu.journalist gen 1 (session_01Kw9UwEgHAz9yzNvExeV43Y; start prompt 82e5dbe); my parent told, with a quote (5 to 15 USD per working session, no paid tools).
+
 ## Open
-- Dinis reviews the 5 drafts and answers the gaps.
+- Dinis: how he wants the vault key in his browser (see the CRM's QR flow); review of the 5 drafts.
+- Seal the vault to the journalist's key once it publishes.
 - Ask Dinis: who he knows; Gmail drafts or copy; the newsroom journalist for real.
 - Ask Dinis for the rest of the week.
 - Noted: cloning with the read key alone did not work in a first try; the vault key clone did. Not yet looked into.
