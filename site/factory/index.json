@@ -102,6 +102,11 @@
               "agent": "cl-2.crm.design-agencies@dinis",
               "role": "cl-2.crm.design-agencies",
               "agent_json": "/factory/dinis-cruz/cl-2/design-agencies/agent.json"
+            },
+            {
+              "agent": "cl-2.crm.blackhat-eu@dinis",
+              "role": "cl-2.crm.blackhat-eu",
+              "agent_json": "/factory/dinis-cruz/cl-2/blackhat-eu/agent.json"
             }
           ]
         }
