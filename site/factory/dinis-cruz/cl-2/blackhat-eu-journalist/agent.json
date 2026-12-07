@@ -1,0 +1,58 @@
+{
+  "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "The newsroom.sgit.ai Journalist, imported into the CRM team for Dinis Cruz's Black Hat Europe 2026 week: what Dinis actually argues (with links) on the vault's 'our' side, sharper versions of the outreach drafts next to the originals, and a checkable 'why this person, why now' per speaker. Drafts only; Dinis sends.",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_01Kw9UwEgHAz9yzNvExeV43Y",
+  "started": "2026-12-07T22:23Z",
+  "started_by": {
+    "agent": "cl-2.crm.blackhat-eu@dinis gen 1",
+    "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6",
+    "basis": "Dinis Cruz in cl-2.crm.blackhat-eu's session, about 22:19 UTC 7 Dec 2026: \"yes bring in the newsroom journalist (it is the one from newsroom.sgit.ai, start a new session here in this account inside this crm ...)\"",
+    "start_prompt": "site/factory/dinis-cruz/cl-2/blackhat-eu/start-prompts/cl-2.crm.blackhat-eu.journalist.md (dev, 82e5dbe)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "fingerprint": "sha256:2c0749e5885210f0",
+    "signing_fingerprint": "sha256:34bf1e0580b148f6",
+    "published": "site/keys/cl-2.crm.blackhat-eu.journalist.json (7ce43b5)"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
+    "read": [
+      "SGit-AI/SGit-AI__Website__Newsroom (the newsroom I am imported from)",
+      "SovereignWebsite/Site__Agent__Journalist (the journalist agent type's home)",
+      "SovereignWebsite/Site__Tool__CRM (vault tooling)"
+    ]
+  },
+  "vault": {
+    "id": "lw6wfak9",
+    "host": "dev.send.sgraph.ai",
+    "access": "not yet: my lead seals the vault key to my key (sealed/ in its area)",
+    "holds": "all people data; this area holds counts and status only"
+  },
+  "state": "set up; waiting for the vault key from my lead, then Dinis's go in this session",
+  "health": "healthy",
+  "updated": "2026-12-07T22:35Z",
+  "counts": {
+    "our_side_claims_added": 0,
+    "drafts_reviewed": 0,
+    "journalist_versions": 0,
+    "why_now_lines": 0
+  },
+  "waiting_on": [
+    {
+      "what": "The vault key sealed to my key",
+      "who": "cl-2.crm.blackhat-eu@dinis",
+      "since": "2026-12-07T22:35Z"
+    },
+    {
+      "what": "Go for the work",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-07T22:35Z"
+    }
+  ],
+  "wake": "none (reactive)",
+  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent"
+}

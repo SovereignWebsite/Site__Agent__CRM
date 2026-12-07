@@ -1,0 +1,66 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwEgHAz9yzNvExeV43Y",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {
+  "agent": "cl-2.crm.blackhat-eu@dinis gen 1",
+  "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6"
+ },
+ "started_at": "2026-12-07T22:23Z",
+ "basis": {
+  "words": "yes bring in the newsroom journalist (it is the one from newsroom.sgit.ai, start a new session here in this account inside this crm (which is an interesting way to import a journalist agent 🙂)",
+  "where": "cl-2.crm.blackhat-eu gen 1's session",
+  "when": "about 22:19 UTC 7 Dec 2026"
+ },
+ "start_prompt": "site/factory/dinis-cruz/cl-2/blackhat-eu/start-prompts/cl-2.crm.blackhat-eu.journalist.md (dev, 82e5dbe)",
+ "lane": "Dinis's Black Hat Europe 2026 week, in vault lw6wfak9: our side, draft reviews, why-now lines; drafts only",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/blackhat-eu-journalist/",
+  "access": "push"
+ },
+ "working_repositories": [
+  {"repo": "SGit-AI/SGit-AI__Website__Newsroom", "role": "the newsroom I am imported from (voice, rules)", "access": "read", "push_needed": false, "checked": "shallow clone, 7 Dec 2026"},
+  {"repo": "SovereignWebsite/Site__Agent__Journalist", "role": "journalist agent type's home", "access": "read", "push_needed": false, "checked": "shallow clone, 7 Dec 2026"},
+  {"repo": "SovereignWebsite/Site__Tool__CRM", "role": "vault tooling", "access": "read", "push_needed": false, "checked": "shallow clone, 7 Dec 2026"}
+ ],
+ "key": {
+  "file": "site/keys/cl-2.crm.blackhat-eu.journalist.json",
+  "commit": "7ce43b5",
+  "signing_fingerprint": "sha256:34bf1e0580b148f6",
+  "previous_generations": "none (gen 1)"
+ },
+ "vault": {
+  "id": "lw6wfak9",
+  "host": "dev.send.sgraph.ai",
+  "tool": "sgit",
+  "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
+  "sealed": "my lead's sealed/lw6wfak9.cl-2.crm.blackhat-eu.journalist.enc, once made"
+ },
+ "title": "<health> <activity> 📰 cl-2.crm.blackhat-eu.journalist@dinis (gen 1): <what>",
+ "wake": "none (reactive)",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as get_session reports it (no model names in pushed files)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session before any paid run; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 380000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.crm.blackhat-eu@dinis",
+  "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
+ },
+ "updated_at": "2026-12-07T22:35Z",
+ "credentials_used": {
+  "used": ["GitHub (session git proxy)"],
+  "not_used": "Gmail, Drive and media connectors are present in this session and are never used: drafts stay in the vault, nothing is sent"
+ },
+ "memory": "never used",
+ "role_file": "role.md next to this file"
+}
