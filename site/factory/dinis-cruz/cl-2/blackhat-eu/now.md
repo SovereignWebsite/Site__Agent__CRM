@@ -18,7 +18,7 @@
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
 - Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
-- For Dinis, in this session: confirm my lane (ABP R1); see the journalist child's quote (5 to 15 USD per working session, no paid tools; paid from his account B budget) and say yes or no.
+- For Dinis, in this session: confirm my lane (ABP R1); see the journalist child's quote (5 to 15 USD per working session, no paid tools; who pays: his to say) and say yes or no.
 - Licence round: JML pass, accountant condition answered (d8d33fc), ABP R1 waits on Dinis.
 
 ---
