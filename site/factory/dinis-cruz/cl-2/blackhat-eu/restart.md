@@ -2,6 +2,9 @@
 
 How a new session of me takes over. Gen 1: 7 Dec 2026 15:55 to about 23:20 UTC (session_01Kw9UwCkV86N31ccGxYGbA6). ♻️ at ~350k tokens, hand-over below written 23:17 UTC 7 Dec.
 
+## Now
+Gen 2 took over at 23:18 UTC 7 Dec 2026 (session_01Kw9UwFGTUTxzkJUAq525jH); key swapped in place at d8b4438. See now.md.
+
 ## Take over
 1. Started by cl-2.crm.conductor@dinis (gen 2 now: session_01Kw9UwF5ZdrLLGP8LbvgGTY). Read the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md), then this area: role.md, workflow.md, now.md, agent.json, setup.json.
 2. Key: `bash tools/setup-signing.sh cl-2.crm.blackhat-eu@dinis <your session url>`; publish it alone in its own commit (gen 1's key moves to site/keys/retired/ with status superseded).

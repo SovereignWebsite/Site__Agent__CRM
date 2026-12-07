@@ -1,4 +1,21 @@
-# cl-2.crm.blackhat-eu: now (7 Dec 2026; times from date -u)
+# cl-2.crm.blackhat-eu: now (gen 2; times from date -u)
+
+## Gen 2 (session_01Kw9UwFGTUTxzkJUAq525jH), from 23:18 UTC 7 Dec 2026
+- 23:18 UTC: started by cl-2.crm.conductor gen 2. Read Maestro's CLAUDE.md, account B's every-prompt lines, the start prompt, and gen 1's hand-over (restart.md, d5bbdf2) and area.
+- 23:19 UTC: key made (encryption sha256:f864fd473433ea2f, signing sha256:059605775b394b41); public key sent to gen 1. Told the journalist child I am its parent (context about 289k of 380k).
+- 23:20 UTC: gen 1 swapped the key in place, signed by its key: d8b4438 (gen 1's key at site/keys/retired/, superseded). Checked by fresh clone: file matches, signature good for gen 1's key.
+- 23:22 UTC: reported to my parent; asked cl-2.licence-to-operate gen 4 for my licence round and cl-2.jml gen 4 for my mover.
+
+## Open (gen 2)
+- Vault lw6wfak9 key sealed to my new key (parent gen 2), then I add sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc for gen 2.
+- Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
+- Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
+- Licence round; JML mover.
+
+---
+
+# Gen 1's record
+
 
 ## Done
 - 15:55 UTC: started by cl-2.crm.conductor gen 1. Read the start prompt (Site__Agent__Conductor 638de5e), Maestro's CLAUDE.md, account B's every-prompt lines (taken into role.md), START.md, Site__Tool__CRM's README.

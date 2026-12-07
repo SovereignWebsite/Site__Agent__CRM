@@ -3,21 +3,26 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "Dinis Cruz's Black Hat Europe 2026 week: sessions, speakers and topics he wants to see, people he knows, and a draft message unique to each speaker, in one encrypted CRM vault. Drafts only; Dinis sends.",
-  "generation": 1,
-  "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6",
+  "generation": 2,
+  "session": "https://claude.ai/code/session_01Kw9UwFGTUTxzkJUAq525jH",
   "started": "2026-12-07T15:55Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 1",
     "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
     "basis": "Dinis Cruz in cl-2.crm.conductor's session, about 15:53 UTC 7 Dec 2026: \"can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) ...\"",
     "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)",
-    "parent_now": "cl-2.crm.conductor@dinis gen 2, session_01Kw9UwF5ZdrLLGP8LbvgGTY"
+    "parent_now": "cl-2.crm.conductor@dinis gen 2, session_01Kw9UwF5ZdrLLGP8LbvgGTY",
+    "gen2": {
+      "agent": "cl-2.crm.conductor@dinis gen 2",
+      "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY",
+      "started": "2026-12-07T23:18Z"
+    }
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:9246febad1c716e3",
-    "signing_fingerprint": "sha256:9f1a3f0c21f8a69f",
-    "published": "site/keys/cl-2.crm.blackhat-eu.json (956bffb)"
+    "fingerprint": "sha256:f864fd473433ea2f",
+    "signing_fingerprint": "sha256:059605775b394b41",
+    "published": "site/keys/cl-2.crm.blackhat-eu.json (d8b4438, swapped in place, signed by gen 1)"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
@@ -31,14 +36,15 @@
       "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)",
       "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)",
       "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)",
-      "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)"
+      "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)",
+      "cl-2.crm.blackhat-eu@dinis gen 2 (sha256:f864fd473433ea2f): pending, parent gen 2 to seal"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "♻️ recycling: hand-over in restart.md; vault sealed to parent gen 2; sealed QR for Dinis parked in the vault",
+  "state": "gen 2 onboarding: key in place (d8b4438); waiting for the vault key sealed to it, licence round and JML mover",
   "health": "healthy",
-  "updated": "2026-12-07T23:17Z",
+  "updated": "2026-12-07T23:23Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -52,14 +58,29 @@
   },
   "waiting_on": [
     {
-      "what": "Site__Tool__CRM keeper to land patches/2026-12-07__site-tool-crm__trust-cl-2.crm.blackhat-eu.patch and deploy",
-      "who": "Site__Tool__CRM keeper, via cl-2.crm.conductor",
-      "since": "2026-12-07T22:35Z"
-    },
-    {
       "what": "Review of 5 drafts; Pitchdrive answer",
       "who": "Dinis Cruz",
       "since": "2026-12-07T18:05Z"
+    },
+    {
+      "what": "Site__Tool__CRM keeper to land the trusted-list patch (trusts gen 1's key; send an updated one with gen 2's key if it lands after gen 1's retirement)",
+      "who": "cl-4.crm.keeper via b.maestro (Site__Agent__Maestro 34b449a)",
+      "since": "2026-12-07T22:35Z"
+    },
+    {
+      "what": "vault lw6wfak9 key sealed to gen 2's key",
+      "who": "cl-2.crm.conductor gen 2",
+      "since": "2026-12-07T23:22Z"
+    },
+    {
+      "what": "licence round",
+      "who": "cl-2.licence-to-operate gen 4",
+      "since": "2026-12-07T23:22Z"
+    },
+    {
+      "what": "JML mover",
+      "who": "cl-2.jml gen 4",
+      "since": "2026-12-07T23:22Z"
     }
   ],
   "wake": "none (reactive)",
@@ -73,7 +94,18 @@
       "session": "https://claude.ai/code/session_01Kw9UwEgHAz9yzNvExeV43Y",
       "started": "2026-12-07T22:23Z",
       "key": "7ce43b5 (signing sha256:34bf1e0580b148f6)",
-      "area": "0b9ac6c"
+      "area": "0b9ac6c",
+      "parent_now": "cl-2.crm.blackhat-eu@dinis gen 2 (told 23:19 UTC); context about 289k at 23:19 UTC"
+    }
+  ],
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6",
+      "from": "2026-12-07T15:55Z",
+      "to": "2026-12-07T23:20Z",
+      "key": "site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f)",
+      "handover": "restart.md (d5bbdf2)"
     }
   ]
 }

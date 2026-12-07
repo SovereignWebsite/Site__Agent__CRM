@@ -1,12 +1,12 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.crm.blackhat-eu@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6",
- "generation": 1,
+ "session": "https://claude.ai/code/session_01Kw9UwFGTUTxzkJUAq525jH",
+ "generation": 2,
  "account": "cl-2 (account B)",
  "parent": {
-  "agent": "cl-2.crm.conductor@dinis gen 1",
-  "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA"
+  "agent": "cl-2.crm.conductor@dinis gen 2",
+  "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY"
  },
  "started_at": "2026-12-07T15:55Z",
  "basis": {
@@ -35,9 +35,9 @@
  ],
  "key": {
   "file": "site/keys/cl-2.crm.blackhat-eu.json",
-  "commit": "956bffb",
-  "signing_fingerprint": "sha256:9f1a3f0c21f8a69f",
-  "previous_generations": "none (gen 1)"
+  "commit": "d8b4438",
+  "signing_fingerprint": "sha256:059605775b394b41",
+  "previous_generations": "gen 1: site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f)"
  },
  "vault": {
   "id": "lw6wfak9",
@@ -46,7 +46,7 @@
   "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
   "sealed": "sealed/lw6wfak9.<recipient>.enc in this area"
  },
- "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 1): <what>",
+ "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 2): <what>",
  "wake": "none (reactive)",
  "budget": {
   "owner": "Dinis Cruz",
@@ -62,7 +62,7 @@
   "successor_started_by": "cl-2.crm.conductor@dinis",
   "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
  },
- "updated_at": "2026-12-07T16:01Z",
+ "updated_at": "2026-12-07T23:23Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy)",
