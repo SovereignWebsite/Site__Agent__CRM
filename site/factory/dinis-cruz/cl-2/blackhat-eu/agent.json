@@ -33,17 +33,17 @@
     "host": "dev.send.sgraph.ai",
     "sealed_to": [
       "dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)",
-      "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)",
       "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)",
       "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)",
-      "cl-2.crm.blackhat-eu@dinis gen 2 (sha256:f864fd473433ea2f; from parent at Site__Agent__Conductor e1fa886; own copy sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc, replacing gen 1's)"
+      "cl-2.crm.blackhat-eu@dinis gen 2 (sha256:f864fd473433ea2f; from parent at Site__Agent__Conductor e1fa886; own copy sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc, replacing gen 1's)",
+      "b.maestro (maestro.b-account-b, sha256:3fa8f0c3e915cf6d), sealed/lw6wfak9.b.maestro.enc, account B rule of 2 Dec"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
   "state": "gen 2: key in place (d8b4438), vault opens; waiting for licence round and JML mover",
   "health": "healthy",
-  "updated": "2026-12-07T23:23Z",
+  "updated": "2026-12-07T23:29Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -69,12 +69,12 @@
     {
       "what": "licence round",
       "who": "cl-2.licence-to-operate gen 4",
-      "since": "2026-12-07T23:22Z"
+      "since": "2026-12-07T23:21Z"
     },
     {
       "what": "JML mover",
       "who": "cl-2.jml gen 4",
-      "since": "2026-12-07T23:22Z"
+      "since": "2026-12-07T23:21Z"
     }
   ],
   "wake": "none (reactive)",

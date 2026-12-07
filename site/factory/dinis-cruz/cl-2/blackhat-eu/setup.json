@@ -45,7 +45,7 @@
   "host": "dev.send.sgraph.ai",
   "tool": "sgit",
   "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
-  "sealed": "sealed/lw6wfak9.<recipient>.enc in this area"
+  "sealed": "sealed/lw6wfak9.<recipient>.enc in this area: me (gen 2), Dinis, my parent gen 2, the journalist child, b.maestro"
  },
  "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 2): <what>",
  "wake": "none (reactive)",
@@ -63,7 +63,7 @@
   "successor_started_by": "cl-2.crm.conductor@dinis",
   "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
  },
- "updated_at": "2026-12-07T23:25Z",
+ "updated_at": "2026-12-07T23:29Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy) for clone and push",
