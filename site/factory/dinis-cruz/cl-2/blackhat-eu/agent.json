@@ -28,14 +28,15 @@
     "sealed_to": [
       "dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)",
       "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)",
-      "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)"
+      "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)",
+      "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
   "state": "vault readable on crm.tool.sovereignweb.site; journalist started; waiting on Dinis for how he wants the vault key",
   "health": "healthy",
-  "updated": "2026-12-07T22:23Z",
+  "updated": "2026-12-07T22:26Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -52,11 +53,6 @@
       "what": "How Dinis opens the vault in his browser (sealed QR or other); his review of 5 drafts",
       "who": "Dinis Cruz, in this session",
       "since": "2026-12-07T22:23Z"
-    },
-    {
-      "what": "Journalist's key, to seal the vault to it",
-      "who": "cl-2.crm.blackhat-eu.journalist@dinis",
-      "since": "2026-12-07T22:23Z"
     }
   ],
   "wake": "none (reactive)",
@@ -68,7 +64,9 @@
       "start_prompt": "start-prompts/cl-2.crm.blackhat-eu.journalist.md",
       "basis": "Dinis, this session, ~22:19 UTC 7 Dec 2026: \"yes bring in the newsroom journalist ... start a new session here in this account inside this crm\"",
       "session": "https://claude.ai/code/session_01Kw9UwEgHAz9yzNvExeV43Y",
-      "started": "2026-12-07T22:23Z"
+      "started": "2026-12-07T22:23Z",
+      "key": "7ce43b5 (signing sha256:34bf1e0580b148f6)",
+      "area": "0b9ac6c"
     }
   ]
 }
