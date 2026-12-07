@@ -55,5 +55,13 @@
     }
   ],
   "wake": "none (reactive)",
-  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after"
+  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after",
+  "children": [
+    {
+      "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
+      "generation": 1,
+      "start_prompt": "start-prompts/cl-2.crm.blackhat-eu.journalist.md",
+      "basis": "Dinis, this session, ~22:19 UTC 7 Dec 2026: \"yes bring in the newsroom journalist ... start a new session here in this account inside this crm\""
+    }
+  ]
 }
