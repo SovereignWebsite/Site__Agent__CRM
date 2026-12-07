@@ -4,24 +4,68 @@
  "session": "https://claude.ai/code/session_01Kw9UwF4VuHAtp1CbEBHw92",
  "generation": 1,
  "account": "cl-2 (account B)",
- "parent": {"agent": "cl-2.crm.conductor@dinis gen 1", "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA"},
+ "parent": {
+  "agent": "cl-2.crm.conductor@dinis gen 1",
+  "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA"
+ },
  "started_at": "2026-12-07T14:01Z",
- "basis": {"words": "Next can you start on this account the cells for CRM and Design Studios", "where": "b.maestro gen 9's session", "when": "about 13:56 UTC 7 Dec 2026"},
+ "basis": {
+  "words": "Next can you start on this account the cells for CRM and Design Studios",
+  "where": "b.maestro gen 9's session",
+  "when": "about 13:56 UTC 7 Dec 2026"
+ },
  "start_prompt": "SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md (dev, dc60772)",
  "lane": "Lead of the design studios (design agencies) cell on account B; twin of cl-4.crm.design-agencies and cl-3.crm.design-agencies. Account B's part: waiting for Dinis, in this session.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/design-agencies/", "access": "push"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/design-agencies/",
+  "access": "push"
+ },
  "working_repositories": [
-  {"repo": "SovereignWebsite/AgileCell__CRM__Design-Agencies", "branch": "dev", "role": "the design studios cell: the work, lane tool, my key for lane signatures", "access": "push", "push_needed": true, "checked": "attached with push, pushed 23b54e5, b9ada8e, d802e6d (7 Dec 2026)"}
+  {
+   "repo": "SovereignWebsite/AgileCell__CRM__Design-Agencies",
+   "branch": "dev",
+   "role": "the design studios cell: the work, lane tool, my key for lane signatures",
+   "access": "push",
+   "push_needed": true,
+   "checked": "attached with push, pushed 23b54e5, b9ada8e, d802e6d (7 Dec 2026)"
+  }
  ],
- "key": {"file": "site/keys/cl-2.crm.design-agencies.json", "commit": "a7798fb", "signing_fingerprint": "sha256:b0f877a4bb96fbb0", "previous_generations": "none (gen 1)"},
+ "key": {
+  "file": "site/keys/cl-2.crm.design-agencies.json",
+  "commit": "a7798fb",
+  "signing_fingerprint": "sha256:b0f877a4bb96fbb0",
+  "previous_generations": "none (gen 1)"
+ },
  "title": "🟣 🙋 🤝 cl-2.crm.design-agencies@dinis (gen 1): <what>",
  "wake": "none (reactive)",
- "budget": {"owner": "Dinis Cruz", "model": "opus (served claude-opus-5-5)", "paid_tools": "none", "sg_send": "free for now (Dinis, 6 Dec 2026); its host is not allowed on this environment", "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first", "cost_line": "now.md"},
- "recycle": {"mark": 250000, "recycle_by": 300000, "handover_file": "restart.md", "successor_started_by": "cl-2.crm.conductor@dinis"},
- "licence": {"file": "Site__Agent__JML site/factory/dinis-cruz/cl-2/licence/cl-2.crm.design-agencies/jml.json (JML part)", "commit": "5e0835f (conditions)"},
- "updated_at": "2026-12-07T14:06Z",
- "credentials_used": {"used": ["GitHub (session)"], "not_used": "no other credential"},
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "opus (served claude-opus-5-5)",
+  "paid_tools": "none",
+  "sg_send": "free for now (Dinis, 6 Dec 2026); its host is not allowed on this environment",
+  "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 250000,
+  "recycle_by": 300000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.crm.conductor@dinis"
+ },
+ "licence": {
+  "file": "Site__Agent__JML site/factory/dinis-cruz/cl-2/licence/cl-2.crm.design-agencies/jml.json (JML part)",
+  "commit": "5e0835f (conditions)"
+ },
+ "updated_at": "2026-12-07T14:08Z",
+ "credentials_used": {
+  "used": [
+   "GitHub (session git proxy)"
+  ],
+  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, GH_TOKEN and GITHUB_TOKEN beyond the session's own git and gh use (names only, values never read); no SG/Send key"
+ },
  "memory": "never used",
  "role_file": "role.md next to this file: Do, Never, Wrong session (naming owners; licence questions to b.maestro)"
 }
