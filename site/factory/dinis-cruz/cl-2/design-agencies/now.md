@@ -1,10 +1,10 @@
-# cl-2.crm.design-agencies: now (7 Dec 2026, 14:22 UTC)
+# cl-2.crm.design-agencies: now (7 Dec 2026, 14:06 UTC; times from date -u and git log)
 
 ## Done
 - 14:01 UTC: started by cl-2.crm.conductor gen 1. Read the start prompt, Maestro's CLAUDE.md, the cell's README, CLAUDE.md, now.md, cl-3's restart.md and the lane tool; cl-4's area here.
 - Key made and published here (a7798fb, signing sha256:b0f877a4bb96fbb0) and in the cell repository (23b54e5).
 - Area set up: agent.json, role.md, restart.md, setup.json, now.md; index entry (6c1b65c).
-- Hello to twins: signed commit b9ada8e in the cell (agents/cl-2/now.md). The lane message failed: this environment's proxy refuses dev.send.sgraph.ai (403, 14:18 UTC). Not worked round; told my parent.
+- Hello to twins: signed commit b9ada8e in the cell (agents/cl-2/now.md). The lane message failed: this environment's proxy refuses dev.send.sgraph.ai (403, about 14:04 UTC). Not worked round; told my parent.
 
 ## Open
 - Ask Dinis, in this session: what is account B's part in the design studios cell?
@@ -13,3 +13,4 @@
 
 ## Noted
 - The cell has no agents/cl-4/ folder; cl-4's state is in this repository's account-cl-4 area. cl-3 gen 1 recycled 6 Dec; gen 2 not seen yet.
+- 14:05 UTC: my parent pointed out my first message carried a guessed time (14:22); corrected here and in the cell. Every time from date -u from now on.
