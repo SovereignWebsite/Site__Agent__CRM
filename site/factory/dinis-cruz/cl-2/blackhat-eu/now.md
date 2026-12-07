@@ -9,9 +9,10 @@
 - 23:23 UTC: licence-to-operate gen 4: first round (gen 1 never licensed); setup.json given started_at, credentials_used and the cost line for it.
 
 - 23:23 UTC: cl-2.jml gen 4 mover (Site__Agent__JML 0dd93c6): conditions, none blocking. J1 started_at and J3 cost line were already in 9f02aaf; J2 times from date -u; encryption fingerprint added to setup.json's key block.
+- 23:24 UTC: cl-2.accountant gen 3 (Site__Agent__Accountant 0c10a94): conditions, cost line in the standard form; done.
 
 ## Cost (gen 2)
-- 23:23 UTC 7 Dec: about 1.30 USD so far, 138k tokens of context (get_session).
+- Cost: 2.78 USD, 167810 tokens of context (get_session, 23:24 UTC); paid tools: none; pushes today: 4.
 
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
