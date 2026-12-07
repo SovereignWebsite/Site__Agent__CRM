@@ -25,16 +25,29 @@
   "vault": {
     "id": "lw6wfak9",
     "host": "dev.send.sgraph.ai",
-    "sealed_to": ["dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)", "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)", "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)"],
+    "sealed_to": [
+      "dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)",
+      "cl-2.crm.conductor@dinis (sha256:22eabdf1ed1c30da)",
+      "cl-2.crm.blackhat-eu@dinis (sha256:9246febad1c716e3)"
+    ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "set up; waiting for Dinis's Tuesday schedule export and screenshot notes (via my parent)",
+  "state": "set up; Tuesday's data received from my parent and kept in the vault (sources only); drafts wait for Dinis's go in this session",
   "health": "healthy",
   "updated": "2026-12-07T16:01Z",
-  "counts": { "days_done": 0, "sessions": 0, "speakers": 0, "drafts": 0 },
+  "counts": {
+    "days_done": 0,
+    "sessions": 0,
+    "speakers": 0,
+    "drafts": 0
+  },
   "waiting_on": [
-    { "what": "Dinis's Tuesday 8 Dec schedule export and screenshot notes", "who": "cl-2.crm.conductor@dinis (relaying Dinis)", "since": "2026-12-07T15:55Z" }
+    {
+      "what": "Dinis's go for the work, and which speakers he knows",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-07T16:01Z"
+    }
   ],
   "wake": "none (reactive)",
   "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after"

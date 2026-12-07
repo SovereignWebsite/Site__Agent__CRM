@@ -4,7 +4,10 @@
  "session": "https://claude.ai/code/session_01Kw9UwCkV86N31ccGxYGbA6",
  "generation": 1,
  "account": "cl-2 (account B)",
- "parent": { "agent": "cl-2.crm.conductor@dinis gen 1", "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA" },
+ "parent": {
+  "agent": "cl-2.crm.conductor@dinis gen 1",
+  "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA"
+ },
  "started_at": "2026-12-07T15:55Z",
  "basis": {
   "words": "can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) namely mapping the speakers (I know) and topics I want to see, with my contacts and messages unique for them ... we can start with the ones that are going to be there tomorrow (which includes me)",
@@ -14,12 +17,35 @@
  "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)",
  "lane": "Dinis's Black Hat Europe 2026 week, in vault lw6wfak9; drafts only",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": { "repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/blackhat-eu/", "access": "push" },
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/blackhat-eu/",
+  "access": "push"
+ },
  "working_repositories": [
-  { "repo": "SovereignWebsite/Site__Tool__CRM", "branch": "dev", "role": "vault tooling (read)", "access": "read", "push_needed": false, "checked": "shallow clone, 7 Dec 2026" }
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "branch": "dev",
+   "role": "vault tooling (read)",
+   "access": "read",
+   "push_needed": false,
+   "checked": "shallow clone, 7 Dec 2026"
+  }
  ],
- "key": { "file": "site/keys/cl-2.crm.blackhat-eu.json", "commit": "956bffb", "signing_fingerprint": "sha256:9f1a3f0c21f8a69f", "previous_generations": "none (gen 1)" },
- "vault": { "id": "lw6wfak9", "host": "dev.send.sgraph.ai", "tool": "sgit", "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed", "sealed": "sealed/lw6wfak9.<recipient>.enc in this area" },
+ "key": {
+  "file": "site/keys/cl-2.crm.blackhat-eu.json",
+  "commit": "956bffb",
+  "signing_fingerprint": "sha256:9f1a3f0c21f8a69f",
+  "previous_generations": "none (gen 1)"
+ },
+ "vault": {
+  "id": "lw6wfak9",
+  "host": "dev.send.sgraph.ai",
+  "tool": "sgit",
+  "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
+  "sealed": "sealed/lw6wfak9.<recipient>.enc in this area"
+ },
  "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 1): <what>",
  "wake": "none (reactive)",
  "budget": {
@@ -29,12 +55,25 @@
   "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
   "cost_line": "now.md"
  },
- "recycle": { "mark": 380000, "handover_file": "restart.md", "successor_started_by": "cl-2.crm.conductor@dinis" },
+ "recycle": {
+  "mark": 380000,
+  "recycle_by": "successor running soon after the mark, well before the autocompact threshold (get_session)",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.crm.conductor@dinis",
+  "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
+ },
  "updated_at": "2026-12-07T16:01Z",
  "credentials_used": {
-  "used": ["GitHub (session git proxy)", "SG_SEND_ACCESS_TOKEN (to create vault lw6wfak9; value never printed)"],
+  "used": [
+   "GitHub (session git proxy)",
+   "SG_SEND_ACCESS_TOKEN (to create vault lw6wfak9; value never printed)"
+  ],
   "not_used": "present in the environment but never used: AWS keys, CLOUDSDK_AUTH_ACCESS_TOKEN; Gmail and Drive connectors present but not used (drafts stay in the vault)"
  },
  "memory": "never used",
- "role_file": "role.md next to this file"
+ "role_file": "role.md next to this file",
+ "licence": {
+  "file": "not yet issued (account B reviewers)",
+  "commit": null
+ }
 }
