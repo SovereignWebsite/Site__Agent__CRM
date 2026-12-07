@@ -4,13 +4,17 @@
 - 23:18 UTC: started by cl-2.crm.conductor gen 2. Read Maestro's CLAUDE.md, account B's every-prompt lines, the start prompt, and gen 1's hand-over (restart.md, d5bbdf2) and area.
 - 23:19 UTC: key made (encryption sha256:f864fd473433ea2f, signing sha256:059605775b394b41); public key sent to gen 1. Told the journalist child I am its parent (context about 289k of 380k).
 - 23:20 UTC: gen 1 swapped the key in place, signed by its key: d8b4438 (gen 1's key at site/keys/retired/, superseded). Checked by fresh clone: file matches, signature good for gen 1's key.
-- 23:22 UTC: reported to my parent; asked cl-2.licence-to-operate gen 4 for my licence round and cl-2.jml gen 4 for my mover.
+- 23:22 UTC: reported to my parent; asked cl-2.licence-to-operate gen 4 for my licence round and cl-2.jml gen 4 for my mover. Area moved to gen 2: b9c2e73.
+- 23:23 UTC: parent sealed vault lw6wfak9's key to my key (Site__Agent__Conductor e1fa886); opened it, cloned the vault (it opens), sealed my own copy in sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc (round trip checked; replaces gen 1's, which opened only with gen 1's retired key). Gen 1 archived 23:21 UTC by my parent.
+- 23:23 UTC: licence-to-operate gen 4: first round (gen 1 never licensed); setup.json given started_at, credentials_used and the cost line for it.
+
+## Cost (gen 2)
+- 23:23 UTC 7 Dec: about 1.30 USD so far, 138k tokens of context (get_session).
 
 ## Open (gen 2)
-- Vault lw6wfak9 key sealed to my new key (parent gen 2), then I add sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc for gen 2.
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
 - Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
-- Licence round; JML mover.
+- Licence round (ABP R1 needs Dinis's lane confirmation in this session); JML mover.
 
 ---
 

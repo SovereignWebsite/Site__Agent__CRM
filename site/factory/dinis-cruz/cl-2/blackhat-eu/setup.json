@@ -8,7 +8,7 @@
   "agent": "cl-2.crm.conductor@dinis gen 2",
   "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY"
  },
- "started_at": "2026-12-07T15:55Z",
+ "started_at": "2026-12-07T23:18Z",
  "basis": {
   "words": "can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) namely mapping the speakers (I know) and topics I want to see, with my contacts and messages unique for them ... we can start with the ones that are going to be there tomorrow (which includes me)",
   "where": "cl-2.crm.conductor gen 1's session",
@@ -65,10 +65,13 @@
  "updated_at": "2026-12-07T23:23Z",
  "credentials_used": {
   "used": [
-   "GitHub (session git proxy)",
-   "SG_SEND_ACCESS_TOKEN (to create vault lw6wfak9; value never printed)"
+   "GitHub (session git proxy) for clone and push",
+   "my own signing key (gen 2, signing sha256:059605775b394b41): private half only in ~/.sw-secret and ~/.sg-send in this session (mode 600), made by tools/setup-signing.sh, never printed or committed; ends with the session",
+   "vault lw6wfak9's key: opened 2026-12-07T23:23Z from Site__Agent__Conductor e1fa886 sealed/lw6wfak9.cl-2.crm.blackhat-eu-gen2.enc with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; used to clone the vault read-only (check) and to seal my own copy (sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc); ends with the session",
+   "session tools: claude-code-remote (send_message, get_session, set_session_title) for messages, cost and title"
   ],
-  "not_used": "present in the environment but never used: AWS keys, CLOUDSDK_AUTH_ACCESS_TOKEN; Gmail and Drive connectors present but not used (drafts stay in the vault)"
+  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai): present in the environment; gen 1 used it to make and push vault lw6wfak9; gen 2 has not used it and would use it only to push to vault lw6wfak9 (name only, value never read)",
+  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Gmail, Drive and media connectors present but not used (names only, values never read)"
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
