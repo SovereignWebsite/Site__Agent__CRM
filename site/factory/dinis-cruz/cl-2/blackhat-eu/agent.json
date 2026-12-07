@@ -33,9 +33,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "working: Tuesday's 31 contacts in the vault with an intersection graph; carousels and drafts for 5 being made",
+  "state": "5 outreach drafts (carousel, email, LinkedIn note) in the vault for Dinis's review; nothing sent",
   "health": "healthy",
-  "updated": "2026-12-07T18:04Z",
+  "updated": "2026-12-07T18:05Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -45,9 +45,15 @@
     "gaps": 78,
     "intersections": 63,
     "shortlist": 5,
-    "drafts": 0
+    "drafts": 5
   },
-  "waiting_on": [],
+  "waiting_on": [
+    {
+      "what": "Dinis's review of 5 drafts; who he knows; Gmail drafts or copy; newsroom journalist",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-07T18:05Z"
+    }
+  ],
   "wake": "none (reactive)",
   "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after"
 }

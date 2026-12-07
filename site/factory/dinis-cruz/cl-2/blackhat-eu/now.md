@@ -11,8 +11,10 @@
 - 16:02 UTC: my parent noted that "16:01" in my first report was not from date -u (it read 15:59). Every time from date -u.
 - ~17:55 UTC: Dinis's go in this session, with the workflow (workflow.md). Ontologist sub-agent (in this session) built the graph in the vault: 31 people, 30 organisations, 15 sessions, 26 topics, 10 of our themes, 63 intersections, 78 gaps (questions for Dinis). Outreach sub-agent making carousels, emails and LinkedIn notes for a top 5. Carousel renderer: tools/carousel.cjs (no people data).
 
+- 18:05 UTC: outreach sub-agent done: 5 people drafted (4-slide carousel PNG and PDF, email under 150 words, LinkedIn note, notes tying each line to a source). Vault commits: structure, sources, graph, outreach (5 so far). PDFs shown to Dinis in this session. Nothing sent.
+
 ## Open
-- Outreach drafts for the top 5; then Dinis reviews and answers gaps.
+- Dinis reviews the 5 drafts and answers the gaps.
 - Ask Dinis: who he knows; Gmail drafts or copy; the newsroom journalist for real.
 - Ask Dinis for the rest of the week.
 - Noted: cloning with the read key alone did not work in a first try; the vault key clone did. Not yet looked into.
