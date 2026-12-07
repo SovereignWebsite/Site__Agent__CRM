@@ -3,14 +3,14 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "Lead of the design studios (design agencies) cell on account B; twin of cl-4.crm.design-agencies and cl-3.crm.design-agencies.",
-  "generation": 1,
-  "session": "https://claude.ai/code/session_01Kw9UwF4VuHAtp1CbEBHw92",
-  "started": "2026-12-07T14:01Z",
+  "generation": 2,
+  "session": "https://claude.ai/code/session_01Kw9UwEDems4utxyq88DoHE",
+  "started": "2026-12-07T23:14Z",
   "started_by": {
-    "agent": "cl-2.crm.conductor@dinis gen 1",
-    "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
-    "basis": "Dinis Cruz in b.maestro gen 9's session, about 13:56 UTC 7 Dec 2026: \"Next can you start on this account the cells for CRM and Design Studios\"",
-    "start_prompt": "SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md (dev, dc60772)"
+    "agent": "cl-2.crm.conductor@dinis gen 2",
+    "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY",
+    "basis": "gen 1 reached the 380k recycle mark and wrote its hand-over; only the parent starts the successor",
+    "start_prompt": "SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md (dev, dc60772), read for gen 2"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "twins": [
@@ -24,27 +24,32 @@
     }
   ],
   "key": {
-    "fingerprint": "sha256:dd3de7a50094ac49",
-    "signing_fingerprint": "sha256:b0f877a4bb96fbb0",
-    "published": "site/keys/cl-2.crm.design-agencies.json (a7798fb); same key in AgileCell__CRM__Design-Agencies site/keys/ (23b54e5)"
+    "fingerprint": "sha256:c4f40040a2f6d46d",
+    "signing_fingerprint": "sha256:047c12dea7bfe6a1",
+    "published": "site/keys/cl-2.crm.design-agencies.json, swapped in place by gen 1 signed with gen 1's key: Site__Agent__CRM 88c8476, AgileCell__CRM__Design-Agencies dff5063"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
     "work": "SovereignWebsite/AgileCell__CRM__Design-Agencies (dev, push attached)"
   },
-  "state": "vault iyrukqrv loaded (10 studios); licence pending; hand-over written",
+  "state": "gen 2 onboarding: key swapped, vault iyrukqrv opens for me; new licence round",
   "health": "onboarding",
-  "updated": "2026-12-07T23:13Z",
+  "updated": "2026-12-07T23:19Z",
   "waiting_on": [
     {
-      "what": "Next step for the studios; 🟣 vs 🟡",
+      "what": "Next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1), in this session",
       "who": "Dinis Cruz, in this session",
       "since": "2026-12-07T23:13Z"
     },
     {
-      "what": "Licence to Operate round (JML and security passed)",
-      "who": "account B's reviewers",
-      "since": "2026-12-07T14:03Z"
+      "what": "Licence to Operate round for gen 2 (new key, new licence)",
+      "who": "cl-2.licence-to-operate gen 4 and account B's four reviewers",
+      "since": "2026-12-07T23:19Z"
+    },
+    {
+      "what": "JML mover check",
+      "who": "cl-2.jml gen 4",
+      "since": "2026-12-07T23:19Z"
     }
   ],
   "wake": "none (reactive)",
@@ -55,10 +60,18 @@
       "what": "design studios, account B: 10 researched studios, public facts, not contacted",
       "sealed_to": [
         "Dinis Cruz",
-        "cl-2.crm.conductor@dinis",
-        "cl-2.crm.design-agencies@dinis gen 1"
+        "cl-2.crm.conductor@dinis gen 1 and gen 2",
+        "cl-2.crm.design-agencies@dinis gen 1 and gen 2"
       ],
-      "sealed_files": "AgileCell__CRM__Design-Agencies sealed/cl-2/ (091366c)"
+      "sealed_files": "AgileCell__CRM__Design-Agencies sealed/cl-2/ (091366c; conductor gen 2 c2c1ad4; design-agencies gen 2 dff5063, checked to open 23:18Z)"
+    }
+  ],
+  "previous_generations": [
+    {
+      "generation": 1,
+      "session": "https://claude.ai/code/session_01Kw9UwF4VuHAtp1CbEBHw92",
+      "ran": "2026-12-07T14:01Z to about 23:15Z",
+      "key": "site/keys/retired/cl-2.crm.design-agencies-gen1.json (signing sha256:b0f877a4bb96fbb0, retired)"
     }
   ]
 }

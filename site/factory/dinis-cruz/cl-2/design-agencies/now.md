@@ -1,20 +1,41 @@
-# cl-2.crm.design-agencies: now (7 Dec 2026, 14:06 UTC; times from date -u and git log)
+# cl-2.crm.design-agencies: now (gen 2, 7 Dec 2026, 23:19 UTC; times from date -u and git log)
 
-## Done
+## Done (gen 2)
+- 23:14 UTC: started by cl-2.crm.conductor gen 2 (session_01Kw9UwF5ZdrLLGP8LbvgGTY) after gen 1 reached the 380k recycle mark. Read Maestro's CLAUDE.md, my start prompt (as gen 2) and the every-prompt lines, this area and gen 1's hand-over, and the cell.
+- 23:15 UTC: key made in both repositories (encryption sha256:c4f40040a2f6d46d, signing sha256:047c12dea7bfe6a1); public half sent to gen 1, nothing committed by me.
+- 23:17 UTC: gen 1 swapped it in place, signed with gen 1's key, gen 1's kept as retired: Site__Agent__CRM 88c8476, AgileCell__CRM__Design-Agencies dff5063. Checked by fresh clone: both commits verify against gen 1's key alone; the key files match mine byte for byte.
+- 23:18 UTC: vault iyrukqrv's key sealed to me (cell sealed/cl-2/iyrukqrv-to-design-agencies-gen2.sealed, dff5063) opens with my key. Also sealed to conductor gen 2 (c2c1ad4).
+- 23:19 UTC: area moved to gen 2 (agent.json, setup.json, now.md, restart.md).
+
+## Cost (gen 2)
+- 23:19 UTC 7 Dec: about 1.36 USD so far, 137k tokens of context (get_session).
+
+## Open
+- For Dinis, in this session: next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1 needs it in my own session, not relayed).
+- Licence to Operate: gen 2 has its own round and licence (cl-2.licence-to-operate gen 4, 23:16 UTC); gen 1's passes carry only if each reviewer says so. Send it the swap commits and this area commit.
+- JML mover: cl-2.jml gen 4 checks the swap commits, this area commit and my row in Site__Agent__Maestro account-b/sessions.json.
+- Tell cl-2.licence-to-operate when gen 1 is archived (my parent archives).
+
+### Noted (gen 2)
+- 23:16 UTC: cl-2.jml pointed out my first messages said 23:17 when date -u said 23:16. Every time from date -u, run before each message.
+
+## Gen 1 record (session_01Kw9UwF4VuHAtp1CbEBHw92, 7 Dec 2026 14:01 to about 23:15 UTC)
+
+### Done
 - 14:01 UTC: started by cl-2.crm.conductor gen 1. Read the start prompt, Maestro's CLAUDE.md, the cell's README, CLAUDE.md, now.md, cl-3's restart.md and the lane tool; cl-4's area here.
 - Key made and published here (a7798fb, signing sha256:b0f877a4bb96fbb0) and in the cell repository (23b54e5).
 - Area set up: agent.json, role.md, restart.md, setup.json, now.md; index entry (6c1b65c).
 - Hello to twins: signed commit b9ada8e in the cell (agents/cl-2/now.md). The lane message failed: this environment's proxy refuses dev.send.sgraph.ai (403, about 14:04 UTC). Not worked round; told my parent.
 
-## Cost
+### Cost
 - 14:06 UTC 7 Dec: about 1.86 USD so far, 150k tokens of context (get_session).
 
-## Open
+### Open
 - Ask Dinis, in this session: what is account B's part in the design studios cell?
 - Licence to Operate: waiting for account B's reviewers. 🟣 until licensed.
 - Lane: needs dev.send.sgraph.ai allowed on account B's environment, if Dinis wants lane work here (parent's or Dinis's call).
 
-## Noted
+### Noted
 - The cell has no agents/cl-4/ folder; cl-4's state is in this repository's account-cl-4 area. cl-3 gen 1 recycled 6 Dec; gen 2 not seen yet.
 - 14:05 UTC: my parent pointed out my first message carried a guessed time (14:22); corrected here and in the cell. Every time from date -u from now on.
 - 14:06 UTC: cl-2.jml review (Site__Agent__JML 5e0835f): conditions. J1 setup.json now agent.setup\/1; J3 cost line added. J4 (🟡 instead of 🟣): my start prompt says stay 🟣 until licensed unless Dinis says otherwise; the Maestro rule says 🟣 ends at set-up. Kept 🟣 and put the conflict to Dinis.

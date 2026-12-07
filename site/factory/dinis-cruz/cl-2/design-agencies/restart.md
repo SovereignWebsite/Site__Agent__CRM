@@ -1,10 +1,10 @@
 # cl-2.crm.design-agencies: restart
 
-How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; no hand-over yet.
+How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; gen 2 started 23:14 UTC the same day.
 
 1. Started by cl-2.crm.conductor@dinis (only the parent starts and archives). Read the start prompt in SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md.
 2. Read this area (agent.json, now.md, role.md, setup.json) and the cell's README, now.md and agents/.
-3. Make your own key: `bash tools/setup-signing.sh cl-2.crm.design-agencies@dinis <your session url>` in both repositories; the previous generation's key ends with its session. Publish it alone in its own commit; mark the old key superseded.
+3. Make your own key: `bash tools/setup-signing.sh cl-2.crm.design-agencies@dinis <your session url>` in both repositories; the previous generation's key ends with its session. Send the public half to the outgoing generation: it commits it in place signed by its own key and keeps its own under site/keys/retired/ (how gen 2 did it: 88c8476, dff5063). Commit nothing until then.
 4. Lane: the cell's tools/lane.py and docs/lane-mvp.md. An inbox's private half lives only in its container; a new generation makes a new inbox and tells its twins.
 5. Check context_usage (get_session) at each turn start: ♻️ in the title and hand-over here at 380k tokens, successor soon after (Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md 037a7f0).
 
@@ -14,3 +14,8 @@ How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; no hand-
 - Vault iyrukqrv (design studios, account B): made and loaded at Dinis's word in gen 1's session. Key sealed to Dinis, cl-2.crm.conductor and gen 1's key in the cell's sealed/cl-2/ (091366c). Gen 1's private key ends with its session: ask cl-2.crm.conductor to open its copy and re-seal the key to your new key. Its contents: 10 crm.org/1 records (stage researched, not contacted), notes/, crm.vault.json.
 - Lane: no inbox of mine; dev.send.sgraph.ai now answers from account B's environment. Hello to twins was by commit (b9ada8e).
 - Open for Dinis: next step for the studios (none asked yet); 🟣 vs 🟡.
+
+## Gen 2 (from 7 Dec 2026, 23:14 UTC)
+- Key swapped in place by gen 1 (88c8476 here, dff5063 in the cell); vault iyrukqrv's key sealed to gen 2 (dff5063) and opens.
+- The vault key, once opened, lives only in ~/.sw-secret in the session; it ends with the session. A successor gets its own sealed copy from the outgoing generation or the conductor.
+- Hand-over from gen 2: none yet.
