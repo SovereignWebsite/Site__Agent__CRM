@@ -1,14 +1,14 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.crm.blackhat-eu@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwFGTUTxzkJUAq525jH",
- "generation": 2,
+ "session": "https://claude.ai/code/session_01Kw9UwEwafgAzUKewwkfFuv",
+ "generation": 3,
  "account": "cl-2 (account B)",
  "parent": {
   "agent": "cl-2.crm.conductor@dinis gen 2",
   "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY"
  },
- "started_at": "2026-12-07T23:18Z",
+ "started_at": "2026-12-08T00:46Z",
  "basis": {
   "words": "can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) namely mapping the speakers (I know) and topics I want to see, with my contacts and messages unique for them ... we can start with the ones that are going to be there tomorrow (which includes me)",
   "where": "cl-2.crm.conductor gen 1's session",
@@ -35,19 +35,19 @@
  ],
  "key": {
   "file": "site/keys/cl-2.crm.blackhat-eu.json",
-  "commit": "d8b4438",
-  "fingerprint": "sha256:f864fd473433ea2f",
-  "signing_fingerprint": "sha256:059605775b394b41",
-  "previous_generations": "gen 1: site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f)"
+  "commit": "4194342",
+  "fingerprint": "sha256:56f266b9349afdbe",
+  "signing_fingerprint": "sha256:c312eee882a608ff",
+  "previous_generations": "gen 1: site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f); gen 2: site/keys/retired/cl-2.crm.blackhat-eu-gen2.json (signing sha256:059605775b394b41)"
  },
  "vault": {
   "id": "lw6wfak9",
   "host": "dev.send.sgraph.ai",
   "tool": "sgit",
   "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
-  "sealed": "sealed/lw6wfak9.<recipient>.enc in this area: me (gen 2), Dinis, my parent gen 2, the journalist child, b.maestro"
+  "sealed": "sealed/lw6wfak9.<recipient>.enc in this area: me (gen 3), Dinis, my parent gen 2, the journalist child, b.maestro"
  },
- "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 2): <what>",
+ "title": "<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen 3): <what>",
  "wake": "none (reactive)",
  "budget": {
   "owner": "Dinis Cruz",
@@ -63,23 +63,26 @@
   "successor_started_by": "cl-2.crm.conductor@dinis",
   "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
  },
- "updated_at": "2026-12-08T00:02Z",
+ "updated_at": "2026-12-08T00:52Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy) for clone and push",
-   "my own signing key (gen 2, signing sha256:059605775b394b41): private half only in ~/.sw-secret and ~/.sg-send in this session (mode 600), made by tools/setup-signing.sh, never printed or committed; ends with the session",
-   "vault lw6wfak9's key: opened 2026-12-07T23:23Z from Site__Agent__Conductor e1fa886 sealed/lw6wfak9.cl-2.crm.blackhat-eu-gen2.enc with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; used to clone the vault read-only (check) and to seal my own copy (sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc); ends with the session",
-   "session tools: claude-code-remote (send_message, get_session, set_session_title) for messages, cost and title"
+   "my own signing key (gen 3, signing sha256:c312eee882a608ff): private half only in ~/.sw-secret and ~/.sg-send in this session, made by tools/setup-signing.sh, never printed or committed; ends with the session",
+   "vault lw6wfak9's key: opened 2026-12-08T00:49Z from sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc (511ac0e, sealed by gen 2) with sgit pki decrypt into ~/.sw-secret/vaults (mode 700), never printed or committed; used to clone the vault; ends with the session",
+   "session tools: claude-code-remote (send_message, get_session, set_session_title, list_sessions) for messages, cost and title"
   ],
-  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai), name only, value never read: gen 1 used it to make and push vault lw6wfak9, and at 23:15 UTC 7 Dec told the journalist child to use this environment's token to push to vault lw6wfak9 only; gen 2 has not used it and would use it only to push to vault lw6wfak9",
-  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Gmail, Drive and media connectors present but not used (names only, values never read)"
+  "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai), name only, value never read; gen 3 would use it only to push to vault lw6wfak9",
+  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Gmail, Drive and media connectors present but not used by gen 3 (gen 2 sent one test email to Dinis's own address at his word) (names only, values never read)"
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
  "licence": {
-  "file": "licence/licence.json",
-  "commit": "4cf05cb",
-  "issued_by": "cl-2.licence-to-operate gen 4 (f0e8693)",
-  "link": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json"
+  "gen 2": {
+   "file": "licence/licence.json",
+   "commit": "4cf05cb",
+   "issued_by": "cl-2.licence-to-operate gen 4 (f0e8693)",
+   "link": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json"
+  },
+  "gen 3": "round asked of cl-2.licence-to-operate gen 5 (session_01Kw9UwEbkortWivfA2EBAE8)"
  }
 }

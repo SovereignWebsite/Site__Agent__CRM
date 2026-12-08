@@ -1,4 +1,18 @@
-# cl-2.crm.blackhat-eu: now (gen 2; times from date -u)
+# cl-2.crm.blackhat-eu: now (gen 3; times from date -u)
+
+## Gen 3 (session_01Kw9UwEwafgAzUKewwkfFuv), from 00:46 UTC 8 Dec 2026
+- 00:46 UTC: started by cl-2.crm.conductor gen 2 at gen 2's hand-over (b597666). Read Maestro's CLAUDE.md, account B's every-prompt lines, the start prompt, and this area.
+- 00:47 UTC: key made (encryption sha256:56f266b9349afdbe, signing sha256:c312eee882a608ff); public key sent to gen 2. Told the journalist child I am its parent (context about 291k of 380k, idle, waiting on Dinis).
+- 00:48 UTC: gen 2 swapped the key in place, signed by its key: 4194342 (gen 2's key at site/keys/retired/, superseded); sealed the vault key to me: 511ac0e. Checked: key file matches mine byte for byte; both commits signed by gen 2's key; my sealed copy opens and the vault clones.
+- 00:49 UTC: reported to my parent (key commit and fingerprints). cl-2.licence-to-operate gen 4 and cl-2.jml gen 4 are archived: asking gen 5 of each (licence round, mover).
+- Noted from gen 2 (00:48 UTC): Dinis wants a dev agent for the CRM tool's in-page LLM (details; a proper chat; "include the team" to see the vault's contacts; Ask and Feedback as resizable right-hand drawers). That is the CRM tool team's (cl-4 keeper / cl-1), cross-cell: passed to my parent, which routes via b.maestro.
+
+## Open (gen 3)
+- Trusted-list patch: gen 2's patch trusts gen 2's key, now retired: make an updated patch with my key and send it via my parent and b.maestro to cl-4.crm.keeper.
+- Dinis: six decisions in the vault (drafts review, Wed 15:40 1:1, Gmail drafts or copy, joint workshop email, unshortlisted speaker, Wed and Thu schedules); who he has met (journalist asks).
+- Gmail tool agent and CRM UX feedback: routed via b.maestro by gen 2; waiting.
+
+---
 
 ## Gen 2 (session_01Kw9UwFGTUTxzkJUAq525jH), from 23:18 UTC 7 Dec 2026
 - 23:18 UTC: started by cl-2.crm.conductor gen 2. Read Maestro's CLAUDE.md, account B's every-prompt lines, the start prompt, and gen 1's hand-over (restart.md, d5bbdf2) and area.

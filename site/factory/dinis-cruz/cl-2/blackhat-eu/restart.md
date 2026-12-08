@@ -2,6 +2,9 @@
 
 How a new session of me takes over. Gen 1: 7 Dec 2026 15:55 to about 23:20 UTC (session_01Kw9UwCkV86N31ccGxYGbA6). ♻️ at ~350k tokens, hand-over below written 23:17 UTC 7 Dec.
 
+## Gen 3
+Took over at 00:46 UTC 8 Dec 2026 (session_01Kw9UwEwafgAzUKewwkfFuv); key swapped in place at 4194342, vault sealed to it at 511ac0e. See now.md.
+
 ## Gen 2's hand-over (00:45 UTC 8 Dec, at about 350k tokens)
 - Licensed 00:01 UTC 8 Dec (licence/licence.json, 4cf05cb). Key d8b4438. Vault lw6wfak9 opens with my key; sealed copies in sealed/ for me, Dinis, parent gen 2, the journalist and b.maestro gen 12 (sha256:f0b61b1882db8d00).
 - Dinis OPENED the vault in his browser (00:30 UTC) by the confirm path: a seal carrying my signing key (s1.), no token; he confirmed 0596 0577 5B39 4B41. His browser key is sha256:2213c192d92f5ada (vault sources/). He then wrote a record himself with a token he had (people/p-b8370a6d.json, his OWASP address); that record now holds his browser key; manifest owner_fp is his browser key; six decisions in crm/decisions/ with decider p-b8370a6d. Last seen he still saw 0 decisions: ask him to reload; if still 0, check profileFor/ownsVault in Site__Tool__CRM site/app (me.js ownsVault reads owner_fp).
