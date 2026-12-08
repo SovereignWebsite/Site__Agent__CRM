@@ -20,6 +20,7 @@
 - 03:36 UTC: Dinis: "Don't worry about the team spending limit on this because we have plenty of bandwidth either here or on other accounts. So we're good. Keep going." Passed verbatim to cl-2.crm.conductor gen 4.
 - 03:38 UTC: Dinis named the drawers model ("see the https://voicedebrief.ai/app/ workbench (this is one of our sites)"), sent to llm-dev and the conductor; and said yes to the B-side Gmail agent quote ("yes don't worry about spend, the accountant focus is on efficiency, not spend"), passed verbatim to the conductor.
 - 20:42 UTC: Dinis back. Gave him the browser invitation (gen 2's confirm copy). He sent his iPhone browser key QR (sha256:d168cb20797c2460); vault key sealed to it with my key (confirm path, sender c312 eee8 82a6 08ff, no token, expires 15 Dec), checked that the QR decodes, kept in the vault (handover/), picture sent here. Signing key copy in PKCS8 made in ~/.sw-secret and deleted after.
+- 20:43 UTC: Dinis: the iPhone invitation opened ("It opened ;)"): the vault is in his iPhone browser, read-only.
 
 ## Cost (gen 3)
 - Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
