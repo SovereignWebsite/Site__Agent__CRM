@@ -63,7 +63,7 @@
   "successor_started_by": "cl-2.crm.conductor@dinis",
   "basis": "Dinis, ~15:16 UTC 7 Dec, b.maestro gen 11's session; Site__Agent__Maestro CLAUDE.md"
  },
- "updated_at": "2026-12-07T23:30Z",
+ "updated_at": "2026-12-08T00:02Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy) for clone and push",
@@ -77,7 +77,9 @@
  "memory": "never used",
  "role_file": "role.md next to this file",
  "licence": {
-  "file": "not yet issued (account B reviewers)",
-  "commit": null
+  "file": "licence/licence.json",
+  "commit": "4cf05cb",
+  "issued_by": "cl-2.licence-to-operate gen 4 (f0e8693)",
+  "link": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json"
  }
 }

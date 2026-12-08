@@ -41,9 +41,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "gen 2: licensed reviews in (ABP R1 met by Dinis 23:59 UTC); Tuesday 8 Dec is today",
+  "state": "gen 2: licensed (00:01 UTC 8 Dec); waiting for Dinis on next steps",
   "health": "healthy",
-  "updated": "2026-12-08T00:00Z",
+  "updated": "2026-12-08T00:02Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -101,5 +101,6 @@
       "key": "site/keys/retired/cl-2.crm.blackhat-eu-gen1.json (signing sha256:9f1a3f0c21f8a69f)",
       "handover": "restart.md (d5bbdf2)"
     }
-  ]
+  ],
+  "licence": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json"
 }

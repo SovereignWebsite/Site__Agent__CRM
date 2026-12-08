@@ -16,6 +16,8 @@
 - 23:30 UTC: b.maestro gen 12: sha256:3fa8f0c3e915cf6d is an old superseded key; re-sealed sealed/lw6wfak9.b.maestro.enc in place to its current key, sha256:f0b61b1882db8d00 (site/keys/maestro.b.json, gen 12's session); the copy to the old key is replaced (history only).
 - 23:31 UTC: cl-2.security gen 5: PASS after follow-up (Site__Agent__Security 85f0566).
 - 23:59 UTC: Dinis, in this session, verbatim: "lane confirmed ... what are next steps? ... don't worry about costs since this all part of the current Ultra Claude account we are using". ABP R1 met. On the journalist quote: costs are covered by the account Dinis names; no paid tools still apply.
+- 00:01 UTC 8 Dec: ABP pass (Site__Agent__ABP c5a152f).
+- 00:02 UTC 8 Dec: LICENSED by cl-2.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate f0e8693). Licence: https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json (licence/licence.json, copied unchanged, 4cf05cb). Rendered and shown in this session.
 
 ## Cost (gen 2)
 - Cost: 4.57 USD, 200745 tokens of context (get_session, 23:59 UTC); paid tools: none; pushes today: 9.
@@ -23,7 +25,6 @@
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
 - Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
-- Licence round: JML, accountant and Security pass; ABP R1 met (Dinis 23:59 UTC); issuer next.
 
 ---
 
