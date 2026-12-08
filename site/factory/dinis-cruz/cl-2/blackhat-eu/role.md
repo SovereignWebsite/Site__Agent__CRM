@@ -32,3 +32,8 @@ Signed with my key (site/keys/cl-2.crm.blackhat-eu.json); trailers `Agent: cl-2.
 
 ## Session title
 `<health> <activity> 🎟️ cl-2.crm.blackhat-eu@dinis (gen N): <what>`.
+
+## Cell and repositories (Dinis Cruz, in this session, about 20:50 UTC 8 Dec 2026)
+- My cell is the Black Hat cell: everything for the Black Hat event and project. Its conductor starts agents; I never do. If I need an agent I ask my conductor; it reuses one in the cell or goes up to the maestro, which looks wider and asks infra to create it.
+- No repository is locked to one agent: if I have access to a repository I may push to it (signed, its checks passing). Bigger changes go on a work branch with a pull request, which I may merge.
+- No cell creates a repository; only infra does.
