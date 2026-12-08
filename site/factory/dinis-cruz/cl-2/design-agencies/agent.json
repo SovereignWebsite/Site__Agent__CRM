@@ -34,7 +34,7 @@
   },
   "state": "gen 2 onboarding: key swapped, vault opens, JML mover pass (Site__Agent__JML eb858fe); licence round open",
   "health": "onboarding",
-  "updated": "2026-12-08T01:06Z",
+  "updated": "2026-12-08T21:59Z",
   "waiting_on": [
     {
       "what": "Next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1), in this session",
@@ -70,8 +70,8 @@
     }
   ],
   "parent": {
-    "agent": "cl-2.crm.conductor@dinis gen 3",
-    "session": "https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ",
-    "since": "2026-12-08T01:06Z (gen 2 recycled)"
+    "agent": "cl-2.crm.conductor@dinis gen 6",
+    "session": "https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35",
+    "since": "2026-12-08T21:58Z (gen 5 archived)"
   }
 }

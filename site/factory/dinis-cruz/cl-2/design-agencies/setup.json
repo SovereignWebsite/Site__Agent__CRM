@@ -5,9 +5,9 @@
  "generation": 2,
  "account": "cl-2 (account B)",
  "parent": {
-  "agent": "cl-2.crm.conductor@dinis gen 3",
-  "session": "https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ",
-  "since": "2026-12-08T01:06Z (gen 2 recycled)"
+  "agent": "cl-2.crm.conductor@dinis gen 6",
+  "session": "https://claude.ai/code/session_01Kw9UwDMtbyRcio35ZHDN35",
+  "since": "2026-12-08T21:58Z (gen 5 archived)"
  },
  "started_at": "2026-12-07T23:14Z",
  "basis": {
@@ -62,7 +62,7 @@
   "note": "gen 2 has its own round and licence naming its key; gen 1's JML (Site__Agent__JML 8c851d4) and security (Site__Agent__Security ca423ad) passes carry only if each reviewer says so",
   "asked": "cl-2.licence-to-operate gen 4, 2026-12-07T23:16Z"
  },
- "updated_at": "2026-12-08T01:06Z",
+ "updated_at": "2026-12-08T21:59Z",
  "credentials_used": {
   "used": [
    "GitHub (session git proxy, gh) for clone and push",
