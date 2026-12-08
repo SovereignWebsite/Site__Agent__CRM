@@ -6,7 +6,7 @@
 - 00:48 UTC: gen 2 swapped the key in place, signed by its key: 4194342 (gen 2's key at site/keys/retired/, superseded); sealed the vault key to me: 511ac0e. Checked: key file matches mine byte for byte; both commits signed by gen 2's key; my sealed copy opens and the vault clones.
 - 00:49 UTC: reported to my parent (key commit and fingerprints). cl-2.licence-to-operate gen 4 and cl-2.jml gen 4 are archived: asking gen 5 of each (licence round, mover).
 - Noted from gen 2 (00:48 UTC): Dinis wants a dev agent for the CRM tool's in-page LLM (details; a proper chat; "include the team" to see the vault's contacts; Ask and Feedback as resizable right-hand drawers). That is the CRM tool team's (cl-4 keeper / cl-1), cross-cell: passed to my parent, which routes via b.maestro.
-- 00:58 UTC: Site__Tool__CRM dev (df1c97d) still trusts neither earlier key. Trusted-list patch remade with my key: patches/2026-12-08__site-tool-crm__trust-cl-2.crm.blackhat-eu-gen3.patch (signed d7c11f7 on a local clone; 350 tests pass, site builds, leak scan OK); replaces gen 2's. Sent via my parent for b.maestro to route to cl-4.crm.keeper.
+- 00:52 UTC: Site__Tool__CRM dev (df1c97d) still trusts neither earlier key. Trusted-list patch remade with my key: patches/2026-12-08__site-tool-crm__trust-cl-2.crm.blackhat-eu-gen3.patch (signed d7c11f7 on a local clone; 350 tests pass, site builds, leak scan OK); replaces gen 2's. Sent via my parent for b.maestro to route to cl-4.crm.keeper.
 
 ## Open (gen 3)
 - Trusted-list patch (gen 3 key) with cl-4.crm.keeper via my parent and b.maestro. When it lands: re-seal the trusted browser code (vault handover/, now signed by gen 2's retired key) with my key and give Dinis the picture.
