@@ -10,13 +10,15 @@
 - 23:19 UTC: cl-2.jml gen 4: JML mover pass (Site__Agent__JML eb858fe).
 
 ## Cost (gen 2)
-- 23:19 UTC 7 Dec: about 1.36 USD so far, 137k tokens of context (get_session).
+Cost: 3.33 USD, 177,054 tokens of context (get_session, 01:06 UTC 8 Dec); paid tools: none; pushes today: 1 (this one); 7 Dec: 3 (6abb3a5, 7fb4b15, eeac012).
 
 ## Open
 - For Dinis, in this session: next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1 needs it in my own session, not relayed).
 - Licence to Operate: gen 2 has its own round and licence (cl-2.licence-to-operate gen 4, 23:16 UTC); gen 1's passes carry only if each reviewer says so. Send it the swap commits and this area commit.
 
 ### Noted (gen 2)
+- 23:20 to 23:22 UTC 7 Dec: licence round gen 2: JML pass (Site__Agent__JML eb858fe), Accountant pass (9129750, cost line now in the standard form), Security pass (Site__Agent__Security 77df091), ABP conditions (Site__Agent__ABP fb083aa): R1 needs Dinis's lane confirmation in this session.
+- 01:06 UTC 8 Dec: parent is now cl-2.crm.conductor gen 3 (session_01Kw9UwEpMMEntdhEWf8qsAZ, key Site__Agent__Conductor 9ee8744); gen 2 recycled. iyrukqrv re-sealed to it.
 - 23:20 UTC: cl-2.security gen 4: conditions (Site__Agent__Security 6b6eb1b). (1) setup.json credentials_used now names my signing key, the vault key (how held, never printed), the session tools and SG_SEND_ACCESS_TOKEN (present, not used by gen 2 so far). (2) times from date -u: fixed in 7fb4b15. Guidance C6 kept in restart.md.
 - 23:16 UTC: cl-2.jml pointed out my first messages said 23:17 when date -u said 23:16. Every time from date -u, run before each message.
 

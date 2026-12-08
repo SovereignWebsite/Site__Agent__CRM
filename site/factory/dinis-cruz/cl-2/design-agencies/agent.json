@@ -34,7 +34,7 @@
   },
   "state": "gen 2 onboarding: key swapped, vault opens, JML mover pass (Site__Agent__JML eb858fe); licence round open",
   "health": "onboarding",
-  "updated": "2026-12-07T23:20Z",
+  "updated": "2026-12-08T01:06Z",
   "waiting_on": [
     {
       "what": "Next step for the studios; 🟣 vs 🟡; lane confirmation for the ABP review (R1), in this session",
@@ -42,7 +42,7 @@
       "since": "2026-12-07T23:13Z"
     },
     {
-      "what": "Licence to Operate round for gen 2 (new key, new licence)",
+      "what": "Licence to Operate round for gen 2: JML, Accountant and Security pass; ABP R1 needs Dinis's lane confirmation in this session",
       "who": "cl-2.licence-to-operate gen 4 and account B's four reviewers",
       "since": "2026-12-07T23:19Z"
     }
@@ -68,5 +68,10 @@
       "ran": "2026-12-07T14:01Z to about 23:15Z",
       "key": "site/keys/retired/cl-2.crm.design-agencies-gen1.json (signing sha256:b0f877a4bb96fbb0, retired)"
     }
-  ]
+  ],
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 3",
+    "session": "https://claude.ai/code/session_01Kw9UwEpMMEntdhEWf8qsAZ",
+    "since": "2026-12-08T01:06Z (gen 2 recycled)"
+  }
 }
