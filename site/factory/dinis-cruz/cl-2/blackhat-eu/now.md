@@ -10,6 +10,7 @@
 
 - 00:52 UTC: reviews for my licence round (issuer gen 5): ABP PASS carried; JML, Accountant, Security conditions: times written as 00:52Z in 56c7545 (committed 00:50) set to 00:50Z; cost line added; Gmail use by gen 2 named in setup.json. Journalist child at about 327k of 380k (00:52 UTC): recycle due soon.
 - 00:54 UTC: LICENSED (gen 3) by cl-2.licence-to-operate gen 5 (f7701c1; reviews JML e53bf6c, ABP a64a274, Security 0141f33, Accountant f88714d; 10 denials). Copied unchanged to licence/licence.json; rendered and shown in this session.
+- 00:56 UTC: from my parent: the CRM LLM dev agent is running at Dinis's word via b.maestro (cl-2.crm.llm-dev session_01Kw9UwBggPojt1Lm4Lv8pSs, with cl-2.crm.designer session_01Kw9UwBkPPFbX4x7zYNQj1A and cl-2.crm.ux session_01Kw9UwCGMC2Fup3yrkdGsdi); they may ask me for Dinis's words and his CRM UX feedback. New rule (Site__Agent__Maestro cd28b00): an agent Dinis is actively working with does not recycle; it lets compaction happen and reloads from its area. Applies to me while he works with me (also keeps my trusted-list key valid).
 
 ## Cost (gen 3)
 - Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
