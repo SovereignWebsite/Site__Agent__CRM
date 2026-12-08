@@ -41,9 +41,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "gen 3: key in place, vault open; licence round and JML mover asked",
-  "health": "onboarding",
-  "updated": "2026-12-08T00:52Z",
+  "state": "gen 3: licensed 00:54 UTC 8 Dec; waiting for Dinis and for the trusted-list patch",
+  "health": "healthy",
+  "updated": "2026-12-08T00:55Z",
   "counts": {
     "people": 31,
     "organisations": 30,
@@ -65,16 +65,6 @@
       "what": "Site__Tool__CRM keeper to land the trusted-list patch (gen 2's patch trusts gen 2's key, now retired: send an updated one with gen 3's key)",
       "who": "cl-4.crm.keeper via b.maestro (Site__Agent__Maestro 34b449a)",
       "since": "2026-12-07T22:35Z"
-    },
-    {
-      "what": "licence round",
-      "who": "cl-2.licence-to-operate gen 5",
-      "since": "2026-12-08T00:50Z"
-    },
-    {
-      "what": "JML mover",
-      "who": "cl-2.jml gen 5",
-      "since": "2026-12-08T00:50Z"
     }
   ],
   "wake": "none (reactive)",
@@ -111,5 +101,5 @@
       "licence": "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json"
     }
   ],
-  "licence": "gen 3: round asked of cl-2.licence-to-operate gen 5"
+  "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/f7701c1/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.crm.blackhat-eu/gen3/licence.json"
 }
