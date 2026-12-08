@@ -14,15 +14,16 @@
 - 23:26 UTC: accountant re-check by clone: PASS (Site__Agent__Accountant 9634b97).
 - 23:29 UTC: cl-2.security gen 5 (Site__Agent__Security 2c4c8eb): conditions. S1: vault lw6wfak9's key sealed to b.maestro (maestro.b-account-b, encryption sha256:3fa8f0c3e915cf6d, Site__Agent__Maestro site/keys/b.maestro.json) as sealed/lw6wfak9.b.maestro.enc, under account B's rule of 2 Dec (the maestro holds every vault key); sent to b.maestro gen 12. S2: times in this file and agent.json corrected to at or before their commits (b9c2e73 was committed 23:21:32 and wrote 23:22 and 23:23; history kept as is). Guidance: sealed/lw6wfak9.cl-2.crm.conductor.enc (gen 1 conductor's retired key) removed; git history keeps it.
 - 23:30 UTC: b.maestro gen 12: sha256:3fa8f0c3e915cf6d is an old superseded key; re-sealed sealed/lw6wfak9.b.maestro.enc in place to its current key, sha256:f0b61b1882db8d00 (site/keys/maestro.b.json, gen 12's session); the copy to the old key is replaced (history only).
+- 23:31 UTC: cl-2.security gen 5: PASS after follow-up (Site__Agent__Security 85f0566).
+- 23:59 UTC: Dinis, in this session, verbatim: "lane confirmed ... what are next steps? ... don't worry about costs since this all part of the current Ultra Claude account we are using". ABP R1 met. On the journalist quote: costs are covered by the account Dinis names; no paid tools still apply.
 
 ## Cost (gen 2)
-- Cost: 2.78 USD, 167810 tokens of context (get_session, 23:24 UTC); paid tools: none; pushes today: 8.
+- Cost: 4.57 USD, 200745 tokens of context (get_session, 23:59 UTC); paid tools: none; pushes today: 9.
 
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
 - Dinis: review of the 5 drafts (with the journalist's versions), the held rewrite, the open questions in restart.md, Wednesday and Thursday schedules.
-- For Dinis, in this session: confirm my lane (ABP R1); see the journalist child's quote (5 to 15 USD per working session, no paid tools; who pays: his to say) and say yes or no.
-- Licence round: JML pass, accountant pass, Security conditions answered (this commit), ABP R1 waits on Dinis.
+- Licence round: JML, accountant and Security pass; ABP R1 met (Dinis 23:59 UTC); issuer next.
 
 ---
 

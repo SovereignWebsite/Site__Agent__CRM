@@ -41,9 +41,9 @@
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "gen 2: key in place (d8b4438), vault opens; waiting for licence round and JML mover",
+  "state": "gen 2: licensed reviews in (ABP R1 met by Dinis 23:59 UTC); Tuesday 8 Dec is today",
   "health": "healthy",
-  "updated": "2026-12-07T23:30Z",
+  "updated": "2026-12-08T00:00Z",
   "counts": {
     "people": 31,
     "organisations": 30,
