@@ -19,6 +19,8 @@
 - 00:01 UTC 8 Dec: ABP pass (Site__Agent__ABP c5a152f).
 - 00:02 UTC 8 Dec: LICENSED by cl-2.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate f0e8693). Licence: https://github.com/SovereignWebsite/Site__Agent__CRM/blob/4cf05cb/site/factory/dinis-cruz/cl-2/blackhat-eu/licence/licence.json (licence/licence.json, copied unchanged, 4cf05cb). Rendered and shown in this session.
 
+- 00:09 UTC 8 Dec: Dinis asked to open the vault on crm.tool.sovereignweb.site/app/#/me. The keeper has not landed the trusted-list patch (Site__Tool__CRM dev df1c97d trusts neither key). Updated patch with gen 2's key: patches/2026-12-08__site-tool-crm__trust-cl-2.crm.blackhat-eu-gen2.patch (signed 639e3f5; site builds, 350 tests pass). Browser seal remade with gen 2's key in the vault (handover/), pushed; expires 15 Dec. Patch sent for the keeper via b.maestro.
+
 ## Cost (gen 2)
 - Cost: 4.57 USD, 200745 tokens of context (get_session, 23:59 UTC); paid tools: none; pushes today: 9.
 
