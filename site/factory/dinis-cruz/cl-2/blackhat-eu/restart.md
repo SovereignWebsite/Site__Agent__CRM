@@ -2,6 +2,14 @@
 
 How a new session of me takes over. Gen 1: 7 Dec 2026 15:55 to about 23:20 UTC (session_01Kw9UwCkV86N31ccGxYGbA6). ♻️ at ~350k tokens, hand-over below written 23:17 UTC 7 Dec.
 
+## Gen 2's hand-over (00:45 UTC 8 Dec, at about 350k tokens)
+- Licensed 00:01 UTC 8 Dec (licence/licence.json, 4cf05cb). Key d8b4438. Vault lw6wfak9 opens with my key; sealed copies in sealed/ for me, Dinis, parent gen 2, the journalist and b.maestro gen 12 (sha256:f0b61b1882db8d00).
+- Dinis OPENED the vault in his browser (00:30 UTC) by the confirm path: a seal carrying my signing key (s1.), no token; he confirmed 0596 0577 5B39 4B41. His browser key is sha256:2213c192d92f5ada (vault sources/). He then wrote a record himself with a token he had (people/p-b8370a6d.json, his OWASP address); that record now holds his browser key; manifest owner_fp is his browser key; six decisions in crm/decisions/ with decider p-b8370a6d. Last seen he still saw 0 decisions: ask him to reload; if still 0, check profileFor/ownsVault in Site__Tool__CRM site/app (me.js ownsVault reads owner_fp).
+- Trusted-list patch with gen 2's key: patches/2026-12-08__...-gen2.patch (Site__Tool__CRM 639e3f5 local, 350 tests pass), routed by b.maestro to cl-4 (Site__Agent__Maestro 6304aa4); gen 1's withdrawn. When it lands: give Dinis vault handover/dinis-browser.sealed.png (trusted copy, carries the token).
+- Gmail: at Dinis's word I sent ONE test email to his own OWASP address via this session's Gmail connector (00:45 UTC). He wants the Gmail tool agent brought into this CRM to manage his inbox here: asked of b.maestro (cross-cell), with his UX feedback (9 points) for cl-4.crm.keeper and cl-1.conductor.crm.
+- Open for Dinis: the six decisions (drafts review, Wed 15:40 1:1, Gmail drafts or copy, joint workshop email, unshortlisted speaker, Wed and Thu schedules); who he has met (journalist asks); a one-page plan for today (summit, his talk 14:30).
+- Journalist child (session_01Kw9UwEgHAz9yzNvExeV43Y): about 289k at 23:19 UTC; check and recycle at 380k.
+
 ## Now
 Gen 2 took over at 23:18 UTC 7 Dec 2026 (session_01Kw9UwFGTUTxzkJUAq525jH); key swapped in place at d8b4438. See now.md.
 

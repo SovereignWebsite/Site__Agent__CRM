@@ -24,9 +24,10 @@
 - 00:15 UTC 8 Dec: Dinis had not received the sealed QR. The live You page accepts a code from an untrusted sender if it carries the sender's key and the person confirms it. Made that version (signed by gen 2, carries gen 2's signing key, no token) and sent the picture in this session; Dinis confirms 0596 0577 5B39 4B41. Trusted copy with the token stays in the vault for when the keeper lands the patch.
 
 - 00:40 UTC 8 Dec: Dinis opened the vault in his browser (confirm path, read-only). His UX notes on the CRM tool site collected for its keeper (not sent yet). Vault: six open decisions for him (crm/decisions/), his browser marked owner (manifest owner_fp) and a member record with his browser key so Decisions and Today show them; checkCrm 0 errors. His Feedback-button message goes to cl-1's CRM team, not to me.
+- 00:45 UTC 8 Dec: Dinis's own record merged with his browser key; decisions' decider moved to it. One test email sent to his own address at his word. Gmail tool agent and his UX feedback (9 points) routed via b.maestro. ♻️ at about 350k: hand-over in restart.md.
 
 ## Cost (gen 2)
-- Cost: 4.57 USD, 200745 tokens of context (get_session, 23:59 UTC); paid tools: none; pushes today: 9.
+- Cost: 11.04 USD, 338948 tokens of context (get_session, 00:44 UTC); paid tools: none; pushes today: 14.
 
 ## Open (gen 2)
 - Trusted-list patch with cl-4.crm.keeper trusts gen 1's key: if it lands after gen 1's retirement, send an updated patch with my key and re-seal the browser QR.
