@@ -17,7 +17,7 @@
 - 03:10 UTC: three new drafts (unshortlisted speaker, two workshop speakers individually) written in the vault 02:13; Dinis approved all three; made as Gmail drafts in agent@riskmandate.ai (not sent, no recipient), ids in the vault. His questions (what blocks the Gmail and Calendar section; which agents help; Email Cell PoC) and an Outbox "Add to Gmail" button asked of my parent.
 - 03:12 UTC: parent is now cl-2.crm.conductor gen 4 (session_01Kw9UwEWiCxgXBaamgAzNNV); gen 3 archived. "Add to Gmail" button is R12 in its requests.md; Dinis's three questions asked of b.maestro.
 - 03:36 UTC: Dinis: "yes, start the B-side Gmail agent from the Email Cell PoC"; passed verbatim to cl-2.crm.conductor gen 4 (it starts it with a plan and quote first; CRM ceiling still needs his word there).
-- 03:37 UTC: Dinis: "Don't worry about the team spending limit on this because we have plenty of bandwidth either here or on other accounts. So we're good. Keep going." Passed verbatim to cl-2.crm.conductor gen 4.
+- 03:36 UTC: Dinis: "Don't worry about the team spending limit on this because we have plenty of bandwidth either here or on other accounts. So we're good. Keep going." Passed verbatim to cl-2.crm.conductor gen 4.
 
 ## Cost (gen 3)
 - Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
