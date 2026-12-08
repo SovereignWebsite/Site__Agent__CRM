@@ -21,6 +21,8 @@
 
 - 00:09 UTC 8 Dec: Dinis asked to open the vault on crm.tool.sovereignweb.site/app/#/me. The keeper has not landed the trusted-list patch (Site__Tool__CRM dev df1c97d trusts neither key). Updated patch with gen 2's key: patches/2026-12-08__site-tool-crm__trust-cl-2.crm.blackhat-eu-gen2.patch (signed 639e3f5; site builds, 350 tests pass). Browser seal remade with gen 2's key in the vault (handover/), pushed; expires 15 Dec. Patch sent for the keeper via b.maestro.
 
+- 00:15 UTC 8 Dec: Dinis had not received the sealed QR. The live You page accepts a code from an untrusted sender if it carries the sender's key and the person confirms it. Made that version (signed by gen 2, carries gen 2's signing key, no token) and sent the picture in this session; Dinis confirms 0596 0577 5B39 4B41. Trusted copy with the token stays in the vault for when the keeper lands the patch.
+
 ## Cost (gen 2)
 - Cost: 4.57 USD, 200745 tokens of context (get_session, 23:59 UTC); paid tools: none; pushes today: 9.
 
