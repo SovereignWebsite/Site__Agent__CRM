@@ -18,6 +18,7 @@
 - 03:12 UTC: parent is now cl-2.crm.conductor gen 4 (session_01Kw9UwEWiCxgXBaamgAzNNV); gen 3 archived. "Add to Gmail" button is R12 in its requests.md; Dinis's three questions asked of b.maestro.
 - 03:36 UTC: Dinis: "yes, start the B-side Gmail agent from the Email Cell PoC"; passed verbatim to cl-2.crm.conductor gen 4 (it starts it with a plan and quote first; CRM ceiling still needs his word there).
 - 03:36 UTC: Dinis: "Don't worry about the team spending limit on this because we have plenty of bandwidth either here or on other accounts. So we're good. Keep going." Passed verbatim to cl-2.crm.conductor gen 4.
+- 03:38 UTC: Dinis named the drawers model ("see the https://voicedebrief.ai/app/ workbench (this is one of our sites)"), sent to llm-dev and the conductor; and said yes to the B-side Gmail agent quote ("yes don't worry about spend, the accountant focus is on efficiency, not spend"), passed verbatim to the conductor.
 
 ## Cost (gen 3)
 - Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
