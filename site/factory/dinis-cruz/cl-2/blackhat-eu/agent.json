@@ -11,7 +11,7 @@
     "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
     "basis": "Dinis Cruz in cl-2.crm.conductor's session, about 15:53 UTC 7 Dec 2026: \"can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) ...\"",
     "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)",
-    "parent_now": "cl-2.crm.conductor@dinis gen 2, session_01Kw9UwF5ZdrLLGP8LbvgGTY",
+    "parent_now": "cl-2.crm.conductor@dinis gen 3, session_01Kw9UwEpMMEntdhEWf8qsAZ (key Site__Agent__Conductor 9ee8744, sha256:ab05fc0755a084a7)",
     "gen2": {
       "agent": "cl-2.crm.conductor@dinis gen 2",
       "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY",
@@ -43,7 +43,7 @@
   },
   "state": "gen 3: licensed 00:54 UTC 8 Dec; waiting for Dinis and for the trusted-list patch",
   "health": "healthy",
-  "updated": "2026-12-08T00:55Z",
+  "updated": "2026-12-08T01:07Z",
   "counts": {
     "people": 31,
     "organisations": 30,
