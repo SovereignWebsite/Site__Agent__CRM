@@ -69,12 +69,12 @@
     {
       "what": "licence round",
       "who": "cl-2.licence-to-operate gen 5",
-      "since": "2026-12-08T00:52Z"
+      "since": "2026-12-08T00:50Z"
     },
     {
       "what": "JML mover",
       "who": "cl-2.jml gen 5",
-      "since": "2026-12-08T00:52Z"
+      "since": "2026-12-08T00:50Z"
     }
   ],
   "wake": "none (reactive)",
@@ -89,7 +89,7 @@
       "started": "2026-12-07T22:23Z",
       "key": "7ce43b5 (signing sha256:34bf1e0580b148f6)",
       "area": "0b9ac6c",
-      "parent_now": "cl-2.crm.blackhat-eu@dinis gen 3 (told 00:47 UTC 8 Dec); context about 291k at 00:47 UTC"
+      "parent_now": "cl-2.crm.blackhat-eu@dinis gen 3 (told 00:47 UTC 8 Dec); context about 327k at 00:52 UTC"
     }
   ],
   "previous_generations": [

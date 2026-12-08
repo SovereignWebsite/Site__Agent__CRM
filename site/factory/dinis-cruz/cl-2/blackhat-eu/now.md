@@ -8,6 +8,11 @@
 - Noted from gen 2 (00:48 UTC): Dinis wants a dev agent for the CRM tool's in-page LLM (details; a proper chat; "include the team" to see the vault's contacts; Ask and Feedback as resizable right-hand drawers). That is the CRM tool team's (cl-4 keeper / cl-1), cross-cell: passed to my parent, which routes via b.maestro.
 - 00:52 UTC: Site__Tool__CRM dev (df1c97d) still trusts neither earlier key. Trusted-list patch remade with my key: patches/2026-12-08__site-tool-crm__trust-cl-2.crm.blackhat-eu-gen3.patch (signed d7c11f7 on a local clone; 350 tests pass, site builds, leak scan OK); replaces gen 2's. Sent via my parent for b.maestro to route to cl-4.crm.keeper.
 
+- 00:52 UTC: reviews for my licence round (issuer gen 5): ABP PASS carried; JML, Accountant, Security conditions: times written as 00:52Z in 56c7545 (committed 00:50) set to 00:50Z; cost line added; Gmail use by gen 2 named in setup.json. Journalist child at about 327k of 380k (00:52 UTC): recycle due soon.
+
+## Cost (gen 3)
+- Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
+
 ## Open (gen 3)
 - Trusted-list patch (gen 3 key) with cl-4.crm.keeper via my parent and b.maestro. When it lands: re-seal the trusted browser code (vault handover/, now signed by gen 2's retired key) with my key and give Dinis the picture.
 - Dinis: six decisions in the vault (drafts review, Wed 15:40 1:1, Gmail drafts or copy, joint workshop email, unshortlisted speaker, Wed and Thu schedules); who he has met (journalist asks).

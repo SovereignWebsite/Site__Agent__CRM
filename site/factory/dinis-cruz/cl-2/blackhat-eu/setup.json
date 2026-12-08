@@ -72,7 +72,8 @@
    "session tools: claude-code-remote (send_message, get_session, set_session_title, list_sessions) for messages, cost and title"
   ],
   "present_not_used_yet": "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai), name only, value never read; gen 3 would use it only to push to vault lw6wfak9",
-  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Gmail, Drive and media connectors present but not used by gen 3 (gen 2 sent one test email to Dinis's own address at his word) (names only, values never read)"
+  "not_used": "present in the environment but never used: AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY, CLOUDSDK_AUTH_ACCESS_TOKEN, OPENROUTER_API_KEY, GH_TOKEN and GITHUB_TOKEN beyond the session's own git use; Drive and media connectors present but not used (names only, values never read)",
+  "used_by_gen2": "Gmail connector of gen 2's session (claude.ai connector, send_message tool): ONE test email to Dinis's own OWASP address at 00:45 UTC 8 Dec, at Dinis's word in gen 2's session (session_01Kw9UwFGTUTxzkJUAq525jH; restart.md b597666; his exact words are in that session, not copied here). Gen 3 has not used Gmail and uses it only at Dinis's word in this session."
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
