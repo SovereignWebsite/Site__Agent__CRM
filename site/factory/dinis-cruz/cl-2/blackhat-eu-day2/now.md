@@ -46,9 +46,9 @@
 - 15:24 UTC: R1 met: Dinis, 15:23:10 UTC (event 1ed41f9a): "Yes, that's your lane, correct." (recorded in role.md). cl-2.abp gen 5 and cl-2.licence-to-operate gen 14 sessions inactive (send failed); asked my parent to relay. Licence now waits only on the root compact hook. Mani package build asked of my parent for b.maestro.
 
 - 15:26 UTC: cl-2.abp gen 6: R1 met (Site__Agent__ABP d475f53). Licence waits only on the root compact hook. Lesson again: times from date -u, events at their server time.
-- 15:31 UTC: parent gen 10: licence agents changed on Dinis's word (issuer gen 16 session_01Kw9UwCUb9PZyeCLwVgwLyQ; abp gen 7 session_01Kw9UwBMuHWqGetEFDKi29a). 15:32 UTC: R1 evidence sent to both; awaiting issuer gen 16 confirmation.
+- 15:31 UTC: parent gen 10: licence agents changed on Dinis's word (issuer gen 16 session_01Kw9UwCUb9PZyeCLwVgwLyQ; abp gen 7 session_01Kw9UwBMuHWqGetEFDKi29a). 15:32 UTC: R1 evidence sent to both. 15:32:58 UTC (server time): issuer gen 16 holds R1; it rechecks with JML gen 13 on the root hook patch 6038055 after its key swap. Nothing more needed from me.
 
 ## Open
 - Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform and Mani package (with b.maestro).
-- Licence round with issuer gen 16: R1 met (15:23:10, ABP d475f53); the root compact hook still to land.
+- Licence round: issuer gen 16 holds R1; only the root compact hook (6038055) to land, then JML gen 13 rechecks.
 - Counts (vault lw6wfak9, day 2, 13:10 UTC): sessions 2, meetings 11 (1 handed to day 1's keeper), people 13 new, leads 5, drafts 9 (1 on hold, 1 to day 1's keeper, 7 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 48, sent 0.

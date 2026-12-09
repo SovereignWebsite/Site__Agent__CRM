@@ -34,7 +34,7 @@
       "since": "2026-12-09T10:33Z"
     },
     {
-      "what": "issuer gen 16 to confirm R1 (sent 15:32 UTC); the root compact hook",
+      "what": "the root compact hook to land; JML gen 13 then rechecks (issuer gen 16 holds R1)",
       "who": "cl-2.abp, cl-2.licence-to-operate via cl-2.crm.conductor gen 10",
       "since": "2026-12-09T15:24Z"
     }
