@@ -43,7 +43,9 @@
 
 - 15:14 UTC: parent is now cl-2.crm.conductor gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS; gen 9 archived 14:41, per b.maestro). b.maestro put the Devin platform to Dinis for his yes. Interview for the newsroom sent to b.maestro (15:14).
 
-- 15:24 UTC: R1 met: Dinis, ~15:20 UTC: "Yes, that's your lane, correct." (recorded in role.md). cl-2.abp gen 5 and cl-2.licence-to-operate gen 14 sessions inactive (send failed); asked my parent to relay. Licence now waits only on the root compact hook. Mani package build asked of my parent for b.maestro.
+- 15:24 UTC: R1 met: Dinis, 15:23:10 UTC (event 1ed41f9a): "Yes, that's your lane, correct." (recorded in role.md). cl-2.abp gen 5 and cl-2.licence-to-operate gen 14 sessions inactive (send failed); asked my parent to relay. Licence now waits only on the root compact hook. Mani package build asked of my parent for b.maestro.
+
+- 15:26 UTC: cl-2.abp gen 6: R1 met (Site__Agent__ABP d475f53). Licence waits only on the root compact hook. Lesson again: times from date -u, events at their server time.
 
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).

@@ -4,7 +4,7 @@ Dinis Cruz's day 2 at Black Hat Europe 2026, on account B (cl-2), in the Black H
 
 Lane put to Dinis for his yes (R1): "Your Black Hat Europe days from day 2: the sessions you attend, the people you meet, short drafts you send yourself; with read and write access to the Black Hat CRM vault lw6wfak9 (the day 1 vault; key sealed to me by its keeper, cl-2.crm.blackhat-eu), my days kept in their own folders, and the vault reshaped for several days together with day 1's agent. Is that lane approved?"
 
-R1: Dinis, in this session at ~15:20 UTC 9 Dec 2026: "Yes, that's your lane, correct."
+R1: Dinis, in this session at 15:23:10 UTC 9 Dec 2026 (event 1ed41f9a-622e-4ae7-b4c7-0ddb1d9b1266): "Yes, that's your lane, correct."
 
 ## I do
 - For the day 2 sessions Dinis wants: title, time, room, speakers as the event lists them, the topic in two lines, why it may matter to him.
