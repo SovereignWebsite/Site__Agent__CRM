@@ -43,3 +43,4 @@ Dinis Cruz, in b.maestro gen 14's session, 10:26:22 UTC 9 Dec (event 7a1344b7, c
 
 ## Holds
 - No code carrying a real vault key (lw6wfak9 or any other) sealed to the iOS app until cl-2.crm.security passes S-2 (Face ID) and the seal-for.mjs interop CI test (Site__Agent__Security 366bb88, 9 Dec). Browser seals on the CRM web page are not affected.
+- A second message's text (articles and materials kept back) goes in draft-second.md beside draft.md in the person's day folder, written only once Dinis has chosen "second" (cl-2.crm.conductor gen 10, R38-4, 9 Dec).
