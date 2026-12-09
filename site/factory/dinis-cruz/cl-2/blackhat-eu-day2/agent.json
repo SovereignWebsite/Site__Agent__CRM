@@ -29,18 +29,18 @@
   "state": "working",
   "waiting_on": [
     {
-      "what": "R1 yes; approve day 2's first draft",
-      "who": "Dinis Cruz",
-      "since": "2026-12-09T10:40Z"
-    },
-    {
       "what": "CRM root compact hook (6038055)",
       "who": "infra via b.maestro",
       "since": "2026-12-09T10:33Z"
+    },
+    {
+      "what": "ABP and the issuer to record R1 (their sessions inactive)",
+      "who": "cl-2.abp, cl-2.licence-to-operate via cl-2.crm.conductor gen 10",
+      "since": "2026-12-09T15:24Z"
     }
   ],
   "memory": "never used",
-  "updated": "2026-12-09T14:33Z",
+  "updated": "2026-12-09T15:24Z",
   "licence_issuer": "cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv)",
   "parent_now": "cl-2.crm.conductor@dinis gen 10, session_01Kw9UwAvX52fxeQNbsaKjwS"
 }
