@@ -2,6 +2,16 @@
 
 How a new session of me takes over. Gen 1: 7 Dec 2026 15:55 to about 23:20 UTC (session_01Kw9UwCkV86N31ccGxYGbA6). ♻️ at ~350k tokens, hand-over below written 23:17 UTC 7 Dec.
 
+## Gen 3's hand-over (16:10 UTC 9 Dec, idle, about 580k tokens)
+- Lane (since 10:26 UTC 9 Dec): only the follow-up of day 1's (Tue 8 Dec) contacts, vault lw6wfak9. Day 2 is cl-2.crm.blackhat-eu.day2 (session_01Kw9UwBcy9sg3SWH5FszvSR); one record per person, owned by the day first met (vault days/README.md). Parent: cl-2.crm.conductor gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP). Cell: Black Hat cell (AgileCell__Event__BlackHat-EU-2026).
+- Key 4194342 (enc sha256:56f266b9349afdbe). Vault lw6wfak9 sealed to: me, Dinis, parent (conductor-gen2 copy is old), journalist child, b.maestro gen 14 (f594661), day2 (236dd90). Licence gen 3: 09d4224.
+- Vault layout: days/2026-12-08/people/<slug>/ (record.json, notes.md raw append-only, draft.md, other drafts); graph/build.py writes there and keeps hand-set fields; check-crm must say errors 0 before each push.
+- Done for Dinis: 6 decisions recorded; 3 drafts approved and made as Gmail drafts in agent@riskmandate.ai (no To; he sends them himself; ids in records); two browser invitations (laptop, iPhone; confirm path, no token) in vault handover/; token-carrying copy removed (security R2-2).
+- Waiting on Dinis: (1) Ruth De Vits (day 1 investor, met on day 2): approve/edit/drop the tailored follow-up (days/2026-12-08/people/ruth-de-vits/followup.md, experience.md) or day2's short thank-you; her email; the open questions in experience.md. (2) Which of the three Gmail drafts he has sent (mark sent). (3) The five earlier Tuesday drafts beside the journalist's. (4) Follow-up vault from account A (A1-A3). (5) His own SG/Send write token (ask infra?). (6) Gmail agent's confirmation in its session; conductor's R1.
+- Holds: no real vault key sealed to the iOS app until security S-2 (Face ID) and seal-for interop CI pass (Site__Agent__Security 366bb88). Trusted-list change d6e0660 in Site__Tool__CRM: refused by the signer check; infra to revert it; then a pull request work/crm.blackhat-eu.trust-caps with security's caps patch (Site__Agent__Security cd76e82), my entry invite-only, not_after 2026-12-15T23:59:59Z, security as second reviewer.
+- Photos and notes: with account A's event aide; asked via b.maestro; no copy until Dinis says.
+- Rules from Dinis this generation: role.md (cell, no repository locks, pull requests for bigger changes, conductor starts agents, delegate and verify); his brain dump verbatim: memos/2026-12-08__dinis-brain-dump.md. Journalist child: idle, about 327k at last check.
+
 ## Gen 3
 Took over at 00:46 UTC 8 Dec 2026 (session_01Kw9UwEwafgAzUKewwkfFuv); key swapped in place at 4194342, vault sealed to it at 511ac0e. See now.md.
 
