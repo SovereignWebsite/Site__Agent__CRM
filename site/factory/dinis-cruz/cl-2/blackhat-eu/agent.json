@@ -36,14 +36,15 @@
       "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)",
       "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)",
       "cl-2.crm.blackhat-eu@dinis gen 3 (sha256:56f266b9349afdbe; sealed by gen 2 at 511ac0e as sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc, replacing gen 2's)",
-      "b.maestro gen 14 (sha256:27c2c9c1b2e6a6bb, Site__Agent__Maestro site/keys/maestro.b.json, 5312a34), sealed/lw6wfak9.b.maestro.enc"
+      "b.maestro gen 14 (sha256:27c2c9c1b2e6a6bb, Site__Agent__Maestro site/keys/maestro.b.json, 5312a34), sealed/lw6wfak9.b.maestro.enc",
+      "cl-2.crm.blackhat-eu.day2@dinis gen 1 (sha256:ab8d95fa66eba08a, key 4384952), sealed/lw6wfak9.cl-2.crm.blackhat-eu.day2.enc (236dd90), at Dinis's word in its session, event 4c50d6ae, 10:34 UTC 9 Dec"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
   "state": "gen 3: licensed 00:54 UTC 8 Dec; waiting for Dinis and for the trusted-list patch",
   "health": "healthy",
-  "updated": "2026-12-09T09:35Z",
+  "updated": "2026-12-09T10:35Z",
   "counts": {
     "people": 31,
     "organisations": 30,
