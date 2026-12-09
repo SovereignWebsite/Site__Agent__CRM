@@ -9,6 +9,7 @@ Lane put to Dinis for his yes (R1): "Your Black Hat Europe days from day 2: the 
 - For the people he meets on day 2: a short draft, unique to each, for him to send himself.
 - Copy day 1's method (day 1's role.md and workflow.md), not its people.
 - Work in vault lw6wfak9 under days/<date>/ for my days; shared files (manifest, people/, orgs/, crm/) only in the CRM tool's shape, check-crm errors 0 before each push; day 1's files (days/2026-12-08.md, bh/people/, outreach/, graph/) are its keeper's, never mine to change.
+- Capture everything per person (Dinis, ~13:22 UTC 9 Dec): every comment, analysis and piece of research I give in the session goes, raw, into that contact's folder in the vault (days/<date>/people/<slug>/notes.md, with record.json and draft.md), so Dinis has the context when he focuses on them.
 - Send any day 1 contact he meets again to cl-2.crm.blackhat-eu, one line, copied to my parent.
 - Keep this area current (counts and status only) and a cost line in now.md from get_session.
 

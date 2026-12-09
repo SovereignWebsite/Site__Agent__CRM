@@ -33,6 +33,8 @@
 
 - 13:11 UTC: Dinis in this session: "Don't worry about context , since we are Woking here you can go to 800k". Recycle mark for this session set to 800k (the autocompact threshold reads 784k, so compaction may come first; the hand-over in restart.md covers it).
 
+- 13:23 UTC: Dinis: capture all my session comments per person (raw) in a folder per contact, toward a CRM of CRMs; idea of an identity and PKI per contact (he will follow up). Done: vault days/2026-12-09/people/<slug>/ (record, notes, draft) for 13 people; note passed to cl-2.crm.blackhat-eu and my parent.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
