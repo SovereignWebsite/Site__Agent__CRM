@@ -35,6 +35,8 @@
 
 - 13:23 UTC: Dinis: capture all my session comments per person (raw) in a folder per contact, toward a CRM of CRMs; idea of an identity and PKI per contact (he will follow up). Done: vault days/2026-12-09/people/<slug>/ (record, notes, draft) for 13 people; note passed to cl-2.crm.blackhat-eu and my parent.
 
+- 13:35 to 14:11 UTC: Phoenix Security meeting (code-graph POC agreed, platform access coming; cost data, orchestration diagram and article, Memory Palace read and compared, instrumentation draft); Dinis's brief to the CRM team: follow-up at scale (briefs/2026-12-09__follow-up-at-scale.md).
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
