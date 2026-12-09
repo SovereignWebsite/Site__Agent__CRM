@@ -4,7 +4,7 @@
 - Why: Dinis moved the CRM daily agents to a lighter model and said they can be restarted (b.maestro session, event 93a56c22-e10e-49f4-8a08-453e6d97d4c9, 15:58:13 UTC; and 79f7504e, 15:58:27 UTC). Gen 1 ends at 40.15 USD (15:51 UTC).
 - State: day 2 closed by Dinis at 15:49 UTC. Everything is in vault lw6wfak9, days/2026-12-09/: start with wrap.md (counts, each person, what waits on Dinis), then README.md, sources/, ideas.md, people/<slug>/notes.md. Nothing has been sent to anyone.
 - Your lane now: day 2 follow-up only, in the vault. Drafts for Dinis; he sends. No capture of new days: day 3's keeper starts Thursday (day3-start.md).
-- Open task, yours: the freelance AI engineer package (people/mani-sarkar/: guidance, how-to, versions per platform, co-branded outline; brief workflow-joint-offer.md). Dinis: do it as CRM follow-up in the vault, no new team or repository. The interview stays unpublished.
+- Open task, yours: the freelance AI engineer package (the freelance engineer's folder in the vault: guidance, how-to, versions per platform, co-branded outline; brief workflow-joint-offer.md). Dinis: do it as CRM follow-up in the vault, no new team or repository. The interview stays unpublished.
 - Waiting on Dinis: details per draft; Mend.io call time zone; GitHub advisory research yes or no; OWASP council lead questions; LASR contact.
 - Licence: issuer gen 16 holds R1 (event 1ed41f9a, 15:23:10 UTC); only the root compact hook remains (infra has Dinis's yes, 15:58 UTC).
 - Steps: send your key to gen 1 (session_01Kw9UwBcy9sg3SWH5FszvSR); gen 1 commits the swap signed by its key and reseals lw6wfak9 to yours, then holds for the conductor (gen 11, session_01Kw9UwDKYiKJE3HnQsY1KPP) to check and archive.
@@ -17,7 +17,7 @@
 - Routed already: investor follow-up to cl-2.crm.blackhat-eu; deck and investor site to b.maestro (via my parent). Speak of people in messages without names where possible; names live in the vault.
 
 ## Update 15:18 UTC (at about 759k tokens, 35.31 USD; compaction near 784k)
-- Parent: cl-2.crm.conductor gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS). b.maestro gen 14 holds two asks for Dinis: Devin research platform; publishing the Mani interview (newsroom.sgit.ai). Vault day 2: 4 events (Black Hat briefing, GitHub RCE talk, OWASP Agentic AI Security Summit with council and panel), about 20 meetings, folders per person with notes and drafts, orgs/ (OWASP council, LASR), briefs in my area (follow-up at scale R38, article briefs, OWASP work map). Cost now past the 10 to 30 USD quote: told Dinis at 15:18.
+- Parent: cl-2.crm.conductor gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS). b.maestro gen 14 holds two asks for Dinis: Devin research platform; publishing the the freelance engineer interview (newsroom.sgit.ai). Vault day 2: 4 events (Black Hat briefing, GitHub RCE talk, OWASP Agentic AI Security Summit with council and panel), about 20 meetings, folders per person with notes and drafts, orgs/ (OWASP council, LASR), briefs in my area (follow-up at scale R38, article briefs, OWASP work map). Cost now past the 10 to 30 USD quote: told Dinis at 15:18.
 
 ## Update 15:51 UTC: day 2 closed (40.15 USD; 111,565 tokens after compaction)
 - Dinis closed day 2 at 15:49 UTC. The end-of-day pass is days/2026-12-09/wrap.md in the vault: counts, where each person stands, what waits on him, notes for day 3. Sent to anyone: nothing.

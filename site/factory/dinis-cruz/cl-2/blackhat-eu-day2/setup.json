@@ -71,7 +71,7 @@
   "commit": ""
  },
  "role_file": "role.md next to this file",
- "compact_hook": "none at the Site__Agent__CRM root yet; patch in patches/2026-12-09__site-agent-crm__root-compact-hook.patch (6038055), routed by cl-2.crm.conductor gen 9 to b.maestro for infra",
+ "compact_hook": "present: root SessionStart compact hook on Site__Agent__CRM dev (55b1d92: .claude/settings.json, .claude/hooks/after-compact.sh), put in by infra on Dinis's line (patch 6038055 from gen 1)",
  "previous_generation": {
   "generation": 1,
   "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",

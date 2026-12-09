@@ -7,7 +7,7 @@
 - 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
 - 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
 - 16:05 UTC: vault lw6wfak9 opened and cloned (key in ~/.sw-secret/vaults, mode 600, never printed); days/2026-12-09/ read. agent.json and setup.json moved to gen 2.
-- 16:10 UTC: freelance AI engineer package, first draft, pushed to the vault (people/mani-sarkar/package/: README, guidance, howto, 4 platform pages marked to verify, offer-outline); check-crm errors 0. For Dinis to approve; nothing sent or published.
+- 16:09 UTC: freelance AI engineer package, first draft, pushed to the vault (the freelance engineer's folder in the vault, package/: README, guidance, howto, 4 platform pages marked to verify, offer-outline); check-crm errors 0. For Dinis to approve; nothing sent or published.
 
 ---
 (gen 1's log follows)
@@ -56,7 +56,7 @@
 
 - 15:14 UTC: parent is now cl-2.crm.conductor gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS; gen 9 archived 14:41, per b.maestro). b.maestro put the Devin platform to Dinis for his yes. Interview for the newsroom sent to b.maestro (15:14).
 
-- 15:24 UTC: R1 met: Dinis, 15:23:10 UTC (event 1ed41f9a): "Yes, that's your lane, correct." (recorded in role.md). cl-2.abp gen 5 and cl-2.licence-to-operate gen 14 sessions inactive (send failed); asked my parent to relay. Licence now waits only on the root compact hook. Mani package build asked of my parent for b.maestro.
+- 15:24 UTC: R1 met: Dinis, 15:23:10 UTC (event 1ed41f9a): "Yes, that's your lane, correct." (recorded in role.md). cl-2.abp gen 5 and cl-2.licence-to-operate gen 14 sessions inactive (send failed); asked my parent to relay. Licence now waits only on the root compact hook. the freelance engineer package build asked of my parent for b.maestro.
 
 - 15:26 UTC: cl-2.abp gen 6: R1 met (Site__Agent__ABP d475f53). Licence waits only on the root compact hook. Lesson again: times from date -u, events at their server time.
 - 15:31 UTC: parent gen 10: licence agents changed on Dinis's word (issuer gen 16 session_01Kw9UwCUb9PZyeCLwVgwLyQ; abp gen 7 session_01Kw9UwBMuHWqGetEFDKi29a). 15:32 UTC: R1 evidence sent to both. 15:32:58 UTC (server time): issuer gen 16 holds R1; it rechecks with JML gen 13 on the root hook patch 6038055 after its key swap. Nothing more needed from me.
@@ -65,6 +65,6 @@
 
 ## Open
 - Day 2 closed by Dinis at 15:49 UTC. Day 3 (Thu 10 Dec) keeper: for my parent (conductor gen 11, told 15:55 UTC with the catalogue idea) and Dinis.
-- Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform, Mani package and the packaged services catalogue (with b.maestro).
+- Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform, the freelance engineer package and the packaged services catalogue (with b.maestro).
 - Licence round: issuer gen 16 holds R1; only the root compact hook (6038055) to land, then JML gen 13 rechecks.
 - Counts (vault lw6wfak9, day 2, 13:10 UTC): sessions 2, meetings 11 (1 handed to day 1's keeper), people 13 new, leads 5, drafts 9 (1 on hold, 1 to day 1's keeper, 7 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 48, sent 0.
