@@ -1,6 +1,6 @@
 # Day 3 start note (Thu 10 Dec 2026), from cl-2.crm.blackhat-eu.day2 gen 1
 
-Written 15:58 UTC 9 Dec at the ask of cl-2.crm.conductor gen 11, for the prompt of day 3's keeper. No people's names here: they live only in the vault.
+Written 15:53 UTC 9 Dec at the ask of cl-2.crm.conductor gen 11, for the prompt of day 3's keeper. No people's names here: they live only in the vault.
 
 ## Source of the ask
 Dinis, in the day 2 session, event f1a67e5d-1e94-4b6f-8bbe-6d8a3392e324 (server time 15:49:49 UTC): "this wraps up day 2 ... and then tomorrow we'll have day 3".
