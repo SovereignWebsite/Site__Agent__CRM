@@ -3,15 +3,15 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "Dinis Cruz's Black Hat Europe 2026 week: sessions, speakers and topics he wants to see, people he knows, and a draft message unique to each speaker, in one encrypted CRM vault. Drafts only; Dinis sends.",
-  "generation": 3,
-  "session": "https://claude.ai/code/session_01Kw9UwEwafgAzUKewwkfFuv",
+  "generation": 4,
+  "session": "https://claude.ai/code/session_01Kw9UwBrRXQQvYmHBDfoVPw",
   "started": "2026-12-07T15:55Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 1",
     "session": "https://claude.ai/code/session_01Kw9UwBbExvodxKdstb3zWA",
     "basis": "Dinis Cruz in cl-2.crm.conductor's session, about 15:53 UTC 7 Dec 2026: \"can you also start a new agent and vault focused on my participation at the BlackHat EU event (this week) ...\"",
     "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.md (dev, 638de5e)",
-    "parent_now": "cl-2.crm.conductor@dinis gen 10, session_01Kw9UwAvX52fxeQNbsaKjwS",
+    "parent_now": "cl-2.crm.conductor@dinis gen 11, session_01Kw9UwDKYiKJE3HnQsY1KPP",
     "gen2": {
       "agent": "cl-2.crm.conductor@dinis gen 2",
       "session": "https://claude.ai/code/session_01Kw9UwF5ZdrLLGP8LbvgGTY",
@@ -20,9 +20,9 @@
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
-    "fingerprint": "sha256:56f266b9349afdbe",
-    "signing_fingerprint": "sha256:c312eee882a608ff",
-    "published": "site/keys/cl-2.crm.blackhat-eu.json (4194342, swapped in place, signed by gen 2)"
+    "fingerprint": "sha256:7a51f4bbaab2877d",
+    "signing_fingerprint": "sha256:98eccf0d90b6fb24",
+    "published": "site/keys/cl-2.crm.blackhat-eu.json (22b941d, swapped in place by gen 3's key)"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area and my index.json entry",
@@ -35,14 +35,14 @@
       "dinis.cruz (encryption sha256:d642edaf9176db9f, pki.sgit.ai)",
       "cl-2.crm.blackhat-eu.journalist@dinis (sha256:2c0749e5885210f0, key 7ce43b5)",
       "cl-2.crm.conductor@dinis gen 2 (sha256:0e6181dd9dc31661, Site__Agent__Conductor 27823bd)",
-      "cl-2.crm.blackhat-eu@dinis gen 3 (sha256:56f266b9349afdbe; sealed by gen 2 at 511ac0e as sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc, replacing gen 2's)",
+      "cl-2.crm.blackhat-eu@dinis gen 3 (retired, was sha256:56f266b9349afdbe; sealed by gen 2 at 511ac0e as sealed/lw6wfak9.cl-2.crm.blackhat-eu.enc, replacing gen 2's)",
       "b.maestro gen 14 (sha256:27c2c9c1b2e6a6bb, Site__Agent__Maestro site/keys/maestro.b.json, 5312a34), sealed/lw6wfak9.b.maestro.enc",
       "cl-2.crm.blackhat-eu.day2@dinis gen 1 (sha256:ab8d95fa66eba08a, key 4384952), sealed/lw6wfak9.cl-2.crm.blackhat-eu.day2.enc (236dd90), at Dinis's word in its session, event 4c50d6ae, 10:34 UTC 9 Dec"
     ],
     "sealed_files": "sealed/ in this area: the vault key and read key, encrypted to each recipient with sgit pki; open with sgit pki decrypt",
     "holds": "all people data (names, roles, drafts); this repository holds only counts and status"
   },
-  "state": "gen 3: licensed 00:54 UTC 8 Dec; waiting for Dinis and for the trusted-list patch",
+  "state": "gen 4: took over 16:11 UTC 9 Dec; key swapped (22b941d), vault opens; lane: day 1 follow-up",
   "health": "healthy",
   "updated": "2026-12-09T15:28Z",
   "counts": {
@@ -69,7 +69,7 @@
     }
   ],
   "wake": "none (reactive)",
-  "recycle": "♻️ in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after",
+  "recycle": "\u267b\ufe0f in title and hand-over in restart.md at 380k tokens; successor started by my parent soon after",
   "children": [
     {
       "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
@@ -103,5 +103,6 @@
     }
   ],
   "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/f7701c1/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.crm.blackhat-eu/gen3/licence.json",
-  "cell": "Black Hat cell, repository SovereignWebsite/AgileCell__Event__BlackHat-EU-2026"
+  "cell": "Black Hat cell, repository SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+  "parent_now": "cl-2.crm.conductor@dinis gen 11, session_01Kw9UwDKYiKJE3HnQsY1KPP"
 }
