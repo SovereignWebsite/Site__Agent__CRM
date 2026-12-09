@@ -34,13 +34,13 @@
       "since": "2026-12-09T10:33Z"
     },
     {
-      "what": "ABP and the issuer to record R1 (their sessions inactive)",
+      "what": "issuer gen 16 to confirm R1 (sent 15:32 UTC); the root compact hook",
       "who": "cl-2.abp, cl-2.licence-to-operate via cl-2.crm.conductor gen 10",
       "since": "2026-12-09T15:24Z"
     }
   ],
   "memory": "never used",
   "updated": "2026-12-09T15:24Z",
-  "licence_issuer": "cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv)",
+  "licence_issuer": "cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ); abp gen 7 (session_01Kw9UwBMuHWqGetEFDKi29a)",
   "parent_now": "cl-2.crm.conductor@dinis gen 10, session_01Kw9UwAvX52fxeQNbsaKjwS"
 }
