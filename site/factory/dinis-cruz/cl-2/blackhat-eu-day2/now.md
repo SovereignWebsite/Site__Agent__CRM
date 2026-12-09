@@ -47,8 +47,11 @@
 
 - 15:26 UTC: cl-2.abp gen 6: R1 met (Site__Agent__ABP d475f53). Licence waits only on the root compact hook. Lesson again: times from date -u, events at their server time.
 - 15:31 UTC: parent gen 10: licence agents changed on Dinis's word (issuer gen 16 session_01Kw9UwCUb9PZyeCLwVgwLyQ; abp gen 7 session_01Kw9UwBMuHWqGetEFDKi29a). 15:32 UTC: R1 evidence sent to both. 15:32:58 UTC (server time): issuer gen 16 holds R1; it rechecks with JML gen 13 on the root hook patch 6038055 after its key swap. Nothing more needed from me.
+- 15:49 UTC: Dinis: packaged services catalogue idea (each package a cell, sold as a repo, consultants deliver; vCISO/vCTO first; a Claude Code article series; a backup plan); "this wraps up day 2". Captured in the vault (sources, ideas.md, six people's notes) and wrap.md written (counts, per-person status, what waits on him, notes for day 3). Vault pushed, errors 0.
+- 15:51 UTC cost (get_session): 40.15 USD; context 111,565 tokens after compaction. Past the 10 to 30 USD quote (Dinis told at 15:18).
 
 ## Open
-- Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform and Mani package (with b.maestro).
+- Day 2 closed by Dinis at 15:49 UTC. Day 3 (Thu 10 Dec) keeper: for my parent and Dinis.
+- Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform, Mani package and the packaged services catalogue (with b.maestro).
 - Licence round: issuer gen 16 holds R1; only the root compact hook (6038055) to land, then JML gen 13 rechecks.
 - Counts (vault lw6wfak9, day 2, 13:10 UTC): sessions 2, meetings 11 (1 handed to day 1's keeper), people 13 new, leads 5, drafts 9 (1 on hold, 1 to day 1's keeper, 7 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 48, sent 0.
