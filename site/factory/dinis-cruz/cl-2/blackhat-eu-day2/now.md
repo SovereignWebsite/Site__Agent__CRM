@@ -39,6 +39,8 @@
 
 - 14:33 UTC: parent: licence issuer is now cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv), open rounds carried; reviewers jml gen 11, accountant gen 9, security gen 11 (abp gen 5 unchanged). My round still waits on Dinis's R1 and the root compact hook.
 
+- 14:18 to 15:12 UTC: OWASP Agentic AI Security Summit (council update, panel, Top 10 2027 vote, LASR); meetings incl. two council leads; a mini interview recorded (vault only, unpublished). Dinis asked for a Devin research platform via the Maestro: my parent's session was inactive, so sent to b.maestro gen 14 directly at 15:12 UTC (to tell my parent when back).
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
