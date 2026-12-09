@@ -48,10 +48,11 @@
   "cost_line": "now.md"
  },
  "recycle": {
-  "mark": 380000,
+  "mark": 800000,
   "handover_file": "restart.md",
   "successor_started_by": "cl-2.crm.conductor@dinis",
-  "except": "not while Dinis is actively working with me (Site__Agent__Maestro CLAUDE.md)"
+  "except": "not while Dinis is actively working with me (Site__Agent__Maestro CLAUDE.md)",
+  "basis_this_session": "Dinis, in this session ~13:11 UTC 9 Dec: \"Don't worry about context , since we are Woking here you can go to 800k\""
  },
  "credentials_used": {
   "used": [
@@ -64,7 +65,7 @@
   "present_not_used": "Gmail, Drive and media connectors and other environment credentials: present, not used; names only, values never read (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-09T10:38Z",
+ "updated_at": "2026-12-09T13:11Z",
  "licence": {
   "file": "",
   "commit": ""

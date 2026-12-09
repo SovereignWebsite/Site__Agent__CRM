@@ -31,6 +31,8 @@
 
 - 12:45 to 13:10 UTC: four more meetings (a CEO on consulting via agentic teams; a press contact about PrompTugal; two students, one looking for a mentor, one vulnerability researcher), Dinis's two mentoring dictations kept verbatim in the vault. check-crm errors 0.
 
+- 13:11 UTC: Dinis in this session: "Don't worry about context , since we are Woking here you can go to 800k". Recycle mark for this session set to 800k (the autocompact threshold reads 784k, so compaction may come first; the hand-over in restart.md covers it).
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
