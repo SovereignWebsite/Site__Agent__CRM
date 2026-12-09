@@ -4,7 +4,10 @@
  "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",
  "generation": 1,
  "account": "cl-2 (account B)",
- "parent": {"agent": "cl-2.crm.conductor@dinis gen 9", "session": "https://claude.ai/code/session_01Kw9UwFH9QiRBhbJopwoCpg"},
+ "parent": {
+  "agent": "cl-2.crm.conductor@dinis gen 9",
+  "session": "https://claude.ai/code/session_01Kw9UwFH9QiRBhbJopwoCpg"
+ },
  "started_at": "2026-12-09T10:28Z",
  "basis": {
   "words": "Next can you create a new agent for day 2 of the bh event? So that the of from yesterday can be focused on the follow up of those contacts from yesterday",
@@ -14,16 +17,42 @@
  "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.day2.md (dev, c991f1b)",
  "lane": "Dinis's day 2 at Black Hat Europe 2026; drafts only; day 1's contacts go to cl-2.crm.blackhat-eu",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/blackhat-eu-day2/", "access": "push"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/blackhat-eu-day2/",
+  "access": "push"
+ },
  "working_repositories": [
-  {"repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026", "role": "the cell", "access": "read (git clone --depth 1)", "push_needed": false}
+  {
+   "repo": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026",
+   "role": "the cell",
+   "access": "read (git clone --depth 1)",
+   "push_needed": false
+  }
  ],
- "key": {"file": "site/keys/cl-2.crm.blackhat-eu.day2.json", "commit": "4384952", "fingerprint": "sha256:ab8d95fa66eba08a", "signing_fingerprint": "sha256:3a732ded7812b438"},
+ "key": {
+  "file": "site/keys/cl-2.crm.blackhat-eu.day2.json",
+  "commit": "4384952",
+  "fingerprint": "sha256:ab8d95fa66eba08a",
+  "signing_fingerprint": "sha256:3a732ded7812b438"
+ },
  "vault": "none yet (asked of Dinis); making one uses an SG/Send token, only on his yes in this session (R16), sealed to Dinis, my parent and b.maestro",
  "title": "<health> <activity> 🎫 cl-2.crm.blackhat-eu.day2@dinis (gen 1): <state>",
  "wake": "none (reactive)",
- "budget": {"owner": "Dinis Cruz", "model": "as get_session reports it (no model names in pushed files)", "paid_tools": "none", "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first", "cost_line": "now.md"},
- "recycle": {"mark": 380000, "handover_file": "restart.md", "successor_started_by": "cl-2.crm.conductor@dinis", "except": "not while Dinis is actively working with me (Site__Agent__Maestro CLAUDE.md)"},
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as get_session reports it (no model names in pushed files)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 380000,
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-2.crm.conductor@dinis",
+  "except": "not while Dinis is actively working with me (Site__Agent__Maestro CLAUDE.md)"
+ },
  "credentials_used": {
   "used": [
    "GitHub (session git proxy) for clone and push",
@@ -33,5 +62,12 @@
   "present_not_used": "Gmail, Drive and media connectors and any environment credentials (SG/Send token among them): present, not used; names only, values never read (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-09T10:30Z"
+ "updated_at": "2026-12-09T10:30Z",
+ "licence": {
+  "file": "",
+  "commit": ""
+ },
+ "role_file": "role.md next to this file",
+ "compact_hook": "none at the Site__Agent__CRM root yet; patch in patches/2026-12-09__site-agent-crm__root-compact-hook.patch (6038055), routed by cl-2.crm.conductor gen 9 to b.maestro for infra",
+ "previous_generation": null
 }
