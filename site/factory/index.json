@@ -112,6 +112,11 @@
               "agent": "cl-2.crm.blackhat-eu.journalist@dinis",
               "role": "cl-2.crm.blackhat-eu.journalist",
               "agent_json": "/factory/dinis-cruz/cl-2/blackhat-eu-journalist/agent.json"
+            },
+            {
+              "agent": "cl-2.crm.blackhat-eu.day2@dinis",
+              "role": "cl-2.crm.blackhat-eu.day2",
+              "agent_json": "/factory/dinis-cruz/cl-2/blackhat-eu-day2/agent.json"
             }
           ]
         }

@@ -1,0 +1,36 @@
+{
+  "agent": "cl-2.crm.blackhat-eu.day2@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "Dinis Cruz's day 2 at Black Hat Europe 2026: the sessions he wants, the people he meets, short drafts for him to send himself. Day 1's contacts and their follow-up stay with cl-2.crm.blackhat-eu.",
+  "generation": 1,
+  "emoji": "🎫",
+  "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",
+  "started": "2026-12-09T10:28Z",
+  "started_by": {
+    "agent": "cl-2.crm.conductor@dinis gen 9",
+    "session": "https://claude.ai/code/session_01Kw9UwFH9QiRBhbJopwoCpg",
+    "basis": "Dinis Cruz in b.maestro gen 14's session (session_01Kw9UwFF68a65ZgYuy11P3x), event 7a1344b7, 10:26:22 UTC 9 Dec 2026: \"Next can you create a new agent for day 2 of the bh event? So that the of from yesterday can be focused on the follow up of those contacts from yesterday\"",
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.day2.md (dev, c991f1b)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "cell": "Black Hat cell (SovereignWebsite/AgileCell__Event__BlackHat-EU-2026), CRM team",
+  "key": {
+    "file": "site/keys/cl-2.crm.blackhat-eu.day2.json",
+    "commit": "4384952",
+    "fingerprint": "sha256:ab8d95fa66eba08a",
+    "signing_fingerprint": "sha256:3a732ded7812b438"
+  },
+  "repositories": {
+    "home": "SovereignWebsite/Site__Agent__CRM (dev): this area, my key and my index.json entry",
+    "read": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026 (the cell); day 1's area site/factory/dinis-cruz/cl-2/blackhat-eu/ (method only)"
+  },
+  "vault": "none yet: asked of Dinis whether day 2 gets its own vault; until he says yes in this session, no people data outside this session",
+  "state": "onboarding",
+  "waiting_on": [
+    {"what": "R1 (lane in one sentence), which day and sessions are day 2, own vault or not", "who": "Dinis Cruz", "since": "2026-12-09T10:30Z"},
+    {"what": "licence round", "who": "cl-2.licence-to-operate gen 13", "since": "2026-12-09T10:30Z"}
+  ],
+  "memory": "never used",
+  "updated": "2026-12-09T10:30Z"
+}
