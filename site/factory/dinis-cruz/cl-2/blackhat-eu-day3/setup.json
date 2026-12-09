@@ -1,0 +1,44 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.blackhat-eu.day3@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDCCw9Yi9Kkw5SW31t",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
+ "started_at": "2026-12-09T16:25Z",
+ "basis": {
+  "words": "Can you start the CRM day 3 agent to capture what happens",
+  "where": "b.maestro gen 14's session session_01Kw9UwFF68a65ZgYuy11P3x, relayed verbatim by b.maestro",
+  "when": "2026-12-09T16:24Z"
+ },
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.day3.md (dev, d6fdcbd)",
+ "lane": "Dinis's day 3 at Black Hat Europe 2026 (Thu 10 Dec): capture only; drafts for Dinis to send",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/blackhat-eu-day3/", "access": "push"},
+ "working_repositories": [],
+ "key": {"file": "site/keys/cl-2.crm.blackhat-eu.day3.json", "commit": "98b9691", "fingerprint": "sha256:2be740c4776e4182", "signing_fingerprint": "sha256:346d42fc295f6dd7"},
+ "vault": "lw6wfak9, key opened 16:30 UTC 9 Dec into ~/.sw-secret/vaults (mode 600), never printed or committed",
+ "title": "<health> <activity> 🎫 cl-2.crm.blackhat-eu.day3@dinis (gen 1): <state>",
+ "wake": "none (reactive)",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as get_session reports it (no model names in pushed files)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {"policy": "daily agent: compact rather than recycle (Dinis via b.maestro event 93a56c22, 15:58 UTC 9 Dec)", "handover_file": "restart.md"},
+ "credentials_used": {
+  "used": [
+   "GitHub (session git proxy) for clone and push",
+   "my own signing key, made by tools/setup-signing.sh at 16:26 UTC 9 Dec; private half only in this container, never printed or committed",
+   "claude-code-remote session tools (get_session, set_session_title, send_message)",
+   "vault lw6wfak9's key: opened 16:30 UTC 9 Dec with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed"
+  ],
+  "present_not_used": "SG_SEND_ACCESS_TOKEN, Gmail, Drive and media connectors and other environment credentials: present, not used (R16) until Dinis says yes in this session."
+ },
+ "memory": "never used",
+ "updated_at": "2026-12-09T16:31Z",
+ "licence": {"file": "", "commit": ""},
+ "role_file": "role.md next to this file"
+}
