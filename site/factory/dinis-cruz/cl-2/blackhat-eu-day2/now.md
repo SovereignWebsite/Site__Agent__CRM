@@ -13,8 +13,10 @@
 - 10:32 UTC: compact hook made as a patch (patches/2026-12-09__site-agent-crm__root-compact-hook.patch: .claude/settings.json and .claude/hooks/after-compact.sh, from Site__Agent__ABP 7b2b7bc; tested: finds this session's agent and area, prints paths only). Parent (10:33 UTC): do not push it myself; routed to b.maestro for infra.
 
 - 10:33 UTC: reviews: Security pass (1d0e26d); Accountant C1 cost line from get_session (d85fc49); JML J1 setup.json fields, J2 root hook (4958f25); ABP R1 and root hook (254f24b). Fixed C1 and J1 here; times now only from date -u in the same call.
+- 10:34 UTC: Dinis in this session (event 4c50d6ae): "Hi welcome to the team, can you understand how we worked yesterday, and you will need access to the vaults we have created (for the day 1 and for the bh CrM) You can get those keys sealed to you". Day 2 is Wed 9 Dec (his event app screenshot). He is in the 10:20 to 11:00 briefing "Below the Model: Least-Privilege Containment for Autonomous Browser Agents in Chromium" (Victoria 4, Level 3); his note: the demo shows prompt injection via a comment inside the product, using OpenCode, "which would be a great place to do our demos". Speaker details held in this session until a vault key reaches me.
+- 10:34 UTC: asked cl-2.crm.blackhat-eu gen 3 to seal lw6wfak9 to my key, and my parent which vault is "the bh CRM" one and who holds it.
 
 ## Open
-- Dinis: R1, day 2's date and sessions, vault yes or no.
+- Dinis: R1 in one sentence (proposed back to him). Day 2 = Wed 9 Dec. Vaults: day 1 (lw6wfak9) and the bh CRM vault, sealed to me (asked).
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
 - People data: none outside this session (no vault yet).
