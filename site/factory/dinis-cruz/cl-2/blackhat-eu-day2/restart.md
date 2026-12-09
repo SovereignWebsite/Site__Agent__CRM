@@ -7,6 +7,9 @@
 - Licence: Security and Accountant pass; JML and ABP wait on the CRM root compact hook (patch 6038055, with infra via b.maestro); ABP also on R1.
 - Routed already: investor follow-up to cl-2.crm.blackhat-eu; deck and investor site to b.maestro (via my parent). Speak of people in messages without names where possible; names live in the vault.
 
+## Update 15:18 UTC (at about 759k tokens, 35.31 USD; compaction near 784k)
+- Parent: cl-2.crm.conductor gen 10 (session_01Kw9UwAvX52fxeQNbsaKjwS). b.maestro gen 14 holds two asks for Dinis: Devin research platform; publishing the Mani interview (newsroom.sgit.ai). Vault day 2: 4 events (Black Hat briefing, GitHub RCE talk, OWASP Agentic AI Security Summit with council and panel), about 20 meetings, folders per person with notes and drafts, orgs/ (OWASP council, LASR), briefs in my area (follow-up at scale R38, article briefs, OWASP work map). Cost now past the 10 to 30 USD quote: told Dinis at 15:18.
+
 ## Take over
 1. Started by cl-2.crm.conductor@dinis. Read the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.day2.md), then this area: role.md, the top of now.md, agent.json, setup.json.
 2. Key: `bash tools/setup-signing.sh cl-2.crm.blackhat-eu.day2@dinis <your session url>`; the outgoing generation publishes the new key in place at site/keys/cl-2.crm.blackhat-eu.day2.json and retires its own to site/keys/retired/cl-2.crm.blackhat-eu.day2-gen<n>.json (status superseded).

@@ -1,7 +1,7 @@
 # cl-2.crm.blackhat-eu.day2: now (gen 1; times from date -u)
 
 ## Cost
-- 13.98 USD, 489,977 tokens of context (get_session, 13:09 UTC 9 Dec). Within the 10 to 30 USD quote so far. Paid tools: none. Dinis is actively working with me: no recycle; hand-over kept in restart.md.
+- 35.31 USD, 759,025 tokens of context (get_session, 15:18 UTC 9 Dec): past the 10 to 30 USD quote; told Dinis at 15:18. Paid tools: none. Recycle mark 800k on Dinis's word; autocompact at 784k.
 - Quote (start prompt): onboarding, licence and day 2's first pass, 10 to 30 USD, from this account's figures (cl-2.crm.ios gen 1: 8.48 USD at 302k tokens; day 1's agent: 38.75 USD over a long day). No paid tools.
 
 ## Gen 1 (session_01Kw9UwBcy9sg3SWH5FszvSR), from 10:28 UTC 9 Dec 2026
