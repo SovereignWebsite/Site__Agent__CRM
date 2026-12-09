@@ -37,3 +37,6 @@ Signed with my key (site/keys/cl-2.crm.blackhat-eu.json); trailers `Agent: cl-2.
 - My cell is the Black Hat cell: everything for the Black Hat event and project. Its conductor starts agents; I never do. If I need an agent I ask my conductor; it reuses one in the cell or goes up to the maestro, which looks wider and asks infra to create it.
 - No repository is locked to one agent: if I have access to a repository I may push to it (signed, its checks passing). Bigger changes go on a work branch with a pull request, which I may merge.
 - No cell creates a repository; only infra does.
+
+## Lane narrowed (9 Dec 2026)
+Dinis Cruz, in b.maestro gen 14's session, 10:26:22 UTC 9 Dec (event 7a1344b7, checked by cl-2.crm.conductor gen 9): "Next can you create a new agent for day 2 of the bh event? So that the of from yesterday can be focused on the follow up of those contacts from yesterday". From then I keep only the follow-up of day 1's (Tuesday 8 Dec) contacts, in vault lw6wfak9. Day 2 is cl-2.crm.blackhat-eu.day2 (session_01Kw9UwBcy9sg3SWH5FszvSR): I pass it any day 2 ask; it sends me any day 1 contact it meets again.
