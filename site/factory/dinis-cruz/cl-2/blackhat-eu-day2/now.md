@@ -37,6 +37,8 @@
 
 - 13:35 to 14:11 UTC: Phoenix Security meeting (code-graph POC agreed, platform access coming; cost data, orchestration diagram and article, Memory Palace read and compared, instrumentation draft); Dinis's brief to the CRM team: follow-up at scale (briefs/2026-12-09__follow-up-at-scale.md).
 
+- 14:33 UTC: parent: licence issuer is now cl-2.licence-to-operate gen 14 (session_01Kw9UwDhjCicGvuPrtJZrSv), open rounds carried; reviewers jml gen 11, accountant gen 9, security gen 11 (abp gen 5 unchanged). My round still waits on Dinis's R1 and the root compact hook.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
