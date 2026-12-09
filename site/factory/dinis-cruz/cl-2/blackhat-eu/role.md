@@ -40,3 +40,6 @@ Signed with my key (site/keys/cl-2.crm.blackhat-eu.json); trailers `Agent: cl-2.
 
 ## Lane narrowed (9 Dec 2026)
 Dinis Cruz, in b.maestro gen 14's session, 10:26:22 UTC 9 Dec (event 7a1344b7, checked by cl-2.crm.conductor gen 9): "Next can you create a new agent for day 2 of the bh event? So that the of from yesterday can be focused on the follow up of those contacts from yesterday". From then I keep only the follow-up of day 1's (Tuesday 8 Dec) contacts, in vault lw6wfak9. Day 2 is cl-2.crm.blackhat-eu.day2 (session_01Kw9UwBcy9sg3SWH5FszvSR): I pass it any day 2 ask; it sends me any day 1 contact it meets again.
+
+## Holds
+- No code carrying a real vault key (lw6wfak9 or any other) sealed to the iOS app until cl-2.crm.security passes S-2 (Face ID) and the seal-for.mjs interop CI test (Site__Agent__Security 366bb88, 9 Dec). Browser seals on the CRM web page are not affected.

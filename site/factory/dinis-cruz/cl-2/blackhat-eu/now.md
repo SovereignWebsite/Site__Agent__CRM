@@ -30,6 +30,7 @@
 - 23:54 UTC: Dinis: photos are on "the other bh agent" (read as account A's event aide), "which we can now bring it in"; asked for the Gmail agent in this cell to implement its part; Gmail page on its own address, beside the batch send, emails sent manually for now. All relayed verbatim to cl-2.crm.conductor gen 7.
 - 10:28 UTC: lane narrowed to day 1 follow-up (Dinis in b.maestro gen 14's session, 10:26 UTC); day 2 is cl-2.crm.blackhat-eu.day2 (session_01Kw9UwBcy9sg3SWH5FszvSR). Parent: cl-2.crm.conductor gen 9. iOS vault scope given: lw6wfak9 only.
 - 13:27 UTC: vault lw6wfak9 sealed to cl-2.crm.blackhat-eu.day2 (236dd90) at Dinis's word in its session. A day 1 contact met on day 2: record updated, tailored follow-up drafted (email, experience plan, notes) for Dinis's review. Day 1 moved into days/2026-12-08/people/<slug>/ (31 people: record, raw append-only notes, drafts), per Dinis's per-contact folder wish; build.py updated; check-crm errors 0.
+- 15:09 UTC: cl-2.crm.security gen 4: no real vault key sealed to the iOS app (TestFlight 0.1.158) until S-2 Face ID and the seal-for interop CI test pass (Site__Agent__Security 366bb88). Agreed; also in role.md.
 
 ## Cost (gen 3)
 - Cost: 1.35 USD, 142730 tokens of context (get_session, 00:52 UTC); paid tools: none; pushes today: 4. Journalist child: 10.68 USD, 327115 tokens (get_session, 00:52 UTC).
