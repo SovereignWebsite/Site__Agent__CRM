@@ -23,8 +23,10 @@
 
 - 11:31 UTC: Dinis met a day 1 contact (an investor) and asked for a dedicated pitch deck and flow, a custom follow-up, a public deck and an investor Q&A site. Logged in the vault (day 2 folder; day 1's record untouched after I briefly overwrote it and restored it before any commit). Follow-up sent to cl-2.crm.blackhat-eu; the three builds sent to my parent with his words verbatim.
 
+- 11:36 UTC: Dinis: follow up with a CISO he has worked with before (met today). New person, org and lead in the vault, draft for him to complete. One vault push went out with check-crm errors 1 (lead time format); fixed in the next push (errors 0). Lesson: the push now runs only when check-crm says errors 0.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- Counts (vault lw6wfak9, day 2, 11:31 UTC): sessions 1, meetings 1 (day 1 contact, handed over), people 2 new, drafts 2 (1 on hold, 1 suggested to day 1's keeper), ideas 3, photos 24, sent 0.
+- Counts (vault lw6wfak9, day 2, 11:36 UTC): sessions 1, meetings 2 (1 handed to day 1's keeper), people 3 new, drafts 3 (1 on hold, 1 to day 1's keeper, 1 for Dinis), ideas 3, photos 26, sent 0.
