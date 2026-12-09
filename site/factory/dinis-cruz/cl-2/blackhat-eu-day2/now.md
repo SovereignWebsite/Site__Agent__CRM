@@ -19,8 +19,10 @@
 - 10:37 UTC: Dinis: second half of the briefing ("user intent to browser authority"; "lots of good connections with out ABP and LtO to be applied to the browser (and an evolution of SHarness too)"), and "Please feel free to refactor that vault to take into account that we are going to have multiple days".
 - 10:38 UTC: vault lw6wfak9 pushed twice with this environment's SG/Send token (for this vault only, on Dinis's words above): day 2 under days/2026-12-09/ (1 session, 1 person, 1 draft for his approval, sources); days/README.md index and README layout for multiple days; day 1 files not moved (proposed to day 1's keeper, who owns build.py). check-crm errors 0.
 
+- 10:40 to 10:54 UTC: Dinis sent the rest of the briefing (19 more photos), his ideas (User Intent, OpenCode as demo stage for ABP and LtO, articles on PrompTugal news as UK correspondent) and at ~10:54: "So on this session (right now) don't do any folllow up actions, just captured everything". All captured in vault lw6wfak9 days/2026-12-09/ (sources, sessions, people, ideas.md, article-draft.md, 23 photos). Nothing passed on to other agents; draft on hold.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- Counts (vault lw6wfak9, day 2): sessions 1, people 1, drafts 1 (awaiting Dinis), sent 0.
+- Counts (vault lw6wfak9, day 2, 10:54 UTC): sessions 1, people 2, drafts 1 (on hold), ideas 3, photos 23, sent 0.
