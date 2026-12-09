@@ -1,4 +1,13 @@
-# cl-2.crm.blackhat-eu.day2: now (gen 1; times from date -u)
+# cl-2.crm.blackhat-eu.day2: now (gen 2; times from date -u)
+
+## Gen 2 (session_01Kw9UwDKefdRZq21JE1g6Jo), from 16:01 UTC 9 Dec 2026
+- 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
+- 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
+- 16:05 UTC: vault lw6wfak9 opened and cloned (key in ~/.sw-secret/vaults, mode 600, never printed); days/2026-12-09/ read. agent.json and setup.json moved to gen 2.
+- Cost: unknown so far; get_session reads 0 for context, asked my parent for reads. Paid tools: none.
+
+---
+(gen 1's log follows)
 
 ## Cost
 - 35.31 USD, 759,025 tokens of context (get_session, 15:18 UTC 9 Dec): past the 10 to 30 USD quote; told Dinis at 15:18. Paid tools: none. Recycle mark 800k on Dinis's word; autocompact at 784k.

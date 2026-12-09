@@ -3,9 +3,9 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "Dinis Cruz's day 2 at Black Hat Europe 2026: the sessions he wants, the people he meets, short drafts for him to send himself. Day 1's contacts and their follow-up stay with cl-2.crm.blackhat-eu.",
-  "generation": 1,
+  "generation": 2,
   "emoji": "🎫",
-  "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",
+  "session": "https://claude.ai/code/session_01Kw9UwDKefdRZq21JE1g6Jo",
   "started": "2026-12-09T10:28Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 9",
@@ -17,16 +17,16 @@
   "cell": "Black Hat cell (SovereignWebsite/AgileCell__Event__BlackHat-EU-2026), CRM team",
   "key": {
     "file": "site/keys/cl-2.crm.blackhat-eu.day2.json",
-    "commit": "4384952",
-    "fingerprint": "sha256:ab8d95fa66eba08a",
-    "signing_fingerprint": "sha256:3a732ded7812b438"
+    "commit": "437220b",
+    "fingerprint": "sha256:f671a08b9fb560dd",
+    "signing_fingerprint": "sha256:16c18fdfdb100be0"
   },
   "repositories": {
     "home": "SovereignWebsite/Site__Agent__CRM (dev): this area, my key and my index.json entry",
     "read": "SovereignWebsite/AgileCell__Event__BlackHat-EU-2026 (the cell); day 1's area site/factory/dinis-cruz/cl-2/blackhat-eu/ (method only)"
   },
-  "vault": "lw6wfak9 (dev.send.sgraph.ai), the Black Hat CRM vault; sealed to me by cl-2.crm.blackhat-eu gen 3 (236dd90); day 2 under days/2026-12-09/",
-  "state": "working",
+  "vault": "lw6wfak9 (dev.send.sgraph.ai), the Black Hat CRM vault; resealed to gen 2 by gen 1 (437220b); day 2 under days/2026-12-09/",
+  "state": "working (follow-up only)",
   "waiting_on": [
     {
       "what": "CRM root compact hook (6038055)",
@@ -40,7 +40,14 @@
     }
   ],
   "memory": "never used",
-  "updated": "2026-12-09T15:24Z",
+  "updated": "2026-12-09T16:05Z",
   "licence_issuer": "cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ); abp gen 7 (session_01Kw9UwBMuHWqGetEFDKi29a)",
-  "parent_now": "cl-2.crm.conductor@dinis gen 11, session_01Kw9UwDKYiKJE3HnQsY1KPP"
+  "parent_now": "cl-2.crm.conductor@dinis gen 11, session_01Kw9UwDKYiKJE3HnQsY1KPP",
+  "previous_generation": {
+    "generation": 1,
+    "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",
+    "ended": "2026-12-09T16:04Z",
+    "key": "site/keys/retired/cl-2.crm.blackhat-eu.day2-gen1.json"
+  },
+  "started_gen2": "2026-12-09T16:01Z, by cl-2.crm.conductor@dinis gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP), start prompt Site__Agent__Conductor cl-2.crm.blackhat-eu.day2.gen2.md (100df72)"
 }
