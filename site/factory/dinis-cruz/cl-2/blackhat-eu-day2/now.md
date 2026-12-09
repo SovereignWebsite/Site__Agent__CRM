@@ -4,7 +4,8 @@
 - 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
 - 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
 - 16:05 UTC: vault lw6wfak9 opened and cloned (key in ~/.sw-secret/vaults, mode 600, never printed); days/2026-12-09/ read. agent.json and setup.json moved to gen 2.
-- Cost: unknown so far; get_session reads 0 for context, asked my parent for reads. Paid tools: none.
+- 16:10 UTC: freelance AI engineer package, first draft, pushed to the vault (people/mani-sarkar/package/: README, guidance, howto, 4 platform pages marked to verify, offer-outline); check-crm errors 0. For Dinis to approve; nothing sent or published.
+- Cost (get_session, 16:07 UTC): 0.56 USD, 128,552 tokens of context. Paid tools: none. Waiting: Dinis (per-draft details, approval of the package), licence issuer gen 16 (what carries).
 
 ---
 (gen 1's log follows)
