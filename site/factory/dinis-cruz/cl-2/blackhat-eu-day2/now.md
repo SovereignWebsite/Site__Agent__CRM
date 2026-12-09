@@ -51,7 +51,7 @@
 - 15:51 UTC cost (get_session): 40.15 USD; context 111,565 tokens after compaction. Past the 10 to 30 USD quote (Dinis told at 15:18).
 
 ## Open
-- Day 2 closed by Dinis at 15:49 UTC. Day 3 (Thu 10 Dec) keeper: for my parent and Dinis.
+- Day 2 closed by Dinis at 15:49 UTC. Day 3 (Thu 10 Dec) keeper: for my parent (conductor gen 11, told 15:55 UTC with the catalogue idea) and Dinis.
 - Dinis: details per draft; Mend.io call time zone; newsroom publishing, Devin platform, Mani package and the packaged services catalogue (with b.maestro).
 - Licence round: issuer gen 16 holds R1; only the root compact hook (6038055) to land, then JML gen 13 rechecks.
 - Counts (vault lw6wfak9, day 2, 13:10 UTC): sessions 2, meetings 11 (1 handed to day 1's keeper), people 13 new, leads 5, drafts 9 (1 on hold, 1 to day 1's keeper, 7 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 48, sent 0.
