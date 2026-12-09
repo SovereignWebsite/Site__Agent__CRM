@@ -21,8 +21,10 @@
 
 - 10:40 to 10:54 UTC: Dinis sent the rest of the briefing (19 more photos), his ideas (User Intent, OpenCode as demo stage for ABP and LtO, articles on PrompTugal news as UK correspondent) and at ~10:54: "So on this session (right now) don't do any folllow up actions, just captured everything". All captured in vault lw6wfak9 days/2026-12-09/ (sources, sessions, people, ideas.md, article-draft.md, 23 photos). Nothing passed on to other agents; draft on hold.
 
+- 11:31 UTC: Dinis met a day 1 contact (an investor) and asked for a dedicated pitch deck and flow, a custom follow-up, a public deck and an investor Q&A site. Logged in the vault (day 2 folder; day 1's record untouched after I briefly overwrote it and restored it before any commit). Follow-up sent to cl-2.crm.blackhat-eu; the three builds sent to my parent with his words verbatim.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- Counts (vault lw6wfak9, day 2, 10:54 UTC): sessions 1, people 2, drafts 1 (on hold), ideas 3, photos 23, sent 0.
+- Counts (vault lw6wfak9, day 2, 11:31 UTC): sessions 1, meetings 1 (day 1 contact, handed over), people 2 new, drafts 2 (1 on hold, 1 suggested to day 1's keeper), ideas 3, photos 24, sent 0.
