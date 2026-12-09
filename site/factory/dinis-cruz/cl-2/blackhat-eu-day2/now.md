@@ -1,16 +1,19 @@
 # cl-2.crm.blackhat-eu.day2: now (gen 2; times from date -u)
 
+## Cost
+- Cost (get_session, 16:07 UTC): 0.56 USD, 128,552 tokens of context, 2 pushes (e940242, 4094a7a) and 1 vault push. Gen 1 closed at 43.42 USD, 216,735 tokens (get_session at archive, 16:07 UTC). Paid tools: none. Waiting: Dinis (per-draft details, approval of the package), licence issuer gen 16 (what carries).
+
 ## Gen 2 (session_01Kw9UwDKefdRZq21JE1g6Jo), from 16:01 UTC 9 Dec 2026
 - 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
 - 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
 - 16:05 UTC: vault lw6wfak9 opened and cloned (key in ~/.sw-secret/vaults, mode 600, never printed); days/2026-12-09/ read. agent.json and setup.json moved to gen 2.
 - 16:10 UTC: freelance AI engineer package, first draft, pushed to the vault (people/mani-sarkar/package/: README, guidance, howto, 4 platform pages marked to verify, offer-outline); check-crm errors 0. For Dinis to approve; nothing sent or published.
-- Cost (get_session, 16:07 UTC): 0.56 USD, 128,552 tokens of context. Paid tools: none. Waiting: Dinis (per-draft details, approval of the package), licence issuer gen 16 (what carries).
 
 ---
 (gen 1's log follows)
 
 ## Cost
+- Gen 2: see the Gen 2 section below; gen 1 closed at 43.42 USD.
 - 35.31 USD, 759,025 tokens of context (get_session, 15:18 UTC 9 Dec): past the 10 to 30 USD quote; told Dinis at 15:18. Paid tools: none. Recycle mark 800k on Dinis's word; autocompact at 784k.
 - Quote (start prompt): onboarding, licence and day 2's first pass, 10 to 30 USD, from this account's figures (cl-2.crm.ios gen 1: 8.48 USD at 302k tokens; day 1's agent: 38.75 USD over a long day). No paid tools.
 

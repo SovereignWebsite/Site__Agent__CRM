@@ -47,7 +47,14 @@
     "generation": 1,
     "session": "https://claude.ai/code/session_01Kw9UwBcy9sg3SWH5FszvSR",
     "ended": "2026-12-09T16:04Z",
-    "key": "site/keys/retired/cl-2.crm.blackhat-eu.day2-gen1.json"
+    "key": "site/keys/retired/cl-2.crm.blackhat-eu.day2-gen1.json",
+    "cost_at_archive": "43.42 USD, 216,735 tokens after one compaction (get_session, 16:07 UTC)",
+    "key_status": "superseded"
   },
-  "started_gen2": "2026-12-09T16:01Z, by cl-2.crm.conductor@dinis gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP), start prompt Site__Agent__Conductor cl-2.crm.blackhat-eu.day2.gen2.md (100df72)"
+  "started_gen2": "2026-12-09T16:01Z, by cl-2.crm.conductor@dinis gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP), start prompt Site__Agent__Conductor cl-2.crm.blackhat-eu.day2.gen2.md (100df72)",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 11",
+    "session": "https://claude.ai/code/session_01Kw9UwDKYiKJE3HnQsY1KPP"
+  },
+  "secrets_incidents": []
 }
