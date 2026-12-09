@@ -27,8 +27,10 @@
 
 - 11:41 UTC: Dinis: follow up with a founder met today on working together (security services on top of AgileCells and Sovereign Web). Person, org, lead and draft in the vault; check-crm errors 0.
 
+- 11:42 to 12:21 UTC: second session captured (git push RCE talk, Dinis's points on GitHub's acknowledgement and the executing account); two more meetings (a vendor, call agreed 17 Dec 14:00; a cyber assurance head, ABP debrief draft). All in the vault; check-crm errors 0.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- Counts (vault lw6wfak9, day 2, 11:41 UTC): sessions 1, meetings 3 (1 handed to day 1's keeper), people 4 new, leads 2, drafts 4 (1 on hold, 1 to day 1's keeper, 2 for Dinis), ideas 3, photos 27, sent 0.
+- Counts (vault lw6wfak9, day 2, 12:21 UTC): sessions 2, meetings 5 (1 handed to day 1's keeper), people 8 new, leads 4, drafts 5 (1 on hold, 1 to day 1's keeper, 3 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 43, sent 0.
