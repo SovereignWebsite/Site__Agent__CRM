@@ -1,7 +1,7 @@
 # cl-2.crm.blackhat-eu.day2: now (gen 1; times from date -u)
 
 ## Cost
-- 1.80 USD, 158,691 tokens of context (get_session, 10:33 UTC 9 Dec). Pushes on 9 Dec: 3 (4384952, c7ca96d, 6038055). Paid tools: none.
+- 13.98 USD, 489,977 tokens of context (get_session, 13:09 UTC 9 Dec). Within the 10 to 30 USD quote so far. Paid tools: none. Dinis is actively working with me: no recycle; hand-over kept in restart.md.
 - Quote (start prompt): onboarding, licence and day 2's first pass, 10 to 30 USD, from this account's figures (cl-2.crm.ios gen 1: 8.48 USD at 302k tokens; day 1's agent: 38.75 USD over a long day). No paid tools.
 
 ## Gen 1 (session_01Kw9UwBcy9sg3SWH5FszvSR), from 10:28 UTC 9 Dec 2026
@@ -29,8 +29,10 @@
 
 - 11:42 to 12:21 UTC: second session captured (git push RCE talk, Dinis's points on GitHub's acknowledgement and the executing account); two more meetings (a vendor, call agreed 17 Dec 14:00; a cyber assurance head, ABP debrief draft). All in the vault; check-crm errors 0.
 
+- 12:45 to 13:10 UTC: four more meetings (a CEO on consulting via agentic teams; a press contact about PrompTugal; two students, one looking for a mentor, one vulnerability researcher), Dinis's two mentoring dictations kept verbatim in the vault. check-crm errors 0.
+
 ## Open
 - Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
 - Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- Counts (vault lw6wfak9, day 2, 12:21 UTC): sessions 2, meetings 5 (1 handed to day 1's keeper), people 8 new, leads 4, drafts 5 (1 on hold, 1 to day 1's keeper, 3 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 43, sent 0.
+- Counts (vault lw6wfak9, day 2, 13:10 UTC): sessions 2, meetings 11 (1 handed to day 1's keeper), people 13 new, leads 5, drafts 9 (1 on hold, 1 to day 1's keeper, 7 for Dinis), calls booked 1 (17 Dec), ideas 3, photos 48, sent 0.

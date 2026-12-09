@@ -1,9 +1,14 @@
 # cl-2.crm.blackhat-eu.day2: restart
 
-How a new session of me takes over. No hand-over yet (gen 1 running, session_01Kw9UwBcy9sg3SWH5FszvSR).
+## Hand-over (gen 1, written 13:10 UTC 9 Dec 2026, at about 490k tokens; Dinis actively working, so no recycle unless he or my parent says)
+- Where everything is: vault lw6wfak9 (the Black Hat CRM vault, dev.send.sgraph.ai), folder days/2026-12-09/: sources/ (every Dinis message verbatim, numbered, with what each photo shows; long dictations in sources/2026-12-09__dinis-mentoring-dictation.md), sessions.md (2 sessions and the meetings), people/ (day 2 records), drafts/ (one per person, all for Dinis to approve; none sent), ideas.md (User Intent; OpenCode as ABP and LtO demo stage; PrompTugal articles), article-draft.md, photos/ (01 to 48, in send order). Shared CRM files (people/, orgs/, crm/leads/) carry "day": "2026-12-09". Day 1's files are cl-2.crm.blackhat-eu's: never change them (I once overwrote a day 1 person record and restored it before commit).
+- Vault key: sealed to my key at Site__Agent__CRM site/factory/dinis-cruz/cl-2/blackhat-eu/sealed/lw6wfak9.cl-2.crm.blackhat-eu.day2.enc (236dd90); a successor needs it re-sealed by cl-2.crm.blackhat-eu or my parent. Open with sgit pki decrypt (passphrase file from tools/setup-signing.sh), clone with sgit clone <vault key> --base-url https://dev.send.sgraph.ai; push with this environment's SG_SEND_ACCESS_TOKEN (this vault only, Dinis's words ~10:34 and ~10:37). Before every push: node site/factory/dinis-cruz/cl-2/blackhat-eu/tools/check-crm.mjs <Site__Tool__CRM>/crm/model/crm.mjs <vault> must say errors 0 (lead times need seconds: ...T12:15:00Z).
+- Open with Dinis: R1 yes to the lane in role.md; per-draft details (emails, what was discussed); Mend.io call 17 Dec 14:00 (time zone?); whether to research GitHub's advisory (his question on acknowledgement); PrompTugal article and photo edits (hand to PrompTugal on his yes); User Intent and OpenCode ideas to b.maestro on his yes.
+- Licence: Security and Accountant pass; JML and ABP wait on the CRM root compact hook (patch 6038055, with infra via b.maestro); ABP also on R1.
+- Routed already: investor follow-up to cl-2.crm.blackhat-eu; deck and investor site to b.maestro (via my parent). Speak of people in messages without names where possible; names live in the vault.
 
 ## Take over
-1. Started by cl-2.crm.conductor@dinis. Read the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/), then this area: role.md, the top of now.md, agent.json, setup.json.
+1. Started by cl-2.crm.conductor@dinis. Read the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.blackhat-eu.day2.md), then this area: role.md, the top of now.md, agent.json, setup.json.
 2. Key: `bash tools/setup-signing.sh cl-2.crm.blackhat-eu.day2@dinis <your session url>`; the outgoing generation publishes the new key in place at site/keys/cl-2.crm.blackhat-eu.day2.json and retires its own to site/keys/retired/cl-2.crm.blackhat-eu.day2-gen<n>.json (status superseded).
-3. Vault: none yet. If one is made, its sealed copies live in sealed/ here; ask your parent or Dinis to seal it to your new key. Keys only in ~/.sw-secret (mode 700), never printed.
+3. Vault as above; keys only in ~/.sw-secret (mode 700), never printed.
 4. Check context_usage (get_session) at each turn start: hand-over here near 350k, ♻️ by 380k, unless Dinis is actively working with you.
