@@ -37,7 +37,7 @@
   "fingerprint": "sha256:ab8d95fa66eba08a",
   "signing_fingerprint": "sha256:3a732ded7812b438"
  },
- "vault": "none yet (asked of Dinis); making one uses an SG/Send token, only on his yes in this session (R16), sealed to Dinis, my parent and b.maestro",
+ "vault": "lw6wfak9 (dev.send.sgraph.ai), the Black Hat CRM vault; sealed to me by cl-2.crm.blackhat-eu gen 3 (236dd90); day 2 under days/2026-12-09/; key in ~/.sw-secret/vaults (mode 600), never printed",
  "title": "<health> <activity> 🎫 cl-2.crm.blackhat-eu.day2@dinis (gen 1): <state>",
  "wake": "none (reactive)",
  "budget": {
@@ -57,12 +57,14 @@
   "used": [
    "GitHub (session git proxy) for clone and push",
    "my own signing key, made by tools/setup-signing.sh; private half only in this container, never printed or committed",
-   "claude-code-remote session tools (get_session, set_session_title, send_message)"
+   "claude-code-remote session tools (get_session, set_session_title, send_message)",
+   "vault lw6wfak9's key: opened 10:36 UTC 9 Dec from the copy sealed to me (236dd90) with sgit pki decrypt into ~/.sw-secret/vaults, never printed or committed",
+   "SG_SEND_ACCESS_TOKEN (dev.send.sgraph.ai), for pushes to vault lw6wfak9 only, on Dinis's words in this session (~10:34 and ~10:37 UTC 9 Dec); value never read or printed"
   ],
-  "present_not_used": "Gmail, Drive and media connectors and any environment credentials (SG/Send token among them): present, not used; names only, values never read (R16)"
+  "present_not_used": "Gmail, Drive and media connectors and other environment credentials: present, not used; names only, values never read (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-09T10:30Z",
+ "updated_at": "2026-12-09T10:38Z",
  "licence": {
   "file": "",
   "commit": ""

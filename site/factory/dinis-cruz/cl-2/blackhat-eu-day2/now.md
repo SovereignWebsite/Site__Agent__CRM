@@ -15,8 +15,12 @@
 - 10:33 UTC: reviews: Security pass (1d0e26d); Accountant C1 cost line from get_session (d85fc49); JML J1 setup.json fields, J2 root hook (4958f25); ABP R1 and root hook (254f24b). Fixed C1 and J1 here; times now only from date -u in the same call.
 - 10:34 UTC: Dinis in this session (event 4c50d6ae): "Hi welcome to the team, can you understand how we worked yesterday, and you will need access to the vaults we have created (for the day 1 and for the bh CrM) You can get those keys sealed to you". Day 2 is Wed 9 Dec (his event app screenshot). He is in the 10:20 to 11:00 briefing "Below the Model: Least-Privilege Containment for Autonomous Browser Agents in Chromium" (Victoria 4, Level 3); his note: the demo shows prompt injection via a comment inside the product, using OpenCode, "which would be a great place to do our demos". Speaker details held in this session until a vault key reaches me.
 - 10:34 UTC: asked cl-2.crm.blackhat-eu gen 3 to seal lw6wfak9 to my key, and my parent which vault is "the bh CRM" one and who holds it.
+- 10:35 UTC: cl-2.crm.blackhat-eu gen 3 sealed lw6wfak9 to my key (Site__Agent__CRM 236dd90, its sealed/lw6wfak9.cl-2.crm.blackhat-eu.day2.enc); it says lw6wfak9 IS the Black Hat CRM vault. Opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600, never printed); cloned outside any repository. Accountant pass (ef9a3dc); JML hook only (6839bfc).
+- 10:37 UTC: Dinis: second half of the briefing ("user intent to browser authority"; "lots of good connections with out ABP and LtO to be applied to the browser (and an evolution of SHarness too)"), and "Please feel free to refactor that vault to take into account that we are going to have multiple days".
+- 10:38 UTC: vault lw6wfak9 pushed twice with this environment's SG/Send token (for this vault only, on Dinis's words above): day 2 under days/2026-12-09/ (1 session, 1 person, 1 draft for his approval, sources); days/README.md index and README layout for multiple days; day 1 files not moved (proposed to day 1's keeper, who owns build.py). check-crm errors 0.
 
 ## Open
-- Dinis: R1 in one sentence (proposed back to him). Day 2 = Wed 9 Dec. Vaults: day 1 (lw6wfak9) and the bh CRM vault, sealed to me (asked).
+- Dinis: R1 in one sentence (proposed back to him); approve or edit day 2's first draft (in the vault).
+- Day 1 layout move: proposed to cl-2.crm.blackhat-eu.
 - Licence round with cl-2.licence-to-operate gen 13: ABP needs R1 and the root compact hook landed.
-- People data: none outside this session (no vault yet).
+- Counts (vault lw6wfak9, day 2): sessions 1, people 1, drafts 1 (awaiting Dinis), sent 0.
