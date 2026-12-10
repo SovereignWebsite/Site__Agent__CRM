@@ -21,3 +21,4 @@
 
 - 14:20 UTC 10 Dec: Dinis closed day 3 (about 14:19 UTC). Day 3 in the vault (counts only): 3 sessions, 8 people, 59 photos, 8 unsent drafts, wrap.md written. Guidance note from Dinis (analyses of all three days readable in the CRM on the web and in the app) sent verbatim to b.maestro, copied to the conductor and the day 1 and day 2 keepers. Link to the CRM iOS agent (cl-2.crm.ios gen 1, session_01Kw9UwEAvZmx9oFPrQGSKXs) given to Dinis. Nothing sent to anyone outside.
 - Open: R1; contacts and links for the drafts (in the vault); Dinis's answers on the vault wrap.
+- 14:48 UTC 10 Dec: map step (relay from the conductor of Dinis's words, 14:24 UTC): days/2026-12-10/map.md written in the vault, vault commit obj-cas-imm-30b21dc631da. Counts only: 8 people mapped, 35 open questions, 5 shared person records, 5 shared orgs, 3 sessions, 59 photos. check-crm errors 0. Holding.
