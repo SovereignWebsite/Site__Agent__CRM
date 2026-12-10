@@ -37,10 +37,11 @@
  "title": "<health> <activity> 🎫 cl-8.crm.blackhat-eu@dinis (gen 1): <state>",
  "budget": {
   "owner": "Dinis Cruz",
-  "model": "as get_session reports it (no model names in pushed files)",
+  "model": "read from get_session at each wake (configured_model and last_served_model); not typed here, because the every-prompt lines forbid model names in pushed files",
   "paid_tools": "none",
   "quote": "map step 3 to 8 USD; fill later quoted separately from account B's figures for the same role; not a firm quote",
-  "cost_line": "now.md"
+  "cost_line": "now.md",
+  "model_note": "get_session at 19:06 UTC 10 Dec reports a lighter-model alias (daily agent), as the start prompt says"
  },
  "recycle": {
   "policy": "daily agent on the lighter model: compact, do not recycle",
@@ -55,12 +56,32 @@
   "present_not_used": "all other connectors and environment credentials (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-10T19:06Z",
+ "updated_at": "2026-12-10T19:08Z",
  "role_file": "role.md next to this file",
  "three_repositories": {
   "agent_type": "SovereignWebsite/Site__Agent__CRM (home; push)",
   "cell": "AgileCell__Event__BlackHat-EU-2026 (read by clone; led from another account; no write)",
   "project": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation (per the survey; read by clone only) and vault lw6wfak9 (read; write only after Dinis's yes in my session)",
   "basis": "Dinis, 10 Dec 2026 15:29:52Z, in cl-8.jml gen 4's session, relayed by cl-8.crm.conductor gen 7 (Site__Agent__Conductor 0b603e3, three-repositories.md)"
- }
+ },
+ "repositories_by_kind": {
+  "agent_type": "Site__Agent__CRM (push)",
+  "cell": "AgileCell__Event__BlackHat-EU-2026 (read by clone)",
+  "project": "Site__Delivery__F-0021__Black-Hat-Presentation (read by clone) and vault lw6wfak9"
+ },
+ "cell_map": {
+  "cell": "AgileCell__Event__BlackHat-EU-2026",
+  "my_part": "single writer to vault lw6wfak9 for the cell, after Dinis's yes in my session",
+  "readers_who_send_me_text": [
+   "cl-8.crm.outreach",
+   "cl-8.crm.researcher",
+   "cl-8.crm.librarian"
+  ],
+  "hand_map_shape_to": [
+   "cl-8.crm.ux",
+   "cl-8.crm.llm-dev"
+  ]
+ },
+ "secrets_incidents": "none. Vault keys opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; one first decrypt attempt hung for want of the passphrase on stdin and exposed nothing.",
+ "lane_confirmation": "asked of Dinis in this session at 15:15 UTC 10 Dec; no answer yet"
 }
