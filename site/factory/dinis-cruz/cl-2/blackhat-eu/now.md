@@ -4,6 +4,7 @@
 - 16:11 UTC: started by cl-2.crm.conductor gen 11 (basis: Dinis, b.maestro gen 14's session, 15:58 UTC; model per get_session). Lane: day 1 follow-up, drafts only. Open items for Dinis: see gen 3's hand-over in restart.md.
 - 16:14 UTC: key made (enc sha256:7a51f4bbaab2877d, sign sha256:98eccf0d90b6fb24); gen 3 swapped it in place 22b941d and sealed lw6wfak9 to me 6506400. Checked: key file matches mine; sealed copy opens; vault clones. agent.json and setup.json moved to gen 4.
 - 14:21 UTC 10 Dec: from day3 gen 1 (peer message, second-hand): Dinis, 14:19 UTC 10 Dec, sent verbatim to b.maestro: every analysis written for day 1 should be readable in the CRM on the web and in the app, per person, with mappings and flows; he has not read them yet. Details with b.maestro; I wait for them via my parent, no action taken.
+- 14:52 UTC 10 Dec: day 1 map written (vault days/2026-12-08/map.md, committed locally, not yet pushed): 31 people, 95 analysis files, 31 shared person records, 29 shared org records, 78 open questions, 1 person also on another day; check-crm errors 0. Push waits for Dinis's yes in my own session (start prompt: a yes in another session does not carry); relay from the conductor noted. Nothing filled or fixed.
 - Cost (gen 4): context unknown at 16:14 UTC (get_session reads 0), own estimate about 60k; paid tools: none; pushes: 0.
 
 ## Gen 3 (session_01Kw9UwEwafgAzUKewwkfFuv), from 00:46 UTC 8 Dec 2026
