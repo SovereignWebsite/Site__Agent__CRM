@@ -5,6 +5,10 @@
 - 15:09 UTC: key made and published alone: 639f17d (encryption sha256:0f72dde09a8b8c4f, signing sha256:90fe930d969da135).
 - Predecessors left open: (1) day 1 map.md (31 people, 95 analysis files, 78 open questions) never pushed to lw6wfak9; (2) day 2 gaps: 5 without a draft, 4 without an org file, 8 without a lead, 10 with no email, no crm.vault/1 ids, lead next-steps point at a moved drafts/ path; day 3: 35 open questions, 8 unsent drafts for Dinis; (3) Dinis's answers (per-draft details, package approval, C2 ratify) and the journalist's three questions.
 
+- 15:18 UTC: lw6wfak9 and iyrukqrv sealed to me by the parent (Conductor 44b9f6c) and opened read only (keys in ~/.sw-secret/vaults, mode 600, never printed). Cloned both; no vault write.
+- Vault check (counts only): lw6wfak9 holds days/ (3 days, 364 files; people folders 31, 18, 8), shared people 54, orgs 49, leads 38, plus graph, journalist, handover, outreach, bh. iyrukqrv is crm.vault/1 "Design studios": orgs 10, notes 3, no days, no Black Hat data. Raw, debriefs, maps and crm.vault/1 records all sit in lw6wfak9.
+- Day 1 map rebuilt locally (not committed, not pushed): 31 people, 95 analysis files, 78 open questions, matching the hand-over; 31 shared person records, 8 with a draft, 23 without. check-crm errors 0. Push waits for Dinis's yes in this session.
+
 ## Waiting
 - Parent: check my key and seal lw6wfak9 (and iyrukqrv) to it.
 - Dinis: my lane in one sentence and his yes to write to lw6wfak9.
