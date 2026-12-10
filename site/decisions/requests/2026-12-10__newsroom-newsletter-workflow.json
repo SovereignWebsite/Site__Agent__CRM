@@ -1,0 +1,48 @@
+{
+ "v": 1,
+ "id": "2026-12-10__newsroom-newsletter-workflow",
+ "agent": "cl-1.newsroom.crm@dinis",
+ "account": "A (cl-1)",
+ "asked_at": "2026-12-10T20:27:30Z",
+ "session": "https://claude.ai/code/session_018yvwtQajcXERQVQUDVmbwM",
+ "title": "The newsroom newsletter workflow 0.2 and its open choices",
+ "change": {
+  "repository": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "paths": [
+   "site/factory/dinis-cruz/cl-1/newsroom-crm/workflow.md"
+  ],
+  "commits": [],
+  "patch_ids": []
+ },
+ "why": "Defines how newsletter issues and personal issues are chosen, drafted, approved and sent (Dinis, 10 Dec: the workflow is the product). Unblocks the newsletter agent, the first 20 personal issues and the catch-up issue 10.",
+ "checks": [
+  "tools/check.sh: pass",
+  "no people's details in Git: pass",
+  "signatures: pass"
+ ],
+ "kind": "choice",
+ "flags": {
+  "main": false,
+  "money": false,
+  "legal": false,
+  "one_way_door": false,
+  "private_person": false,
+  "unfixed_vulnerability": false
+ },
+ "options": [
+  "1. Approve workflow.md 0.2 as the working workflow (a: yes; b: with changes)",
+  "2. Which Gmail account sends (a: Dinis's own for personal issues, a newsroom address later for the regular issue; b: a newsroom address for both)",
+  "3. Default rhythm (a: an issue per batch of three or more articles, else Friday weekly; b: Friday weekly only)",
+  "4. May the gateway send an approved batch (a: no, Dinis presses send until the first 20 personal issues are out; b: yes)",
+  "5. Author line (a: Dinis on personal issues, the newsletter agent on the regular issue; b: Dinis on both)",
+  "6. The newsletter agent (a: cl-1.maestro starts it; b: the keeper drafts until later)",
+  "7. Durable holder of the full vault keys, which today live only in the keeper's container (a: sealed to Dinis's browser key; b: another holder he names)"
+ ],
+ "recommendation": "1a, 2a, 3a, 4a, 5a, 6a, 7a",
+ "needed_by": "2026-12-11T18:00:00Z",
+ "links": [
+  "https://github.com/SovereignWebsite/Site__Agent__CRM/blob/dev/site/factory/dinis-cruz/cl-1/newsroom-crm/workflow.md",
+  "https://github.com/SGit-AI/SGit-AI__Website__Newsroom/blob/dev/admin/notes/2026-12-10__newsletter-plan/brief.md"
+ ]
+}

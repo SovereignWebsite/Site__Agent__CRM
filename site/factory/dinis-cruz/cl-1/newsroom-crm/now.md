@@ -9,11 +9,12 @@
 - 20:26 UTC: writer-15 (now journalist@newsroom.sgit.ai, its words) agreed the shape and picks-only access; its six comments folded in as draft 0.2 (picks with a line of why; batch file on Newsroom dev; double opt-in as `pending`, added to the vault's consent schema; checks before waiting-for-dinis; beta label; live-only links and verbatim quotes). Ready for Dinis.
 - 20:26 UTC: cl-1.maestro asked for open leads: none here; both vaults hold no people.
 
+- 20:27 UTC: JML review: conditions (Site__Agent__JML f7d6610). Fixed: role.md (memory line, decisions first, no private repository, no unfiltered sgit vault info), setup.json (basis with time and event, recycle numbers, licence, start_prompt, 8.1), restart.md key step. Open questions filed as decision request site/decisions/requests/2026-12-10__newsroom-newsletter-workflow.json for cl-1.decisions. Licence round opened (Site__Agent__Licence-to-Operate d1203c0).
+
 ## Open
-- workflow.md 0.2 for Dinis: his yes or changes, and its five questions.
+- Decision request 2026-12-10__newsroom-newsletter-workflow (seven choices) with cl-1.decisions; to Dinis only if it cannot solve it.
 - A durable holder for the full vault keys: they exist only in this container until sealed to Dinis (his browser key) or to whoever he names.
 - JML review (cl-1.jml gen 2, asked 20:21 UTC); licence round with security review (cl-1.licence-to-operate gen 4).
-- Questions for Dinis (writer-15 has put them): which Gmail account sends; per batch or Friday weekly; whether a gateway may send an approved batch; author line.
 
 ## Cost
 - Session model as get_session reports it; no paid tools; context checked each turn (get_session).

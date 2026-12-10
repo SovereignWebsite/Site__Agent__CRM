@@ -11,8 +11,9 @@
  "started_at": "2026-12-10T20:17Z",
  "basis": {
   "words": "yes start newsroom.crm",
-  "where": "cl-1.maestro gen 2's session (relayed in my start prompt); also his words in writer-15's session, ~17:55 UTC, relayed: \"Do it on account A... CL-1 newsroom CRM. Yes... it should be here... this is one that's going to be specific to the newsroom.\"",
-  "when": "10 Dec 2026"
+  "where": "cl-1.maestro gen 2's session session_018yvwtQ8JszmVNHVrwRPTPC, event 611259dd (found at source by cl-1.jml gen 2)",
+  "when": "2026-12-10T20:16:46Z",
+  "also": "his words in writer-15's session, ~17:55 UTC 10 Dec, relayed: \"Do it on account A... CL-1 newsroom CRM. Yes... it should be here... this is one that's going to be specific to the newsroom.\""
  },
  "lane": "The newsroom newsletter's CRM vault (contacts, consent, history, queues) and the newsletter workflow, with writer-15; drafts and records only",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
@@ -79,9 +80,10 @@
  },
  "recycle": {
   "mark": 380000,
-  "recycle_by": "successor running soon after the mark; compact instead while Dinis works with me directly",
+  "recycle_by": 380000,
   "handover_file": "restart.md",
-  "successor_started_by": "cl-1.maestro@dinis"
+  "successor_started_by": "cl-1.maestro@dinis",
+  "note": "successor running soon after the mark; compact instead while Dinis works with me directly"
  },
  "credentials_used": {
   "used": [
@@ -94,5 +96,15 @@
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-10T20:26Z"
+ "updated_at": "2026-12-10T20:27:30Z",
+ "licence": {
+  "file": null,
+  "commit": null,
+  "state": "round opened by cl-1.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate d1203c0); JML conditions (Site__Agent__JML f7d6610)"
+ },
+ "start_prompt": "Given by cl-1.maestro gen 2 at session start (session_018yvwtQ8JszmVNHVrwRPTPC to this session); not published as a file",
+ "private_repositories": "none, and never made (8.1)",
+ "decision_requests": [
+  "site/decisions/requests/2026-12-10__newsroom-newsletter-workflow.json"
+ ]
 }

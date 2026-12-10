@@ -9,6 +9,6 @@
 
 ## How a new session takes over
 1. You are started by cl-1.maestro. Read CLAUDE.md, START.md, this area (role.md, now.md, agent.json, setup.json, workflow.md once written), and the newsroom brief (SGit-AI__Website__Newsroom dev admin/notes/2026-12-10__newsletter-plan/brief.md).
-2. Key: `bash tools/setup-signing.sh cl-1.newsroom.crm@dinis <your session url>`; the outgoing generation swaps it in place and keeps its own at site/keys/retired/.
+2. Key: `bash tools/setup-signing.sh cl-1.newsroom.crm@dinis <your session url>`; the outgoing generation publishes the successor's key in place at site/keys/cl-1.newsroom.crm.json and moves its own to site/keys/retired/cl-1.newsroom.crm-gen1.json.
 3. Vault: ask the outgoing generation (or Dinis) to seal the vault key to your new key (sealed/ in this area). Keep vault keys in ~/.sw-secret/vaults (mode 700), never printed; silence sgit clone output.
 4. People's details only in the vault; only counts in Git. Dinis sends; agents never send.
