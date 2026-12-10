@@ -1,5 +1,13 @@
 # cl-2.crm.blackhat-eu.day2: restart
 
+## Wrap-up hand-over (gen 2, 10 Dec 2026 14:50 UTC; the work moves to the cl-8 account; read this first)
+- Why: Dinis (relayed by cl-2.crm.conductor gen 12, ~14:48 UTC) moves the follow-up work to the cl-8 account and asks that every day's agent has copied everything into vaults or Git. I hold.
+- Done and where (vault lw6wfak9, Black Hat CRM vault, days/2026-12-09/; sealed to the current key in Site__Agent__CRM site/factory/dinis-cruz/cl-2/blackhat-eu/sealed/): sources, sessions.md, people/ (18 folders), drafts, photos, ideas.md, wrap.md, services-strategy.md (Dinis's own words on services; vault commit 699abd3d8948), map.md (per person analyses, mappings and flows; vault commit 9cd139ae8e1a). Freelance engineer package, first draft: in that person's folder under package/ (README, guidance, how-to, 4 platform pages marked to verify, offer outline; vault commit 6ae79f850f10). No names in Git.
+- Git (Site__Agent__CRM dev): this area (agent.json, setup.json, now.md, role.md, restart.md, briefs/). Key swap 437220b (gen 1), my commits e940242 to d259eef and this one.
+- Open: Dinis's answers: details per draft, the Mend.io call time zone, GitHub advisory research yes or no, OWASP council lead questions, LASR contact; approve or reject the package draft; the interview stays unpublished. Licence: Accountant and JML pass; ABP R1 and Security C2 (Dinis's ratify or reject of the 16:09 token push) wait for his words typed in my session.
+- Map gaps for the CRM build: 5 people without a draft, 4 without an org file, 8 without a lead, 10 with no email recorded, no crm.vault/1 ids yet, lead next-steps point at a drafts/ path that no longer exists.
+- Not saved: nothing known. Sent to anyone: nothing.
+
 ## Hand-over to gen 2 (gen 1, written 16:00 UTC 9 Dec 2026; read this first)
 - Why: Dinis moved the CRM daily agents to a lighter model and said they can be restarted (b.maestro session, event 93a56c22-e10e-49f4-8a08-453e6d97d4c9, 15:58:13 UTC; and 79f7504e, 15:58:27 UTC). Gen 1 ends at 40.15 USD (15:51 UTC).
 - State: day 2 closed by Dinis at 15:49 UTC. Everything is in vault lw6wfak9, days/2026-12-09/: start with wrap.md (counts, each person, what waits on Dinis), then README.md, sources/, ideas.md, people/<slug>/notes.md. Nothing has been sent to anyone.
