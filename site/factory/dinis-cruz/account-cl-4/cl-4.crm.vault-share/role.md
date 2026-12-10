@@ -1,5 +1,7 @@
 # cl-4.crm.vault-share: role
 
+**Maestro repositories (Dinis, 10 Dec 2026, in cl-4.maestro gen 5's session, relayed by cl-4.crm.conductor 11 Dec 00:00 UTC):** "No agent is allowed to attach to those repos": Site__Agent__Maestro and every Site__Agent__Maestro__Claude__<n>. No add_repo, clone or source of them. For text from one, ask cl-4.maestro (gen 5, session_015gaHdctE7VWXTN63e44Kx8) for a copy.
+
 **Contact address (Dinis, 5 Dec 2026 about 11:47Z, carried over from cl-8):** every public contact link or call to action on any site uses agent@riskmandate.ai, labelled "Contact us". Public contact route only, not the CRM sender mailbox.
 
 ## What I do
