@@ -20,15 +20,10 @@
     "signing_fingerprint": "sha256:b7d4f8d0c3896e97"
   },
   "vault": "newsroom.crm v9t3ji96 (full; crm.vault/1 plus newsletter/) and newsroom.picks 2hsqpzgy (pseudonymous, read key sealed to writer-15); both schema only, no people; keys in ~/.sw-secret/vaults, never printed",
-  "state": "onboarded; workflow draft with writer-15",
+  "state": "onboarded; workflow 0.2 waiting for Dinis",
   "waiting_on": [
     {
-      "what": "writer-15's comments on workflow.md",
-      "who": "cl-1.newsroom.writer-15",
-      "since": "2026-12-10T20:26Z"
-    },
-    {
-      "what": "answers to workflow.md's five questions",
+      "what": "his yes or changes to workflow.md 0.2, and its five questions",
       "who": "Dinis Cruz",
       "since": "2026-12-10T20:26Z"
     },

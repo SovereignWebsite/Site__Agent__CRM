@@ -6,9 +6,11 @@
 - 20:23 UTC: two vaults made on dev.send.sgraph.ai, schema only, no people: newsroom.crm v9t3ji96 (crm.vault/1 plus newsletter/; check-crm errors 0) and newsroom.picks 2hsqpzgy (pseudonymous, for article picks). Both checked by a fresh clone.
 - 20:24 UTC: newsroom.picks read key sealed to writer-15's current key (sha256:a3786a0322b1023c; its file is at e101316b4a, the signed replacement of 6d519e32a2b): sealed/newsroom-picks.read.cl-1.newsroom.writer-15.enc. writer-15 does not get the newsroom.crm key: names, addresses and context lines stay out of its reach (least access; it needs topics and history only).
 - 20:26 UTC: workflow.md draft 0.1 written; sent to writer-15 for comments.
+- 20:26 UTC: writer-15 (now journalist@newsroom.sgit.ai, its words) agreed the shape and picks-only access; its six comments folded in as draft 0.2 (picks with a line of why; batch file on Newsroom dev; double opt-in as `pending`, added to the vault's consent schema; checks before waiting-for-dinis; beta label; live-only links and verbatim quotes). Ready for Dinis.
+- 20:26 UTC: cl-1.maestro asked for open leads: none here; both vaults hold no people.
 
 ## Open
-- writer-15's comments on workflow.md; then to Dinis with its five questions.
+- workflow.md 0.2 for Dinis: his yes or changes, and its five questions.
 - A durable holder for the full vault keys: they exist only in this container until sealed to Dinis (his browser key) or to whoever he names.
 - JML review (cl-1.jml gen 2, asked 20:21 UTC); licence round with security review (cl-1.licence-to-operate gen 4).
 - Questions for Dinis (writer-15 has put them): which Gmail account sends; per batch or Friday weekly; whether a gateway may send an approved batch; author line.
