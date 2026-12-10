@@ -4,7 +4,10 @@
  "session": "https://claude.ai/code/session_018yvwtQajcXERQVQUDVmbwM",
  "generation": 1,
  "account": "cl-1 (account A)",
- "parent": {"agent": "cl-1.maestro@dinis gen 2", "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"},
+ "parent": {
+  "agent": "cl-1.maestro@dinis gen 2",
+  "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+ },
  "started_at": "2026-12-10T20:17Z",
  "basis": {
   "words": "yes start newsroom.crm",
@@ -13,22 +16,83 @@
  },
  "lane": "The newsroom newsletter's CRM vault (contacts, consent, history, queues) and the newsletter workflow, with writer-15; drafts and records only",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-1/newsroom-crm/", "access": "push"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-1/newsroom-crm/",
+  "access": "push"
+ },
  "working_repositories": [
-  {"repo": "SGit-AI/SGit-AI__Website__Newsroom", "branch": "dev", "role": "the newsroom: brief, articles, writer keys", "access": "read", "push_needed": false, "checked": "shallow clone, origin and dev checked, 10 Dec 2026"},
-  {"repo": "SovereignWebsite/Site__Tool__CRM", "branch": "dev", "role": "the CRM tool's vault model (crm.vault/1) the vault must fit", "access": "read", "push_needed": false, "checked": "shallow clone, 10 Dec 2026"}
+  {
+   "repo": "SGit-AI/SGit-AI__Website__Newsroom",
+   "branch": "dev",
+   "role": "the newsroom: brief, articles, writer keys",
+   "access": "read",
+   "push_needed": false,
+   "checked": "shallow clone, origin and dev checked, 10 Dec 2026"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Tool__CRM",
+   "branch": "dev",
+   "role": "the CRM tool's vault model (crm.vault/1) the vault must fit",
+   "access": "read",
+   "push_needed": false,
+   "checked": "shallow clone, 10 Dec 2026"
+  }
  ],
- "key": {"file": "site/keys/cl-1.newsroom.crm.json", "commit": "c17fedc", "fingerprint": "sha256:bc2090527b77fbe7", "signing_fingerprint": "sha256:b7d4f8d0c3896e97"},
- "vault": {"id": null, "host": "dev.send.sgraph.ai", "tool": "sgit", "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed", "sealed": "sealed/<vault>.<recipient>.enc in this area"},
+ "key": {
+  "file": "site/keys/cl-1.newsroom.crm.json",
+  "commit": "c17fedc",
+  "fingerprint": "sha256:bc2090527b77fbe7",
+  "signing_fingerprint": "sha256:b7d4f8d0c3896e97"
+ },
+ "vault": {
+  "vaults": [
+   {
+    "id": "v9t3ji96",
+    "name": "newsroom.crm",
+    "holds": "contacts, consent, history, queues (CRM website shape)",
+    "sealed_to": []
+   },
+   {
+    "id": "2hsqpzgy",
+    "name": "newsroom.picks",
+    "holds": "persona, topics, history per random id; no names or addresses",
+    "sealed_to": [
+     "cl-1.newsroom.writer-15 (read key, sha256:a3786a0322b1023c, from SGit-AI__Website__Newsroom e101316b4a)"
+    ]
+   }
+  ],
+  "host": "dev.send.sgraph.ai",
+  "tool": "sgit 0.27.0",
+  "keys_in_container": "~/.sw-secret/vaults (mode 700), never printed",
+  "sealed": "sealed/<vault>.<read|full>.<recipient>.enc in this area"
+ },
  "title": "<health> <activity> 📰 cl-1.newsroom.crm@dinis (gen 1): <what>",
  "wake": "none (reactive)",
- "budget": {"owner": "Dinis Cruz", "model": "as get_session reports it (no model names in pushed files)", "paid_tools": "none", "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first", "cost_line": "now.md"},
- "recycle": {"mark": 380000, "recycle_by": "successor running soon after the mark; compact instead while Dinis works with me directly", "handover_file": "restart.md", "successor_started_by": "cl-1.maestro@dinis"},
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as get_session reports it (no model names in pushed files)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session before any paid run, new session or outreach; Dinis's yes first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 380000,
+  "recycle_by": "successor running soon after the mark; compact instead while Dinis works with me directly",
+  "handover_file": "restart.md",
+  "successor_started_by": "cl-1.maestro@dinis"
+ },
  "credentials_used": {
-  "used": ["GitHub (session git proxy) for clone and push", "my own signing key: private half only in ~/.sw-secret and ~/.sg-send in this session, never printed or committed", "session tools: claude-code-remote (get_session, set_session_title, send_message)"],
+  "used": [
+   "GitHub (session git proxy) for clone and push",
+   "my own signing key: private half only in ~/.sw-secret and ~/.sg-send in this session, never printed or committed",
+   "session tools: claude-code-remote (get_session, set_session_title, send_message)",
+   "dev.send.sgraph.ai through the session proxy (credential injected by the proxy; value never seen), to create and push the two vaults"
+  ],
   "not_used": "Gmail, Drive and other connectors present in the session are not used (R16)"
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-10T20:35Z"
+ "updated_at": "2026-12-10T20:26Z"
 }

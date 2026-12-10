@@ -7,13 +7,37 @@
   "emoji": "📰",
   "session": "https://claude.ai/code/session_018yvwtQajcXERQVQUDVmbwM",
   "started": "2026-12-10T20:17Z",
-  "parent": {"agent": "cl-1.maestro@dinis gen 2", "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"},
+  "parent": {
+    "agent": "cl-1.maestro@dinis gen 2",
+    "session": "https://claude.ai/code/session_018yvwtQ8JszmVNHVrwRPTPC"
+  },
   "basis": "Dinis Cruz in cl-1.maestro gen 2's session, 10 Dec 2026: \"yes start newsroom.crm\"; his words in writer-15's session (~17:55 UTC, relayed): \"Do it on account A... CL-1 newsroom CRM.\"",
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
-  "key": {"file": "site/keys/cl-1.newsroom.crm.json", "commit": "c17fedc", "fingerprint": "sha256:bc2090527b77fbe7", "signing_fingerprint": "sha256:b7d4f8d0c3896e97"},
-  "vault": "newsroom.crm: not yet created (schema only, no people, when made)",
-  "state": "onboarding",
-  "waiting_on": [],
+  "key": {
+    "file": "site/keys/cl-1.newsroom.crm.json",
+    "commit": "c17fedc",
+    "fingerprint": "sha256:bc2090527b77fbe7",
+    "signing_fingerprint": "sha256:b7d4f8d0c3896e97"
+  },
+  "vault": "newsroom.crm v9t3ji96 (full; crm.vault/1 plus newsletter/) and newsroom.picks 2hsqpzgy (pseudonymous, read key sealed to writer-15); both schema only, no people; keys in ~/.sw-secret/vaults, never printed",
+  "state": "onboarded; workflow draft with writer-15",
+  "waiting_on": [
+    {
+      "what": "writer-15's comments on workflow.md",
+      "who": "cl-1.newsroom.writer-15",
+      "since": "2026-12-10T20:26Z"
+    },
+    {
+      "what": "answers to workflow.md's five questions",
+      "who": "Dinis Cruz",
+      "since": "2026-12-10T20:26Z"
+    },
+    {
+      "what": "a durable holder for the full vault keys (Dinis's browser key, or his word on who)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-10T20:26Z"
+    }
+  ],
   "memory": "never used",
-  "updated": "2026-12-10T20:35Z"
+  "updated": "2026-12-10T20:26Z"
 }

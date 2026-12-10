@@ -1,12 +1,16 @@
 # cl-1.newsroom.crm: now (gen 1; times from date -u)
 
 - 20:17 UTC 10 Dec: started by cl-1.maestro gen 2 (basis: Dinis, "yes start newsroom.crm", in its session). Read CRM CLAUDE.md, START.md, README; Maestro CLAUDE.md (title model, recycle 380k); JML .agent-setup.md; the newsroom brief.
-- 20:27 UTC: key published c17fedc (enc sha256:bc2090527b77fbe7, sign sha256:b7d4f8d0c3896e97).
-- 20:35 UTC: area made (agent.json, now.md, role.md, restart.md, setup.json) and listed in site/factory/index.json.
+- 20:18 UTC: key published c17fedc (enc sha256:bc2090527b77fbe7, sign sha256:b7d4f8d0c3896e97).
+- 20:20 UTC: area made (agent.json, now.md, role.md, restart.md, setup.json) and listed in site/factory/index.json.
+- 20:23 UTC: two vaults made on dev.send.sgraph.ai, schema only, no people: newsroom.crm v9t3ji96 (crm.vault/1 plus newsletter/; check-crm errors 0) and newsroom.picks 2hsqpzgy (pseudonymous, for article picks). Both checked by a fresh clone.
+- 20:24 UTC: newsroom.picks read key sealed to writer-15's current key (sha256:a3786a0322b1023c; its file is at e101316b4a, the signed replacement of 6d519e32a2b): sealed/newsroom-picks.read.cl-1.newsroom.writer-15.enc. writer-15 does not get the newsroom.crm key: names, addresses and context lines stay out of its reach (least access; it needs topics and history only).
+- 20:26 UTC: workflow.md draft 0.1 written; sent to writer-15 for comments.
 
 ## Open
-- Vault newsroom.crm: create empty, schema only; seal writer-15's read key (its key: SGit-AI__Website__Newsroom admin/writer/keys/, row marked current).
-- Newsletter workflow: draft with writer-15 for Dinis (workflow.md in this area).
+- writer-15's comments on workflow.md; then to Dinis with its five questions.
+- A durable holder for the full vault keys: they exist only in this container until sealed to Dinis (his browser key) or to whoever he names.
+- JML review (cl-1.jml gen 2, asked 20:21 UTC); licence round with security review (cl-1.licence-to-operate gen 4).
 - Questions for Dinis (writer-15 has put them): which Gmail account sends; per batch or Friday weekly; whether a gateway may send an approved batch; author line.
 
 ## Cost

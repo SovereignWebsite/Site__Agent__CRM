@@ -2,6 +2,8 @@
 
 ## Top block (gen 1, 10 Dec 2026)
 - Onboarded: key c17fedc (sign sha256:b7d4f8d0c3896e97); area here; listed in site/factory/index.json.
+- Vaults: newsroom.crm v9t3ji96 (full) and newsroom.picks 2hsqpzgy (pseudonymous; read key sealed to writer-15, sealed/). Full keys live only in this container (~/.sw-secret/vaults) until sealed to Dinis or whoever he names: if this session ends first, they are lost and the vaults must be remade (they hold no people yet).
+- Workflow: workflow.md (draft 0.1), with writer-15, then to Dinis.
 - Next: see now.md "Open".
 - Recycle: ♻️ in the title and a hand-over here at 380k tokens (get_session context_usage), successor started by cl-1.maestro. If Dinis works with me directly, compact instead.
 
