@@ -21,7 +21,8 @@
   "repo": "SovereignWebsite/Site__Agent__CRM",
   "branch": "dev",
   "area": "site/factory/dinis-cruz/cl-1/newsroom-crm/",
-  "access": "push"
+  "access": "push",
+  "checked": "origin https://github.com/SovereignWebsite/Site__Agent__CRM, branch dev, 2026-12-10T20:28:22Z"
  },
  "working_repositories": [
   {
@@ -30,7 +31,7 @@
    "role": "the newsroom: brief, articles, writer keys",
    "access": "read",
    "push_needed": false,
-   "checked": "shallow clone, origin and dev checked, 10 Dec 2026"
+   "checked": "shallow clone; origin https://github.com/SGit-AI/SGit-AI__Website__Newsroom, branch dev, 2026-12-10T20:28:22Z"
   },
   {
    "repo": "SovereignWebsite/Site__Tool__CRM",
@@ -38,7 +39,7 @@
    "role": "the CRM tool's vault model (crm.vault/1) the vault must fit",
    "access": "read",
    "push_needed": false,
-   "checked": "shallow clone, 10 Dec 2026"
+   "checked": "shallow clone; origin https://github.com/SovereignWebsite/Site__Tool__CRM, branch dev, 2026-12-10T20:28:22Z"
   }
  ],
  "key": {
@@ -96,13 +97,13 @@
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-10T20:27:30Z",
+ "updated_at": "2026-12-10T20:28:22Z",
  "licence": {
   "file": null,
   "commit": null,
   "state": "round opened by cl-1.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate d1203c0); JML conditions (Site__Agent__JML f7d6610)"
  },
- "start_prompt": "Given by cl-1.maestro gen 2 at session start (session_018yvwtQ8JszmVNHVrwRPTPC to this session); not published as a file",
+ "start_prompt": "start-prompt.md in this area (verbatim first user turn from cl-1.maestro gen 2)",
  "private_repositories": "none, and never made (8.1)",
  "decision_requests": [
   "site/decisions/requests/2026-12-10__newsroom-newsletter-workflow.json"
