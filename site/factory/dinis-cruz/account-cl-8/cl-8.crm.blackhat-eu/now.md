@@ -21,3 +21,4 @@
 
 - 15:21 UTC: received from outreach the text for days/2026-12-10/sequences.md (to write only after Dinis's yes in this session); from the librarian a gap list per person-day (material for the map). Corrected my day 1 map: the "unlisted" org placeholder is no real org (29 real, matching the hand-over). Single writer to lw6wfak9 for the cell, per the conductor.
 - 19:06 UTC: three repositories recorded in agent.json and setup.json (conductor's rule, Conductor 0b603e3); none attached beyond my home repository.
+- 19:09 UTC: deleted the iyrukqrv key plaintext and clone (conductor, agreed with cl-8.maestro). lw6wfak9 kept.

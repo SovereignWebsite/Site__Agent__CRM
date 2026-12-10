@@ -56,7 +56,7 @@
   "present_not_used": "all other connectors and environment credentials (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-10T19:08Z",
+ "updated_at": "2026-12-10T19:09Z",
  "role_file": "role.md next to this file",
  "three_repositories": {
   "agent_type": "SovereignWebsite/Site__Agent__CRM (home; push)",
@@ -82,6 +82,6 @@
    "cl-8.crm.llm-dev"
   ]
  },
- "secrets_incidents": "none. Vault keys opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; one first decrypt attempt hung for want of the passphrase on stdin and exposed nothing.",
+ "secrets_incidents": "none. Vault keys opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; one first decrypt attempt hung for want of the passphrase on stdin and exposed nothing. 10 Dec 19:09 UTC: deleted my opened iyrukqrv key plaintext and its local clone (design studios; not needed, the freelance task is in lw6wfak9), on the conductor's word agreed with cl-8.maestro; lw6wfak9 kept.",
  "lane_confirmation": "asked of Dinis in this session at 15:15 UTC 10 Dec; no answer yet"
 }
