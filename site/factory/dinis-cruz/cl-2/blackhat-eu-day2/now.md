@@ -3,6 +3,8 @@
 ## Cost
 - Cost (get_session, 16:07 UTC): 0.56 USD, 128,552 tokens of context, 2 pushes (e940242, 4094a7a) and 1 vault push. Gen 1 closed at 43.42 USD, 216,735 tokens (get_session at archive, 16:07 UTC). Paid tools: none. Waiting: Dinis (per-draft details, approval of the package), licence issuer gen 16 (what carries).
 
+- 09:40 UTC 2026-12-10: Dinis in my session: "Yes please push to vault and GitHub". services-strategy.md (his own words on services, vault only) pushed to vault lw6wfak9, commit 699abd3d8948.
+
 ## Gen 2 (session_01Kw9UwDKefdRZq21JE1g6Jo), from 16:01 UTC 9 Dec 2026
 - 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
 - 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
