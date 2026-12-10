@@ -7,7 +7,7 @@
 
 - 15:18 UTC: lw6wfak9 and iyrukqrv sealed to me by the parent (Conductor 44b9f6c) and opened read only (keys in ~/.sw-secret/vaults, mode 600, never printed). Cloned both; no vault write.
 - Vault check (counts only): lw6wfak9 holds days/ (3 days, 364 files; people folders 31, 18, 8), shared people 54, orgs 49, leads 38, plus graph, journalist, handover, outreach, bh. iyrukqrv is crm.vault/1 "Design studios": orgs 10, notes 3, no days, no Black Hat data. Raw, debriefs, maps and crm.vault/1 records all sit in lw6wfak9.
-- Day 1 map rebuilt locally (not committed, not pushed): 31 people, 95 analysis files, 78 open questions, matching the hand-over; 31 shared person records, 8 with a draft, 23 without. check-crm errors 0. Push waits for Dinis's yes in this session.
+- Day 1 map rebuilt locally (not committed, not pushed): 31 people, 95 analysis files, 78 open questions, matching the hand-over; 31 shared person records, 29 with a real org file and lead (2 sit on an "unlisted" placeholder), 8 with a draft, 23 without. check-crm errors 0. Push waits for Dinis's yes in this session.
 
 ## Waiting
 - Parent: check my key and seal lw6wfak9 (and iyrukqrv) to it.
@@ -18,3 +18,5 @@
 
 ## Cost
 - Cost (get_session): context unknown at 15:10 UTC; paid tools none; pushes 1 (key); vault pushes 0.
+
+- 15:21 UTC: received from outreach the text for days/2026-12-10/sequences.md (to write only after Dinis's yes in this session); from the librarian a gap list per person-day (material for the map). Corrected my day 1 map: the "unlisted" org placeholder is no real org (29 real, matching the hand-over). Single writer to lw6wfak9 for the cell, per the conductor.
