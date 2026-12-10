@@ -21,14 +21,13 @@
     "fingerprint": "sha256:2be740c4776e4182",
     "signing_fingerprint": "sha256:346d42fc295f6dd7"
   },
-  "vault": "lw6wfak9 (dev.send.sgraph.ai), the Black Hat CRM vault; sealed to me by cl-2.crm.conductor gen 12 (Site__Agent__Conductor e7e2ad2); day 3 under days/2026-12-10/. Opened, not yet used.",
-  "state": "onboarding, waiting on Dinis (R1)",
+  "vault": "lw6wfak9 (dev.send.sgraph.ai), the Black Hat CRM vault; sealed to me by cl-2.crm.conductor gen 12 (Site__Agent__Conductor e7e2ad2); day 3 under days/2026-12-10/. Opened; Dinis said yes to the vault token in this session at ~10:15 UTC 10 Dec; first push 10:16 UTC.",
+  "state": "working (day 3 capture); R1 still open",
   "waiting_on": [
-    {"what": "R1: Dinis's yes to my lane, in this session", "who": "Dinis Cruz", "since": "2026-12-09T16:27Z"},
-    {"what": "Dinis's yes to use the vault token (SG_SEND_ACCESS_TOKEN) in this session", "who": "Dinis Cruz", "since": "2026-12-09T16:31Z"}
+    {"what": "R1: Dinis's yes to my lane, in this session", "who": "Dinis Cruz", "since": "2026-12-09T16:27Z"}
   ],
   "memory": "never used",
   "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
   "licence_issuer": "cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ)",
-  "updated": "2026-12-09T16:31Z"
+  "updated": "2026-12-10T10:17Z"
 }
