@@ -32,9 +32,9 @@
     "access": "open: sealed to my key by my lead (c7e3f88), decrypted with sgit pki decrypt, cloned outside any repository; keys in ~/.sw-secret, never printed",
     "holds": "all people data; this area holds counts and status only"
   },
-  "state": "work done in my vault clone (new files only, one sgit commit); push to the vault server waiting on an access token (asked my lead)",
+  "state": "wrapped up (account B wrap-up, 10 Dec 2026); work in vault lw6wfak9; holding",
   "health": "healthy",
-  "updated": "2026-12-07T23:14Z",
+  "updated": "2026-12-10T14:53Z",
   "counts": {
     "our_side_claims_added": 21,
     "our_side_links": 31,
@@ -45,14 +45,9 @@
   },
   "waiting_on": [
     {
-      "what": "How to push to the vault server (sgit push: no access token configured)",
-      "who": "cl-2.crm.blackhat-eu@dinis, then Dinis if needed",
-      "since": "2026-12-07T23:14Z"
-    },
-    {
-      "what": "Dinis's review of the 5 sharper versions and the flags",
-      "who": "Dinis Cruz, in this session",
-      "since": "2026-12-07T23:14Z"
+      "what": "Dinis's review of the 5 sharper versions and the flags (journalist/README.md in the vault)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-07T23:15Z"
     }
   ],
   "wake": "none (reactive)",

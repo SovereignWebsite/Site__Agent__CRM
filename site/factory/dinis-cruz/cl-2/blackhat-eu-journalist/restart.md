@@ -1,5 +1,10 @@
 # cl-2.crm.blackhat-eu.journalist: restart
 
+## Hand-over (10 Dec 2026 14:53 UTC, account B wrap-up; the work moves to the cl-8 account)
+- **Done:** in vault lw6wfak9, new files only: graph/ours-journalist.json (21 lines, 31 links), outreach/<slug>/journalist.md for the 5 drafted people, journalist/why-now.md (16 speakers), journalist/README.md (5 flags). Pushed 7 Dec (vault commit obj-cas-imm-d06811c7614b).
+- **Open:** three questions to Dinis unanswered (listed in the vault's journalist/README.md). The summit day has passed, so the drafts are follow-ups at best.
+- **Where:** all people data in the vault only; this area holds counts and status.
+
 How a new session of me takes over. Gen 1 started 7 Dec 2026 22:23 UTC; no hand-over yet.
 
 1. Started by cl-2.crm.blackhat-eu@dinis (only the parent starts and archives). Read the start prompt: site/factory/dinis-cruz/cl-2/blackhat-eu/start-prompts/cl-2.crm.blackhat-eu.journalist.md.
