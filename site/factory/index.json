@@ -73,25 +73,44 @@
             {
               "agent": "cl-8.crm.vault-share@dinis",
               "role": "cl-8.crm.vault-share",
-              "signs_as": ["cl-8.crm.vault-share@dinis", "cl-8.crm.vault-share-2@dinis", "cl-8.crm.vault-share-3@dinis", "cl-8.crm.vault-share-4@dinis"],
+              "signs_as": [
+                "cl-8.crm.vault-share@dinis",
+                "cl-8.crm.vault-share-2@dinis",
+                "cl-8.crm.vault-share-3@dinis",
+                "cl-8.crm.vault-share-4@dinis"
+              ],
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.vault-share/agent.json"
             },
             {
               "agent": "cl-8.crm.email@dinis",
               "role": "cl-8.crm.email",
-              "signs_as": ["cl-8.crm.email@dinis", "cl-8.crm.email-2@dinis", "cl-8.crm.email-3@dinis"],
+              "signs_as": [
+                "cl-8.crm.email@dinis",
+                "cl-8.crm.email-2@dinis",
+                "cl-8.crm.email-3@dinis"
+              ],
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.email/agent.json"
             },
             {
               "agent": "cl-8.crm.keeper@dinis",
               "role": "cl-8.crm.keeper",
-              "signs_as": ["cl-8.crm.keeper@dinis", "cl-8.crm.keeper-2@dinis", "cl-8.crm.keeper-3@dinis", "cl-8.crm.keeper-4@dinis"],
+              "signs_as": [
+                "cl-8.crm.keeper@dinis",
+                "cl-8.crm.keeper-2@dinis",
+                "cl-8.crm.keeper-3@dinis",
+                "cl-8.crm.keeper-4@dinis"
+              ],
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.keeper/agent.json"
             },
             {
               "agent": "cl-8.crm.padel@dinis",
               "role": "cl-8.crm.padel",
               "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.padel/agent.json"
+            },
+            {
+              "agent": "cl-8.crm.blackhat-eu@dinis",
+              "role": "cl-8.crm.blackhat-eu",
+              "agent_json": "/factory/dinis-cruz/account-cl-8/cl-8.crm.blackhat-eu/agent.json"
             }
           ]
         },

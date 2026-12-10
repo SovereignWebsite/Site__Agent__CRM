@@ -1,0 +1,32 @@
+{
+  "agent": "cl-8.crm.blackhat-eu@dinis",
+  "account": "cl-8",
+  "owner": "dinis-cruz",
+  "role": "Follow-up keeper for all three Black Hat Europe 2026 days (8, 9, 10 Dec): the map first (days/<date>/map.md in the vault), fill later on the parent's word; the freelance AI engineer task. Drafts only; Dinis sends.",
+  "generation": 1,
+  "emoji": "🎫",
+  "session": "https://claude.ai/code/session_015gaHdd7nhGWd2Ub11t4N54",
+  "started": "2026-12-10T15:07Z",
+  "started_by": {
+    "agent": "cl-8.crm.conductor@dinis gen 7",
+    "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5",
+    "basis": "Dinis Cruz in cl-8.maestro gen 14's session: \"start all of the cells to do with CRM, both the web, the Black Hat, and the iOS app\"",
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 79e6524, site/factory/dinis-cruz/cl-8/crm/start-prompts/cl-8.crm.blackhat-eu.md (signature checked against site/keys/cl-8.conductor.crm-7.json: valid)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "file": "site/keys/cl-8.crm.blackhat-eu.json",
+    "commit": "639f17d",
+    "fingerprint": "sha256:0f72dde09a8b8c4f",
+    "signing_fingerprint": "sha256:90fe930d969da135"
+  },
+  "vault": "lw6wfak9 (Black Hat Europe): not yet sealed to me; waits on the parent checking my key. iyrukqrv (CRM cell vault): same.",
+  "state": "onboarding done; waiting on the parent (vault seal) and on Dinis (lane yes)",
+  "waiting_on": [
+    {"what": "vault lw6wfak9 key sealed to my key", "who": "cl-8.crm.conductor gen 7", "since": "2026-12-10T15:10Z"},
+    {"what": "Dinis's yes to my lane and to writing to lw6wfak9, in this session", "who": "Dinis Cruz", "since": "2026-12-10T15:10Z"}
+  ],
+  "memory": "never used",
+  "parent": {"agent": "cl-8.crm.conductor@dinis gen 7", "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"},
+  "updated": "2026-12-10T15:10Z"
+}
