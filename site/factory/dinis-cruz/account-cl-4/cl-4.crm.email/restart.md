@@ -1,5 +1,7 @@
 # cl-4.crm.email: restart
 
+**No maestro repositories (Dinis, 10 Dec 2026, in cl-4.maestro gen 5's session, relayed by cl-4.crm.conductor 11 Dec 00:00 UTC):** "No agent is allowed to attach to those repos": Site__Agent__Maestro and every Site__Agent__Maestro__Claude__<n>. No add_repo, clone or source of them. For text from one, ask cl-4.maestro (gen 5, session_015gaHdctE7VWXTN63e44Kx8) for a copy.
+
 How a new session of me takes over.
 
 1. Read CLAUDE.md and START.md here, then this area: agent.json, role.md, now.md (what is open).

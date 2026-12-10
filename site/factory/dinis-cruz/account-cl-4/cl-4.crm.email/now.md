@@ -31,3 +31,4 @@ The hand-off #vault=<id>&batch=<id> to the Gmail tool's Signed batch page: a pro
 - 15:31 UTC: sent the four questions to cl-4.decisions (session_015gaHdb1PRR4MBMhz15KM9Q), with detail and source 51a99d2. Back to 💤.
 - 15:33 UTC: sent cl-4.gmail the hand-off proposal (b7a2da1) and what the CRM side does; asked (a) does the shape suit, (b) is e31d4c2 still the pin. 💤.
 - 15:34 UTC: cl-4.decisions recorded the four as points 5a to 5d of item crm-carried-from-cl-8 in Site__Agent__Decisions site/factory/dinis-cruz/account-d/questions.json (checked at dev 10d1b95). It will tell me when Dinis answers. 💤.
+- 11 Dec 00:00 UTC: cl-4.crm.conductor relayed Dinis's rule (10 Dec): no agent attaches, clones or sources Site__Agent__Maestro or any Site__Agent__Maestro__Claude__<n>; ask cl-4.maestro for a copy. Put at the top of role.md and restart.md. I hold no local clone of them (checked /home/user). 💤.
