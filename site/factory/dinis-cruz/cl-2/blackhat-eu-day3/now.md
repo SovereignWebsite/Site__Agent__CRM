@@ -2,7 +2,7 @@
 
 ## Cost
 - Quote (start prompt): onboarding, licence and day 3's capture, 5 to 20 USD, from this account's figures (day2 gen 2: 2.06 USD at about 190k tokens on the same model; day 1's agent 38.75 USD over a long day on another model). No paid tools.
-- Cost: 1.46 USD, 162,503 tokens (get_session, 10:17 UTC 10 Dec); earlier read 0.54 USD, 131,047 tokens at 16:32 UTC 9 Dec.
+- Cost: 6.08 USD, 505,218 tokens of context (get_session, 14:20 UTC 10 Dec); autocompact threshold 784k. Past the lower end of the 5 to 20 USD quote band? No: inside it. Paid tools: none.
 
 ## Gen 1 (session_01Kw9UwDCCw9Yi9Kkw5SW31t), from 16:25 UTC 9 Dec 2026
 - 16:25 UTC: started by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor d6fdcbd), after Dinis's words relayed by b.maestro (16:24 UTC): "Can you start the CRM day 3 agent to capture what happens".
@@ -18,3 +18,6 @@
 - 10:14 UTC: Dinis's first day 3 messages arrived. 10:15 UTC: his yes to use the vault token in this session (answer to my question); R1 still not answered as such.
 - 10:16 UTC: vault lw6wfak9 cloned; days/2026-12-10/ made (README, sources, sessions, ideas, 2 photos, 2 people with notes and drafts, 1 org); shared records added; check-crm errors 0; one vault push. Counts only here: people live in the vault.
 - Nothing sent to anyone. Open: R1, which articles to link, contact details, language of the drafts.
+
+- 14:20 UTC 10 Dec: Dinis closed day 3 (about 14:19 UTC). Day 3 in the vault (counts only): 3 sessions, 8 people, 59 photos, 8 unsent drafts, wrap.md written. Guidance note from Dinis (analyses of all three days readable in the CRM on the web and in the app) sent verbatim to b.maestro, copied to the conductor and the day 1 and day 2 keepers. Link to the CRM iOS agent (cl-2.crm.ios gen 1, session_01Kw9UwEAvZmx9oFPrQGSKXs) given to Dinis. Nothing sent to anyone outside.
+- Open: R1; contacts and links for the drafts (in the vault); Dinis's answers on the vault wrap.
