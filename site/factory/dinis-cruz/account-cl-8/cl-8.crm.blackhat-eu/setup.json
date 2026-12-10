@@ -56,7 +56,7 @@
   "present_not_used": "all other connectors and environment credentials (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-10T19:09Z",
+ "updated_at": "2026-12-10T19:10Z",
  "role_file": "role.md next to this file",
  "three_repositories": {
   "agent_type": "SovereignWebsite/Site__Agent__CRM (home; push)",
@@ -82,6 +82,6 @@
    "cl-8.crm.llm-dev"
   ]
  },
- "secrets_incidents": "none. Vault keys opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; one first decrypt attempt hung for want of the passphrase on stdin and exposed nothing. 10 Dec 19:09 UTC: deleted my opened iyrukqrv key plaintext and its local clone (design studios; not needed, the freelance task is in lw6wfak9), on the conductor's word agreed with cl-8.maestro; lw6wfak9 kept.",
+ "secrets_incidents": "none. Vault keys opened with sgit pki decrypt into ~/.sw-secret/vaults (mode 600), never printed or committed; one first decrypt attempt hung for want of the passphrase on stdin and exposed nothing. 10 Dec 19:09 UTC: deleted my opened iyrukqrv key plaintext and its local clone (design studios; not needed, the freelance task is in lw6wfak9), on the conductor's word agreed with cl-8.maestro; lw6wfak9 kept. 19:10 UTC, answer to cl-8.security's condition (via gen 8): (1) yes, opened lw6wfak9 in full form and iyrukqrv at 15:13 UTC; (2) iyrukqrv deleted 19:09 UTC; (3) no key reached a commit, a transcript or a command's printed output (checked by search, no values shown); one thing found: my clone's own log in my scratchpad held the vault's read key in plaintext, outside Git and never shown; deleted at 19:10 UTC; the decrypted file is mode 600 under ~/.sw-secret/vaults; (4) the clone tool needed the full form (a clone with the read key alone failed), so I keep it, and write nothing until Dinis says yes in my session.",
  "lane_confirmation": "asked of Dinis in this session at 15:15 UTC 10 Dec; no answer yet"
 }
