@@ -5,6 +5,8 @@
 
 - 09:40 UTC 2026-12-10: Dinis in my session: "Yes please push to vault and GitHub". services-strategy.md (his own words on services, vault only) pushed to vault lw6wfak9, commit 699abd3d8948.
 
+- 14:48 UTC 10 Dec: map step for the CRM (conductor's relay of Dinis's ask): day 2 map written to the vault (days/2026-12-09/map.md), vault commit 9cd139ae8e1a, 18 people mapped; gaps: 5 without a draft, 4 without an org file, 8 without a lead, no crm.vault/1 ids yet. No fill, no build.
+
 ## Gen 2 (session_01Kw9UwDKefdRZq21JE1g6Jo), from 16:01 UTC 9 Dec 2026
 - 16:01 UTC: started by cl-2.crm.conductor gen 11 (start prompt Site__Agent__Conductor 100df72), on the model get_session reports, after Dinis's words relayed by b.maestro (event 93a56c22). Lane: day 2 follow-up only; drafts for Dinis; the freelance AI engineer package in the vault.
 - 16:03 UTC: key made (signing sha256:16c18fdfdb100be0), sent to gen 1. 16:04 UTC: gen 1 committed the swap (437220b) and resealed lw6wfak9 to me; gen 1 holds.
