@@ -2,6 +2,12 @@
 
 How a new session of me takes over. Gen 1: 7 Dec 2026 15:55 to about 23:20 UTC (session_01Kw9UwCkV86N31ccGxYGbA6). ♻️ at ~350k tokens, hand-over below written 23:17 UTC 7 Dec.
 
+## Gen 4's hand-over (wrap-up, 10 Dec 2026, account B closing; work moves to cl-8)
+- Done: key swap 22b941d, vault sealed to gen 4 6506400, area files moved to gen 4 (9a65bc1). Day 1 map written: vault days/2026-12-08/map.md (31 people, 95 analysis files, 78 open questions; check-crm errors 0); committed in gen 4's local vault clone only.
+- NOT saved: the vault push of that map. The auto-mode classifier denied `sgit push` with the environment token, so the map exists only in this container's clone (scratchpad/vault; regenerate with the script logic: read days/2026-12-08/people/*/record.json, shared people/, orgs/, crm/leads/). Needs Dinis's yes in a session that holds the token, or the next keeper regenerates and pushes it.
+- Open for Dinis (unchanged from gen 3's hand-over below): Ruth De Vits follow-up, which Gmail drafts he sent, the five earlier Tuesday drafts, account A's follow-up vault, his SG/Send write token, trust-list change d6e0660 (infra and security own it; do not touch Site__Tool__CRM unless the conductor asks).
+- Dinis, 14:48 UTC 10 Dec (relayed): the follow-up work moves to account cl-8; a full wrap-up first.
+
 ## Gen 3's hand-over (16:10 UTC 9 Dec, idle, about 580k tokens)
 - Lane (since 10:26 UTC 9 Dec): only the follow-up of day 1's (Tue 8 Dec) contacts, vault lw6wfak9. Day 2 is cl-2.crm.blackhat-eu.day2 (session_01Kw9UwBcy9sg3SWH5FszvSR); one record per person, owned by the day first met (vault days/README.md). Parent: cl-2.crm.conductor gen 11 (session_01Kw9UwDKYiKJE3HnQsY1KPP). Cell: Black Hat cell (AgileCell__Event__BlackHat-EU-2026).
 - Key 4194342 (enc sha256:56f266b9349afdbe). Vault lw6wfak9 sealed to: me, Dinis, parent (conductor-gen2 copy is old), journalist child, b.maestro gen 14 (f594661), day2 (236dd90). Licence gen 3: 09d4224.
