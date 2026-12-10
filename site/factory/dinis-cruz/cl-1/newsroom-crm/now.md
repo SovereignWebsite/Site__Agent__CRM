@@ -13,6 +13,9 @@
 
 - 20:29 UTC: JML pass (Site__Agent__JML 5903a01). cl-1.decisions filed my request (Site__Agent__Decisions 2a34646): 3a (batch of three or more, else Friday), 4a (no gateway send), 6a (cl-1.maestro starts the newsletter agent, quote first); 7: full vault keys sealed to cl-1.maestro (standing rule, .agent-setup.md 6.4): sealed/newsroom-crm.full.cl-1.maestro.enc and sealed/newsroom-picks.full.cl-1.maestro.enc, checked to carry no plaintext. Left for Dinis: 1 (approve workflow 0.2), 2 (which Gmail sends), 5 (author line).
 
+- 20:31 UTC: cl-1.maestro verified both sealed full keys and holds them (Site__Agent__Maestro__Claude__1 c19609a).
+- 20:32 UTC: sharing.md written for the security review: each sealed key, the recipient's published key and fingerprint, and whose request it was on (for writer-15: the maestro's start prompt and the brief; I have not seen Dinis's own words asking for that key).
+
 ## Open
 - Dinis, in this session: 1 approve workflow 0.2; 2 which Gmail account sends; 5 author line.
 - Sealing the full vault keys to Dinis's browser key as well: his choice.
