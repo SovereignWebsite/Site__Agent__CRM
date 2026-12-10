@@ -54,14 +54,17 @@
     "id": "v9t3ji96",
     "name": "newsroom.crm",
     "holds": "contacts, consent, history, queues (CRM website shape)",
-    "sealed_to": []
+    "sealed_to": [
+     "cl-1.maestro (full, sha256:1f20cd34302e8a74): sealed/newsroom-crm.full.cl-1.maestro.enc"
+    ]
    },
    {
     "id": "2hsqpzgy",
     "name": "newsroom.picks",
     "holds": "persona, topics, history per random id; no names or addresses",
     "sealed_to": [
-     "cl-1.newsroom.writer-15 (read key, sha256:a3786a0322b1023c, from SGit-AI__Website__Newsroom e101316b4a)"
+     "cl-1.newsroom.writer-15 (read key, sha256:a3786a0322b1023c, from SGit-AI__Website__Newsroom e101316b4a)",
+     "cl-1.maestro (full, sha256:1f20cd34302e8a74): sealed/newsroom-picks.full.cl-1.maestro.enc"
     ]
    }
   ],
@@ -97,15 +100,20 @@
  },
  "memory": "never used",
  "role_file": "role.md next to this file",
- "updated_at": "2026-12-10T20:28:22Z",
+ "updated_at": "2026-12-10T20:29:45Z",
  "licence": {
   "file": null,
   "commit": null,
-  "state": "round opened by cl-1.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate d1203c0); JML conditions (Site__Agent__JML f7d6610)"
+  "state": "JML pass (Site__Agent__JML 5903a01); ABP and security-accountant via cl-1.maestro; issuer cl-1.licence-to-operate gen 4 (d1203c0)"
  },
  "start_prompt": "start-prompt.md in this area (verbatim first user turn from cl-1.maestro gen 2)",
  "private_repositories": "none, and never made (8.1)",
  "decision_requests": [
-  "site/decisions/requests/2026-12-10__newsroom-newsletter-workflow.json"
+  {
+   "file": "site/decisions/requests/2026-12-10__newsroom-newsletter-workflow.json",
+   "filed": "Site__Agent__Decisions 2a34646",
+   "decided": "3a, 4a, 6a; 7: seal to cl-1.maestro (standing rule, .agent-setup.md 6.4)",
+   "for_dinis": "1, 2, 5"
+  }
  ]
 }

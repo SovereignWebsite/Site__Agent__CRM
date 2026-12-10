@@ -20,19 +20,19 @@
     "signing_fingerprint": "sha256:b7d4f8d0c3896e97"
   },
   "vault": "newsroom.crm v9t3ji96 (full; crm.vault/1 plus newsletter/) and newsroom.picks 2hsqpzgy (pseudonymous, read key sealed to writer-15); both schema only, no people; keys in ~/.sw-secret/vaults, never printed",
-  "state": "onboarded; workflow 0.2 waiting for Dinis",
+  "state": "onboarded, JML pass; three workflow questions for Dinis",
   "waiting_on": [
     {
-      "what": "his yes or changes to workflow.md 0.2, and its five questions",
+      "what": "Dinis: approve workflow 0.2 (1), which Gmail account sends (2), author line (5)",
       "who": "Dinis Cruz",
-      "since": "2026-12-10T20:26Z"
+      "since": "2026-12-10T20:29:45Z"
     },
     {
-      "what": "a durable holder for the full vault keys (Dinis's browser key, or his word on who)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-10T20:26Z"
+      "what": "licence round (ABP, security-accountant)",
+      "who": "cl-1.licence-to-operate via cl-1.maestro",
+      "since": "2026-12-10T20:25Z"
     }
   ],
   "memory": "never used",
-  "updated": "2026-12-10T20:26Z"
+  "updated": "2026-12-10T20:29:45Z"
 }
