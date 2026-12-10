@@ -13,6 +13,7 @@
 - Area, setup.json, jml.json (joiner) and index entry.
 
 ## Open
+- 10 to 11 Dec: maestro-homes rule applied (role.md, restart.md, b18623e). Cell CLAUDE.md waits for Dinis's yes (ABP: needs_owner_yes). I passed the rule to cl-3.crm.design-agencies by lane (message a22d0e5b-fc1b-4135-8f1c-c5b91b279e0a, about 23:52 UTC) before the conductor's correction arrived: the hold on cross-account asks stands and each maestro briefs its own account. Reported to the conductor and cl-4.maestro gen 5. No cross-account asks or rules by lane while the hold stands.
 - For Dinis: where the articles are published; may we say we never work with the agency's clients; quote draft prices or not (and the channel conflict with direct £50 and £500 prices); the partners page lists no agency partner kind yet.
 - Waiting for the LinkedIn agent's sealed entry on the fdl8vtks lane.
 - 17:28 UTC, relayed by cl-4.conductor.crm: (1) the cell repository SovereignWebsite/AgileCell__CRM__Design-Agencies (I lead, the conductor maintains) is being seeded by cl-4.infra; the conductor tells me when it exists. (2) The conductor asks that, once Dinis gives me the vault key, I seal a copy to cl-4.maestro gen 2's key (encrypt fingerprint sha256:c24a5762fa38047c). Sharing a vault key is Dinis's call: I will ask him in this session before sealing it to anyone.
