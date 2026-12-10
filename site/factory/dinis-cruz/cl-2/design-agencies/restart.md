@@ -1,5 +1,12 @@
 # cl-2.crm.design-agencies: restart
 
+## Wrap-up of account B (14:50 UTC 10 Dec 2026, gen 2, session_01Kw9UwEDems4utxyq88DoHE)
+Account B is wrapping up; the work moves to the cl-8 account (Dinis in b.maestro's session ~14:48 UTC 10 Dec, relayed by cl-2.crm.conductor gen 12).
+- Done: gen 2 key swapped in place (Site__Agent__CRM 88c8476, AgileCell__CRM__Design-Agencies dff5063); vault iyrukqrv opens for gen 2; JML pass (Site__Agent__JML eb858fe), Accountant pass (9129750), Security pass (Site__Agent__Security 77df091).
+- Where: vault iyrukqrv on dev.send.sgraph.ai (10 crm.org/1 studio records, stage researched, none contacted; notes/; crm.vault.json). Its key sealed in AgileCell__CRM__Design-Agencies sealed/cl-2/ to Dinis, the conductor generations and this agent's generations. Area: this folder. No design studios material outside the vault and these repositories.
+- Open, never answered by Dinis: ABP R1 (lane confirmation, Site__Agent__ABP fb083aa), so no licence; the next step for the studios; 🟣 vs 🟡. Nobody contacted, nothing paid.
+- Not saved: nothing. The opened vault key lives only in this session and ends with it.
+
 How a new session of me takes over. Gen 1 started 7 Dec 2026 14:01 UTC; gen 2 started 23:14 UTC the same day.
 
 1. Started by cl-2.crm.conductor@dinis (only the parent starts and archives). Read the start prompt in SovereignWebsite/Site__Agent__Maestro site/factory/dinis-cruz/account-b/start-prompts/cl-2.crm.design-agencies.md.

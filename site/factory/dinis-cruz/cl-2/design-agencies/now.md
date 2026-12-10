@@ -17,6 +17,7 @@ Cost: 3.33 USD, 177,054 tokens of context (get_session, 01:06 UTC 8 Dec); paid t
 - Licence to Operate: gen 2 has its own round and licence (cl-2.licence-to-operate gen 4, 23:16 UTC); gen 1's passes carry only if each reviewer says so. Send it the swap commits and this area commit.
 
 ### Noted (gen 2)
+- 14:50 UTC 10 Dec: account B wrap-up (cl-2.crm.conductor gen 12, checked by get_session): restart.md top block written; nothing else unsaved; holding.
 - 21:59 UTC 8 Dec: parent now cl-2.crm.conductor gen 6 (session_01Kw9UwDMtbyRcio35ZHDN35; checked by get_session). New every-prompt line (Site__Agent__Maestro ea8fc38): light start and light work, taken into role.md.
 - 23:20 to 23:22 UTC 7 Dec: licence round gen 2: JML pass (Site__Agent__JML eb858fe), Accountant pass (9129750, cost line now in the standard form), Security pass (Site__Agent__Security 77df091), ABP conditions (Site__Agent__ABP fb083aa): R1 needs Dinis's lane confirmation in this session.
 - 01:06 UTC 8 Dec: parent is now cl-2.crm.conductor gen 3 (session_01Kw9UwEpMMEntdhEWf8qsAZ, key Site__Agent__Conductor 9ee8744); gen 2 recycled. iyrukqrv re-sealed to it.
