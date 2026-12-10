@@ -23,10 +23,27 @@
   "vault": "lw6wfak9 (Black Hat Europe): not yet sealed to me; waits on the parent checking my key. iyrukqrv (CRM cell vault): same.",
   "state": "onboarding done; waiting on the parent (vault seal) and on Dinis (lane yes)",
   "waiting_on": [
-    {"what": "vault lw6wfak9 key sealed to my key", "who": "cl-8.crm.conductor gen 7", "since": "2026-12-10T15:10Z"},
-    {"what": "Dinis's yes to my lane and to writing to lw6wfak9, in this session", "who": "Dinis Cruz", "since": "2026-12-10T15:10Z"}
+    {
+      "what": "vault lw6wfak9 key sealed to my key",
+      "who": "cl-8.crm.conductor gen 7",
+      "since": "2026-12-10T15:10Z"
+    },
+    {
+      "what": "Dinis's yes to my lane and to writing to lw6wfak9, in this session",
+      "who": "Dinis Cruz",
+      "since": "2026-12-10T15:10Z"
+    }
   ],
   "memory": "never used",
-  "parent": {"agent": "cl-8.crm.conductor@dinis gen 7", "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"},
-  "updated": "2026-12-10T15:10Z"
+  "parent": {
+    "agent": "cl-8.crm.conductor@dinis gen 7",
+    "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+  },
+  "updated": "2026-12-10T19:06Z",
+  "three_repositories": {
+    "agent_type": "SovereignWebsite/Site__Agent__CRM (home; push)",
+    "cell": "AgileCell__Event__BlackHat-EU-2026 (read by clone; led from another account; no write)",
+    "project": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation (per the survey; read by clone only) and vault lw6wfak9 (read; write only after Dinis's yes in my session)",
+    "basis": "Dinis, 10 Dec 2026 15:29:52Z, in cl-8.jml gen 4's session, relayed by cl-8.crm.conductor gen 7 (Site__Agent__Conductor 0b603e3, three-repositories.md)"
+  }
 }

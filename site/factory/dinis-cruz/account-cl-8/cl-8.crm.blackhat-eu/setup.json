@@ -4,14 +4,36 @@
  "session": "https://claude.ai/code/session_015gaHdd7nhGWd2Ub11t4N54",
  "generation": 1,
  "account": "cl-8",
- "parent": {"agent": "cl-8.crm.conductor@dinis gen 7", "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"},
+ "parent": {
+  "agent": "cl-8.crm.conductor@dinis gen 7",
+  "session": "https://claude.ai/code/session_015gaHdb8HeiLXaxEQJSV8Q5"
+ },
  "started_at": "2026-12-10T15:07Z",
  "start_prompt": "SovereignWebsite/Site__Agent__Conductor dev 79e6524 (signed by cl-8.conductor.crm-7@dinis; checked)",
  "lane": "Follow-up keeper, Black Hat Europe days 1 to 3: map first, fill later; freelance AI engineer task; drafts only",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.blackhat-eu/", "access": "push"},
- "working_repositories": [],
- "key": {"file": "site/keys/cl-8.crm.blackhat-eu.json", "commit": "639f17d", "fingerprint": "sha256:0f72dde09a8b8c4f", "signing_fingerprint": "sha256:90fe930d969da135"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/account-cl-8/cl-8.crm.blackhat-eu/",
+  "access": "push"
+ },
+ "working_repositories": [
+  {
+   "repo": "AgileCell__Event__BlackHat-EU-2026",
+   "access": "read by clone"
+  },
+  {
+   "repo": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation",
+   "access": "read by clone"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-8.crm.blackhat-eu.json",
+  "commit": "639f17d",
+  "fingerprint": "sha256:0f72dde09a8b8c4f",
+  "signing_fingerprint": "sha256:90fe930d969da135"
+ },
  "title": "<health> <activity> 🎫 cl-8.crm.blackhat-eu@dinis (gen 1): <state>",
  "budget": {
   "owner": "Dinis Cruz",
@@ -20,12 +42,25 @@
   "quote": "map step 3 to 8 USD; fill later quoted separately from account B's figures for the same role; not a firm quote",
   "cost_line": "now.md"
  },
- "recycle": {"policy": "daily agent on the lighter model: compact, do not recycle", "handover_file": "restart.md"},
+ "recycle": {
+  "policy": "daily agent on the lighter model: compact, do not recycle",
+  "handover_file": "restart.md"
+ },
  "credentials_used": {
-  "used": ["GitHub (session git proxy) for clone and push", "my own signing key, made by tools/setup-signing.sh; private half only in this container, never printed or committed", "claude-code-remote session tools"],
+  "used": [
+   "GitHub (session git proxy) for clone and push",
+   "my own signing key, made by tools/setup-signing.sh; private half only in this container, never printed or committed",
+   "claude-code-remote session tools"
+  ],
   "present_not_used": "all other connectors and environment credentials (R16)"
  },
  "memory": "never used",
- "updated_at": "2026-12-10T15:10Z",
- "role_file": "role.md next to this file"
+ "updated_at": "2026-12-10T19:06Z",
+ "role_file": "role.md next to this file",
+ "three_repositories": {
+  "agent_type": "SovereignWebsite/Site__Agent__CRM (home; push)",
+  "cell": "AgileCell__Event__BlackHat-EU-2026 (read by clone; led from another account; no write)",
+  "project": "SovereignWeb-Site/Site__Delivery__F-0021__Black-Hat-Presentation (per the survey; read by clone only) and vault lw6wfak9 (read; write only after Dinis's yes in my session)",
+  "basis": "Dinis, 10 Dec 2026 15:29:52Z, in cl-8.jml gen 4's session, relayed by cl-8.crm.conductor gen 7 (Site__Agent__Conductor 0b603e3, three-repositories.md)"
+ }
 }
