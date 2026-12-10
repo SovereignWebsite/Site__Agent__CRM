@@ -23,3 +23,4 @@
 - 19:06 UTC: three repositories recorded in agent.json and setup.json (conductor's rule, Conductor 0b603e3); none attached beyond my home repository.
 - 19:09 UTC: deleted the iyrukqrv key plaintext and clone (conductor, agreed with cl-8.maestro). lw6wfak9 kept.
 - 19:10 UTC: answered cl-8.security's four questions (setup.json secrets_incidents). Found and deleted my clone log holding the read key; no value shown anywhere.
+- 19:14 UTC: key policy rule 8: deleted the lw6wfak9 working clone (.sg_vault/local included), clone logs and the decrypted key file. Re-open from the sealed copy only when Dinis approves a write. Prepared day 1 map and day 3 map text kept in my scratchpad (no names in Git); gen1.py regenerates day 1.
