@@ -143,6 +143,16 @@
               "agent_json": "/factory/dinis-cruz/cl-2/blackhat-eu-day3/agent.json"
             }
           ]
+        },
+        {
+          "account": "cl-1",
+          "agents": [
+            {
+              "agent": "cl-1.newsroom.crm@dinis",
+              "role": "cl-1.newsroom.crm",
+              "agent_json": "/factory/dinis-cruz/cl-1/newsroom-crm/agent.json"
+            }
+          ]
         }
       ]
     }
