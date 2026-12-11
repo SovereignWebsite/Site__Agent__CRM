@@ -16,7 +16,8 @@
 - 20:31 UTC: cl-1.maestro verified both sealed full keys and holds them (Site__Agent__Maestro__Claude__1 c19609a).
 - 20:32 UTC: sharing.md written for the security review: each sealed key, the recipient's published key and fingerprint, and whose request it was on (for writer-15: the maestro's start prompt and the brief; I have not seen Dinis's own words asking for that key).
 
-- 00:46 UTC 11 Dec: the journalist reports tonight's batch live (v0.14.282 to v0.14.289, eight articles, all 200); batch file admin/notes/newsletter/batches/2026-12-10__v0.14.282-v0.14.289.json reaches Newsroom dev with its next release commit (hash to follow). It is the first input for the catch-up issue, which the newsletter agent writes once cl-1.maestro starts it on Dinis's yes.
+- 00:46 UTC 11 Dec: the journalist reports tonight's batch live (v0.14.282 to v0.14.289, eight articles, all 200); batch file admin/notes/newsletter/batches/2026-12-10__v0.14.282-v0.14.289.json reaches Newsroom dev with its next release commit (hash to follow).
+- 00:49 UTC: checked: the batch file is on Newsroom dev at 2604257d41a, 8 rows, all live 200, fields as agreed in workflow 0.2. It is the first input for the catch-up issue, which the newsletter agent writes once cl-1.maestro starts it on Dinis's yes.
 
 ## Open
 - Dinis, in this session: 1 approve workflow 0.2; 2 which Gmail account sends; 5 author line.
