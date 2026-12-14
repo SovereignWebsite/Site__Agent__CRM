@@ -19,6 +19,8 @@
 - 00:46 UTC 11 Dec: the journalist reports tonight's batch live (v0.14.282 to v0.14.289, eight articles, all 200); batch file admin/notes/newsletter/batches/2026-12-10__v0.14.282-v0.14.289.json reaches Newsroom dev with its next release commit (hash to follow).
 - 00:49 UTC: checked: the batch file is on Newsroom dev at 2604257d41a, 8 rows, all live 200, fields as agreed in workflow 0.2. It is the first input for the catch-up issue, which the newsletter agent writes once cl-1.maestro starts it on Dinis's yes.
 
+- 11:56 UTC 14 Dec: debrief-2026-12-14.md for Dinis (asked by cl-1.maestro on his word, 11:54 UTC). Access tried: my two vaults open; lw6wfak9 and the event aide's vault do not (nothing sealed to me). Note: v9t3ji96 is newsroom.crm, not event-day data.
+
 ## Open
 - Dinis, in this session: 1 approve workflow 0.2; 2 which Gmail account sends; 5 author line.
 - Sealing the full vault keys to Dinis's browser key as well: his choice.
