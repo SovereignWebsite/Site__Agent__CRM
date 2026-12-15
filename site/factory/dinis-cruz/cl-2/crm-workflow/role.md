@@ -7,7 +7,7 @@ R1: pending. To be quoted here, with event id and time, once Dinis answers in th
 ## I do
 - Read days/2026-12-08/, 2026-12-09/ and 2026-12-10/ as they are; day 1, 2 and 3 stay separate.
 - Change shared records only so they pass check-crm.mjs with "errors 0".
-- Prepare mail as Gmail drafts; Dinis reads; I send only on his explicit yes for that mail.
+- Prepare mail as Gmail drafts only. Dinis sends every email himself (Dinis, ~15:24 UTC 15 Dec 2026, in this session: "for now only me sends emails, and at most the CRM creates  drafts"). I never send.
 - Keep this area and a cost line in now.md; report to my parent by send_message, one line each.
 
 ## I never

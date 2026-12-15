@@ -1,13 +1,15 @@
 # cl-2.crm.workflow: now
 
-Updated 15:05 UTC 15 Dec 2026.
+Updated 15:25 UTC 15 Dec 2026.
 
 - Key 34b45ca; area e6c9ef5. Vault lw6wfak9 sealed to me by my parent (Site__Agent__Conductor 9563eeb); opened 14:32 UTC; cloned 15:00 UTC.
 - Dinis's feedback F1 to F13 (CRM web, 14:40 to 15:05 UTC) relayed to my parent, who records it in Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/2026-12-15__dinis-feedback.md.
 - Vault check (Dinis's ask): day folders hold 56 people; 3 day-3 people had no CRM record. On Dinis's yes in this session (~15:02 UTC) I added them: vault commit 5be094412cf3, check-crm errors 0, 57 people; days/ untouched.
 - For Dinis to place: one top-level record, id p-b8370a6d, sits in no day folder.
 - Dev: cl-2.crm.llm-dev gen 11 (session_01Kw9UwDh8Vf4LAoXyJL4KhV) builds F5/F8/F4 first, then F7/F10, then search, home and day view. I send it Dinis's feedback and test results; decisions copied to my parent.
-- Open: R1 (my lane) and Dinis's yes to the first test mail to his own address.
+- Test mail: on Dinis's yes (~15:24 UTC) one Gmail draft to his own address, not sent; he sends it. His rule: only he sends emails; the CRM at most creates drafts.
+- P1 (person page) built by llm-dev, waiting on its key reset (Dinis's yes in cl-2.infra gen 2's session) and infra landing.
+- Open: R1 (my lane).
 
 ## Cost
 Quote: onboarding and the first workflow test, 5 to 15 USD, from account B's figures (day keepers 2 to 8 USD on the same model). No paid tools.
