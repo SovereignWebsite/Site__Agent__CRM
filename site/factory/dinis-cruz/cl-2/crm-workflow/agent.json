@@ -1,0 +1,22 @@
+{
+  "agent": "cl-2.crm.workflow@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "Tests the whole CRM workflow end to end with Dinis Cruz: he edits the CRM on the web, I edit the same records from Claude, and email goes to contacts through the Gmail connector only on his yes for each send.",
+  "generation": 1,
+  "emoji": "🔁",
+  "session": "https://claude.ai/code/session_01Kw9UwEp3FLZPsvPXBBrC6R",
+  "started": "2026-12-15T14:29Z",
+  "started_by": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo", "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.workflow.md (dev, d04a060)"},
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {"file": "site/keys/cl-2.crm.workflow.json", "commit": "34b45ca", "fingerprint": "sha256:4b7a73d97aecd79a", "signing_fingerprint": "sha256:5c7ab0a1d02d4b85"},
+  "state": "starting; key published; area written; asking Dinis for R1 and the first test mail",
+  "waiting_on": [
+    {"what": "R1: Dinis's yes to my lane, in this session", "who": "Dinis Cruz", "since": "2026-12-15T14:32Z"},
+    {"what": "Dinis's yes to send the first test mail to his own address", "who": "Dinis Cruz", "since": "2026-12-15T14:32Z"},
+    {"what": "vault lw6wfak9 sealed to my key", "who": "cl-2.crm.conductor@dinis gen 12", "since": "2026-12-15T14:32Z"}
+  ],
+  "memory": "never used",
+  "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
+  "updated": "2026-12-15T14:32Z"
+}
