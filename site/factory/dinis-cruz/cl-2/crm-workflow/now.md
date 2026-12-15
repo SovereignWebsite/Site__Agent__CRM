@@ -9,6 +9,8 @@ Updated 15:28 UTC 15 Dec 2026.
 - Dev: cl-2.crm.llm-dev gen 11 (session_01Kw9UwDh8Vf4LAoXyJL4KhV) builds F5/F8/F4 first, then F7/F10, then search, home and day view. I send it Dinis's feedback and test results; decisions copied to my parent.
 - Test mail: on Dinis's yes (~15:24 UTC) one Gmail draft to his own address, not sent; he sends it. His rule: only he sends emails; the CRM at most creates drafts.
 - P1 (person page) built by llm-dev, waiting on its key reset (Dinis's yes in cl-2.infra gen 2's session) and infra landing.
+- Feedback vault o5nxkkwh ("CRM: building the CRM") made on Dinis's yes, seeded with F1 to F14, 5 areas, 1 open decision (inbox read); check-crm errors 0; vault commits cf818b36ba83, d8a013f38ef0. Key sealed to the conductor and b.maestro (sealed/); Dinis's browser route open.
+- The stray top-level record p-b8370a6d is Dinis's own record (it is the decider in crm/decisions); nothing to place.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
