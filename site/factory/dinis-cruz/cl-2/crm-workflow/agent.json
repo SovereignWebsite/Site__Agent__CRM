@@ -19,23 +19,12 @@
     "fingerprint": "sha256:4b7a73d97aecd79a",
     "signing_fingerprint": "sha256:5c7ab0a1d02d4b85"
   },
-  "state": "vault open; 3 day-3 records added (5be094412cf3); relaying Dinis's feedback; waiting on R1 and the test-mail yes",
-  "waiting_on": [
-    {
-      "what": "R1: Dinis's yes to my lane, in this session",
-      "who": "Dinis Cruz",
-      "since": "2026-12-15T14:32Z"
-    },
-    {
-      "what": "Dinis's yes to send the first test mail to his own address",
-      "who": "Dinis Cruz",
-      "since": "2026-12-15T14:32Z"
-    }
-  ],
+  "state": "licensed lane: R1 yes 15:28 UTC; vault open; test draft made; relaying feedback; proposing a CRM-about-the-CRM vault",
+  "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-15T15:05Z"
+  "updated": "2026-12-15T15:28Z"
 }
