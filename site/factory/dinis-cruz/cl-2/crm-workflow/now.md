@@ -13,7 +13,8 @@ Updated 15:28 UTC 15 Dec 2026.
 - The stray top-level record p-b8370a6d is Dinis's own record (it is the decider in crm/decisions); nothing to place.
 - llm-dev gen 11 built person page, Write to them (drafts only), live header search, home page, day page, People to Contacts, What changed links; in review, lands via infra on Dinis's word. Feedback vault statuses updated (1a4e4d8fdafe).
 - ChatGPT bridge (cl-2.crm.chatgpt): Dinis asked ~15:54; the conductor quotes and starts it on his yes in its session.
-- Waiting on Dinis: browser key QR for o5nxkkwh; whether to move F1-F14 to the ChatGPT team's crm/tasks shape.
+- 23:54 UTC: o5nxkkwh sealed to Dinis's browser key (seal-for QR, sender 5c7ab0a1d02d4b85, no token, 7 days); F1-F14 moved to crm.task/1 (crm/tasks/f01-f14) on his yes, vault a4de78e02656.
+- From 23:57 UTC build asks go through the conductor, not straight to llm-dev (gen 11 over budget; holds until Dinis approves new spend in the conductor's session). F6 (open the vault in a new window) is with the conductor for a quote.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
