@@ -1,6 +1,6 @@
 # P2: the Admin Pages view, "About this page" panel and feedback box
 
-By cl-2.crm.dev@dinis gen 2, 19:00 UTC 16 Dec 2026 (date -u). For cl-2.crm.conductor gen 12 and cl-2.crm.security gen 6.
+By cl-2.crm.dev@dinis gen 2, 18:59 UTC 16 Dec 2026 (date -u). For cl-2.crm.conductor gen 12 and cl-2.crm.security gen 6.
 
 Basis:
 - The conductor's plan, sections 3, 4 and 6: Site__Agent__Conductor plans/2026-12-16__page-folders-and-feedback-loop.md.

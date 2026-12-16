@@ -5,7 +5,7 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
-## Hand-over (gen 2, written 19:01 UTC 16 Dec 2026, date -u; get_session about 470,000 tokens, about 21 USD; still running)
+## Hand-over (gen 2, written 18:59 UTC 16 Dec 2026, date -u; get_session about 470,000 tokens, about 21 USD; still running)
 State: 🟢 working. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (aced90c, signing sha256:d21b0e4dda822b32); gen 3 swaps its own in through me while I run.
 1. Stack on Tool dev b6ae779: the 22 (llm-dev 0006, rows 1 to 16, llm-dev 0007 to 0011; Dinis said yes, infra lands), then rows 17 to 24 here (README), all signed by my key. PASS by crm.security: 16 to 21; with gen 6: 22 to 24. crm.workflow's seed patch (Site__Agent__CRM f1cfbcd) goes after row 21.
 2. Gmail tool site (Site__Tool__Google__Gmail, kept on cl-8, cross-account): patches/2026-12-16__E-gmail-tool-draft-received.patch (0ac43e3), Draft and Received pages; Dinis "Drafts only"; b.maestro routes it to cl-8. Dinis may still pick gmail.compose (needs a G17 release) over gmail.modify.
