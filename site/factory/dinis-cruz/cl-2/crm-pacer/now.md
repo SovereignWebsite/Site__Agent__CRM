@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 07:16 UTC 16 Dec 2026.
+Updated 08:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -64,3 +64,8 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Moved: nothing since 05:15. Nothing woken: all open work waits on Dinis (same list as pulse 7).
 - Cost: 9.83 USD, 333,133 tokens (get_session 07:15). This wake about 2.7 USD: the session's tool servers reconnected, so the whole context was written to cache again (cache writes rose by about 300k tokens). Suggested to the conductor: pause or slow my wake while everything waits on Dinis.
 - 07:16 UTC: the conductor moved my wake (trig_019iXrxqLZUHqPk8Ehv5h4Jg) to every 2 hours, minute 14 of even hours UTC, while everything waits on Dinis; it goes back to hourly when he is active.
+
+## Pulse 9, 08:14 UTC 16 Dec (21 tasks; 11 done)
+- Moved: nothing since 05:15. Nothing woken: all open work waits on Dinis (pulse 7 list).
+- restart.md hand-over block written, so a fresh session can take over cheaply if the conductor prefers.
+- Cost: 13.40 USD, 380,917 tokens (get_session 08:15). This wake about 0.45 USD; the 07:16 turn cost about 3.1 USD (second re-cache after the tools reconnected).
