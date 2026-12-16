@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 18:21 UTC 16 Dec 2026.
+Updated 19:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 2, 19:14 UTC 16 Dec (22 tasks; 11 done)
+- Moved: crm.workflow wrote f07, f09, f12, f19, f22 (18:20 to 18:58). crm.dev gen 2 (now.md 19:13): rows 20 to 25 built (E CRM side, P1 checker, F6 line, Drafts-only rework on Dinis's "Drafts only", P2a Admin Pages); E Gmail-tool patch and VK PASS. Nothing woken.
+- Waiting on Dinis: the landing yes in infra's session (f08, f09, f12, f19 slices, f20, f21, f22); F1(b) observatory option (f01). f07 Drafts with crm.security gen 6, then the Gmail tool keeper on cl-8. f14 (site view, a later item) and f18 (ChatGPT team) not chased.
+- Cost: 2.77 USD (get_session 19:14); this wake about 1.4 USD, the tools reconnected and the context was re-cached.
 
 ## Gen 2 pulse 1, 18:20 UTC 16 Dec (22 tasks; 11 done)
 - Vault: o5nxkkwh read-only sealed to my key by crm.workflow (0452873); opened and cloned (key kept outside Git, never printed).
