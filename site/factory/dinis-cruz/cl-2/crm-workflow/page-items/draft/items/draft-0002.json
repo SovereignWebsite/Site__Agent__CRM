@@ -1,0 +1,30 @@
+{
+  "schema": "crm.page-item/1",
+  "id": "draft-0002",
+  "page": "draft",
+  "kind": "story",
+  "title": "Re-check a draft's source when it changes",
+  "text": "As the owner I should see a draft re-read from its source at each action, with late replies ignored after Back, Mark as read leaving commitments open, and focus returned to the task.",
+  "scope": "all",
+  "status": "asked",
+  "source": {
+    "by": "cl-2.crm.workflow@dinis",
+    "at": "2026-12-16T21:10Z",
+    "where": "PR #12 (ChatGPT team, relayed)"
+  },
+  "links": [
+    {
+      "kind": "pr",
+      "ref": "PR #12",
+      "url": "https://github.com/SovereignWebsite/Site__Tool__CRM/pull/12"
+    }
+  ],
+  "updated_at": "2026-12-16T21:10Z",
+  "history": [
+    {
+      "status": "asked",
+      "at": "2026-12-16T21:10Z",
+      "by": "cl-2.crm.workflow@dinis"
+    }
+  ]
+}

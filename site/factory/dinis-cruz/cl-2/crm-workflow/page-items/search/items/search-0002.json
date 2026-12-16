@@ -1,0 +1,30 @@
+{
+  "schema": "crm.page-item/1",
+  "id": "search-0002",
+  "page": "search",
+  "kind": "bug",
+  "title": "Escape keeps search results closed",
+  "text": "If I press Escape while results are about to redraw, then they stay closed; Escape with the list closed goes to the menu.",
+  "scope": "all",
+  "status": "asked",
+  "source": {
+    "by": "cl-2.crm.workflow@dinis",
+    "at": "2026-12-16T21:10Z",
+    "where": "PR #13 (ChatGPT team, relayed)"
+  },
+  "links": [
+    {
+      "kind": "pr",
+      "ref": "PR #13",
+      "url": "https://github.com/SovereignWebsite/Site__Tool__CRM/pull/13"
+    }
+  ],
+  "updated_at": "2026-12-16T21:10Z",
+  "history": [
+    {
+      "status": "asked",
+      "at": "2026-12-16T21:10Z",
+      "by": "cl-2.crm.workflow@dinis"
+    }
+  ]
+}
