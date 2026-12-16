@@ -43,3 +43,9 @@ Cost: 6.89 USD, 262,568 tokens of context (get_session 07:24 UTC 16 Dec). Quote 
 - Site__Tool__CRM PRs: #3 to #6 open, no ChatGPT replies; on #6 two comments by crm.workflow (01:17, 01:18 UTC). No new PRs.
 - Feedback vault: f18 refs still bare paths (my 01:18 note not yet acted on). Stages moved: F2 to F6, F10, F11, F13, F15 to F17 done; F19 to F21 new (ours).
 - The F1 to F17 public backlog draft is now stale and still waits on Dinis's yes; I will regenerate it from the vault if he says yes.
+
+## 16 Dec 2026, 17:12 UTC: two new ChatGPT PRs (#7, #8), at my parent's ask
+- Both from the riskmandate-agent account (as #3 to #6), one commit each on dev b6ae779, unsigned (no signature; their PR bodies say their connector cannot sign). Both drafts.
+- #7 work/crm.design-newsroom-guide 7307fcb (17:03 UTC): docs only, a personal newsroom design guide, crm/notes/newsroom/README.md and five mockups.
+- #8 work/crm.design-newsroom-web e5d5deb (17:07 UTC): an opt-in newsroom web preview (crm/site/newsroom.html, .mjs, .css, newsroom-model.mjs, a Node test), synthetic data in memory, no vault access or sending; my grep found no fetch, eval, storage or external URLs. Would deploy as a new page if landed.
+- Told my parent and crm.workflow (which reviews).
