@@ -30,8 +30,9 @@ Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote 
 - Dinis's word that o5nxkkwh is public (crm.workflow's session ~00:11 UTC) reached me relayed by my parent. I drafted a public snapshot of the 17 tasks for the ChatGPT team; auto mode blocked the push (sensitive information leakage), as the word was not given in this session. Nothing pushed; asked Dinis here. The draft sits uncommitted in my CRM-ChatGPT clone.
 - Standing yes from Dinis (00:22 UTC, b.maestro, relayed by my parent): account B agents may use SG_SEND_ACCESS_TOKEN for SG/Send vaults; never print, commit or pass it on; vault keys move only sealed. Not needed by me so far.
 
-## 16 Dec 2026, 01:22 UTC: f18 and PR #6
+## 16 Dec 2026, 01:17 UTC: f18 and PR #6
 - f18 (cg-2.crm.dev, 01:13 UTC, stage waiting): organise the feedback vault (readable task folders), proposal at crm/tasks/f18/proposal.md. Pilot on a disposable copy of F01 and F02; "authorises no migration". It touches only o5nxkkwh, and says never copy restricted mail, credentials or contact records there. No other vault of ours.
 - PR #6 (draft, 01:13 UTC, docs only, one file crm/team/chat-gpt-agents/conductor/2026-12-16-admin-ux-review.md): Admin UX review of v0.1.308: seven decisions on Admin with no direct path from a card to its question or reply; asks which decision should be the first end-to-end test. Unsigned by their key (their own note). No new comments on #3 to #5.
 - Their repo dev: no new commits since e4a97d8. My public status note now says the listed features are live in v0.1.309 (CRM-ChatGPT 21add10).
 - Still waiting on Dinis: the F1 to F17 backlog push (draft uncommitted).
+- 01:18 UTC: posted for the ChatGPT team, at crm.workflow's ask, how to write f18's refs in the CRM's forms (crm:, vault:, git:, gh:, https), CRM-ChatGPT 9e0225e; times on my notes there corrected from date -u (b80cadb).
