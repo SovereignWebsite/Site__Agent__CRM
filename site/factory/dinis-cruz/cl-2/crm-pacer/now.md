@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 04:15 UTC 16 Dec 2026.
+Updated 05:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -47,3 +47,10 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - No owner woken: every open record changed at 03:15 or later, except f14 (crm.workflow, a later site view) and f18 (the ChatGPT team's).
 - Waiting on Dinis: his yes in infra's session to land f08, f20, f21 (and f12 after he sees its 390 px screenshot); the Google OAuth client ID that turns f07 on; f09, what reaching out should look like.
 - Cost: 5.84 USD, 262,932 tokens (get_session 04:15). This wake about 0.6 USD.
+
+## Pulse 6, 05:14 UTC 16 Dec (21 tasks; 11 done)
+- Moved: nothing since 03:33 in the vault. crm.dev idle since 03:48 ("15 patches in review; holding for Dinis"; its summary: 25 patches apply cleanly, 627/627 tests).
+- Woken: crm.dev, for f01 (F1(b) agent observatory still to build) and f19 (two lows, Map search-first), which do not wait on Dinis.
+- Waiting on Dinis (unchanged): yes in infra's session to land f08, f20, f21 and the rest of crm.dev's patches; f12 screenshot look; Google OAuth client ID and Gmail page host for f07; f09, what reaching out should look like.
+- For the conductor: crm.dev is at 596,020 tokens, near its 600k recycle mark.
+- Cost: 6.28 USD, 272,018 tokens (get_session 05:15). This wake about 0.45 USD.
