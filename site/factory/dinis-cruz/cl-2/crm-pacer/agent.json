@@ -19,12 +19,12 @@
     "fingerprint": "sha256:04622e6b52182b92",
     "signing_fingerprint": "sha256:92b0e01b19b13dd8"
   },
-  "state": "pulse every 2 hours (trig_019iXrxqLZUHqPk8Ehv5h4Jg, :14 even hours UTC) while all waits on Dinis",
+  "state": "idle: wake paused by the conductor (08:16 UTC) while all waits on Dinis",
   "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T07:17Z"
+  "updated": "2026-12-16T08:16Z"
 }

@@ -69,3 +69,4 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Moved: nothing since 05:15. Nothing woken: all open work waits on Dinis (pulse 7 list).
 - restart.md hand-over block written, so a fresh session can take over cheaply if the conductor prefers.
 - Cost: 13.40 USD, 380,917 tokens (get_session 08:15). This wake about 0.45 USD; the 07:16 turn cost about 3.1 USD (second re-cache after the tools reconnected).
+- 08:16 UTC: the conductor paused my wake (trig_019iXrxqLZUHqPk8Ehv5h4Jg, disabled, not deleted) while everything waits on Dinis; it re-enables it, hourly, when work moves. Idle until then.
