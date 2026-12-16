@@ -50,3 +50,6 @@ Cost: 6.89 USD, 262,568 tokens of context (get_session 07:24 UTC 16 Dec). Quote 
 - #8 work/crm.design-newsroom-web e5d5deb (17:07 UTC): an opt-in newsroom web preview (crm/site/newsroom.html, .mjs, .css, newsroom-model.mjs, a Node test), synthetic data in memory, no vault access or sending; my grep found no fetch, eval, storage or external URLs. Would deploy as a new page if landed.
 - Told my parent and crm.workflow (which reviews).
 - (My messages to both said 17:12; date -u gave 17:10.)
+
+## 16 Dec 2026, 18:10 UTC: PR #9, at my parent's ask
+- work/crm.vault-focus-debrief 308c29f (17:28 UTC): ChatGPT team (riskmandate-agent account), one commit on dev b6ae779, unsigned. PR #9, not a draft. Docs only: crm/team/chat-gpt-agents/2026-12-16-vault-workflow-debrief.md (97 lines), an anonymised vault walkthrough with acceptance checks. My scan: no names, addresses or vault ids. Told my parent and crm.workflow.
