@@ -1,0 +1,140 @@
+From d64de306401514527b47472d2163a54272c9b464 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 18:29:51 +0000
+Subject: [PATCH] crm: E, Email in More and on a person's page, opening
+ Sovereign Mail's own site in a new tab (on VK)
+
+Dinis Cruz, 16 Dec 2026, 18:11 UTC in cl-2.crm.dev's session: "use the existing Gmail tool site for the email pages".
+The pages live on gmail.google.tool.sovereignweb.site (Inbox /app/mailbox/; Send and Received in the patch for that
+site); the CRM only links to them, as crm.security gen 6 ruled (E-1): no GIS script, no mail page and no Gmail token on
+the CRM's origin.
+- More, for the owner: "Email (Inbox, Send, Received)", target _blank, rel noopener noreferrer, a fixed address.
+- A person's Write to them (only where a basis for email is recorded, as before): "Or write it in Sovereign Mail and
+  send it yourself", /app/send/#to=<their address>. The address goes after '#', so it is never sent to that site's
+  server (Black Hat data stays out of request logs); Send there fills To only and sends only on his press.
+Tests: ux-menu (the link, off by default); browser-home-nav (More's Email link); browser-person (the person link, To
+after #); browser-ux lists the CRM's own pages in More. 637/637; all 42 CI browser tests pass on Playwright 1.49.1 /
+Chromium 131; drift none.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/app.js                | 5 +++--
+ crm/site/firstvisit.mjs        | 8 ++++++--
+ crm/tests/browser-home-nav.cjs | 5 +++++
+ crm/tests/browser-person.cjs   | 3 +++
+ crm/tests/browser-ux.cjs       | 2 +-
+ crm/tests/ux-menu.test.mjs     | 8 ++++++++
+ 6 files changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 2d02025..c509050 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -599,7 +599,8 @@ function personWriteBox(id) {
+     <label>Subject <input id="e-subject" required></label>
+     <label>Text <textarea id="e-text" rows="6" required></textarea></label>
+     <button type="submit">Show what will be written</button> <span id="form-error" class="warn"></span>
+-    <p class="muted small">It goes to the Outbox, to be signed off and added to your Gmail drafts with the Gmail tool; you send it from Gmail. Nothing is sent from here.</p></form></details>`;
++    <p class="muted small">It goes to the Outbox, to be signed off and added to your Gmail drafts with the Gmail tool; you send it from Gmail. Nothing is sent from here.</p></form></details>
++  <p class="small"><a href="${esc(FV.EMAIL_SITE)}/app/send/#to=${encodeURIComponent(p.emails[0])}" target="_blank" rel="noopener noreferrer" id="write-in-mail">Or write it in Sovereign Mail and send it yourself ↗</a> <span class="muted">(your Gmail, in a new tab; you see it before you press Send)</span></p>`;
+ }
+ function writeEmailForm(c) {
+   if (!canEdit() || !c.contacts.length) return '';
+@@ -2257,7 +2258,7 @@ function drawMenu(page = null) {
+   // both then You. Requests is on You.
+   // From the person's UX (org-task0044): FV.menuFor's rules, FV.menuHtml's markup (More open, with aria-current, when
+   // the page is under it). With no UX file this is navFor's menu.
+-  const html = FV.menuHtml(menuNow(), { hrefs: SITE_PAGES, esc, current: page || 'today' }) + '\n<button type="button" class="fb-nav" data-fb-open>Feedback</button>'; // the drawer's last item on phones (org-task0089)
++  const html = FV.menuHtml(menuNow(), { hrefs: SITE_PAGES, esc, current: page || 'today', email: profile() === 'owner' && !demoMemberOn() }) + '\n<button type="button" class="fb-nav" data-fb-open>Feedback</button>'; // the drawer's last item on phones (org-task0089)
+   if (nav.dataset.menu !== html) { setHTML(nav, html); nav.dataset.menu = html; }
+ }
+ 
+diff --git a/crm/site/firstvisit.mjs b/crm/site/firstvisit.mjs
+index 48d615f..3ca9e99 100644
+--- a/crm/site/firstvisit.mjs
++++ b/crm/site/firstvisit.mjs
+@@ -163,14 +163,18 @@ export function homeFor(ux, items, fallback) {
+ // The icons the sprite in index.html draws, one per menu id (MENU_HREFS), plus more and dot; icon() is the markup for one.
+ export const NAV_ICONS = new Set(['today', 'decisions', 'hot', 'board', 'follow-ups', 'contacts', 'people', 'outbox', 'import', 'threads', 'me', 'tasks', 'vault', 'admin']);
+ export const icon = (id) => `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${id}"></use></svg>`;
+-export function menuHtml(menu, { hrefs, esc, current = null }) {
++// E (Dinis Cruz, 16 Dec 2026: "use the existing Gmail tool site for the email pages"): Email, Sovereign Mail's own site, in
++// a new tab, never an iframe or script of it here; in More, after the pages. A fixed address, nothing from a vault.
++export const EMAIL_SITE = 'https://gmail.google.tool.sovereignweb.site';
++export const emailLink = () => `<a href="${EMAIL_SITE}/app/mailbox/" target="_blank" rel="noopener noreferrer" class="nav-out">${icon('outbox')}<span class="lbl">Email (Inbox, Send, Received) ↗</span></a>`;
++export function menuHtml(menu, { hrefs, esc, current = null, email = false }) {
+   // Icon navigation (cl-2.crm.designer, Dinis Cruz ~02:07 UTC 8 Dec 2026: "start using the little icons ... so you have more
+   // space"): each link carries its icon from the sprite in index.html and its title as text in span.lbl, so the name is
+   // always in the page (shown, or as a tip on hover and focus); an id with no icon of its own gets the dot.
+   const link = (x) => `<a href="${esc(hrefs[x.id])}"${x.id === current ? ' aria-current="page"' : ''}>${icon(NAV_ICONS.has(x.id) ? x.id : 'dot')}<span class="lbl">${esc(x.title)}</span></a>`;
+   const ok = (x) => typeof hrefs[x.id] === 'string';
+   const items = menu.items.filter(ok), more = menu.more.filter(ok), here = more.some((x) => x.id === current);
+-  return items.map(link).join('\n') + (more.length ? `\n<div class="nav-more${here ? ' here' : ''}"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">${icon('more')}<span class="lbl">More</span></button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More</p>${more.map(link).join('')}</div></div>` : '');
++  return items.map(link).join('\n') + (more.length ? `\n<div class="nav-more${here ? ' here' : ''}"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">${icon('more')}<span class="lbl">More</span></button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More</p>${more.map(link).join('')}${email ? emailLink() : ''}</div></div>` : '');
+ }
+ // The design and theme a UX asks for, each only if it is on the model's list (designs, themes); null means the browser's
+ // own choice, so an unknown value never breaks the page.
+diff --git a/crm/tests/browser-home-nav.cjs b/crm/tests/browser-home-nav.cjs
+index 033c66d..5cd4c18 100644
+--- a/crm/tests/browser-home-nav.cjs
++++ b/crm/tests/browser-home-nav.cjs
+@@ -49,6 +49,11 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     check(!/contacts? (is|are) on Contacts/.test(await p.textContent('main')), `${at}: People still has the "on Contacts" stub`);
+     const sw2 = await p.evaluate(() => document.documentElement.scrollWidth); check(sw2 <= width, `${at} People: page is ${sw2} px wide`);
+ 
++    // E: the owner's More ends with Email (Sovereign Mail's site, new tab, no opener or referrer). The person page's link is
++    // checked in browser-person, where a contact has a recorded basis for email.
++    const mail = await p.$eval('#nav-more-panel a.nav-out', (a) => ({ href: a.getAttribute('href'), target: a.target, rel: a.rel })).catch(() => null);
++    check(mail && mail.href === 'https://gmail.google.tool.sovereignweb.site/app/mailbox/' && mail.target === '_blank' && mail.rel === 'noopener noreferrer', `${at}: More has no Email link as asked (${JSON.stringify(mail)})`);
++
+     // Decision buttons: 56 px high, not 96.
+     await go(p, BASE + '#/decisions'); await settle(p, 'main h1');
+     const d = await p.$('.decisions-waiting a');
+diff --git a/crm/tests/browser-person.cjs b/crm/tests/browser-person.cjs
+index ed3a825..b6b2128 100644
+--- a/crm/tests/browser-person.cjs
++++ b/crm/tests/browser-person.cjs
+@@ -98,6 +98,9 @@ const axeIds = async (page) => (await new AxeBuilder({ page }).include('#main').
+       await p.goto(`${ORIGIN}/#/person/p02`); await p.waitForSelector('#main h1');
+       check(tag, 'E1: no basis, no form, and it says where to record one', await p.locator('#write-email').count() === 0 && /No basis for email is recorded for them yet/.test(await p.locator('#main').textContent()));
+       await p.goto(`${ORIGIN}/#/person/p01`); await p.waitForSelector('#main h1');
++      // E: beside the form, Send in Sovereign Mail (its own site, new tab, no opener or referrer), To after '#' only.
++      const wm = await p.$eval('#write-in-mail', (x) => ({ href: x.getAttribute('href'), target: x.target, rel: x.rel })).catch(() => null);
++      check(tag, 'E: Write to them offers Send in Sovereign Mail with To after #', !!wm && /^https:\/\/gmail\.google\.tool\.sovereignweb\.site\/app\/send\/#to=[^?#]+(@|%40)[^?#]+$/.test(wm.href) && wm.target === '_blank' && wm.rel === 'noopener noreferrer', JSON.stringify(wm));
+       await p.click('text=Write to them'); await p.fill('#e-subject', 'Made-up subject'); await p.fill('#e-text', 'Made-up text.');
+       await p.click('#write-email button[type=submit]'); await p.waitForSelector('#pending', { timeout: 5000 }).catch(() => {});
+       const pend = (await p.locator('#pending').textContent().catch(() => '')) || '';
+diff --git a/crm/tests/browser-ux.cjs b/crm/tests/browser-ux.cjs
+index 6169b26..46258fd 100644
+--- a/crm/tests/browser-ux.cjs
++++ b/crm/tests/browser-ux.cjs
+@@ -32,7 +32,7 @@ async function context(b, width, ux) {
+ // The demo's menu without the file's sections, in its order; then Decisions, which an owner always keeps.
+ const MORE = 'Hot list,Follow-ups,Contacts,People,Outbox,Import,Unlinked threads,Decisions,Tasks board,Vault,Admin'; // F16 Tasks board and F15 Vault end More
+ const menuOf = (p) => p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()));
+-const moreOf = (p) => p.$$eval('header.bar nav .nav-more-panel a', (as) => as.map((a) => a.textContent.trim()));
++const moreOf = (p) => p.$$eval('header.bar nav .nav-more-panel a:not(.nav-out)', (as) => as.map((a) => a.textContent.trim())); // the CRM's own pages; Email (a.nav-out, another site) is checked in browser-home-nav
+ const text = async (p, sel) => ((await p.textContent(sel).catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+ const opener = async (p, width) => { if (width < 641 && await p.isVisible('.menu-toggle')) await p.click('.menu-toggle'); };
+ 
+diff --git a/crm/tests/ux-menu.test.mjs b/crm/tests/ux-menu.test.mjs
+index 2a359f4..e25380c 100644
+--- a/crm/tests/ux-menu.test.mjs
++++ b/crm/tests/ux-menu.test.mjs
+@@ -177,3 +177,11 @@ test('a real team vault with no recorded owner reads as power, and its menu hide
+   // Made in this browser, or its key is the trust root: owner.
+   assert.equal(FV.profileFor({ mode: 'vault', manifest, vaultRole: 'team', owns: 'created' }), 'owner');
+ });
++
++test('E: the owner\'s More ends with Email, Sovereign Mail\'s own site in a new tab, without opener or referrer; off by default', () => {
++  const m = { items: [{ id: 'today', title: 'Today' }], more: [{ id: 'import', title: 'Import' }] };
++  const on = FV.menuHtml(m, { hrefs: HREFS, esc, email: true }), off = FV.menuHtml(m, { hrefs: HREFS, esc });
++  assert.ok(on.includes('<a href="https://gmail.google.tool.sovereignweb.site/app/mailbox/" target="_blank" rel="noopener noreferrer" class="nav-out">'));
++  assert.ok(on.indexOf('Email (Inbox, Send, Received)') > on.indexOf('Import'), 'after the pages, inside More');
++  assert.ok(!off.includes('gmail.google.tool'));
++});
+-- 
+2.43.0
+

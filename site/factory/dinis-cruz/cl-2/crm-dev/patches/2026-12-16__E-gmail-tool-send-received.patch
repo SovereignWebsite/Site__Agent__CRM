@@ -1,4 +1,4 @@
-From 962a57115368bfd8f0a833ecc9bf302bf9a8ffda Mon Sep 17 00:00:00 2001
+From cbb09855a5bf78cdb25493c168a3275ef58d7351 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 16 Dec 2026 18:14:29 +0000
 Subject: [PATCH] app: Send and Received pages beside the Inbox, on this site's
@@ -31,10 +31,10 @@ Co-Authored-By: Claude <noreply@anthropic.com>
  site/app/received/index.html  |  60 +++++++++++++++++++
  site/app/received/received.js |  67 ++++++++++++++++++++++
  site/app/send/index.html      |  68 ++++++++++++++++++++++
- site/app/send/send.js         |  57 ++++++++++++++++++
+ site/app/send/send.js         |  58 +++++++++++++++++++
  site/index.html               |   2 +
  tests/browser-mail-pages.cjs  | 105 ++++++++++++++++++++++++++++++++++
- 9 files changed, 374 insertions(+), 2 deletions(-)
+ 9 files changed, 375 insertions(+), 2 deletions(-)
  create mode 100644 site/app/core/mail-pages.css
  create mode 100644 site/app/received/index.html
  create mode 100644 site/app/received/received.js
@@ -302,13 +302,13 @@ index 0000000..19f64fa
 +</html>
 diff --git a/site/app/send/send.js b/site/app/send/send.js
 new file mode 100644
-index 0000000..c52dd7e
+index 0000000..cc58377
 --- /dev/null
 +++ b/site/app/send/send.js
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,58 @@
 +// Send (Dinis Cruz, 16 Dec 2026: "a specific UI to send emails"): write, see exactly what will be sent, then press Send.
 +// Nothing goes to Google before that press: the form only checks the message here (mail.mjs validateDraft). To may come
-+// prefilled from the address (?to=), never sent from it. Sign-in, the one permission (gmail.send) and the call are the
++// prefilled from the address (#to=, or ?to=), never sent from it. Sign-in, the one permission (gmail.send) and the call are the
 +// site's own gmail-session.mjs on G17; the token stays in memory. Text only (textContent), never innerHTML.
 +// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
 +import { createSession } from '../gmail-session.mjs';
@@ -329,8 +329,9 @@ index 0000000..c52dd7e
 +}
 +const act = (p, ok) => p.then((r) => { say(ok(r)); show(); }, (e) => { say(e.message, true); show(); });
 +
-+// ?to= fills To only; the person still writes, checks and presses Send.
-+const pre = new URLSearchParams(location.search).get('to');
++// #to= (or ?to=) fills To only; the person still writes, checks and presses Send. Callers use #to=: what follows '#'
++// is never sent to a server, so a contact's address stays out of this site's request logs.
++const pre = new URLSearchParams(location.hash.slice(1)).get('to') || new URLSearchParams(location.search).get('to');
 +if (pre && pre.length <= 320 && !/[\r\n]/.test(pre)) $('to').value = pre;
 +
 +if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
@@ -378,7 +379,7 @@ index 352d681..4fc14a1 100644
  </ul>
 diff --git a/tests/browser-mail-pages.cjs b/tests/browser-mail-pages.cjs
 new file mode 100644
-index 0000000..2855c0c
+index 0000000..d865a96
 --- /dev/null
 +++ b/tests/browser-mail-pages.cjs
 @@ -0,0 +1,105 @@
@@ -443,8 +444,8 @@ index 0000000..2855c0c
 +    const axe = async (w) => { const v = (await new AxeBuilder({ page: P }).analyze()).violations.map((x) => `${x.id} (${x.nodes.length})`); check(!v.length, `${width} ${w}: axe ${v.join(', ')}`); };
 +
 +    // Send.
-+    await P.goto(base + '/app/send/?to=friend@example.com'); await P.waitForSelector('#compose');
-+    check(await P.inputValue('#to') === 'friend@example.com', `${width} send: ?to= did not fill To`);
++    await P.goto(base + (width === 390 ? '/app/send/#to=friend@example.com' : '/app/send/?to=friend@example.com')); await P.waitForSelector('#compose');
++    check(await P.inputValue('#to') === 'friend@example.com', `${width} send: #to= or ?to= did not fill To`);
 +    await P.fill('#subject', 'A made-up subject'); await P.fill('#text', 'A made-up message.\nLine two.');
 +    await P.click('#preview'); await P.waitForSelector('#review:not([hidden])');
 +    check(await P.textContent('#r-to') === 'friend@example.com' && await P.textContent('#r-subject') === 'A made-up subject', `${width} send: the review does not show what will be sent`);
