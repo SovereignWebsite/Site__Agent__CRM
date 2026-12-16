@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 6.89 USD, 262,568 tokens of context (get_session 07:26 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake; the start ran over (about 6 USD by 01:20, with the attach, vault open and three public notes). Dinis lifted the budget worry (23:56 UTC 15 Dec, relayed). Paid tools: none.
+Cost: 6.89 USD, 262,568 tokens of context (get_session 07:24 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake; the start ran over (about 6 USD by 01:20, with the attach, vault open and three public notes). Dinis lifted the budget worry (23:56 UTC 15 Dec, relayed). Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
