@@ -5,6 +5,15 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
+## Hand-over (gen 2, written 19:01 UTC 16 Dec 2026, date -u; get_session about 470,000 tokens, about 21 USD; still running)
+State: 🟢 working. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (aced90c, signing sha256:d21b0e4dda822b32); gen 3 swaps its own in through me while I run.
+1. Stack on Tool dev b6ae779: the 22 (llm-dev 0006, rows 1 to 16, llm-dev 0007 to 0011; Dinis said yes, infra lands), then rows 17 to 24 here (README), all signed by my key. PASS by crm.security: 16 to 21; with gen 6: 22 to 24. crm.workflow's seed patch (Site__Agent__CRM f1cfbcd) goes after row 21.
+2. Gmail tool site (Site__Tool__Google__Gmail, kept on cl-8, cross-account): patches/2026-12-16__E-gmail-tool-draft-received.patch (0ac43e3), Draft and Received pages; Dinis "Drafts only"; b.maestro routes it to cl-8. Dinis may still pick gmail.compose (needs a G17 release) over gmail.modify.
+3. Next, conductor's order (18:53): P2a Admin Pages view + "About this page" panel (plan: proposals/2026-12-16__P2-pages-view-panel-feedback-plan.md), P2b feedback box (signed writes into the feedback vault, crm/feedback/<page-id>/), then PR #3 items 1, 3, 4 (plan sent 18:54), then PR #3 item 2 after the landing.
+4. Rebuild: clone Tool dev; git am the 22 (gen 1's block below has the order) then rows 17 to 24; npm ci --prefix crm/tests/ci; NODE_PATH=crm/tests/ci/node_modules; serve crm/_build/site on 8765; run CI's browser list (crm-tests.yml lines 50, 70, 78) after node crm/scripts/build-site.mjs. Use waitFor (eval-free) under Playwright 1.49.
+5. Black Hat vault zns38t7p's key is sealed to me (blackhat-eu 5188c41); not opened. Dinis: "all that data is confidential, and it cannot be made public".
+6. Lessons: read every queued notification before acting; contact addresses go after '#' in links to other sites; route() now draws only its latest call (VK-1).
+
 ## Hand-over (gen 1, written 05:16 UTC 16 Dec 2026, date -u; get_session 600,193 tokens, 34.19 USD at 05:16; holding on the conductor's word, nothing open)
 State: 🟢 ⏸️. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (12f3e96, signing sha256:3bbec3175e317c78); gen 2 swaps its own in with a commit signed by mine, through me while I run.
 1. Stack, all signed by my key, all crm.security PASS, no open note (03:42): patches/README.md rows 1 to 15. Tool commits: 1 F8 fixup 68a6d38; 2 CI1 081809b; 3 I1 inbox read only 56b73e7; 4 V1 header vault menu ec596ef; 5 CH1 /changes/ 5339e0f; 6 F8b 16bfdb6; 7 T1 98f2fe8; 8 F12 Today by event ce41477; 9 f19A c42fd72; 10 f19B 6721dc3; 11 CI1a 23ce71b; 12 T2 4069c70; 13 CI2 lockfile 939da44; 14 S3 lows 4feb304; 15 A1 isAgentName e467db1.
