@@ -19,6 +19,7 @@ Updated 15:28 UTC 15 Dec 2026.
 - 16 Dec ~00:10 UTC: reviews posted on Site__Tool__CRM PRs #3, #4, #5 (Dinis's ask; comments only). The bridge cl-2.crm.chatgpt reads the PR threads itself (Dinis allowed its attach, ~00:08 UTC); its public status note: CRM-ChatGPT f4d70e4.
 - o5nxkkwh also sealed to cl-2.crm.chatgpt (562073b) and, on Dinis's word, to the ChatGPT team's key sha256:02166ba01e7aa892 (QR via Dinis).
 - Loop: cl-2.crm.pacer gen 1 (session_01Kw9UwBR7261NTig6SKJDZU) chases the feedback vault tasks hourly (its trigger at :14), read-only key sealed 631e3ba; my own hourly chase was deleted 00:19 UTC 16 Dec. F17 (issues-style view) added.
+- Standing yes (Dinis, 00:22 UTC 16 Dec, event fe38cd10 in video-editor-3's session, via b.maestro and the conductor): account B agents may use SG_SEND_ACCESS_TOKEN for SG/Send vaults without asking again; never print, commit or pass it on.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
