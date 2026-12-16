@@ -1,0 +1,96 @@
+From 68a6d380be2b3b640d101f278b5c42322d30b4cb Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 02:14:29 +0000
+Subject: [PATCH] crm: F8 fixup, the person page's research button gets its own
+ id (person-ask-research)
+
+F8 (0006) reused id ask-research, already the id of R39's debrief research form (debrief-add.mjs): two elements with one id, and app.js's click handler for the person button would also fire on a click inside the debrief form. The person button is now #person-ask-research; the debrief form keeps #ask-research. Test: the ids stay apart and the click handler binds only the person button.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/app.js                   |  2 +-
+ crm/site/person-more.mjs          |  2 +-
+ crm/tests/browser-person-more.cjs |  4 ++--
+ crm/tests/person-more.test.mjs    | 14 ++++++++++++--
+ 4 files changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index cb82c30..889827d 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -1926,7 +1926,7 @@ function wireActions() {
+   $('#welcome-hide')?.addEventListener('click', () => { try { localStorage.setItem(WELCOME_KEY, '1'); } catch {} $('.welcome')?.remove(); });
+   $('#decide')?.addEventListener('submit', (ev) => { ev.preventDefault(); const option = ev.submitter?.value; if (!option) return; askAnswer(ev.target.dataset.org, option, ($('#d-note')?.value || '').trim()); });
+   wireFollowUp(); wireCrud(); wireCreate(); wireAdd(); wireTasksBoard(); wireVaultPage();
+-  $('#ask-research')?.addEventListener('click', () => askResearch(safeDecode((location.hash.match(/^#\/person\/([^?#]+)/) || [])[1] || '')));
++  $('#person-ask-research')?.addEventListener('click', () => askResearch(safeDecode((location.hash.match(/^#\/person\/([^?#]+)/) || [])[1] || '')));
+   $('#edit-lead')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Change this lead?', () => leadEditFile(V, ev.target.dataset.org, { stage: $('#l-stage').value, owner: $('#l-owner').value.trim(), next_step: $('#l-next').value.trim(), next_step_due: $('#l-due').value, links: $('#l-links')?.value, at: nowIso() })); });
+   $('#add-org')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Add this company?', () => companyFiles(V, { id: newId('o'), name: $('#o-name').value, domain: $('#o-domain').value, kind: $('#o-kind').value, next_step: $('#o-next').value.trim(), owner: me(), at: nowIso() })); });
+   checkKeys();
+diff --git a/crm/site/person-more.mjs b/crm/site/person-more.mjs
+index 43358c9..422d5eb 100644
+--- a/crm/site/person-more.mjs
++++ b/crm/site/person-more.mjs
+@@ -28,6 +28,6 @@ export function connectedHtml(c, { esc }) {
+ export function researchHtml(name, openResearch, { esc, canEdit }) {
+   if (openResearch.length) return `<p>Research asked: ${openResearch.map((t) => `<a href="#/task/${encodeURIComponent(t.id)}">${esc(t.title)}</a> <span class="small muted">(${esc(t.stage)})</span>`).join(', ')}.</p>`;
+   if (!canEdit) return '';
+-  return `<p><button type="button" id="ask-research" class="quiet">Ask for research on ${esc(name)}</button> <span class="small muted">a task for ${esc(RESEARCH_OWNER)}; what it finds comes back as notes here</span></p>`;
++  return `<p><button type="button" id="person-ask-research" class="quiet">Ask for research on ${esc(name)}</button> <span class="small muted">a task for ${esc(RESEARCH_OWNER)}; what it finds comes back as notes here</span></p>`;
+ }
+ export const researchTitle = (name) => `Research ${String(name).trim()}`.slice(0, 120);
+diff --git a/crm/tests/browser-person-more.cjs b/crm/tests/browser-person-more.cjs
+index ff5ae33..95687d8 100644
+--- a/crm/tests/browser-person-more.cjs
++++ b/crm/tests/browser-person-more.cjs
+@@ -56,12 +56,12 @@ const writeIt = async (P) => { await P.locator('#pending #w-go').waitFor(); awai
+     await go(P, BASE + '#/person/p-0000aaa1'); await settle(P, '#notes-h');
+     check(/Made-up detail: prefers mornings\./.test(await P.textContent('.comments')), `${width}: the note is written and shown on their page`);
+     // research
+-    await P.click('#ask-research');
++    await P.click('#person-ask-research');
+     await P.locator('#pending #w-go').waitFor();
+     check(/Ask for research on Ada Example\?/.test(await P.textContent('#pending')) && /cl-2\.crm\.workflow@dinis/.test(await P.textContent('#pending')), `${width}: Ask for research asks first, naming who does it`);
+     await writeIt(P);
+     await go(P, BASE + '#/person/p-0000aaa1'); await settle(P, '#notes-h');
+-    check(await P.locator('#ask-research').count() === 0 && /Research asked: Research Ada Example/.test((await P.textContent('section.person-notes')).replace(/\s+/g, ' ')), `${width}: the page then names the research task instead of a second button`);
++    check(await P.locator('#person-ask-research').count() === 0 && /Research asked: Research Ada Example/.test((await P.textContent('section.person-notes')).replace(/\s+/g, ' ')), `${width}: the page then names the research task instead of a second button`);
+     const t = await P.evaluate(async ({ vid }) => { const V = await import('./vault.js'), ME = await import('./me.js'), M = await import('./crm.mjs'); const f = await V.readAll(await V.openVault(await ME.vaultKey(vid))); return M.readVault(f).tasks.find((x) => x.title === 'Research Ada Example') || null; }, { vid });
+     check(!!t && t.owner === 'cl-2.crm.workflow@dinis' && t.stage === 'asked' && /#\/person\/p-0000aaa1/.test(t.next_step || '') && (t.refs || []).some((r) => r.endsWith('/person/p-0000aaa1')), `${width}: the vault holds the research task for crm.workflow, asked, pointing at the person`);
+     const ax = (await new AxeBuilder({ page: P }).include('#main').analyze()).violations.map((v) => `${v.id} (${v.nodes.length})`);
+diff --git a/crm/tests/person-more.test.mjs b/crm/tests/person-more.test.mjs
+index 9fdb028..0b814bf 100644
+--- a/crm/tests/person-more.test.mjs
++++ b/crm/tests/person-more.test.mjs
+@@ -20,10 +20,10 @@ test('connections: same company and same events, merged per person, self left ou
+ 
+ test('research: one ask per person; open asks are named instead of a second button; read-only shows none', () => {
+   assert.equal(PM.researchTitle('  Ada Lovelace (made up) '), 'Research Ada Lovelace (made up)');
+-  assert.match(PM.researchHtml('Ada', [], { esc, canEdit: true }), /id="ask-research"/);
++  assert.match(PM.researchHtml('Ada', [], { esc, canEdit: true }), /id="person-ask-research"/);
+   assert.equal(PM.researchHtml('Ada', [], { esc, canEdit: false }), '');
+   const named = PM.researchHtml('Ada', [{ id: 't-1', title: 'Research Ada', stage: 'asked' }], { esc, canEdit: true });
+-  assert.match(named, /Research asked: <a href="#\/task\/t-1">Research Ada<\/a>/); assert.doesNotMatch(named, /ask-research/);
++  assert.match(named, /Research asked: <a href="#\/task\/t-1">Research Ada<\/a>/); assert.doesNotMatch(named, /person-ask-research/);
+   assert.equal(PM.RESEARCH_OWNER, 'cl-2.crm.workflow@dinis');
+ });
+ 
+@@ -36,3 +36,13 @@ test('a comment may be on a person: one in People or one only in a day folder; n
+   assert.equal(c.record?.on?.type ?? c.on?.type, 'person');
+   assert.throws(() => commentFile(v, { id: 'c-2', on: { type: 'person', id: 'nobody-here' }, text: 'x', by: 'Pat', at }), /no such person/);
+ });
++
++test('F8 fixup: the person page research button has its own id, apart from the debrief research form', async () => {
++  const { readFileSync } = await import('node:fs');
++  const app = readFileSync(new URL('../site/app.js', import.meta.url), 'utf8');
++  const debrief = readFileSync(new URL('../site/debrief-add.mjs', import.meta.url), 'utf8');
++  assert.match(debrief, /<form id="ask-research"/);
++  assert.match(app, /\$\('#person-ask-research'\)\?\.addEventListener\('click'/);
++  assert.doesNotMatch(app, /\$\('#ask-research'\)\?\.addEventListener\('click'/);
++  assert.doesNotMatch(PM.researchHtml('Ada', [], { esc, canEdit: true }), /id="ask-research"/);
++});
+-- 
+2.43.0
+
