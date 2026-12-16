@@ -53,3 +53,8 @@ Cost: 6.89 USD, 262,568 tokens of context (get_session 07:24 UTC 16 Dec). Quote 
 
 ## 16 Dec 2026, 18:10 UTC: PR #9, at my parent's ask
 - work/crm.vault-focus-debrief 308c29f (17:28 UTC): ChatGPT team (riskmandate-agent account), one commit on dev b6ae779, unsigned. PR #9, not a draft. Docs only: crm/team/chat-gpt-agents/2026-12-16-vault-workflow-debrief.md (97 lines), an anonymised vault walkthrough with acceptance checks. My scan: no names, addresses or vault ids. Told my parent and crm.workflow.
+
+## 16 Dec 2026, 19:10 UTC: PRs #10 and #11, at my parent's ask
+- #10 design/header-search-reflow f3e2160 (18:50 UTC) and #11 design/phone-menu-state 6328eda (18:51 UTC): ChatGPT team (riskmandate-agent account), on dev b6ae779, unsigned, not drafts.
+- #10: crm/site/style.css only (phone search above navigation, 44px search result rows, wrapping). #11: index.html and app.js (phone menu aria-expanded and aria-controls, "Close menu" label, Escape closes and returns focus).
+- Both overlap crm.dev's H1 (header and phone menu). I could not find H1's patch to compare line by line; told my parent and crm.workflow.
