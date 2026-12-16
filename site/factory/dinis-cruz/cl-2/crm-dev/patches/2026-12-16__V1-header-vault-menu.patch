@@ -1,0 +1,193 @@
+From 747ddf1c5600cbf1e084cb5318105e96bf224a44 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 02:45:22 +0000
+Subject: [PATCH] crm: V1, the header's vault button opens a menu of this
+ browser's vaults; one press opens one
+
+Dinis, 16 Dec 2026, in cl-2.crm.dev's session: "the ability to connect to the open the vault in the UI. I want to see the Black Hat vault"; asked, "Contacts vault, key on You" and "The header menu is it". The Vault: <name> button in the header (it went to You) now opens a small menu: the vaults this browser keeps, by name, the open one marked, each one press to open (openKept, the You page's own path, now one function both use); Add or manage vaults on You; Escape or a press outside closes it; aria-expanded on the button. Names only: no key, id or fingerprint. Built with createElement and textContent (no HTML strings). crm.mjs +0.
+
+Tests: browser-vault-menu (new: two made-up vaults on the stand-in service, 390 and 1440, axe, no key in the page, no sideways scroll, the demo). 608/608; routes, ux, firstvisit, tasks-board, vault-page, task-evidence, person-more, vault-app-link, drawers, ask, outbox, hot, coldwalk, demo-member, owns-vault, two-writers pass on Chromium 131.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/app.js                  | 50 ++++++++++++++++++---
+ crm/site/style.css               |  7 +++
+ crm/tests/browser-vault-menu.cjs | 74 ++++++++++++++++++++++++++++++++
+ 3 files changed, 125 insertions(+), 6 deletions(-)
+ create mode 100644 crm/tests/browser-vault-menu.cjs
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 889827d..75b0240 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -1804,11 +1804,7 @@ function wireActions() {
+     if (f.length) { e.preventDefault(); fromFiles(f); return; }
+     if (e.target.closest && e.target.closest('textarea, input')) return; const t = e.clipboardData?.getData('text'); if (t && /pki\.sgit\.ai|m1\./.test(t)) { e.preventDefault(); openCode(t); } }); }
+   for (const b of document.querySelectorAll('[data-openv]')) b.addEventListener('click', async () => { const st = (t, bad) => { const el = $('#v-status') || $('#cv-status') || (() => { const p = document.createElement('p'); p.id = 'v-status'; p.setAttribute('role', 'status'); b.insertAdjacentElement('afterend', p); return p; })(); el.textContent = t; el.className = bad ? 'warn' : 'muted'; };
+-    try { const vid = b.dataset.openv, key = await ME.vaultKey(vid); await loadVault(key, null, false, st, await ME.savedToken(), 'browser'); ME.setLastVault(vid);
+-      VAULT_ROLE = (await ME.vaults()).find((x) => x.id === vid)?.role || '';
+-      // The first open of this vault in this browser goes to its welcome; later opens go home (crm-ux-030).
+-      const first = FV.firstOpen(store(), vid); FV.markOpened(store(), vid);
+-      location.hash = FV.landingFor(first, homeRoute()); route(); } catch (e) { st('Could not open: ' + e.message, true); } });
++    try { await openKept(b.dataset.openv, st); } catch (e) { st('Could not open: ' + e.message, true); } });
+   $('#vh-app')?.addEventListener('click', async () => { const s = $('#vh-app-st'); // F6: the vault header's button
+     try { const key = await ME.vaultKey(VAULT_ID); if (!key) throw new Error('no key'); window.open(`https://dev.vault.sgraph.ai/en-gb/#${String(key).replace(/^sgit_private_vault_/, '')}`, '_blank', 'noopener'); if (s) s.textContent = ''; }
+     catch { if (s) { s.className = 'small warn'; s.textContent = 'This browser does not keep this vault\'s key, so it cannot open it there: open the vault app and enter your key.'; } } });
+@@ -2449,6 +2445,42 @@ const notHerePage = (path) => { const shown = path.length > 40 ? path.slice(0, 3
+ // Each move to another page starts at its top, with the focus on its heading (for a screen reader); a redraw of the same
+ // page (after Write it, a filter) keeps where you were.
+ let LAST_PATH = null;
++// Open a vault this browser keeps, by its id: the key comes from this browser's sealed store (ME.vaultKey), never typed.
++async function openKept(vid, st) {
++  const key = await ME.vaultKey(vid); if (!key) throw new Error('this browser does not hold that vault');
++  await loadVault(key, null, false, st, await ME.savedToken(), 'browser'); ME.setLastVault(vid);
++  VAULT_ROLE = (await ME.vaults()).find((x) => x.id === vid)?.role || '';
++  // The first open of this vault in this browser goes to its welcome; later opens go home (crm-ux-030).
++  const first = FV.firstOpen(store(), vid); FV.markOpened(store(), vid);
++  location.hash = FV.landingFor(first, homeRoute()); route();
++}
++
++function closeVaultMenu() { $('#vault-menu')?.remove(); $('#mode')?.setAttribute('aria-expanded', 'false'); }
++
++async function vaultMenu() {
++  if ($('#vault-menu')) return closeVaultMenu();
++  const mk = (tag, attrs = {}, text = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text) e.textContent = text; return e; };
++  const menu = mk('div', { id: 'vault-menu', class: 'vault-menu', role: 'region', 'aria-label': 'Your vaults' });
++  const status = mk('p', { class: 'small muted', role: 'status' });
++  menu.append(mk('p', { class: 'small muted' }, 'The vaults this browser keeps:'), status);
++  $('#mode').insertAdjacentElement('afterend', menu); $('#mode').setAttribute('aria-expanded', 'true');
++  let list = [];
++  try { list = MODE === 'demo' && demoMemberOn() ? [] : await ME.vaults(); } catch (e) { status.textContent = 'Could not read them: ' + e.message; status.className = 'small warn'; }
++  const ul = mk('ul', { class: 'vault-list' });
++  for (const v of list) {
++    const li = mk('li');
++    if (MODE === 'vault' && v.id === VAULT_ID) li.append(mk('span', { class: 'current' }, `${v.name || 'Unnamed vault'} (open now)`));
++    else { const b = mk('button', { type: 'button', class: 'quiet', 'data-menuv': v.id }, `Open ${v.name || 'Unnamed vault'}`); li.append(b);
++      b.addEventListener('click', async () => { const st = (t, bad) => { status.textContent = t; status.className = bad ? 'small warn' : 'small muted'; };
++        b.disabled = true; try { await openKept(v.id, st); closeVaultMenu(); } catch (e) { b.disabled = false; st('Could not open: ' + e.message, true); } }); }
++    ul.append(li);
++  }
++  if (list.length) menu.append(ul); else if (!status.textContent) status.textContent = 'None yet: add one on You.';
++  const you = mk('a', { href: '#/me' }, 'Add or manage vaults on You'); you.addEventListener('click', () => closeVaultMenu());
++  menu.append(mk('p', { class: 'small' })); menu.lastChild.append(you);
++  (menu.querySelector('button') || you).focus();
++}
++
+ async function route() {
+   // A second # in the route names a part of the page (#/open#create): the page is what comes before it.
+   const [path0, query] = (location.hash.slice(1) || '/today').split('?');
+@@ -2550,7 +2582,13 @@ document.addEventListener('click', (e) => {
+   if (!e.target.closest?.('.nav-more')) moreOpen(false);
+ });
+ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.querySelector('.nav-more-btn[aria-expanded="true"]')) moreOpen(false, { focus: true }); });
+-$('#mode')?.addEventListener('click', () => { location.hash = '#/me'; });
++// V1 (Dinis, 16 Dec 2026: "the ability to ... open the vault in the UI. I want to see the Black Hat vault"): the header's
++// vault button opens a menu of the vaults this browser keeps; one press opens one (the You page's own path, openKept).
++// Names only: no key, id or fingerprint is shown. The demo keeps the old jump to You.
++$('#mode')?.setAttribute('aria-haspopup', 'true'); $('#mode')?.setAttribute('aria-expanded', 'false');
++$('#mode')?.addEventListener('click', () => vaultMenu());
++document.addEventListener('click', (e) => { const m = $('#vault-menu'); if (m && !m.contains(e.target) && e.target !== $('#mode')) closeVaultMenu(); });
++document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#vault-menu')) { closeVaultMenu(); $('#mode')?.focus(); } });
+ SV.wireTopSearch($('#top-search'), { getV: () => V, dayName: (v, d) => DBV.dayName(v, d) });
+ loadDemo().then(async () => {
+   addEventListener('hashchange', route);
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 6b506a5..12ed05e 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -797,3 +797,10 @@ details.strand summary { cursor: pointer; }
+ #task-evidence figure { margin: 0; } #task-evidence img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; display: block; }
+ #task-evidence figcaption { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+ #task-evidence .ev-text { white-space: pre-wrap; overflow-wrap: anywhere; }
++/* V1: the header's vault menu (cl-2.crm.dev, 16 Dec 2026). */
++.bar { position: relative; }
++.vault-menu { position: absolute; right: 8px; top: 100%; z-index: 20; min-width: 16rem; max-width: calc(100vw - 32px); background: var(--bg); color: var(--fg); border: 2px solid var(--accent); border-radius: 8px; padding: 8px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
++.vault-menu .vault-list { list-style: none; margin: 4px 0; padding: 0; }
++.vault-menu .vault-list li { margin: 2px 0; }
++.vault-menu .vault-list button { min-height: 44px; width: 100%; text-align: left; overflow-wrap: anywhere; }
++.vault-menu .current { display: block; min-height: 44px; padding: 10px 0; font-weight: 600; overflow-wrap: anywhere; }
+diff --git a/crm/tests/browser-vault-menu.cjs b/crm/tests/browser-vault-menu.cjs
+new file mode 100644
+index 0000000..fd5baa7
+--- /dev/null
++++ b/crm/tests/browser-vault-menu.cjs
+@@ -0,0 +1,74 @@
++// Browser check of V1 (Dinis, 16 Dec 2026: "the ability to ... open the vault in the UI. I want to see the Black Hat
++// vault"): the header's vault button opens a menu of the vaults this browser keeps; one press opens another. Two made-up
++// vaults on the stand-in vault service (lib/fake-vault-service.cjs), at 390 and 1440: the menu names both, marks the open
++// one, opens the other in one press (the header then names it), closes on Escape, links to You; no key or id in the page;
++// axe on the menu; no sideways scroll.
++//   node crm/tests/browser-vault-menu.cjs   (built site at http://localhost:8765, or CRM_BASE)
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle } = require('./lib/go.cjs');
++const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const TOKEN = 'made-up-token-of-pat';
++function setup() {
++  try { localStorage.setItem('crm.passkey', 'AAAA'); localStorage.setItem('crm.name', 'Pat Maker'); } catch {}
++  Object.defineProperty(navigator, 'credentials', { configurable: true, value: { get: async () => ({}), create: async () => ({ rawId: new Uint8Array([1]) }) } });
++}
++
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [390, 1440]) {
++    const service = fakeVaultService({ tokens: [TOKEN] });
++    const ctx = await b.newContext({ viewport: { width, height: 900 } });
++    await ctx.addInitScript(setup); await service.attach(ctx);
++    const P = await ctx.newPage(); P.setDefaultTimeout(20000);
++    P.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    await go(P, BASE + '#/me'); await P.waitForSelector('#li-name'); await P.fill('#li-name', 'Pat Maker'); await P.click('#login [type=submit]'); await P.waitForSelector('img.qr', { timeout: 30000 });
++    const made = await P.evaluate(async ({ token }) => {
++      const V = await import('./vault.js'), M = await import('./crm.mjs'), ME = await import('./me.js'), K = await import('./pki.js');
++      const fp = (await K.existingIdentity()).bundle.signing_fingerprint, at = '2026-12-16T02:00:00Z', out = [];
++      for (const name of ['Week one (made up)', 'Conference contacts (made up)']) {
++        const { key } = await V.createCrmVault(token, M.newVaultFiles({ owner: 'Pat Maker', at, name, owner_fp: fp, access: 'people' }), { name });
++        await ME.addVault(key, name, 'crm', { created: true });
++        out.push({ vid: key.split(':').pop(), secret: key.split(':')[0].slice(-16) });
++      }
++      return out;
++    }, { token: TOKEN });
++    await go(P, BASE + '#/me'); await settle(P, `[data-openv="${made[0].vid}"]`);
++    await P.click(`[data-openv="${made[0].vid}"]`); await P.locator('main h1', { hasText: 'Welcome' }).waitFor({ timeout: 30000 });
++    check(/Week one/.test(await P.textContent('#mode')), `${width}: the header names the open vault`);
++
++    await P.click('#mode'); await P.waitForSelector('#vault-menu .vault-list');
++    check((await P.getAttribute('#mode', 'aria-expanded')) === 'true', `${width}: the button says the menu is open`);
++    const txt = await P.textContent('#vault-menu');
++    check(/Week one \(made up\) \(open now\)/.test(txt) && /Open Conference contacts \(made up\)/.test(txt), `${width}: the menu names both vaults and marks the open one (${txt})`);
++    check(await P.locator('#vault-menu a[href="#/me"]').count() === 1, `${width}: the menu links to You`);
++    const html = await P.content();
++    check(!made.some((m) => html.includes(m.secret)), `${width}: no vault key in the page`);
++    const ax = (await new AxeBuilder({ page: P }).include('#vault-menu').include('header.bar').analyze()).violations.map((v) => `${v.id} (${v.nodes.length})`);
++    check(!ax.length, `${width}: axe finds nothing in the header and menu (${ax.join(', ')})`);
++    const wide = await P.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
++    check(wide <= 0, `${width}: the open menu does not make the page scroll sideways (${wide} px over)`);
++    await P.keyboard.press('Escape');
++    check(await P.locator('#vault-menu').count() === 0 && (await P.getAttribute('#mode', 'aria-expanded')) === 'false', `${width}: Escape closes it`);
++
++    await P.click('#mode'); await P.click(`[data-menuv="${made[1].vid}"]`);
++    await P.locator('#mode', { hasText: 'Conference contacts' }).waitFor({ timeout: 30000 });
++    check(/Conference contacts/.test(await P.textContent('#mode')) && await P.locator('#vault-menu').count() === 0, `${width}: one press opened the other vault and closed the menu`);
++    await P.click('#mode'); await P.waitForSelector('#vault-menu .vault-list');
++    check(/Conference contacts \(made up\) \(open now\)/.test(await P.textContent('#vault-menu')), `${width}: the menu now marks the other one`);
++    await P.click('main'); check(await P.locator('#vault-menu').count() === 0, `${width}: a press outside closes it`);
++    await ctx.close();
++  }
++  // The demo: the menu says none are kept yet and links to You.
++  const ctx = await b.newContext(); const P = await ctx.newPage();
++  await go(P, BASE + '#/today'); await settle(P, 'main h1'); await P.click('#mode'); await P.waitForSelector('#vault-menu');
++  await P.waitForFunction(() => /None yet|keeps/.test(document.querySelector('#vault-menu')?.textContent || ''));
++  check(await P.locator('#vault-menu a[href="#/me"]').count() === 1, 'demo: the menu links to You');
++  await ctx.close(); await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-vault-menu (both vaults named, open one marked, one press opens the other, Escape and outside close, You link, no key, axe, no sideways scroll, demo)');
++  process.exit(errors.length ? 1 : 0);
++})().catch((e) => { console.log('FAILED', e.message.replace(/sgit_\w+_[0-9a-z]{16,}/g, '[MASKED]')); process.exit(1); });
+-- 
+2.43.0
+

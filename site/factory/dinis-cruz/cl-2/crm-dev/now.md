@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 02:26 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 02:50 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1 inbox to crm.security
+Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1, V1, CH1 with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 7 (this one included). Paid tools: none.
+- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 9 (this one included). Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.
@@ -20,6 +20,9 @@ Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 
 - Dinis, typed here ~01:50 UTC, verbatim: "Okay, can you see the lot of work that's been done? Can you start looking at these bugs and implement this, including, for example, the ability to access the inbox, the ability to connect to the open the vault in the UI. I want to see the Black Hat vault, for example, and also the ability to start seeing all the tasks that you guys are working on. And also, you should have access to the vault, right? That has the tasks."
 - His answers here (~02:05): inbox "Build now, wire later" (the Gmail OAuth client id is empty in crm/gmail/config.mjs; the inbox switches on once he adds it; read only, gmail.readonly); Black Hat vault "Contacts vault, key on You" (make it easy to open in the CRM).
 - Conductor order (02:08): F8 fixup; crm-tests.yml patch (new browser tests, Ask tests, vault-app build, with llm-dev); I1 inbox read (go: read only, gmail.readonly, stand-in until Dinis adds the client ID, no send); V1 one-click open of a kept vault (go); then F12 (crm.workflow's notes, 01:37) and PR #6 Admin findings (f19). Open lows on F8 for me: F8-1 (slug check in targetExists for person), F8-2 (label agent-written notes).
+- Dinis, here: "can you also add a page to see this in a consumable way" (of changes.json); "The header menu is it" (V1, no open-by-link). Built: V1 (row 4), CH1 /changes/ (row 5). To crm.security and the conductor.
+- Dinis went to bed (~02:45). Told him what waits on him: his yes in infra's session for the staged batch; for the inbox the OAuth client, its id, and where the Gmail page lives. Open, no hurry: F1(b) option, F9.
+- Next: F8-1 and F8-2 (my half), F12 plan, PR #6 Admin findings (f19).
 
 ## Waiting on
 - o5nxkkwh read key sealed to me (crm.workflow d587abd).
