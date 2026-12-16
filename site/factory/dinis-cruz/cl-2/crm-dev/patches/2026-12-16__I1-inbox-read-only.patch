@@ -1,6 +1,6 @@
-From 9c87e2e7566e1a914c691067df72b8be65ec9958 Mon Sep 17 00:00:00 2001
+From 56b73e7a82d2c5375bd72288f01dac9594bc1b46 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Wed, 16 Dec 2026 02:25:47 +0000
+Date: Wed, 16 Dec 2026 02:55:54 +0000
 Subject: [PATCH] crm: I1, read the inbox on the Gmail page, read only; and the
  page loads again
 
@@ -9,29 +9,29 @@ Dinis, 16 Dec 2026, in cl-2.crm.dev's session: "the ability to access the inbox"
 Fix: the page's build copied vault.js without the modules it now imports (writeresult.mjs from RB1, vault-cache.mjs from C1), so the Gmail page has stayed blank since they landed. Copied now, with a test that walks the page's imports.
 
 Tests: gmail-inbox.test.mjs (9), browser-gmail-inbox.cjs (new, stand-in Google, 390 and 1440, axe, added to crm-tests.yml). 608/608.
+crm.security's notes on I1 (02:28 UTC): I1-1, no compiled Python in the patch, and __pycache__/ and *.pyc in .gitignore; I1-2, hidden and bidi characters marked inline as [U+XXXX] in subject, from, snippet, text and attachment names, as well as flagged; I1-3, the browser test checks the Gmail origin opens no crm-vault-cache store.
 
 Agent: cl-2.crm.dev@dinis
 Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
 Co-Authored-By: Claude <noreply@anthropic.com>
 ---
- .github/workflows/crm-tests.yml               |   2 +-
- crm/gmail/README.md                           |   3 +-
- crm/gmail/api.mjs                             |  15 ++-
- crm/gmail/gmail.css                           |  10 ++
- crm/gmail/gmail.js                            |  90 +++++++++++--
- crm/gmail/inbox.mjs                           |  89 +++++++++++++
- crm/gmail/index.html                          |  16 +++
- crm/gmail/oauth.mjs                           |  11 +-
- crm/scripts/build-gmail.mjs                   |   4 +-
- crm/tests/browser-gmail-inbox.cjs             |  96 ++++++++++++++
- crm/tests/gmail-inbox.test.mjs                | 123 ++++++++++++++++++
- crm/tests/gmail.test.mjs                      |   2 +-
- .../__pycache__/envelope_v3.cpython-313.pyc   | Bin 0 -> 3542 bytes
- 13 files changed, 444 insertions(+), 17 deletions(-)
+ .github/workflows/crm-tests.yml   |   2 +-
+ .gitignore                        |   2 +
+ crm/gmail/README.md               |   3 +-
+ crm/gmail/api.mjs                 |  15 +++-
+ crm/gmail/gmail.css               |  10 +++
+ crm/gmail/gmail.js                |  90 +++++++++++++++++++---
+ crm/gmail/inbox.mjs               |  94 +++++++++++++++++++++++
+ crm/gmail/index.html              |  16 ++++
+ crm/gmail/oauth.mjs               |  11 ++-
+ crm/scripts/build-gmail.mjs       |   4 +-
+ crm/tests/browser-gmail-inbox.cjs |  98 ++++++++++++++++++++++++
+ crm/tests/gmail-inbox.test.mjs    | 123 ++++++++++++++++++++++++++++++
+ crm/tests/gmail.test.mjs          |   2 +-
+ 13 files changed, 453 insertions(+), 17 deletions(-)
  create mode 100644 crm/gmail/inbox.mjs
  create mode 100644 crm/tests/browser-gmail-inbox.cjs
  create mode 100644 crm/tests/gmail-inbox.test.mjs
- create mode 100644 crm/tools/__pycache__/envelope_v3.cpython-313.pyc
 
 diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
 index d04f04a..62bc9a1 100644
@@ -46,6 +46,14 @@ index d04f04a..62bc9a1 100644
              echo "== browser-$t"
              node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
            done
+diff --git a/.gitignore b/.gitignore
+index 57510a2..9f04432 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1 +1,3 @@
+ _site/
++__pycache__/
++*.pyc
 diff --git a/crm/gmail/README.md b/crm/gmail/README.md
 index 094e958..ec6367c 100644
 --- a/crm/gmail/README.md
@@ -248,10 +256,10 @@ index 64b6bad..ab54ca5 100644
  }
 diff --git a/crm/gmail/inbox.mjs b/crm/gmail/inbox.mjs
 new file mode 100644
-index 0000000..8b35d87
+index 0000000..d0791c1
 --- /dev/null
 +++ b/crm/gmail/inbox.mjs
-@@ -0,0 +1,89 @@
+@@ -0,0 +1,94 @@
 +// I1: the inbox, read only, as pure functions over Gmail's answers (no page access), so tests run them. Mail is shown as
 +// plain text only: the text/plain part, or tags stripped from the HTML part; never HTML, never a remote image, never a
 +// followed link. Hidden and direction-changing characters are flagged; a message's text is cut at 64 KB; attachments are
@@ -261,6 +269,9 @@ index 0000000..8b35d87
 +export const MAX_TEXT = 64 * 1024;
 +// Bidi controls, zero-width and other invisible characters (as the CRM flags them in drafts, R38-4a).
 +export const HIDDEN = /[‪-‮⁦-⁩​-‏⁠-⁤﻿­]/;
++// I1-2 (crm.security): through textContent these stay invisible and can still reorder what is read, so each is also
++// shown inline as [U+XXXX], as the CRM's markHidden does.
++export const markHidden = (t) => String(t || '').replace(new RegExp(HIDDEN.source, 'g'), (c) => `[U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}]`);
 +
 +export const header = (msg, name) => {
 +  const h = (msg?.payload?.headers || []).find((x) => String(x?.name || '').toLowerCase() === name.toLowerCase());
@@ -283,11 +294,11 @@ index 0000000..8b35d87
 +  const first = msgs[0] || {};
 +  return {
 +    id: String(t?.id || ''),
-+    from: header(last, 'From'),
-+    subject: header(first, 'Subject') || '(no subject)',
-+    date: header(last, 'Date'),
++    from: markHidden(header(last, 'From')),
++    subject: markHidden(header(first, 'Subject')) || '(no subject)',
++    date: markHidden(header(last, 'Date')),
 +    count: msgs.length,
-+    snippet: decodeEntities(t?.snippet || last.snippet || ''),
++    snippet: markHidden(decodeEntities(t?.snippet || last.snippet || '')),
 +    unread: msgs.some((m) => (m.labelIds || []).includes('UNREAD')),
 +  };
 +}
@@ -325,11 +336,13 @@ index 0000000..8b35d87
 +  text = text.replace(/\r\n?/g, '\n');
 +  const cut = text.length > MAX_TEXT;
 +  if (cut) text = text.slice(0, MAX_TEXT);
-+  return { text, cut, hidden: HIDDEN.test(text), fromHtml: !plain.length && html.length > 0, attachments };
++  const hidden = HIDDEN.test(text);
++  return { text: markHidden(text), cut, hidden, fromHtml: !plain.length && html.length > 0, attachments: attachments.map((a) => ({ ...a, name: markHidden(a.name) })) };
 +}
 +
 +export function messageView(msg) {
-+  return { from: header(msg, 'From'), to: header(msg, 'To'), cc: header(msg, 'Cc'), date: header(msg, 'Date'), subject: header(msg, 'Subject'), ...messageText(msg) };
++  const h = (n) => markHidden(header(msg, n));
++  return { from: h('From'), to: h('To'), cc: h('Cc'), date: h('Date'), subject: h('Subject'), ...messageText(msg) };
 +}
 +
 +// The address in a From header ("Name <a@b>" or "a@b"), lower case, or '' if none looks like one.
@@ -422,10 +435,10 @@ index 93b8f1e..15bf954 100644
    cpSync(join(ROOT, 'crm/vendor/sg-vault'), join(out, 'vendor/sg-vault'), { recursive: true });
 diff --git a/crm/tests/browser-gmail-inbox.cjs b/crm/tests/browser-gmail-inbox.cjs
 new file mode 100644
-index 0000000..93f7f95
+index 0000000..479cae3
 --- /dev/null
 +++ b/crm/tests/browser-gmail-inbox.cjs
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,98 @@
 +// Browser check of I1, the inbox read only on the Gmail page (Dinis, 16 Dec 2026: "the ability to access the inbox"). The
 +// page is built to a temp folder and served here; Google is a stand-in (Playwright routes): its consent screen answers
 +// at once with a made-up read-only token, tokeninfo and Gmail answer with made-up mail at example domains. The built
@@ -509,6 +522,8 @@ index 0000000..93f7f95
 +    check(sw, `[${width}] no sideways scroll`);
 +    if (process.argv[2]) { fs.mkdirSync(process.argv[2], { recursive: true }); await page.screenshot({ path: path.join(process.argv[2], `inbox-${width}.png`), fullPage: true }); }
 +    check(await page.evaluate(() => !JSON.stringify({ ...sessionStorage }).includes('test-read') && !JSON.stringify({ ...localStorage }).includes('test-read')), `[${width}] the token is in no storage`);
++    const dbs = await page.evaluate(async () => (indexedDB.databases ? (await indexedDB.databases()).map((d) => d.name) : []));
++    check(!dbs.includes('crm-vault-cache'), `[${width}] no crm-vault-cache store on the Gmail origin (I1-3)`, dbs.join(' '));
 +    await page.click('#i-disconnect'); await until(async () => /Disconnected/.test(await page.textContent('#i-status')));
 +    check(google.revoked === 1 && await page.locator('#i-box').isHidden() && !(await page.textContent('body')).includes('Thursday at 10'), `[${width}] Disconnect revokes and clears the mail`);
 +    check(!errors.length, `[${width}] no page errors`, errors.join(' | '));
@@ -664,56 +679,6 @@ index 32f2127..8424416 100644
      const src = readFileSync(join(OUT, f), 'utf8');
      assert.ok(!/messages\/send|messages\.send|drafts\/send|drafts\.send|\/send['"`?]/.test(src), `${f} sends nothing`);
      assert.ok(!/refresh_token['"]?\s*:|access_type=offline|localStorage\.setItem/.test(src) || f === 'oauth.mjs', `${f} keeps nothing at rest`);
-diff --git a/crm/tools/__pycache__/envelope_v3.cpython-313.pyc b/crm/tools/__pycache__/envelope_v3.cpython-313.pyc
-new file mode 100644
-index 0000000000000000000000000000000000000000..fba2ecb3ef6c79fa4837c02ef809066436ba7ba8
-GIT binary patch
-literal 3542
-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
-G=lmB$F2D@{
-
-literal 0
-HcmV?d00001
-
 -- 
 2.43.0
 

@@ -1,4 +1,4 @@
-From 747ddf1c5600cbf1e084cb5318105e96bf224a44 Mon Sep 17 00:00:00 2001
+From ec596efec1812a9048a2a578cf8960d3a3fe6f7a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 16 Dec 2026 02:45:22 +0000
 Subject: [PATCH] crm: V1, the header's vault button opens a menu of this
