@@ -19,14 +19,12 @@
     "fingerprint": "sha256:04622e6b52182b92",
     "signing_fingerprint": "sha256:92b0e01b19b13dd8"
   },
-  "state": "key published; area made; waiting for o5nxkkwh to be sealed to me",
-  "waiting_on": [
-    {"what": "o5nxkkwh sealed to my key", "who": "cl-2.crm.workflow@dinis gen 1", "since": "2026-12-16T00:16Z"}
-  ],
+  "state": "vault open; hourly pulse (trig_019iXrxqLZUHqPk8Ehv5h4Jg, :14)",
+  "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T00:16Z"
+  "updated": "2026-12-16T00:18Z"
 }
