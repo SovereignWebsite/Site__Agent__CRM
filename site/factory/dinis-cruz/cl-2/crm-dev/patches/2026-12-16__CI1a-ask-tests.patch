@@ -1,0 +1,37 @@
+From 23ce71b925caf038a642e4878e377f1a16d1c4b3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:20:04 +0000
+Subject: [PATCH] ci: CRM tests run the Ask browser tests too (CI1a, on
+ cl-2.crm.llm-dev's 0007 to 0010)
+
+The conductor (02:19 UTC 16 Dec) and llm-dev (02:12, 02:16): with llm-dev's L2 (0008: the tests no longer wait for "Ready.", which S12 removed; ask-agent's /data/requests.json) and 0010 (ask-public waits by locator), the Ask tests pass on Playwright 1.49.1 / Chromium 131. browser-ask was already run; this adds ask-agent, ask-public and ask-notes on the built site, and vault-app-ask and vault-app-agent on crm/_build/vault-app/index.html (built by the step before). All six pass on Chromium 131. Needs 0007 to 0010 below it.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index c4ec152..67e3412 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -59,8 +59,13 @@ jobs:
+           node crm/tests/browser-foryou-index.cjs
+           echo "== browser-vault-app"
+           node crm/tests/browser-vault-app.cjs crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/vault-app"
++          # CI1a (16 Dec 2026): the vault app's Ask and agent views (llm-dev's L2 and 0010 made them pass on Playwright 1.49.1).
++          for t in vault-app-ask vault-app-agent; do
++            echo "== browser-$t"
++            node "crm/tests/browser-$t.cjs" crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/$t"
++          done
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+-- 
+2.43.0
+
