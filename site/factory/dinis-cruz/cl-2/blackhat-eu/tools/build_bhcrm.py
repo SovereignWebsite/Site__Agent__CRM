@@ -130,6 +130,21 @@ for sub, dst in (('topics', 'topics'), ('ontology', 'graph/491abuv8'), ('catalog
                 rel = os.path.relpath(f'{root}/{x}', f'{B}/{sub}')
                 if cp(f'{root}/{x}', f'{OUT}/{dst}/{rel}'): stats['copied'] += 1
 cp(f'{B}/README.md', f'{OUT}/sources/491abuv8-README.md')
+# the aide's briefs (one per person, all-people, talks) and its session transcript (16 Dec)
+if os.path.isdir(f'{B}/briefs'):
+    for x in os.listdir(f'{B}/briefs'):
+        if os.path.isfile(f'{B}/briefs/{x}') and cp(f'{B}/briefs/{x}', f'{OUT}/days/2026-12-08/event-aide/briefs/{x}'): stats['copied'] += 1
+    for x in sorted(os.listdir(f'{B}/briefs/people')) if os.path.isdir(f'{B}/briefs/people') else []:
+        stem = x[:-3] if x.endswith('.md') else x
+        target = names_a.get(norm(stem)) or (stem if stem in people else None) or next((p for p, P in people.items() if norm(stem) in {norm(n) for n in P['names']}), stem)
+        P = person(target)
+        if cp(f'{B}/briefs/people/{x}', f'{OUT}/people/{target}/notes/2026-12-08__491abuv8-brief.md'):
+            stats['copied'] += 1; P['sources'].append({**srcref('491abuv8', HB, f'briefs/people/{x}'), 'to': 'notes/2026-12-08__491abuv8-brief.md'})
+if os.path.isdir(f'{B}/sources'):
+    for root, _, fs in os.walk(f'{B}/sources'):
+        for x in fs:
+            rel = os.path.relpath(f'{root}/{x}', f'{B}/sources')
+            if cp(f'{root}/{x}', f'{OUT}/days/2026-12-08/sources/{rel}'): stats['copied'] += 1
 
 # ---- write person.json (crm.person/1) and sources.json per person; org.json per org
 def org_id_for(name):
