@@ -1,0 +1,32 @@
+{
+  "agent": "cl-2.crm.pacer@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "The loop that keeps the CRM tasks moving: each wake, reads every crm.task/1 record in the feedback vault o5nxkkwh, checks whether its owner moved it, wakes the owner if not, and sends a short pulse to the conductor.",
+  "generation": 1,
+  "emoji": "⏱️",
+  "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
+  "started": "2026-12-16T00:14Z",
+  "started_by": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.md (dev, 9712e2f)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "file": "site/keys/cl-2.crm.pacer.json",
+    "commit": "d6e9999",
+    "fingerprint": "sha256:04622e6b52182b92",
+    "signing_fingerprint": "sha256:92b0e01b19b13dd8"
+  },
+  "state": "key published; area made; waiting for o5nxkkwh to be sealed to me",
+  "waiting_on": [
+    {"what": "o5nxkkwh sealed to my key", "who": "cl-2.crm.workflow@dinis gen 1", "since": "2026-12-16T00:16Z"}
+  ],
+  "memory": "never used",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
+  },
+  "updated": "2026-12-16T00:16Z"
+}

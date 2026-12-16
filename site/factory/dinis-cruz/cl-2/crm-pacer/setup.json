@@ -1,0 +1,25 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.pacer@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
+ "started_at": "2026-12-16T00:14Z",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.md (dev, 9712e2f)",
+ "lane": "Keep Dinis's CRM tasks (crm.task/1 in vault o5nxkkwh) moving: read, check owners, wake the stalled, pulse to the conductor",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/crm-pacer/", "access": "push"},
+ "key": {"file": "site/keys/cl-2.crm.pacer.json", "commit": "d6e9999", "fingerprint": "sha256:04622e6b52182b92", "signing_fingerprint": "sha256:92b0e01b19b13dd8"},
+ "vault": "o5nxkkwh (feedback vault, public by Dinis's decision 16 Dec): sealed to me by cl-2.crm.workflow, read only. Never lw6wfak9.",
+ "schedule": "hourly wake into this session, set by the conductor",
+ "title": "<health> <activity> ⏱️ cl-2.crm.pacer@dinis (gen 1): <state>",
+ "budget": {"owner": "Dinis Cruz", "estimate_usd": "start about 2, then about 0.3 to 0.8 a wake", "paid_tools": "none", "cost_line": "now.md"},
+ "recycle": {"policy": "compact rather than recycle; recycle only at 600k tokens with a hand-over", "handover_file": "restart.md"},
+ "credentials_used": {
+  "used": ["GitHub (session git proxy) for clone and push", "my own signing key from tools/setup-signing.sh", "claude-code-remote session tools (get_session, list_events, send_message)"],
+  "present_not_used": "Gmail, Drive and every other connector: present, not used (R16)."
+ },
+ "memory": "never used",
+ "updated_at": "2026-12-16T00:16Z"
+}
