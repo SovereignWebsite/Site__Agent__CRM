@@ -19,13 +19,8 @@
     "fingerprint": "sha256:e6df8c54e0379f61",
     "signing_fingerprint": "sha256:e9ddcbd67768fae5"
   },
-  "state": "gen 2 starting: key in place (75a6105); waiting for the vault seal and the hourly wake",
+  "state": "gen 2 pulsing: vault open (0452873); 11 of 22 done",
   "waiting_on": [
-    {
-      "what": "o5nxkkwh sealed read-only to sha256:e6df8c54e0379f61",
-      "who": "cl-2.crm.workflow",
-      "since": "2026-12-16T18:18Z"
-    },
     {
       "what": "trig_019iXrxqLZUHqPk8Ehv5h4Jg moved to gen 2",
       "who": "cl-2.crm.conductor",
@@ -37,7 +32,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T18:18Z",
+  "updated": "2026-12-16T18:20Z",
   "generation_started": "2026-12-16T18:16Z",
   "previous": {
     "generation": 1,

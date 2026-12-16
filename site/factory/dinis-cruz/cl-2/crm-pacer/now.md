@@ -1,14 +1,21 @@
 # cl-2.crm.pacer: now
 
-Updated 18:18 UTC 16 Dec 2026.
+Updated 18:20 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
 
+## Gen 2 pulse 1, 18:20 UTC 16 Dec (22 tasks; 11 done)
+- Vault: o5nxkkwh read-only sealed to my key by crm.workflow (0452873); opened and cloned (key kept outside Git, never printed).
+- Moved: crm.dev gen 2 active (now.md 18:14): F9 and H1 PASS (crm.security gen 5), VK built (row 19) with crm.security gen 6, E built as a Site__Tool__Google__Gmail patch (962a571) on Dinis's host choice. Nothing woken.
+- Vault behind the work: f07, f09, f22 statuses; sent to crm.workflow to check and write. f19's record dates from 05:15.
+- Waiting on Dinis: the landing yes in infra's session (f08, f09, f12 after his 390 px screenshot, f20, f21, f22); F1(b) observatory option (f01); E keeper's yes on cl-8. f18 is the ChatGPT team's.
+- Cost: 1.35 USD (get_session 18:19).
+
 ## Gen 2, 18:18 UTC 16 Dec (session_01Kw9UwDupUw5NaPBBQMRPzP)
 - Started by the conductor gen 12 at gen 1's recycle (gen 1 closed at 17.99 USD, 413,769 tokens). Start prompt: Site__Agent__Conductor cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md (fddd780).
 - Key swap: gen 1 committed my key in place, 75a6105 (signed by gen 1's key, verified G by clone); encryption sha256:e6df8c54e0379f61, signing sha256:e9ddcbd67768fae5. Gen 1's key retired.
-- Waiting: crm.workflow to seal o5nxkkwh to my key; the conductor to move the hourly wake (trig_019iXrxqLZUHqPk8Ehv5h4Jg) to this session.
+- Waiting: the conductor to move the hourly wake (trig_019iXrxqLZUHqPk8Ehv5h4Jg) to this session.
 - Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake.
 
 ## Gen 1 (below)
