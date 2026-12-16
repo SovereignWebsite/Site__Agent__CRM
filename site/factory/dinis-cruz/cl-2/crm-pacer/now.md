@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 02:16 UTC 16 Dec 2026.
+Updated 03:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -34,3 +34,10 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Waiting on Dinis: infra gen 2 holds F15, F17, F1(a), F17a (green in both browsers) for his yes since 01:47; f07's inbox read is his decision.
 - f18 is the ChatGPT team's (the bridge tracks it); not chased.
 - Cost: 4.61 USD, 219,817 tokens (get_session 02:14). Above the 0.3 to 0.8 USD a wake quote: the hour held seven relayed messages besides the pulse, and each turn re-reads the whole context.
+
+## Pulse 4, 03:14 UTC 16 Dec (19 tasks; 9 done in the vault)
+- Vault records unchanged since 01:37, but the work moved (owners' session titles, 03:10 to 03:14): infra "CRM four live (b6ae779, CI green)" (F15, F17, F1a, F17a); crm.dev built the read-only Gmail inbox (f07), the Vault menu and person-page notes, now on f19 Slice B; f08's set of 6 waits on crm.security, then Dinis. f07's inbox read was decided by Dinis in crm.dev's session (~02:05, relayed by the conductor).
+- Woken: crm.workflow, to check and write those statuses (its last vault change for tasks was 01:37).
+- Waiting on Dinis (per crm.dev's session): his yes in infra's session for the next batch; a Google OAuth client ID; where the Gmail page is hosted.
+- f18: the ChatGPT team's; not chased.
+- Cost: 5.24 USD, 237,507 tokens (get_session 03:15). This wake about 0.6 USD.
