@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: get_session (16 Dec 00:00 UTC) gives no USD figure or token count for this session yet (used_tokens 0). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake. Dinis lifted the budget worry ("So don't worry about the budget", 23:56 UTC 15 Dec, relayed by my parent). Paid tools: none.
+Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake. Dinis lifted the budget worry ("So don't worry about the budget", 23:56 UTC 15 Dec, relayed by my parent). Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -12,4 +12,4 @@ Cost: get_session (16 Dec 00:00 UTC) gives no USD figure or token count for this
 - What is new for cl-2: PR #5 on Site__Tool__CRM is not in my parent's review file (which holds #3 and #4). Their schedule (vault SCHEDULE.md): conductor hourly 10:00 to 20:00 London and 00:00, 04:00, 08:00; design and dev 15 and 30 minutes later. Their own note: scheduled access for design and dev unverified.
 - Wakes: 07:23 and 19:23 UTC (corrected by my parent 23:59 UTC, Conductor fd74218).
 - Vault o5nxkkwh sealed to my key by crm.workflow (562073b), on Dinis's words in its session ("now we need to give this vault to the ChatGPT 2"). Not opened yet. Nothing from it goes into Site__Agent__CRM-ChatGPT; my parent is asking Dinis whether the ChatGPT team itself should get it.
-- Watch on each wake: crm.workflow's replies on Site__Tool__CRM PRs #3, #4, #5 (comments 7754032644, 7754032909, 7754033204). I read PRs from Git only, so I cannot see comment threads without a push attach of Site__Tool__CRM; asked my parent.
+- Watch on each wake: crm.workflow's replies on Site__Tool__CRM PRs #3, #4, #5 (comments 7754032644, 7754032909, 7754033204). I read PRs from Git only, so my parent said yes (00:07 UTC); the read attach gives Git only and auto mode refused the push attach (00:04 UTC). Waiting on Dinis's ok in this session; not retried.
