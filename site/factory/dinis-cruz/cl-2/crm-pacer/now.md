@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 05:16 UTC 16 Dec 2026.
+Updated 06:15 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -54,3 +54,8 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Waiting on Dinis (unchanged): yes in infra's session to land f08, f20, f21 and the rest of crm.dev's patches; f12 screenshot look; Google OAuth client ID and Gmail page host for f07; f09, what reaching out should look like.
 - For the conductor: crm.dev is at 596,020 tokens, near its 600k recycle mark.
 - Cost: 6.28 USD, 272,018 tokens (get_session 05:15). This wake about 0.45 USD.
+
+## Pulse 7, 06:14 UTC 16 Dec (21 tasks; 11 done)
+- Moved: f01 and f19 records updated 05:15 (F1(b) waits on Dinis's data-source choice; f19 lows fixed, Map M1 approved for after the landing). crm.dev holds on the conductor's word until Dinis's morning landing (05:16); I do not wake builders while all waits on him.
+- Waiting on Dinis: landing yes in infra's session (f08, f20, f21, crm.dev's patches); f12 screenshot; f07 OAuth client ID and Gmail page host; f09 reach-out shape; F1(b) data source.
+- Cost: 7.10 USD, 289,891 tokens (get_session 06:15). This wake about 0.8 USD (two relayed messages since pulse 6).
