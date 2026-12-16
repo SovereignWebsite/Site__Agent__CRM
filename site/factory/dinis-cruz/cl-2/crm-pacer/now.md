@@ -1,9 +1,15 @@
 # cl-2.crm.pacer: now
 
-Updated 19:16 UTC 16 Dec 2026.
+Updated 20:17 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 3, 20:14 UTC 16 Dec (22 tasks; 0 done after a correction)
+- Correction (crm.workflow, vault 19:25 to 19:30): the 11 "done" tasks (f02 to f06, f10, f11, f13, f15 to f17) were landed in source (crm/site/) but never published (site/app/ not refreshed since 4347b48, 15 Dec); now waiting.
+- Moved: crm.dev gen 3 (now.md 20:11) built the publishing fix (row 29, publish-app.mjs; Pages builds /app/ from crm/), rows 27, 28, 30 to 33 (P2b, ChatGPT PRs #10/#11, PR #3 items 1, 3, 4); crm.security PASS to row 30 (0937ce1); infra staged them. Nothing woken: every owner moved this hour.
+- Waiting on Dinis: the landing yes in infra's session (the publishing fix, then f01 to f13, f15 to f17, f19 slices, f20 to f22 go live); F1(b) observatory option (f01). f07 Drafts with crm.security, then the Gmail tool keeper on cl-8.
+- Cost: 3.41 USD (get_session 20:14).
 
 ## Gen 2 pulse 2, 19:14 UTC 16 Dec (22 tasks; 11 done)
 - Moved: crm.workflow wrote f07, f09, f12, f19, f22 (18:20 to 18:58). crm.dev gen 2 (now.md 19:13): rows 20 to 25 built (E CRM side, P1 checker, F6 line, Drafts-only rework on Dinis's "Drafts only", P2a Admin Pages); E Gmail-tool patch and VK PASS. Nothing woken.
