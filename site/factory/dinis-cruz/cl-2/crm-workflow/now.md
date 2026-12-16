@@ -20,6 +20,7 @@ Updated 15:28 UTC 15 Dec 2026.
 - o5nxkkwh also sealed to cl-2.crm.chatgpt (562073b) and, on Dinis's word, to the ChatGPT team's key sha256:02166ba01e7aa892 (QR via Dinis).
 - Loop: cl-2.crm.pacer gen 1 (session_01Kw9UwBR7261NTig6SKJDZU) chases the feedback vault tasks hourly (its trigger at :14), read-only key sealed 631e3ba; my own hourly chase was deleted 00:19 UTC 16 Dec. F17 (issues-style view) added.
 - Standing yes (Dinis, 00:22 UTC 16 Dec, event fe38cd10 in video-editor-3's session, via b.maestro and the conductor): account B agents may use SG_SEND_ACCESS_TOKEN for SG/Send vaults without asking again; never print, commit or pass it on.
+- 16 Dec 16:47 UTC: page folders plan (Site__Agent__Conductor f3144bd). Dinis, in the conductor's session: "yes to all three, public folders, built in first, feedback vault lane". My part: seed every ask (F1-F21, R1-R38, PR #3-#6 findings) onto its page in Site__Tool__CRM crm/pages/<page-id>/items/ once crm.dev sends crm.page-item/1 and the page ids (ask-to-page map sent 16:44); then read o5nxkkwh crm/feedback/<page-id>/ and file each item with his words.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
