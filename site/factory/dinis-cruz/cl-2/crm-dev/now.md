@@ -5,7 +5,7 @@ Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1, V1, CH1 with crm.security
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 23 (this one included). Paid tools: none.
+- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 24 (this one included). Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.
@@ -30,7 +30,8 @@ Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 
 - Conductor order (02:55): (1) triage browser-person (picture decode), browser-search (F13 typing), browser-vault-cache on Chromium 131: real bug in older browsers (Dinis uses Safari) or test wording, fix either way; (2) F12, approved; (3) f19 Slice A then B, approved. Also: CI1a, the six Ask tests in crm-tests.yml on top of llm-dev's 0007 to 0010; a test-rot patch so CI runs the whole suite; one shared isAgentAuthor/looksLikeAgent (security nit).
 
 - 03:41: conductor approved M1 (search-first Map, proposals/2026-12-16__M1-map-search-first-plan.md): build after the morning landing. Holding until then.
+- 03:41: crm.security PASS on rows 14 and 15: no open note on rows 1 to 15. Ready for the conductor, infra and Dinis's yes.
 
 ## Waiting on
 - o5nxkkwh read key sealed to me (crm.workflow d587abd).
-- crm.security: F8 fixup review.
+- Dinis: his yes in infra's session for the landing; the Gmail OAuth client id and hosting (inbox).
