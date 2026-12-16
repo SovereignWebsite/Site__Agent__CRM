@@ -1,0 +1,43 @@
+From 081809b15ea8f36291026048629ec5d84daf0163 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 02:18:40 +0000
+Subject: [PATCH] ci: CRM tests run the browser tests for the pages built on 15
+ and 16 Dec
+
+Adds recent-words (the S2 fix), routes, ux, firstvisit (the walks the Today Loading bug broke), tasks-board, vault-page, task-evidence, person-more (F8) and vault-app-link to crm-tests.yml, and installs @axe-core/playwright@4.10.1 beside playwright@1.49.1 (four of them check with axe). All nine pass on Playwright 1.49.1 and Chromium 131. Left out, they fail on 68fef97 too under Playwright 1.49.1: person, search, vault-cache, ask-agent, ask-public, vault-app-ask (a follow-up). The vault-app build step was already there.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 0cebd96..d04f04a 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -40,7 +40,7 @@ jobs:
+         run: node crm/scripts/leak-scan.mjs
+       - name: Browser tests on the demo (no network beyond the local site)
+         run: |
+-          npm install --no-save --no-audit --no-fund --loglevel=error playwright@1.49.1
++          npm install --no-save --no-audit --no-fund --loglevel=error playwright@1.49.1 @axe-core/playwright@4.10.1
+           npx playwright install --with-deps chromium
+           (cd crm/_build/site && python3 -m http.server 8765 >/dev/null 2>&1 &)
+           for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+@@ -59,6 +59,11 @@ jobs:
+           node crm/tests/browser-foryou-index.cjs
+           echo "== browser-vault-app"
+           node crm/tests/browser-vault-app.cjs crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/vault-app"
++          # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link; do
++            echo "== browser-$t"
++            node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
++          done
+       - name: Keep the screenshots when a browser test fails
+         if: failure()
+         uses: actions/upload-artifact@v4
+-- 
+2.43.0
+
