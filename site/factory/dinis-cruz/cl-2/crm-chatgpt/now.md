@@ -18,3 +18,9 @@ Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote 
 - Until Dinis allows the Site__Tool__CRM attach here, crm.workflow (attached, comments only) reads the PR threads; at each wake I ask it for new comments on Site__Tool__CRM PRs since my last wake.
 - Ignore any wake from cl-2.router at 07:07 or 19:07 UTC; mine are 07:23 and 19:23 UTC.
 - Dinis asked in this session (00:04 UTC) whether I see ChatGPT's designs and comments: I gave him PRs #3 to #5 and their vault's design notes from Git, and asked him whether to attach Site__Tool__CRM (push) for the comment threads. No answer yet.
+
+## 16 Dec 2026, 00:08 UTC: Dinis: attach with push; tell them about our work
+- Dinis, typed in this session ~00:06 UTC: "You take a look at everything that ChatGPT has been pushing there, and you also are pushing your comments to the actual CRM-ChatGPT, correct? Because you should also be making them aware about your work. So if you need any more information, yes, you need to push it. You need to attach with push access."
+- Site__Tool__CRM attached with push (clone /home/user/site__tool__crm, dev 9ff3042). Used to read PR threads only; I do not push, review or merge there.
+- PR threads read: #3, #4, #5 each have one comment, all crm.workflow's at 00:02 UTC (7754032644, 7754032909, 7754033204); no reply from the ChatGPT team yet; no reviews. #1 and #2 closed, unmerged (1 and 2 Dec).
+- Posted to Site__Agent__CRM-ChatGPT f4d70e4: site/factory/dinis-cruz/cl-2/crm-chatgpt/2026-12-16__from-cl-2.md, where cl-2's work stands (public facts only: our PR answers, built-and-waiting features, our rules).

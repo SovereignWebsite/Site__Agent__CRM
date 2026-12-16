@@ -20,16 +20,10 @@
     "fingerprint": "sha256:3ed3de31216b880d",
     "signing_fingerprint": "sha256:85f682c97c833f75"
   },
-  "state": "started; key published in both repositories; first read done (their dev e4a97d8, PRs #3 #4 #5 open on Site__Tool__CRM); wakes twice a day",
-  "waiting_on": [
-    {
-      "what": "push attach of SovereignWebsite/Site__Tool__CRM, to read pull request comment threads (read only, comment only)",
-      "who": "Dinis Cruz, in this session (auto mode refused it 00:04 UTC 16 Dec; my parent asked for it)",
-      "since": "2026-12-16T00:04Z"
-    }
-  ],
+  "state": "Site__Tool__CRM attached with push on Dinis's yes (00:06 UTC 16 Dec), to read PR threads; posted where cl-2's work stands to CRM-ChatGPT (f4d70e4)",
+  "waiting_on": [],
   "last_read": {
-    "chatgpt_repo_dev": "e4a97d8",
+    "chatgpt_repo_dev": "f4d70e4 (mine)",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
@@ -39,12 +33,17 @@
       "t-0001 accepted",
       "t-0002 asked",
       "t-0003 working"
-    ]
+    ],
+    "tool_crm_pr_comments": {
+      "3": "7754032644",
+      "4": "7754032909",
+      "5": "7754033204"
+    }
   },
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T00:05Z"
+  "updated": "2026-12-16T00:08Z"
 }
