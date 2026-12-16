@@ -1,0 +1,125 @@
+From 180f3d699cba0b74533c6e7d371831152d9a1b7c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 18:52:39 +0000
+Subject: [PATCH] crm: F6 says how to share from the vault app; a person with a
+ blank company is not a warning (on P1)
+
+Approved by cl-2.crm.conductor gen 12 (17:28 UTC 16 Dec) as one patch.
+- F6 (Dinis Cruz, 15 Dec: "I have the share button ... but no share token. This is weird"): the SG/Send vault app makes
+  share tokens only when it holds the SG/Send access token; the CRM opens it with the vault key alone (after '#'). The
+  Vault page now says so beside Open in the vault app (#vp-share), and the header button's tip says the same. Passing the
+  access token to the vault app is a separate question, put to Dinis by the conductor.
+- crmWarnings: a person whose company is blank is not known yet (5 such people on the Black Hat vault), so no "no such
+  company" warning; a company id that does not exist still warns. Contacts and People show "unknown" in its place, not
+  an empty link to #/company/undefined; an id with no company shows the id.
+Tests: crm.test (blank, missing and wrong company); browser-vault-page (the F6 line). 642/642; all 42 CI browser tests
+pass on Playwright 1.49.1 / Chromium 131; drift none; check-pages clean.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/model/crm.mjs                |  3 ++-
+ crm/site/app.js                  |  6 +++---
+ crm/site/vault-view.mjs          |  2 +-
+ crm/tests/browser-vault-page.cjs |  1 +
+ crm/tests/crm.test.mjs           | 16 ++++++++++++++++
+ 5 files changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index db924f9..332199e 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -454,7 +454,8 @@ function recordWarnings(v) {
+     if (p?.schema != null && !['crm.person/1', 'demo.person/1'].includes(p.schema)) w.push(`${who}: schema is not crm.person/1`);
+     if (!PLAIN_ID.test(p?.id || '')) w.push(`${who}: id is not a plain id`);
+     if (blank(p?.name) && p?.type !== 'member') w.push(`${who}: no name`);
+-    if (!orgs.has(p?.org)) w.push(`${who}: no such company ${p?.org}; they show on no company page`);
++    // A blank company is not known yet (met at an event, company to find), not a wrong one: no warning (conductor, 16 Dec).
++    if (!blank(p?.org) && !orgs.has(p?.org)) w.push(`${who}: no such company ${p?.org}; they show on no company page`);
+     if (p?.type != null && !PERSON_TYPES.includes(p.type)) w.push(`${who}: type is not ${PERSON_TYPES.join(', ')}`);
+   }
+   for (const a of v.actions || []) {
+diff --git a/crm/site/app.js b/crm/site/app.js
+index c509050..9343a5e 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -651,7 +651,7 @@ async function forYouNote() {
+ function peoplePage() {
+   const g = peopleByType(V), last = (p) => p.last ? `${esc(String(p.last.at).slice(0, 10))}: ${esc(p.last.summary.slice(0, 60))}${p.last.simulated ? ' <span class="badge">simulated</span>' : ''}` : '<span class="muted small">none</span>';
+   const table = (rows, sim) => rows.length ? `<div class="scroll"><table class="grid people"><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Email</th><th>Twin inbox</th><th>Last action</th><th></th></tr></thead><tbody>
+-    ${rows.map((p) => `<tr><td><a href="${esc(PD.personHref(p.id))}">${esc(p.name)}</a></td><td><a href="#/company/${esc(p.org)}">${esc(p.org_name || '')}</a></td><td>${esc(p.role || '')}</td><td>${p.email ? esc(p.email) : '<span class="muted small">to add</span>'}</td><td>${p.twin ? `<code>${esc(p.twin)}</code>` : '<span class="muted small">none yet</span>'}</td><td>${last(p)}</td>
++    ${rows.map((p) => `<tr><td><a href="${esc(PD.personHref(p.id))}">${esc(p.name)}</a></td><td>${p.org ? `<a href="#/company/${esc(p.org)}">${esc(p.org_name || p.org)}</a>` : '<span class="muted small">unknown</span>'}</td><td>${esc(p.role || '')}</td><td>${p.email ? esc(p.email) : '<span class="muted small">to add</span>'}</td><td>${p.twin ? `<code>${esc(p.twin)}</code>` : '<span class="muted small">none yet</span>'}</td><td>${last(p)}</td>
+     <td><a class="button small quiet" href="#/company/${esc(p.org)}">Open</a>${sim && canEdit() ? ` <button type="button" class="small" data-simreply="${esc(p.id)}">Reply as them</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet.</p>';
+   // org-task0068 (cl-1.crm.design, the sherpa's walk 05): with no team, agents or synthetic users, the first screen sends
+   // the reader to the contacts, with a full-size button, instead of three empty sections.
+@@ -674,7 +674,7 @@ function contactsPage() {
+   return `<h1>Contacts</h1>
+   <p class="muted">Everyone in this vault, with their company, email threads and when we were last in touch. People shows the team, our agents and synthetic users.</p>
+   ${canEdit() ? CV_.personForm(CV().orgs.map((o) => o.name).sort((a, b) => a.localeCompare(b))) : ''}<div class="scroll"><table class="grid"><thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Email</th><th>Key</th><th>Threads</th><th>Last contact</th></tr></thead>
+-  <tbody>${contacts(V).map((p) => `<tr><td><a href="${esc(PD.personHref(p.id))}">${esc(p.name)}</a></td><td><a href="#/company/${esc(p.org)}">${esc(p.org_name)}</a></td><td>${esc(p.role || '')}</td><td>${esc(p.email)}</td><td>${p.key_fp ? `<span class="badge key" data-keycheck="${esc(p.id)}" title="${esc(p.key_fp)}">Key ${esc(short(p.key_fp))}: checking…</span>` : '<span class="muted small">none</span>'}</td><td class="num">${p.threads}</td><td>${day(p.last_contact)}</td></tr>`).join('')}</tbody></table></div>`;
++  <tbody>${contacts(V).map((p) => `<tr><td><a href="${esc(PD.personHref(p.id))}">${esc(p.name)}</a></td><td>${p.org ? `<a href="#/company/${esc(p.org)}">${esc(p.org_name || p.org)}</a>` : '<span class="muted small">unknown</span>'}</td><td>${esc(p.role || '')}</td><td>${esc(p.email)}</td><td>${p.key_fp ? `<span class="badge key" data-keycheck="${esc(p.id)}" title="${esc(p.key_fp)}">Key ${esc(short(p.key_fp))}: checking…</span>` : '<span class="muted small">none</span>'}</td><td class="num">${p.threads}</td><td>${day(p.last_contact)}</td></tr>`).join('')}</tbody></table></div>`;
+ }
+ 
+ // Hand-made links. A press shows exactly what will be written; only a second press writes it, one
+@@ -2280,7 +2280,7 @@ function drawVaultHead(page = null, query = '') {
+   // F6 (Dinis, 15 Dec 2026: "I don't see a link to open the vault in a new window ... I want to open the vault directly"): the
+   // You page's "Open in the vault app" for the open vault, beside its name. The same way: the key goes after '#' (a browser
+   // never sends it to a server), in a new tab without an opener; only for a vault this browser keeps (ME.vaultKey).
+-  const appBtn = MODE === 'vault' && VAULT_ID ? ` <button type="button" class="small quiet vh-app" id="vh-app" title="Open this vault in the SG/Send vault app, in a new tab">Open in the vault app ↗</button> <span id="vh-app-st" class="small" role="status"></span>` : '';
++  const appBtn = MODE === 'vault' && VAULT_ID ? ` <button type="button" class="small quiet vh-app" id="vh-app" title="Open this vault in the SG/Send vault app, in a new tab. To share from there, enter your access token in its access key banner.">Open in the vault app ↗</button> <span id="vh-app-st" class="small" role="status"></span>` : '';
+   setHTML(el, `<p class="vh-name vhead-name">${esc(name)}${appBtn}</p>${warns.length ? `<details class="vh-warn"><summary>${warns.length} ${warns.length === 1 ? 'thing' : 'things'} to tidy in this vault</summary><ul>${warns.map((w) => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}`);
+   document.title = `${name} · CRM`;
+ }
+diff --git a/crm/site/vault-view.mjs b/crm/site/vault-view.mjs
+index e0d3e83..d481193 100644
+--- a/crm/site/vault-view.mjs
++++ b/crm/site/vault-view.mjs
+@@ -29,7 +29,7 @@ export function vaultPage({ esc, shortDay = (d) => d, demo = false, name = '', v
+     ${row('From here', canWrite ? 'You can write to it from this browser' : 'Read only from this browser')}
+     ${row('Record format', `<span class="mono">${esc(m.schema || '–')}</span>`)}
+   </dl>
+-  ${appButton ? '<p><button type="button" class="quiet" id="vp-app">Open in the vault app ↗</button> <span class="small muted">a new tab; the key goes only after # and never to a server</span></p>' : ''}</section>
++  ${appButton ? '<p><button type="button" class="quiet" id="vp-app">Open in the vault app ↗</button> <span class="small muted">a new tab; the key goes only after # and never to a server</span></p><p class="small muted" id="vp-share">To share from the vault app, enter your SG/Send access token in its access key banner there: with the vault key alone it opens the vault but cannot make a share token (F6).</p>' : ''}</section>
+   <section aria-labelledby="vp-shared"><h2 id="vp-shared">Shared with</h2>
+   ${hs == null ? '<p class="muted">This vault keeps no list of who it was shared with.</p>' : hs.length ? `<ul class="list">${hs.map((h) => `<li>${esc(h.name)} <span class="small muted">${h.kind === 'agent' ? 'agent' : 'person'}${h.added_at ? ', since ' + esc(shortDay(h.added_at)) : ''}</span></li>`).join('')}</ul><p class="small muted">The owner is not listed. This records who it was shared with; anyone holding the key could pass it on.</p>` : '<p class="muted">Nobody yet besides the owner.</p>'}</section>
+   <section aria-labelledby="vp-in"><h2 id="vp-in">What is in it</h2>${countsHtml(counts, files, esc)}</section>
+diff --git a/crm/tests/browser-vault-page.cjs b/crm/tests/browser-vault-page.cjs
+index 6566af5..45cf799 100644
+--- a/crm/tests/browser-vault-page.cjs
++++ b/crm/tests/browser-vault-page.cjs
+@@ -53,6 +53,7 @@ function setup() {
+     const wide = await P.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+     check(wide <= 0, `${width}: the page does not scroll sideways (${wide} px over)`);
+ 
++    check(/enter your SG\/Send access token in its access key banner/.test((await P.textContent('#vp-share').catch(() => '')) || ''), 'F6: the Vault page says how to share from the vault app');
+     await P.click('#vp-app'); await P.waitForFunction(() => window.__opened.length > 0, null, { timeout: 10000 }).catch(() => {});
+     const o = (await P.evaluate(() => window.__opened))[0] || {};
+     const u = (() => { try { return new URL(o.url); } catch { return null; } })();
+diff --git a/crm/tests/crm.test.mjs b/crm/tests/crm.test.mjs
+index b61e685..d339420 100644
+--- a/crm/tests/crm.test.mjs
++++ b/crm/tests/crm.test.mjs
+@@ -984,3 +984,19 @@ test('a personal vault keeps each browser\'s public keys (crm.browsers/1 sign, e
+   const bad = { ...m, 'me/browsers.json': m['me/browsers.json'].replace(JSON.stringify(pem('QUFB')).slice(1, -1), 'not a key') };
+   assert.ok(checkPersonal(bad).some((e) => /sign is not a public key/.test(e)), checkPersonal(bad).join('; '));
+ });
++
++test('crmWarnings: a person with a blank company is not known yet, not a wrong company (conductor, 16 Dec 2026)', async () => {
++  const crm = await import('../model/crm.mjs');
++  const j = (x) => JSON.stringify(x);
++  const files = {
++    'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A' }),
++    'orgs/o1.json': j({ schema: 'crm.org/1', id: 'o1', name: 'Example (made up)', kind: 'customer' }),
++    'people/p1.json': j({ schema: 'crm.person/1', id: 'p1', name: 'Pat Example', org: 'o1' }),
++    'people/p2.json': j({ schema: 'crm.person/1', id: 'p2', name: 'Sam Example', org: '' }),
++    'people/p3.json': j({ schema: 'crm.person/1', id: 'p3', name: 'Kim Example' }),
++    'people/p4.json': j({ schema: 'crm.person/1', id: 'p4', name: 'Lee Example', org: 'o9' }),
++  };
++  const w = crm.crmWarnings(crm.readVault(files));
++  assert.ok(!w.some((x) => /person p[23]:/.test(x)), w.join('; '));
++  assert.ok(w.includes('person p4: no such company o9; they show on no company page'), w.join('; '));
++});
+-- 
+2.43.0
+
