@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 08:16 UTC 16 Dec 2026.
+Updated 17:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -70,3 +70,9 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - restart.md hand-over block written, so a fresh session can take over cheaply if the conductor prefers.
 - Cost: 13.40 USD, 380,917 tokens (get_session 08:15). This wake about 0.45 USD; the 07:16 turn cost about 3.1 USD (second re-cache after the tools reconnected).
 - 08:16 UTC: the conductor paused my wake (trig_019iXrxqLZUHqPk8Ehv5h4Jg, disabled, not deleted) while everything waits on Dinis; it re-enables it, hourly, when work moves. Idle until then.
+
+## Pulse 10, 17:14 UTC 16 Dec (wake re-enabled; 21 tasks, 11 done in the vault)
+- Vault unchanged since 05:15, but work moved: crm.dev gen 1 handed over to gen 2 (session_01Kw9UwFg3on8p7g74qeLB6U, 16:35); F9 reach-out decision built (Tool ae124b1, row 17; 635/635), with crm.security; next H1. infra holds 21 staged (23 with T3 and F9) for Dinis's yes in its session.
+- Woken: crm.workflow, to write f09 and the owner change.
+- Waiting on Dinis: the landing yes in infra; f07 Google client ID and Gmail host; f12 screenshot; F1(b) data source.
+- Cost: 14.35 USD, 394,692 tokens (get_session 17:15). This wake about 0.4 USD.
