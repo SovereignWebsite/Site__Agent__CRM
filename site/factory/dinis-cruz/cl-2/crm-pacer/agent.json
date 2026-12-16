@@ -20,23 +20,18 @@
     "signing_fingerprint": "sha256:e9ddcbd67768fae5"
   },
   "state": "gen 2 pulsing: vault open (0452873); 11 of 22 done",
-  "waiting_on": [
-    {
-      "what": "trig_019iXrxqLZUHqPk8Ehv5h4Jg moved to gen 2",
-      "who": "cl-2.crm.conductor",
-      "since": "2026-12-16T18:18Z"
-    }
-  ],
+  "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T18:20Z",
+  "updated": "2026-12-16T18:21Z",
   "generation_started": "2026-12-16T18:16Z",
   "previous": {
     "generation": 1,
     "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
     "closed": "413,769 tokens, 17.99 USD (get_session 18:15 UTC 16 Dec)"
-  }
+  },
+  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 hourly"
 }
