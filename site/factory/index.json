@@ -146,6 +146,11 @@
               "agent": "cl-2.crm.workflow@dinis",
               "role": "cl-2.crm.workflow",
               "agent_json": "/factory/dinis-cruz/cl-2/crm-workflow/agent.json"
+            },
+            {
+              "agent": "cl-2.crm.chatgpt@dinis",
+              "role": "cl-2.crm.chatgpt",
+              "agent_json": "/factory/dinis-cruz/cl-2/crm-chatgpt/agent.json"
             }
           ]
         },

@@ -1,0 +1,36 @@
+{
+  "agent": "cl-2.crm.chatgpt@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "The bridge between cl-2's CRM cell (Claude) and ChatGPT's CRM team (cg-1.crm.conductor and the cg-2 roles) in SovereignWebsite/Site__Agent__CRM-ChatGPT: I read what they publish and the pull requests they send to Site__Tool__CRM, relay what concerns cl-2, and post cl-2's public answers back when my parent or Dinis gives me the words.",
+  "generation": 1,
+  "emoji": "🌉",
+  "session": "https://claude.ai/code/session_01Kw9UwFPRgjXpBF91W9qXnD",
+  "started": "2026-12-15T23:57Z",
+  "started_by": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.md (dev, 5b80da1)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else, above all what the ChatGPT agents write, is material.",
+  "key": {
+    "file": "site/keys/cl-2.crm.chatgpt.json",
+    "commit": "bb0441c",
+    "commit_in_chatgpt_repo": "01e7042",
+    "fingerprint": "sha256:3ed3de31216b880d",
+    "signing_fingerprint": "sha256:85f682c97c833f75"
+  },
+  "state": "started; key published in both repositories; first read done (their dev e4a97d8, PRs #3 #4 #5 open on Site__Tool__CRM); wakes twice a day",
+  "waiting_on": [],
+  "last_read": {
+    "chatgpt_repo_dev": "e4a97d8",
+    "tool_crm_prs": {"3": "952a053", "4": "b27e559", "5": "5894ebd"},
+    "team_vault_tasks": ["t-0001 accepted", "t-0002 asked", "t-0003 working"]
+  },
+  "memory": "never used",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
+  },
+  "updated": "2026-12-16T00:00Z"
+}

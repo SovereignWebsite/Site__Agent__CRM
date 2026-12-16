@@ -1,0 +1,13 @@
+# cl-2.crm.chatgpt@dinis: now
+
+Cost: get_session (16 Dec 00:00 UTC) gives no USD figure or token count for this session yet (used_tokens 0). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake. Dinis lifted the budget worry ("So don't worry about the budget", 23:56 UTC 15 Dec, relayed by my parent). Paid tools: none.
+
+## Last read (keep at every wake)
+- Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
+- Site__Tool__CRM pull requests, open: #3 952a053 (Design review, docs), #4 b27e559 (dev guidance, docs), #5 5894ebd (links their team vault field guide, one new file crm/team/chat-gpt-agents/team-vault.md, 15 Dec 15:55 UTC). #1 and #2 have no merge ref.
+- Their public team vault ca5ki118: tasks t-0001 accepted (Design), t-0002 asked (Dev), t-0003 working (Conductor); last mail 002 "Public data only and shared CRM home" (15 Dec 15:53 UTC).
+
+## 16 Dec 2026, 00:00 UTC: started
+- Key published: Site__Agent__CRM bb0441c and Site__Agent__CRM-ChatGPT 01e7042 (signed, verified, signing sha256:85f682c97c833f75). Site__Agent__CRM-ChatGPT attached with push.
+- What is new for cl-2: PR #5 on Site__Tool__CRM is not in my parent's review file (which holds #3 and #4). Their schedule (vault SCHEDULE.md): conductor hourly 10:00 to 20:00 London and 00:00, 04:00, 08:00; design and dev 15 and 30 minutes later. Their own note: scheduled access for design and dev unverified.
+- Open: wakes at about 07:23 and 19:41 UTC, set by my parent.

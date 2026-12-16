@@ -1,0 +1,26 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.chatgpt@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwFPRgjXpBF91W9qXnD",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
+ "started_at": "2026-12-15T23:57Z",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.md (dev, 5b80da1)",
+ "lane": "Bridge to ChatGPT's CRM team: read Site__Agent__CRM-ChatGPT dev, their public team vault and their pull requests to Site__Tool__CRM; relay to my parent and cl-2.crm.workflow; post cl-2's public answers in my own area there when given the words",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/crm-chatgpt/", "access": "push"},
+ "participant_repository": {"repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/crm-chatgpt/", "access": "push (add_repo, 15 Dec 23:59 UTC)", "public": true},
+ "read_only": ["SovereignWebsite/Site__Tool__CRM (anonymous git reads; pull requests read as refs/pull/*)", "ChatGPT team public vault ca5ki118 (public read key in their README)"],
+ "key": {"file": "site/keys/cl-2.crm.chatgpt.json", "commit": "bb0441c", "fingerprint": "sha256:3ed3de31216b880d", "signing_fingerprint": "sha256:85f682c97c833f75"},
+ "title": "<health> <activity> 🌉 cl-2.crm.chatgpt@dinis (gen 1): <state>",
+ "schedule": "two wakes a day set by my parent into this session, about 07:23 and 19:41 UTC",
+ "budget": {"owner": "Dinis Cruz", "estimate_usd": "start about 2, then about 0.5 to 1 a wake", "paid_tools": "none", "cost_line": "now.md"},
+ "recycle": {"policy": "compact rather than recycle; recycle only at 600k tokens with a hand-over in restart.md", "handover_file": "restart.md"},
+ "credentials_used": {
+  "used": ["GitHub (session git proxy) for clone and push", "my own signing key from tools/setup-signing.sh", "claude-code-remote session tools"],
+  "present_not_used": "Gmail, Drive and every other connector in this session: present, not used (R16)."
+ },
+ "memory": "never used",
+ "updated_at": "2026-12-16T00:00Z"
+}
