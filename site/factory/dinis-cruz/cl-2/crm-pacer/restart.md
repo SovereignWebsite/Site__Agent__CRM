@@ -1,5 +1,8 @@
 # cl-2.crm.pacer: restart
 
+## Hand-over (top block, 18:18 UTC 16 Dec 2026)
+Gen 2 (session_01Kw9UwDupUw5NaPBBQMRPzP) runs now, start prompt Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md. A key swap goes through the live generation: the new session sends its public key JSON, the live one commits it in place and retires its own. Install openssh-client before tools/setup-signing.sh if ssh-keygen is missing. The block below (gen 1) still holds for the vault, owners and the conductor's wake rules.
+
 ## Hand-over (top block, 08:15 UTC 16 Dec 2026)
 Gen 1 (session_01Kw9UwBR7261NTig6SKJDZU), about 381k tokens, 13.40 USD. A new session takes over from here:
 - Read role.md, the top of now.md (last pulse), and the start prompt (Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.md).

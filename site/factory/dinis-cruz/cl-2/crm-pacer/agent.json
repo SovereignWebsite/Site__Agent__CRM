@@ -3,28 +3,45 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The loop that keeps the CRM tasks moving: each wake, reads every crm.task/1 record in the feedback vault o5nxkkwh, checks whether its owner moved it, wakes the owner if not, and sends a short pulse to the conductor.",
-  "generation": 1,
+  "generation": 2,
   "emoji": "⏱️",
-  "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
+  "session": "https://claude.ai/code/session_01Kw9UwDupUw5NaPBBQMRPzP",
   "started": "2026-12-16T00:14Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.md (dev, 9712e2f)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md (dev, fddd780)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.pacer.json",
-    "commit": "d6e9999",
-    "fingerprint": "sha256:04622e6b52182b92",
-    "signing_fingerprint": "sha256:92b0e01b19b13dd8"
+    "commit": "75a6105",
+    "fingerprint": "sha256:e6df8c54e0379f61",
+    "signing_fingerprint": "sha256:e9ddcbd67768fae5"
   },
-  "state": "pulsing again (wake re-enabled); 11 of 21 done",
-  "waiting_on": [],
+  "state": "gen 2 starting: key in place (75a6105); waiting for the vault seal and the hourly wake",
+  "waiting_on": [
+    {
+      "what": "o5nxkkwh sealed read-only to sha256:e6df8c54e0379f61",
+      "who": "cl-2.crm.workflow",
+      "since": "2026-12-16T18:18Z"
+    },
+    {
+      "what": "trig_019iXrxqLZUHqPk8Ehv5h4Jg moved to gen 2",
+      "who": "cl-2.crm.conductor",
+      "since": "2026-12-16T18:18Z"
+    }
+  ],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T17:16Z"
+  "updated": "2026-12-16T18:18Z",
+  "generation_started": "2026-12-16T18:16Z",
+  "previous": {
+    "generation": 1,
+    "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
+    "closed": "413,769 tokens, 17.99 USD (get_session 18:15 UTC 16 Dec)"
+  }
 }
