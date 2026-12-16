@@ -1,0 +1,180 @@
+From 98f2fe87296220c3ee7d140a2680e9b178fba6cd Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:01:26 +0000
+Subject: [PATCH] tests: browser-person, browser-search and browser-vault-cache
+ pass on CI's Playwright 1.49.1 / Chromium 131; into CI
+
+The conductor asked (02:09 to 02:55 UTC 16 Dec) whether these three, failing on Chromium 131 only, hide a real bug for older browsers (Dinis uses Safari). Triage: none is an app bug; all three were the tests.
+- browser-person, "one picture shown ... and decoded": the page marks pictures loading=lazy (as it should); the test called img.decode() without bringing the picture into view. Newer Chromium starts a lazy image on decode(); Chromium 131, like Safari, loads it only near the view, so naturalWidth stayed 0. The test now scrolls it into view and waits for load.
+- browser-vault-cache and browser-search: Playwright 1.49's waitForFunction evaluates its predicate as a string inside the page, which the site's CSP (script-src 'self') refuses; newer Playwright gets round the CSP. In search the refusals were caught, so nothing waited and the F13 check ran before the debounced filter. New lib/go.cjs waitFor(page, fn, arg, opts): the same shape, polling with page.evaluate, which the CSP allows; used in both. Search's "Enter with no pick" also waits for the Search heading, drawn just after the hash moves (it failed now and then on newer Chromium).
+All three pass on Chromium 131 (search 3 of 3) and on the newer one; added to crm-tests.yml.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml   |  2 +-
+ crm/tests/browser-person.cjs      |  2 +-
+ crm/tests/browser-search.cjs      | 11 ++++++-----
+ crm/tests/browser-vault-cache.cjs | 16 ++++++++--------
+ crm/tests/lib/go.cjs              | 14 +++++++++++++-
+ 5 files changed, 29 insertions(+), 16 deletions(-)
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index a47ef84..c4ec152 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -60,7 +60,7 @@ jobs:
+           echo "== browser-vault-app"
+           node crm/tests/browser-vault-app.cjs crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/vault-app"
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/tests/browser-person.cjs b/crm/tests/browser-person.cjs
+index 369af8a..ed3a825 100644
+--- a/crm/tests/browser-person.cjs
++++ b/crm/tests/browser-person.cjs
+@@ -68,7 +68,7 @@ const axeIds = async (page) => (await new AxeBuilder({ page }).include('#main').
+           listFolder: (folder) => { const pre = folder.slice(1) + '/', m = new Map(); for (const k of Object.keys(files)) if (k.startsWith(pre)) { const [h, ...t] = k.slice(pre.length).split('/'); m.set(h, t.length ? { name: h, type: 'folder' } : { name: h, type: 'file', size: files[k].length }); } return m.size ? [...m.values()] : null; } };
+         const box = document.querySelector('#person-pictures'); box.querySelector('.pictures').replaceChildren();
+         const urls = await PP.fillPictures(document.querySelector('#main'), vault, { days: [{ day: '2026-12-10', path: 'days/2026-12-10/people/ana-a/', photo: 'days/2026-12-10/photos/09-badge-ana-a.jpg' }] });
+-        const img = box.querySelector('img'); await img.decode().catch(() => {});
++        const img = box.querySelector('img'); img.scrollIntoView(); await new Promise((ok) => (img.complete && img.naturalWidth ? ok() : (img.addEventListener('load', ok, { once: true }), img.addEventListener('error', ok, { once: true }), setTimeout(ok, 5000)))); // lazy: Chromium 131 loads it only near the view, as Safari does
+         return { urls, srcs: [...box.querySelectorAll('img')].map((i) => i.src), alt: img.alt, w: img.naturalWidth, status: box.querySelector('.pictures-status').textContent, caps: [...box.querySelectorAll('figcaption')].map((c) => c.textContent), notes: [...box.querySelectorAll('figure p')].map((x) => x.textContent) };
+       });
+       check(tag, 'one picture shown from a blob: URL and decoded', got.srcs.length === 1 && got.srcs[0].startsWith('blob:') && got.w === 1 && got.alt === 'Picture from 2026-12-10', JSON.stringify(got));
+diff --git a/crm/tests/browser-search.cjs b/crm/tests/browser-search.cjs
+index 480c65c..5d6c8b6 100644
+--- a/crm/tests/browser-search.cjs
++++ b/crm/tests/browser-search.cjs
+@@ -4,6 +4,7 @@
+ //   node crm/scripts/build-site.mjs && NODE_PATH=<folder with @axe-core/playwright@4.10.1>/node_modules:<playwright's node_modules> node crm/tests/browser-search.cjs
+ // Made-up data only. By cl-2.crm.llm-dev@dinis gen 11, 15 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
++const { waitFor } = require('./lib/go.cjs');
+ let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
+ const fs = require('fs'), path = require('path');
+ const { spawn } = require('child_process');
+@@ -36,29 +37,29 @@ const axeIds = async (page, sel) => (await new AxeBuilder({ page }).include(sel)
+       const ax = await axeIds(p, 'header'); check(tag, 'axe: nothing in the header with results open', !ax.length, ax.join(', '));
+       await p.keyboard.press('ArrowDown');
+       check(tag, 'an arrow marks the first result', (await p.getAttribute('#tq', 'aria-activedescendant')) === 'tq-o0');
+-      await p.keyboard.press('Enter'); await p.waitForFunction(() => location.hash.startsWith('#/person/') && /Tomás Quinn/.test(document.querySelector('#main h1')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
++      await p.keyboard.press('Enter'); await waitFor(p, () => location.hash.startsWith('#/person/') && /Tomás Quinn/.test(document.querySelector('#main h1')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
+       check(tag, 'Enter opens their page', /^#\/person\//.test(await p.evaluate(() => location.hash)) && /Tomás Quinn/.test(await p.locator('#main h1').textContent()));
+       await menu(); await p.fill('#tq', 'example'); await p.waitForSelector('#tq-list:not([hidden])'); await p.keyboard.press('Escape');
+       check(tag, 'Escape closes the results', await p.locator('#tq-list').isHidden());
+       await menu(); await p.fill('#tq', 'example'); await p.waitForTimeout(250); await p.locator('#tq').press('Enter');
+-      await p.waitForFunction(() => location.hash.startsWith('#/search'), null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => location.hash.startsWith('#/search') && document.querySelector('#main h1')?.textContent === 'Search', null, { timeout: 5000 }).catch(() => {}); // the heading too: it is drawn just after the hash moves
+       check(tag, 'Enter with no pick opens the results page', /^#\/search\?q=example$/.test(await p.evaluate(() => location.hash)) && (await p.locator('#main h1').textContent()) === 'Search');
+       const a2 = await axeIds(p, '#main'); check(tag, 'axe: nothing on the results page', !a2.length, a2.join(', '));
+       check(tag, 'no page scrolls sideways', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+       // S2: the CRM mark goes home; home shows the vault's numbers, links and the search.
+       await p.goto(`${ORIGIN}/#/today`); await p.waitForSelector('#main h1');
+-      await p.click('header .home-mark'); await p.waitForFunction(() => location.hash === '#/home' && document.querySelector('#main .home-tiles'), null, { timeout: 5000 }).catch(() => {});
++      await p.click('header .home-mark'); await waitFor(p, () => location.hash === '#/home' && document.querySelector('#main .home-tiles'), null, { timeout: 5000 }).catch(() => {});
+       check(tag, 'S2: the CRM mark opens home', (await p.evaluate(() => location.hash)) === '#/home' && await p.locator('#main .home-tile').count() === 6);
+       check(tag, 'S2: home links to Contacts and the Outbox', await p.locator('#main a.home-tile[href="#/contacts"]').count() === 1 && await p.locator('#main a.home-tile[href="#/outbox"]').count() === 1);
+       const a3 = await axeIds(p, '#main'); check(tag, 'S2: axe on home', !a3.length, a3.join(', '));
+       check(tag, 'S2: home does not scroll sideways', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
+       await p.fill('#sq', 'tom'); await p.click('#page-search button[type=submit]');
+-      await p.waitForFunction(() => location.hash === '#/search?q=tom', null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => location.hash === '#/search?q=tom', null, { timeout: 5000 }).catch(() => {});
+       check(tag, 'S2: home\'s search opens the results', (await p.evaluate(() => location.hash)) === '#/search?q=tom');
+       // F13: the Lead board's search as you type.
+       await p.goto(`${ORIGIN}/#/board`); await p.waitForSelector('#bq');
+       await p.click('#bq'); await p.keyboard.type('acm', { delay: 30 });
+-      await p.waitForFunction(() => /q=acm/.test(location.hash), null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => /q=acm/.test(location.hash), null, { timeout: 5000 }).catch(() => {});
+       check(tag, 'F13: the board filters as you type, and typing goes on', /q=acm/.test(await p.evaluate(() => location.hash)) && await p.evaluate(() => document.activeElement?.id === 'bq' && document.activeElement.selectionStart === 3));
+       check(tag, 'nothing writes', !writes.length, writes.join(', '));
+       check(tag, 'no page errors', !errors.length, errors.join(' | '));
+diff --git a/crm/tests/browser-vault-cache.cjs b/crm/tests/browser-vault-cache.cjs
+index c6316b2..bce56d4 100644
+--- a/crm/tests/browser-vault-cache.cjs
++++ b/crm/tests/browser-vault-cache.cjs
+@@ -10,7 +10,7 @@
+ //   node crm/tests/browser-vault-cache.cjs   (built site at http://localhost:8765, or CRM_BASE)
+ // By cl-2.crm.llm-dev@dinis gen 12, 16 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+ const errors = [];
+@@ -37,11 +37,11 @@ async function openForm(P, key, remember) {
+   await P.goto(BASE + '#/open'); await P.waitForSelector('#k-crm');
+   await P.fill('#k-crm', key); if (remember) await P.check('#remember');
+   await P.click('#open [type=submit]');
+-  await P.waitForFunction(() => location.hash === '#/today' && /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 });
++  await waitFor(P, () => location.hash === '#/today' && /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 });
+ }
+ async function recallOpen(P) {
+   await P.goto(BASE + '#/open'); await P.waitForSelector('#recall'); await P.click('#recall');
+-  await P.waitForFunction(() => location.hash === '#/today' && /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 });
++  await waitFor(P, () => location.hash === '#/today' && /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 });
+   return P.textContent('#foot-vault');
+ }
+ 
+@@ -92,7 +92,7 @@ async function recallOpen(P) {
+ 
+   // 4. Read again: a full read, the copy line gone
+   await P.click('#copy-reread');
+-  await P.waitForFunction(() => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || '') && !/browser's copy/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
++  await waitFor(P, () => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || '') && !/browser's copy/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+   check(!/Opened from this browser's copy/.test(await P.textContent('#foot-vault')), 'Read again from the vault reads in full');
+   // Forget removes every copy; a vault opened without Remember keeps none
+   await P.goto(BASE + '#/open'); await P.waitForSelector('#forget'); await P.click('#forget'); await P.waitForSelector('#recall', { state: 'detached' });
+@@ -109,19 +109,19 @@ async function recallOpen(P) {
+   P2.on('pageerror', (e) => errors.push(`page error (2) ${e.message}`));
+   await P2.goto(BASE + '#/me'); await P2.waitForSelector('#li-name'); await P2.fill('#li-name', 'Pat Maker'); await P2.click('#login [type=submit]'); await P2.waitForSelector('img.qr', { timeout: 30000 });
+   await P2.evaluate(async ({ key }) => { const ME = await import('./me.js'); await ME.addVault(key, 'Cache check (made up)', 'crm', { created: true }); }, { key: made.key });
+-  const fromYou = async () => { await go(P2, BASE + '#/me'); await settle(P2, `[data-openv="${made.vid}"]`); await P2.click(`[data-openv="${made.vid}"]`); await P2.waitForFunction(() => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }); await P2.waitForTimeout(300); return P2.textContent('#foot-vault'); };
++  const fromYou = async () => { await go(P2, BASE + '#/me'); await settle(P2, `[data-openv="${made.vid}"]`); await P2.click(`[data-openv="${made.vid}"]`); await waitFor(P2, () => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }); await P2.waitForTimeout(300); return P2.textContent('#foot-vault'); };
+   await fromYou();
+-  await P2.waitForFunction(async (vid) => { const C = await import('./vault-cache.mjs'); return (await C.idbStore().keys()).includes('vault:' + vid); }, made.vid, { timeout: 10000 }).catch(() => {});
++  await waitFor(P2, async (vid) => { const C = await import('./vault-cache.mjs'); return (await C.idbStore().keys()).includes('vault:' + vid); }, made.vid, { timeout: 10000 }).catch(() => {});
+   // A reload reopens the last vault on its own (ME.setLastVault): the daily path; it must come from the copy.
+   await P2.reload();
+-  await P2.waitForFunction(() => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
++  await waitFor(P2, () => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
+   await P2.waitForTimeout(300);
+   const foot5 = await P2.textContent('#foot-vault');
+   check(/Opened from this browser's copy/.test(foot5), `the reload reopens the vault from its copy (${foot5})`);
+   await P2.click('#copy-off'); await P2.waitForTimeout(300);
+   check(/No copy is kept on this browser from now on/.test(await P2.textContent('#foot-vault')), 'the off switch says what it did');
+   check(Object.keys(await rawDb(P2)).every((k) => !k.startsWith('vault:')), 'the off switch removes every copy');
+-  await P2.reload(); await P2.waitForFunction(() => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); await P2.waitForTimeout(500);
++  await P2.reload(); await waitFor(P2, () => /Read in this browser/.test(document.querySelector('#foot-vault')?.textContent || ''), null, { timeout: 30000 }).catch(() => {}); await P2.waitForTimeout(500);
+   const foot6 = await P2.textContent('#foot-vault');
+   check(!/browser's copy|profile/.test(foot6) && Object.keys(await rawDb(P2)).every((k) => !k.startsWith('vault:')), 'with the switch off, an open keeps no copy and says nothing of one');
+   await P2.goto(BASE + '#/open'); await P2.waitForSelector('#copy-on');
+diff --git a/crm/tests/lib/go.cjs b/crm/tests/lib/go.cjs
+index 6ed28d3..b8e8374 100644
+--- a/crm/tests/lib/go.cjs
++++ b/crm/tests/lib/go.cjs
+@@ -34,4 +34,16 @@ async function settle(page, ...selectors) {
+ async function textIs(page, selector, re, { timeout = 20000 } = {}) {
+   return page.locator(selector).filter({ hasText: re }).first().waitFor({ state: 'attached', timeout }).then(() => true, () => false);
+ }
+-module.exports = { go, settle, textIs };
++// waitFor(page, fn, arg, { timeout }): waitForFunction's shape without its in-page eval, which CI's Playwright 1.49 uses
++// and the site's CSP refuses (newer Playwright gets round the CSP, so a test can pass locally and fail on CI). Polls with
++// page.evaluate, which the CSP allows; rejects on timeout as waitForFunction does. By cl-2.crm.dev@dinis, 16 Dec 2026.
++async function waitFor(page, fn, arg = undefined, { timeout = 30000, polling = 100 } = {}) {
++  const end = Date.now() + timeout;
++  for (;;) {
++    const v = await page.evaluate(fn, arg).catch(() => false);
++    if (v) return v;
++    if (Date.now() > end) throw new Error(`waitFor: timed out after ${timeout} ms`);
++    await new Promise((r) => setTimeout(r, polling));
++  }
++}
++module.exports = { go, settle, textIs, waitFor };
+-- 
+2.43.0
+
