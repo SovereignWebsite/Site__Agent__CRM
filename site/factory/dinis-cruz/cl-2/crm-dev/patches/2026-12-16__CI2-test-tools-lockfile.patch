@@ -1,0 +1,168 @@
+From 939da44877d6ade60aeeacc6ab6876e8c24c5d10 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:32:00 +0000
+Subject: [PATCH] ci: the browser test tools from a lockfile, so npm checks
+ their integrity (crm.security CI1-1)
+
+crm.security's CI1-1 (low, 02:19 UTC 16 Dec): the tools were installed by exact version with --no-save, which stops drift but not a republished or tampered tarball. crm/tests/ci/package.json pins playwright 1.49.1, playwright-core 1.49.1 (so the axe package's peer does not pull in a newer core beside it) and @axe-core/playwright 4.10.1; package-lock.json carries each package's sha512 integrity; crm-tests.yml installs them with npm ci --prefix crm/tests/ci and NODE_PATH, and installs Chromium with that playwright. The leak scan allows the lockfile's integrity hashes (public). crm/tests/ci/node_modules/ is ignored. The job holds no secrets. Not changed: pages.yml still installs its two by exact version (a workflow the Factory may refresh: for infra).
+
+Checked here: npm ci from the lockfile installs exactly those four, and the browser tests run from it (browser-vault-page with axe passes).
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml |  6 ++-
+ .gitignore                      |  1 +
+ crm/scripts/leak-scan.mjs       |  1 +
+ crm/tests/ci/package-lock.json  | 81 +++++++++++++++++++++++++++++++++
+ crm/tests/ci/package.json       | 11 +++++
+ 5 files changed, 98 insertions(+), 2 deletions(-)
+ create mode 100644 crm/tests/ci/package-lock.json
+ create mode 100644 crm/tests/ci/package.json
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 06eb144..7e2651c 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -40,8 +40,10 @@ jobs:
+         run: node crm/scripts/leak-scan.mjs
+       - name: Browser tests on the demo (no network beyond the local site)
+         run: |
+-          npm install --no-save --no-audit --no-fund --loglevel=error playwright@1.49.1 @axe-core/playwright@4.10.1
+-          npx playwright install --with-deps chromium
++          # The test tools from their lockfile, so npm checks each package's sha512 integrity (crm.security CI1-1).
++          npm ci --prefix crm/tests/ci --no-audit --no-fund --loglevel=error
++          export NODE_PATH="$PWD/crm/tests/ci/node_modules"
++          crm/tests/ci/node_modules/.bin/playwright install --with-deps chromium
+           (cd crm/_build/site && python3 -m http.server 8765 >/dev/null 2>&1 &)
+           for i in $(seq 1 20); do curl -fs http://localhost:8765/ >/dev/null && break; sleep 0.5; done
+           mkdir -p "$RUNNER_TEMP/shots"
+diff --git a/.gitignore b/.gitignore
+index 9f04432..c6063b2 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,3 +1,4 @@
+ _site/
+ __pycache__/
+ *.pyc
++crm/tests/ci/node_modules/
+diff --git a/crm/scripts/leak-scan.mjs b/crm/scripts/leak-scan.mjs
+index 3268f99..8df7564 100644
+--- a/crm/scripts/leak-scan.mjs
++++ b/crm/scripts/leak-scan.mjs
+@@ -115,6 +115,7 @@ const ALLOW = [
+   // The built list of feedback's recipients: the public encryption keys of the people and agents above, for the page.
+   ['crm/_build/site/feedback/recipients.json', 'public key outside team/keys', 'feedback recipients\' public keys, built by build-site.mjs'],
+   ['crm/_build/site/feedback/recipients.json', 'long high-entropy string', 'the same public keys, as PEM text'],
++  ['crm/tests/ci/package-lock.json', 'long high-entropy string', 'npm\'s sha512 integrity hashes of the pinned test tools (crm.security CI1-1)'],
+ ];
+ const allowed = (path, kind) => ALLOW.some(([p, k]) => p === path && k === kind);
+ 
+diff --git a/crm/tests/ci/package-lock.json b/crm/tests/ci/package-lock.json
+new file mode 100644
+index 0000000..f8387cf
+--- /dev/null
++++ b/crm/tests/ci/package-lock.json
+@@ -0,0 +1,81 @@
++{
++  "name": "crm-browser-test-tools",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "crm-browser-test-tools",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "@axe-core/playwright": "4.10.1",
++        "playwright": "1.49.1",
++        "playwright-core": "1.49.1"
++      }
++    },
++    "node_modules/@axe-core/playwright": {
++      "version": "4.10.1",
++      "resolved": "https://registry.npmjs.org/@axe-core/playwright/-/playwright-4.10.1.tgz",
++      "integrity": "sha512-EV5t39VV68kuAfMKqb/RL+YjYKhfuGim9rgIaQ6Vntb2HgaCaau0h98Y3WEUqW1+PbdzxDtDNjFAipbtZuBmEA==",
++      "license": "MPL-2.0",
++      "dependencies": {
++        "axe-core": "~4.10.2"
++      },
++      "peerDependencies": {
++        "playwright-core": ">= 1.0.0"
++      }
++    },
++    "node_modules/axe-core": {
++      "version": "4.10.3",
++      "resolved": "https://registry.npmjs.org/axe-core/-/axe-core-4.10.3.tgz",
++      "integrity": "sha512-Xm7bpRXnDSX2YE2YFfBk2FnF0ep6tmG7xPh8iHee8MIcrgq762Nkce856dYtJYLkuIoYZvGfTs/PbZhideTcEg==",
++      "license": "MPL-2.0",
++      "engines": {
++        "node": ">=4"
++      }
++    },
++    "node_modules/fsevents": {
++      "version": "2.3.2",
++      "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.2.tgz",
++      "integrity": "sha512-xiqMQR4xAeHTuB9uWm+fFRcIOgKBMiOBP+eXiyT7jsgVCq1bkVygt00oASowB7EdtpOHaaPgKt812P9ab+DDKA==",
++      "hasInstallScript": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": "^8.16.0 || ^10.6.0 || >=11.0.0"
++      }
++    },
++    "node_modules/playwright": {
++      "version": "1.49.1",
++      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.49.1.tgz",
++      "integrity": "sha512-VYL8zLoNTBxVOrJBbDuRgDWa3i+mfQgDTrL8Ah9QXZ7ax4Dsj0MSq5bYgytRnDVVe+njoKnfsYkH3HzqVj5UZA==",
++      "license": "Apache-2.0",
++      "dependencies": {
++        "playwright-core": "1.49.1"
++      },
++      "bin": {
++        "playwright": "cli.js"
++      },
++      "engines": {
++        "node": ">=18"
++      },
++      "optionalDependencies": {
++        "fsevents": "2.3.2"
++      }
++    },
++    "node_modules/playwright-core": {
++      "version": "1.49.1",
++      "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.49.1.tgz",
++      "integrity": "sha512-BzmpVcs4kE2CH15rWfzpjzVGhWERJfmnXmniSyKeRZUs9Ws65m+RGIi7mjJK/euCegfn3i7jvqWeWyHe9y3Vgg==",
++      "license": "Apache-2.0",
++      "bin": {
++        "playwright-core": "cli.js"
++      },
++      "engines": {
++        "node": ">=18"
++      }
++    }
++  }
++}
+diff --git a/crm/tests/ci/package.json b/crm/tests/ci/package.json
+new file mode 100644
+index 0000000..7248096
+--- /dev/null
++++ b/crm/tests/ci/package.json
+@@ -0,0 +1,11 @@
++{
++  "name": "crm-browser-test-tools",
++  "private": true,
++  "description": "The browser test tools CI installs for crm/tests (crm-tests.yml), pinned with their integrity in package-lock.json (crm.security CI1-1). Not the CRM's own code.",
++  "license": "Apache-2.0",
++  "dependencies": {
++    "playwright": "1.49.1",
++    "playwright-core": "1.49.1",
++    "@axe-core/playwright": "4.10.1"
++  }
++}
+-- 
+2.43.0
+
