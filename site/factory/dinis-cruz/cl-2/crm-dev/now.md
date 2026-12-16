@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 03:41 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 05:16 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1, V1, CH1 with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 1): handed over, holding
 
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 24 (this one included). Paid tools: none.
+- Gen 1: 34.19 USD, 600,193 tokens (get_session 05:16 UTC 16 Dec). Pushes today: 26. Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.

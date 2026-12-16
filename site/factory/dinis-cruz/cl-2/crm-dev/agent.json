@@ -19,12 +19,18 @@
     "fingerprint": "sha256:b65e4725ecb6bd87",
     "signing_fingerprint": "sha256:3bbec3175e317c78"
   },
-  "state": "key live; taking over llm-dev gen 12's queue (S2-fix first)",
-  "waiting_on": [],
+  "state": "handed over (restart.md); holding for Dinis; 15 patches PASS",
+  "waiting_on": [
+    {
+      "what": "yes in infra's session for the landing; Gmail OAuth client id and hosting; F1(b) option; F9",
+      "who": "Dinis Cruz",
+      "since": "2026-12-16T02:45Z"
+    }
+  ],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T01:28Z"
+  "updated": "2026-12-16T05:16Z"
 }
