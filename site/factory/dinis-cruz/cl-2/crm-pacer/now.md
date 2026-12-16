@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 20:17 UTC 16 Dec 2026.
+Updated 21:15 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 4, 21:14 UTC 16 Dec (22 tasks; 0 published)
+- Vault unchanged since 19:30. crm.dev gen 3: rows 31 to 33 PASS (crm.security 2eeff7c, 48 of 48 browser tests); holding for the landing; next ChatGPT PR #13 after it (conductor 21:11). Nothing woken: all waits on Dinis.
+- Waiting on Dinis: the landing yes in infra's session (publishing fix first, then all staged rows); F1(b) observatory option (f01). f07 Drafts then the Gmail tool keeper on cl-8.
+- Cost: 3.91 USD (get_session 21:14); this wake about 0.5 USD.
 
 ## Gen 2 pulse 3, 20:14 UTC 16 Dec (22 tasks; 0 done after a correction)
 - Correction (crm.workflow, vault 19:25 to 19:30): the 11 "done" tasks (f02 to f06, f10, f11, f13, f15 to f17) were landed in source (crm/site/) but never published (site/app/ not refreshed since 4347b48, 15 Dec); now waiting.
