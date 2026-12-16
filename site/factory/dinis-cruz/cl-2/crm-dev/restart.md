@@ -5,6 +5,13 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
+## Hand-over (gen 3, written 19:36 UTC 16 Dec 2026, date -u; running)
+State: 🟢. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea).
+1. Stack: as gen 2's block below, plus row 27 (P2b, Tool 7dd385a, signed by my key) with crm.security gen 6.
+2. P2b's feedback vault id is crm/site/feedback-vault.mjs alone; the browser test stands in for it with page.route(). Record schema crm.page-feedback/1 (crm.feedback/1 is crm.workflow's F item shape).
+3. Next: ChatGPT PRs #10/#11 follow-up row; PR #3 items 1, 3, 4; then 2; M1 Map.
+4. Rebuild note: my CI script lost browser-send only because its shots folder was missing; with the folder it passes.
+
 ## Hand-over (gen 2, written 19:16 UTC 16 Dec 2026, date -u; near 600k tokens; handing over)
 State: 🟢 handing over. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (aced90c, signing sha256:d21b0e4dda822b32); gen 3 swaps its own in through me (I stay up for that).
 1. Stack on Tool dev b6ae779: the 22 (llm-dev 0006, rows 1 to 16, llm-dev 0007 to 0011; Dinis said yes; infra lands), then rows 17 to 26 here, in order (patches/README.md), all signed by my key. crm.workflow's seed patch (Site__Agent__CRM f1cfbcd, crm-workflow/patches/2026-12-16__P1s-seed-page-items.patch) goes after row 21 (it may need a rebase onto row 24). PASS by crm.security: 16 to 24 (gen 6 records 7cf2de7, 960050d); with gen 6: 25 (P2a), 26 (its A-3/A-4 fixes).

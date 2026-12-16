@@ -1,0 +1,463 @@
+From 7dd385ad6f08ba49400fb766d7bc789790b6c0d7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 19:29:48 +0000
+Subject: [PATCH] crm: P2b, the feedback box in About this page, one signed
+ note to the feedback vault (on row 26)
+
+Dinis Cruz, 16:47 UTC 16 Dec: "yes to all three, public folders, built in first, feedback vault lane".
+Under cl-2.crm.security's answers (Site__Agent__Security 47423cf, 5f1ab67):
+- Q1: the vault is FEEDBACK_VAULT_ID, alone in crm/site/feedback-vault.mjs; never from vault
+  data or crm/pages/; its own handle, never the vault open on the page.
+- Q2: offered only where this browser keeps that vault's key (a write key), is logged in, is
+  its owner by me.js ownsVault on that vault's manifest, and has a token; else the reason and
+  the sealed Feedback drawer. by is "the owner"; signer is the key fingerprint.
+- Q3: me.js signRecord over the whole record (a passkey step).
+- F-1, B-1: crm.page-feedback/1 {schema, id, page, text, by, at, site_version, signer}, no route.
+- B-2: crm/feedback/<page>/<UTC date>-<12 hex>.json, page from the pages.json allowlist; freshen,
+  refuse if a file is there, write one new file, read it back.
+- B-3: plain text, 2,000 characters at most, line breaks kept, shown whole before the one write.
+- B-5: page-feedback.test.mjs (6; the built module holds the reviewed id) and
+  browser-page-feedback.cjs (stand-in module by page.route; in crm-tests.yml).
+- Schema crm.page-feedback/1, not crm.feedback/1 (crm.workflow's F1 to F14 items use that name).
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml     |   2 +-
+ crm/site/app.js                     |  59 +++++++++++++-
+ crm/site/feedback-vault.mjs         |   6 ++
+ crm/site/page-feedback.mjs          |  85 ++++++++++++++++++++
+ crm/tests/browser-page-feedback.cjs | 120 ++++++++++++++++++++++++++++
+ crm/tests/page-feedback.test.mjs    |  82 +++++++++++++++++++
+ crm/tools/drift-check.mjs           |   2 +-
+ 7 files changed, 353 insertions(+), 3 deletions(-)
+ create mode 100644 crm/site/feedback-vault.mjs
+ create mode 100644 crm/site/page-feedback.mjs
+ create mode 100644 crm/tests/browser-page-feedback.cjs
+ create mode 100644 crm/tests/page-feedback.test.mjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index f2e58a9..be7d039 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -77,7 +77,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 9e1f1ba..8adc314 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -31,6 +31,8 @@ import * as DR from './drawers.mjs'; // Ask and Feedback: one right-hand drawer
+ import { pageView, viewMarkdown, VIEW_PAGES, uxFor, UX_DESIGNS, UX_THEMES } from './crm.mjs';
+ import { boardMigration, boardLayout, TASK_STAGES, joinCode, newTaskFiles, editTaskFiles, editInitiativeFiles, editCommentFiles, deleteRecordFiles, restoreRecordFiles, claimCommentFiles, goneRecord } from './crm.mjs';
+ import * as AB from './about-page.mjs'; // P2a: About this page, and Admin's Pages, from /data/pages.json
++import * as PF from './page-feedback.mjs'; // P2b: the feedback box in About this page (crm.security 47423cf)
++import { FEEDBACK_VAULT_ID } from './feedback-vault.mjs'; // P2b Q1: the one vault it writes to, a constant here
+ import * as RO from './reach-out.mjs'; // F9: one reach-out decision per lead, on the Lead board and Today
+ import * as BI from './board-items.mjs'; // board items read the same under both layouts (board/1)
+ import * as FV from './firstvisit.mjs'; // the first visit: profile, menu, welcome, Next for you (org-task0064)
+@@ -2113,8 +2115,63 @@ async function drawAbout() {
+   const page = (location.hash.slice(1).split('?')[0].split('#')[0].split('/')[1]) || 'today', data = await pagesData();
+   const p = AB.byId(data, AB.pageIdFor(page, (data?.pages || []).map((x) => x.id)));
+   setHTML(el, `<div class="ask-head"><h2 id="about-h" tabindex="-1">About this page${p ? `: ${esc(p.title)}` : ''}</h2><button type="button" class="quiet small" id="about-close">Close</button></div>
+-    ${data ? AB.aboutHtml(p, { esc }) : '<p class="muted">The pages list is not in this build.</p>'}`);
++    ${data ? AB.aboutHtml(p, { esc }) : '<p class="muted">The pages list is not in this build.</p>'}<div id="pf-slot"></div>`);
+   $('#about-close')?.addEventListener('click', closeAbout);
++  if (p) { if (PF_.page !== p.id) PF_ = { page: p.id, title: p.title, state: 'start', why: '', keep: '' }; drawPf(); }
++}
++// P2b: the feedback box (page-feedback.mjs). Nothing is opened until "Write about this page" is pressed; then the box is
++// offered only where this browser keeps the feedback vault's key and is its owner (ownsVault on that vault's manifest).
++// It opens its own handle on FEEDBACK_VAULT_ID and writes there only: never CRMV, the vault open on the page (B-2).
++let PF_ = { page: null, title: '', state: 'start', why: '', keep: '' }, PF_W = null, PF_BUSY = false;
++function drawPf() {
++  const slot = $('#pf-slot'); if (!slot) return;
++  setHTML(slot, PF.sectionHtml({ esc, state: PF_.state, why: PF_.why, keep: PF_.keep, pageTitle: PF_.title }));
++  $('#pf-check')?.addEventListener('click', async (ev) => {
++    ev.target.disabled = true; const st = $('#pf-status'); if (st) st.textContent = 'Checking whether this browser writes to the feedback vault…';
++    let o; try { o = await pfOffer(); } catch (e) { o = { ok: false, why: `The feedback vault could not be read: ${String(e.message || e).slice(0, 160)}` }; }
++    PF_.state = o.ok ? 'box' : 'no'; PF_.why = o.why || ''; drawPf(); $(o.ok ? '#pf-text' : '#pf-why')?.focus?.();
++  });
++  $('#pf-text')?.addEventListener('input', (ev) => { PF_.keep = ev.target.value; $('#pf-count').textContent = PF.countLine(PF_.keep); $('#pf-form button[type=submit]').disabled = !PF.canSend(PF_.keep); });
++  $('#pf-form')?.addEventListener('submit', async (ev) => {
++    ev.preventDefault(); const st = $('#pf-status'); PF_.keep = $('#pf-text').value;
++    try {
++      const known = ((await pagesData())?.pages || []).map((x) => x.id), mine = await ME.mySigner();
++      let version = 'unknown'; try { version = (await (await fetch('version.json', { cache: 'no-cache' })).json()).commit; } catch {}
++      const { path, record } = PF.feedbackFile({ page: PF_.page, known, text: PF_.keep, at: nowIso(), id: PF.feedbackId(), signer: mine?.fp, version });
++      st.className = 'muted small'; st.textContent = 'Signing with this browser\'s key…';
++      const signed = await ME.signRecord(record);
++      setHTML($('#pf-slot'), PF.confirmHtml(signed, path, { esc })); $('#pf-confirm pre')?.focus();
++      $('#pf-back').addEventListener('click', () => { PF_.state = 'box'; drawPf(); $('#pf-text')?.focus(); });
++      $('#pf-send').addEventListener('click', (e2) => pfSend(e2.target, signed, path));
++    } catch (e) { st.className = 'warn'; st.textContent = PF.failLine(e.message); }
++  });
++}
++async function pfOffer() {
++  const held = (await ME.vaults()).some((v) => v.id === FEEDBACK_VAULT_ID), mine = await ME.mySigner();
++  if (!held || !mine) return PF.offer({ held, signer: !!mine });
++  const key = await ME.vaultKey(FEEDBACK_VAULT_ID);
++  if (!key || String(key).trim().split(':').pop() !== FEEDBACK_VAULT_ID) return PF.offer({ held: false });
++  const vault = await openVault(key), m = (await readBack(vault, [{ path: 'manifest.json' }]))['manifest.json'];
++  let manifest = null; try { manifest = typeof m === 'string' ? JSON.parse(m) : null; } catch { manifest = null; }
++  const owns = await ME.ownsVault(manifest, FEEDBACK_VAULT_ID).catch(() => null), token = TOKEN || await ME.savedToken().catch(() => '');
++  const o = PF.offer({ held, signer: true, writable: !!vault.writable, owns, token: !!token });
++  PF_W = o.ok ? { vault, token } : null;
++  return o;
++}
++// One write per press: freshen, refuse if a file is there, write the one new file, read it back.
++async function pfSend(btn, signed, path) {
++  if (PF_BUSY || !PF_W) return; PF_BUSY = true; btn.disabled = true;
++  const st = $('#pf-status'), text = PF.fileText(signed), { vault, token } = PF_W;
++  try {
++    st.textContent = 'Sending…';
++    await freshen(vault, [path], token);
++    if ((await readBack(vault, [{ path }]))[path] !== null) throw new Error('a file is already at that place');
++    await writeFiles(vault, token, [{ path, text }]);
++    if ((await readBack(vault, [{ path }]))[path] !== text) throw new Error('it did not read back the same from the feedback vault');
++    PF_ = { ...PF_, state: 'box', keep: '' }; drawPf();
++    const s2 = $('#pf-status'); s2.className = 'small muted'; s2.textContent = PF.doneLine(signed);
++  } catch (e) { PF_.state = 'box'; drawPf(); const s2 = $('#pf-status'); s2.className = 'warn'; s2.textContent = PF.failLine(e.message); }
++  finally { PF_BUSY = false; }
+ }
+ function closeAbout() { const el = $('#about'); if (!el || el.hidden) return; el.hidden = true; DR.drawerClosed('about'); $('#about-toggle')?.setAttribute('aria-expanded', 'false'); $('#about-toggle')?.focus(); }
+ async function openAbout() {
+diff --git a/crm/site/feedback-vault.mjs b/crm/site/feedback-vault.mjs
+new file mode 100644
+index 0000000..9433aff
+--- /dev/null
++++ b/crm/site/feedback-vault.mjs
+@@ -0,0 +1,6 @@
++// P2b (crm.security Q1, Site__Agent__Security 47423cf): the one vault the "About this page" feedback box writes to, Dinis's
++// feedback vault "CRM: building the CRM" (made by cl-2.crm.workflow on his yes, 15 Dec 2026; public by his choice, 16 Dec).
++// A constant in the CRM's own code, reviewed like any code; never taken from vault data or from crm/pages/. Alone in this
++// module so a browser test can stand in for it with page.route() (crm.security 5f1ab67); a unit test checks that the built
++// site ships this id. By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++export const FEEDBACK_VAULT_ID = 'o5nxkkwh';
+diff --git a/crm/site/page-feedback.mjs b/crm/site/page-feedback.mjs
+new file mode 100644
+index 0000000..333dfd8
+--- /dev/null
++++ b/crm/site/page-feedback.mjs
+@@ -0,0 +1,85 @@
++// P2b, the feedback box in "About this page" (cl-2.crm.conductor's plan 2026-12-16__page-folders-and-feedback-loop,
++// section 6; Dinis Cruz 16:47 UTC 16 Dec: "yes to all three, public folders, built in first, feedback vault lane"), under
++// cl-2.crm.security's answers (Site__Agent__Security 47423cf, 5f1ab67):
++// - Q1: one vault only, FEEDBACK_VAULT_ID (feedback-vault.mjs), a constant in this code; never the open vault.
++// - Q2: offered only where this browser keeps that vault's key AND is its owner (me.js ownsVault on its manifest); no name:
++//   by is the fixed words "the owner", and the record carries the signer's key fingerprint.
++// - Q3: signed with me.js signRecord (a passkey step, the whole record), no new crypto.
++// - F-1: no route: a person's or company's id in "#/person/<slug>" never reaches the record; the page id only.
++// - B-1: only the fields below. B-2: crm/feedback/<page>/<id>.json, page from the pages.json allowlist, id the UTC date and
++//   12 hex characters from crypto.getRandomValues, nothing from typed text; a new file each press, refused if one is
++//   there. B-3: plain text, at most 2,000 characters, line breaks kept, shown whole before the one write.
++// Pure: no storage, no network. By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++
++export const SCHEMA = 'crm.page-feedback/1'; // its own name: crm.workflow's F1 to F14 items in that vault already use the plain feedback schema, with another shape
++export const BY = 'the owner';
++export const TEXT_MAX = 2000;
++export const ID = /^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/;
++const PAGE = /^[a-z][a-z0-9-]{0,39}$/;
++const FP = /^sha256:[0-9a-f]{16,64}$/;
++const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
++const VERSION = /^(?:[0-9a-f]{7,40}|dev)$/;
++export const FIELDS = ['schema', 'id', 'page', 'text', 'by', 'at', 'site_version', 'signer'];
++
++export const chars = (t) => [...String(t ?? '')].length;
++export const canSend = (t) => !!String(t ?? '').trim() && chars(t) <= TEXT_MAX;
++export function countLine(t) {
++  const n = chars(t);
++  if (n > TEXT_MAX) return `Too long by ${(n - TEXT_MAX).toLocaleString('en-GB')} ${n - TEXT_MAX === 1 ? 'character' : 'characters'}. Shorten it to send.`;
++  return String(t ?? '').trim() ? `${n.toLocaleString('en-GB')} of 2,000 characters` : 'Write something to send.';
++}
++
++// The record's id: the UTC date, then 12 hex characters from the browser's random source.
++export function feedbackId(now = new Date(), rand = () => crypto.getRandomValues(new Uint8Array(6))) {
++  return `${now.toISOString().slice(0, 10)}-${Array.from(rand(), (b) => b.toString(16).padStart(2, '0')).join('')}`;
++}
++export const feedbackPath = (page, id) => `crm/feedback/${page}/${id}.json`;
++
++// The unsigned record and its path, or an Error in plain words. known: the page ids of the built-in pages.json.
++export function feedbackFile({ page, known = [], text, at, id, signer, version }) {
++  if (!PAGE.test(String(page || '')) || !known.includes(page)) throw new Error('This page has no notes folder, so there is nowhere to put words about it');
++  if (!ID.test(String(id || ''))) throw new Error('The file name was not made by this page');
++  if (!ISO.test(String(at || ''))) throw new Error('The time was not taken from this page\'s clock');
++  if (!FP.test(String(signer || ''))) throw new Error('Log in first, on the You page: it is signed by this browser\'s key');
++  const t = typeof text === 'string' ? text.replace(/\r\n?/g, '\n') : '';
++  if (!t.trim()) throw new Error('Write something first');
++  if (t.includes('\u0000')) throw new Error('It has a NUL character, which cannot be kept');
++  if (chars(t) > TEXT_MAX) throw new Error(`It is ${chars(t) - TEXT_MAX} characters too long`);
++  const record = { schema: SCHEMA, id, page, text: t, by: BY, at, site_version: VERSION.test(String(version || '')) ? version : 'unknown', signer };
++  return { path: feedbackPath(page, id), record };
++}
++export const fileText = (signed) => JSON.stringify(signed, null, 2) + '\n';
++
++// Whether the box is offered, from what the page found: held (this browser keeps the feedback vault's key), owns
++// (ownsVault's answer on that vault's manifest), writable (the key kept is a write key), token (an access token to write
++// with), signer (logged in). { ok: true } or { ok: false, why }.
++export function offer({ held = false, owns = null, writable = false, token = false, signer = false } = {}) {
++  if (!held) return { ok: false, why: 'This browser does not keep the feedback vault\'s key.' };
++  if (!signer) return { ok: false, why: 'Log in first, on the You page: words sent from here are signed by this browser\'s key.' };
++  if (!writable) return { ok: false, why: 'This browser keeps only a read key for the feedback vault.' };
++  if (!['owner', 'root', 'created'].includes(owns)) return { ok: false, why: 'This browser is not the feedback vault\'s owner, so it does not write there.' };
++  if (!token) return { ok: false, why: 'This browser has no access token to write with.' };
++  return { ok: true };
++}
++
++// The drawer's section: a button to check first (no vault is opened until it is pressed), then the box or the reason.
++export function sectionHtml({ esc, state = 'start', why = '', keep = '', pageTitle = '' }) {
++  const head = `<section class="pf" aria-labelledby="pf-h"><h3 id="pf-h">Tell the team about this page</h3>`;
++  const other = '<p class="small muted">For anything private, or with a picture, use <button type="button" class="quiet small" data-fb-open>Feedback</button>: it is sealed to the team.</p>';
++  if (state === 'start') return `${head}<p class="small muted">Your words go to the CRM's feedback vault as a signed note about ${esc(pageTitle || 'this page')}; the team files them on this page. That vault is public.</p>
++    <p><button type="button" id="pf-check">Write about this page</button></p><p id="pf-status" class="small muted" role="status"></p>${other}</section>`;
++  if (state === 'no') return `${head}<p class="small muted" id="pf-why">${esc(why)}</p>${other}</section>`;
++  return `${head}<form id="pf-form"><label for="pf-text">What should change on ${esc(pageTitle || 'this page')}?</label>
++    <textarea id="pf-text" rows="4" spellcheck="true" aria-describedby="pf-count pf-hint">${esc(keep)}</textarea>
++    <p id="pf-count" class="small muted" aria-live="polite">${esc(countLine(keep))}</p>
++    <p id="pf-hint" class="small muted">Signed by this browser's key and kept in the feedback vault, which is public: leave out names of people and companies. It cannot be changed or removed from here.</p>
++    <p><button type="submit"${canSend(keep) ? '' : ' disabled'}>Check and send</button></p><p id="pf-status" class="warn" role="alert"></p></form>${other}</section>`;
++}
++// The confirm step: the words whole, where they go, who signs; one write on "Send it".
++export function confirmHtml(signed, path, { esc }) {
++  return `<div id="pf-confirm"><p>This is sent as you wrote it:</p><pre class="add-text" tabindex="0">${esc(signed.text)}</pre>
++  <p class="small muted">A new file, ${esc(path)}, in the feedback vault only (not the vault open here). Signed by this browser's key ${esc(signed.signer)} at ${esc(signed.at.slice(11, 16))} UTC on ${esc(signed.at.slice(0, 10))}; it says it is by ${esc(BY)}.</p>
++  <p><button type="button" id="pf-send">Send it</button> <button type="button" class="quiet" id="pf-back">Go back and edit</button></p><p id="pf-status" class="small muted" role="status"></p></div>`;
++}
++export const doneLine = (signed) => `Sent at ${signed.at.slice(11, 16)} UTC and read back from the feedback vault. The team files it on this page.`;
++export const failLine = (why) => `Not sent: ${String(why || 'it could not be written').replace(/\.$/, '')}. Nothing was written; your words are still in the box.`;
+diff --git a/crm/tests/browser-page-feedback.cjs b/crm/tests/browser-page-feedback.cjs
+new file mode 100644
+index 0000000..5b64b8c
+--- /dev/null
++++ b/crm/tests/browser-page-feedback.cjs
+@@ -0,0 +1,120 @@
++// Browser check of P2b, the feedback box in "About this page" (crm/site/page-feedback.mjs), under crm.security's Q1 to
++// Q3, F-1 and B-1 to B-5 (Site__Agent__Security 47423cf, 5f1ab67). Made-up vaults on the stand-in vault service
++// (lib/fake-vault-service.cjs). The vault library takes a vault's id from its key, so the one config module
++// (feedback-vault.mjs) is answered here with page.route() and the test vault's id; the shipped module is unchanged
++// (page-feedback.test.mjs checks the built one holds the reviewed id).
++//   1. no feedback vault key here: no box, the reason, the Feedback drawer offered;
++//   2. the key, but another key owns the vault: no box;
++//   3. the key and the owner, with a token: one press writes one signed file at crm/feedback/board/<id>.json in the
++//      feedback vault only (none in the vault open on the page), read back; the record has the listed fields, by "the
++//      owner", no route; its signature checks with this browser's key; a second press on Send writes nothing more;
++//   4. on #/person/<slug> the record says page "person" and carries nothing of the address.
++//   node crm/tests/browser-page-feedback.cjs   (built site at http://localhost:8765, or CRM_BASE)
++// By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { settle, waitFor } = require('./lib/go.cjs');
++const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
++const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const TOKEN = 'made-up-token-of-pat';
++const FIELDS = ['schema', 'id', 'page', 'text', 'by', 'at', 'site_version', 'signer', 'sig'];
++function setup() {
++  try { localStorage.setItem('crm.passkey', 'AAAA'); } catch {}
++  Object.defineProperty(navigator, 'credentials', { configurable: true, value: { get: async () => ({}), create: async () => ({ rawId: new Uint8Array([1]) }) } });
++}
++const make = (P, name, ownerFp) => P.evaluate(async ({ token, name, ownerFp }) => {
++  const V = await import('./vault.js'), M = await import('./crm.mjs');
++  const { key } = await V.createCrmVault(token, M.newVaultFiles({ owner: 'Pat Maker', at: '2026-12-16T00:00:00Z', name, owner_fp: ownerFp }), { name });
++  return { key, vid: key.split(':').pop() };
++}, { token: TOKEN, name, ownerFp });
++const filesOf = (P, key) => P.evaluate(async (key) => { const V = await import('./vault.js'); return V.readAll(await V.openVault(key)); }, key);
++
++// One browser (its own key, logged in, a token kept). FB.id is what the stand-in config module answers; set it, then load.
++async function context(b, service) {
++  const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } }), FB = { id: 'nokey000' };
++  await ctx.addInitScript(setup); await service.attach(ctx);
++  // Q1 test stand-in: the config module only; everything else is the built site as shipped.
++  await ctx.route(/\/feedback-vault\.mjs(\?.*)?$/, (r) => r.fulfill({ status: 200, headers: { 'content-type': 'text/javascript' }, body: `export const FEEDBACK_VAULT_ID = ${JSON.stringify(FB.id)};\n` }));
++  const P = await ctx.newPage(); P.setDefaultTimeout(20000);
++  P.on('pageerror', (e) => errors.push(`page error ${e.message}`));
++  await P.goto(BASE + '#/today'); await settle(P, 'main h1');
++  const fp = await P.evaluate(async () => { const ME = await import('./me.js'); await ME.logIn('Made-up Owner'); return (await ME.mySigner()).fp; });
++  await P.evaluate(async (t) => { const PKI = await import('./pki.js'); await PKI.keep(await PKI.existingIdentity(), 'token:sg-send', t); }, TOKEN);
++  return { ctx, P, fp, FB };
++}
++const hold = (P, v, name) => P.evaluate(async ({ key, name }) => (await import('./me.js')).addVault(key, name, 'crm'), { key: v.key, name });
++async function aboutCheck(P, hash) {
++  await P.goto(BASE + 'index.html?x=' + Date.now() + hash); await settle(P, 'main h1');
++  await P.click('#about-toggle'); await P.waitForSelector('#pf-check');
++  await P.click('#pf-check');
++  await P.waitForSelector('#pf-why, #pf-form', { timeout: 30000 });
++}
++async function send(P, text, { twice = false } = {}) {
++  await P.fill('#pf-text', text); await P.click('#pf-form button[type=submit]');
++  await P.waitForSelector('#pf-send', { timeout: 20000 });
++  check(/sent as you wrote it/.test(await P.textContent('#pf-confirm')) && (await P.textContent('#pf-confirm pre')) === text, 'the confirm step does not show the words whole');
++  if (twice) await P.dblclick('#pf-send'); else await P.click('#pf-send');
++  await waitFor(P, () => /^(Sent at|Not sent)/.test(document.querySelector('#pf-status')?.textContent || ''), null, { timeout: 30000 });
++  return P.textContent('#pf-status');
++}
++const feedbackFiles = (files, page) => Object.keys(files).filter((p) => p.startsWith(`crm/feedback/${page}/`));
++
++(async () => {
++  const b = await chromium.launch();
++  const service = fakeVaultService({ tokens: [TOKEN] });
++
++  // 1. No key for the feedback vault here: no box, the reason, the Feedback drawer.
++  {
++    const { ctx, P } = await context(b, service);
++    await aboutCheck(P, '#/board');
++    check(/does not keep the feedback vault's key/.test(await P.textContent('#pf-why')), 'without the key the reason is not said');
++    check(!(await P.$('#pf-form')), 'without the key the box is offered');
++    check(!!(await P.$('#about [data-fb-open]')), 'the Feedback drawer is not offered');
++    await ctx.close();
++  }
++  // 2. The key, but another key owns the vault: no box.
++  {
++    const { ctx, P, FB } = await context(b, service);
++    const v = await make(P, 'Owned elsewhere (made up)', 'sha256:00000000000000aa'); await hold(P, v, 'Owned elsewhere (made up)'); FB.id = v.vid;
++    await aboutCheck(P, '#/board');
++    check(/not the feedback vault's owner/.test((await P.$('#pf-why')) ? await P.textContent('#pf-why') : ''), 'a browser that is not the owner is offered the box');
++    await ctx.close();
++  }
++  // 3 and 4. Key, owner and token: one signed file per press, in the feedback vault only.
++  {
++    const { ctx, P, fp, FB } = await context(b, service);
++    const fb = await make(P, 'Feedback (made up)', fp), open = await make(P, 'Open here (made up)', fp);
++    await hold(P, fb, 'Feedback (made up)'); await hold(P, open, 'Open here (made up)'); FB.id = fb.vid;
++    // The vault open on the page is the other one.
++    await P.evaluate((vid) => localStorage.setItem('crm.last', vid), open.vid);
++    const openBefore = service.fileCount(open.vid);
++    await aboutCheck(P, '#/board');
++    check(!!(await P.$('#pf-form')), `the owner with key and token is not offered the box: ${(await P.$('#pf-why')) ? await P.textContent('#pf-why') : ''}`);
++    const words = 'The board should say who waits.\nSecond line, kept.';
++    const said = await send(P, words, { twice: true });
++    check(/^Sent at \d\d:\d\d UTC and read back/.test(said), `the send says: ${said}`);
++    let files = await filesOf(P, fb.key), got = feedbackFiles(files, 'board');
++    check(got.length === 1, `one press wrote ${got.length} files: ${got.join(', ')}`);
++    check(got.every((p) => /^crm\/feedback\/board\/\d{4}-\d{2}-\d{2}-[0-9a-f]{12}\.json$/.test(p)), `the path is ${got.join(', ')}`);
++    const rec = got[0] ? JSON.parse(files[got[0]]) : {};
++    check(JSON.stringify(Object.keys(rec)) === JSON.stringify(FIELDS), `the record's fields are ${Object.keys(rec).join(', ')}`);
++    check(rec.by === 'the owner' && rec.page === 'board' && rec.text === words && rec.signer === fp && rec.schema === 'crm.page-feedback/1', `the record is ${JSON.stringify(rec).slice(0, 300)}`);
++    const ok = await P.evaluate(async (rec) => { const ME = await import('./me.js'); return ME.verifyRecord(rec, (await ME.mySigner()).sign); }, rec);
++    check(ok === true, 'the signature does not check with this browser\'s key');
++    check(service.fileCount(open.vid) === openBefore, 'something was written to the vault open on the page');
++    check(!Object.keys(await filesOf(P, open.key)).some((p) => p.startsWith('crm/feedback')), 'the open vault has a feedback file');
++    // 4. On a person's page: page "person", nothing of the address.
++    await aboutCheck(P, '#/person/made-up-slug-p9');
++    const said2 = await send(P, 'This page should show their notes first.');
++    check(/^Sent at/.test(said2), `the person send says: ${said2}`);
++    files = await filesOf(P, fb.key); got = feedbackFiles(files, 'person');
++    check(got.length === 1, `person: ${got.length} files`);
++    check(got[0] && !/made-up-slug-p9/.test(got[0] + files[got[0]]) && JSON.parse(files[got[0]]).page === 'person', 'the person\'s id reached the record or its path');
++    await ctx.close();
++  }
++
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-page-feedback (no key or not the owner: no box, the reason, Feedback offered; owner with key and token: one signed file per press at crm/feedback/<page>/<id>.json in the feedback vault only, read back, listed fields, no route, signature checks; a person page sends page "person" only)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/crm/tests/page-feedback.test.mjs b/crm/tests/page-feedback.test.mjs
+new file mode 100644
+index 0000000..2c98f8f
+--- /dev/null
++++ b/crm/tests/page-feedback.test.mjs
+@@ -0,0 +1,82 @@
++// P2b: the feedback box's record, path and offer (crm/site/page-feedback.mjs), under crm.security's Q1 to Q3, F-1 and
++// B-1 to B-5 (Site__Agent__Security 47423cf, 5f1ab67). Made-up values. By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, existsSync } from 'node:fs';
++import { join, dirname } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import * as PF from '../site/page-feedback.mjs';
++import { FEEDBACK_VAULT_ID } from '../site/feedback-vault.mjs';
++
++const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
++const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const KNOWN = ['today', 'board', 'person', 'company'];
++const base = { page: 'board', known: KNOWN, text: 'The board should say who waits.', at: '2026-12-16T19:30:00Z', id: '2026-12-16-0123456789ab', signer: 'sha256:0123456789abcdef', version: 'abc1234' };
++
++test('Q1: the vault is the reviewed constant, and the built site ships that same id (no stand-in can ship)', () => {
++  assert.equal(FEEDBACK_VAULT_ID, 'o5nxkkwh');
++  const src = readFileSync(join(ROOT, 'crm/site/feedback-vault.mjs'), 'utf8');
++  assert.equal((src.match(/export /g) || []).length, 1, 'the module exports the id alone');
++  const built = join(ROOT, 'crm/_build/site/feedback-vault.mjs');
++  if (existsSync(built)) assert.equal(readFileSync(built, 'utf8'), src, 'the built module is the source module, unchanged');
++  assert.doesNotMatch(readFileSync(join(ROOT, 'crm/site/page-feedback.mjs'), 'utf8'), /o5nxkkwh/, 'the id lives in one place only');
++});
++
++test('B-1, F-1, Q2: the record holds the listed fields only; no route, no name; by is "the owner"', () => {
++  const { path, record } = PF.feedbackFile(base);
++  assert.deepEqual(Object.keys(record), PF.FIELDS);
++  assert.equal(record.by, 'the owner');
++  assert.equal(record.schema, 'crm.page-feedback/1');
++  assert.equal(path, 'crm/feedback/board/2026-12-16-0123456789ab.json');
++  assert.ok(!('route' in record));
++  const p = PF.feedbackFile({ ...base, page: 'person' });
++  assert.equal(p.path, 'crm/feedback/person/2026-12-16-0123456789ab.json');
++  assert.doesNotMatch(JSON.stringify(p.record), /#\//, 'nothing of the address reaches the record');
++});
++
++test('B-2: the path cannot be steered: page from the allowlist only, id only as made here', () => {
++  for (const page of ['../manifest', 'board/../../x', 'unknown-page', '', 'Board', 'person/p1']) assert.throws(() => PF.feedbackFile({ ...base, page }), /no notes folder/, page);
++  for (const id of ['../x', '2026-12-16-XYZ', '2026-12-16', 'a/b', '2026-12-16-0123456789ab/../x']) assert.throws(() => PF.feedbackFile({ ...base, id }), /file name/, id);
++  const ids = new Set(Array.from({ length: 50 }, () => PF.feedbackId(new Date('2026-12-16T19:30:00Z'))));
++  assert.equal(ids.size, 50, 'crypto random: no two the same');
++  for (const id of ids) assert.match(id, PF.ID);
++  assert.equal(PF.feedbackId(new Date('2026-12-16T23:59:59Z'), () => new Uint8Array([0, 1, 2, 253, 254, 255])), '2026-12-16-000102fdfeff');
++});
++
++test('B-3: plain text, capped at 2,000 characters, line breaks kept, NUL refused; a time from the clock and a signer', () => {
++  assert.equal(PF.feedbackFile({ ...base, text: 'a\r\nb\rc' }).record.text, 'a\nb\nc');
++  assert.ok(PF.feedbackFile({ ...base, text: 'é'.repeat(2000) }));
++  assert.throws(() => PF.feedbackFile({ ...base, text: 'x'.repeat(2001) }), /1 characters too long/);
++  assert.throws(() => PF.feedbackFile({ ...base, text: '   \n' }), /Write something/);
++  assert.throws(() => PF.feedbackFile({ ...base, text: 'a\u0000b' }), /NUL/);
++  assert.throws(() => PF.feedbackFile({ ...base, text: 42 }), /Write something/);
++  assert.throws(() => PF.feedbackFile({ ...base, at: '2026-12-16' }), /clock/);
++  assert.throws(() => PF.feedbackFile({ ...base, signer: '' }), /Log in/);
++  assert.equal(PF.feedbackFile({ ...base, version: '<b>' }).record.site_version, 'unknown');
++  assert.equal(PF.countLine(''), 'Write something to send.');
++  assert.equal(PF.countLine('x'.repeat(2003)), 'Too long by 3 characters. Shorten it to send.');
++  assert.equal(PF.canSend('x'.repeat(2001)), false);
++});
++
++test('B-5: offered only with the key, a log-in, a write key, ownership and a token; each lack says why', () => {
++  const all = { held: true, signer: true, writable: true, owns: 'owner', token: true };
++  assert.deepEqual(PF.offer(all), { ok: true });
++  for (const owns of ['root', 'created']) assert.equal(PF.offer({ ...all, owns }).ok, true);
++  assert.match(PF.offer({ ...all, held: false }).why, /does not keep the feedback vault's key/);
++  assert.match(PF.offer({ ...all, signer: false }).why, /Log in first/);
++  assert.match(PF.offer({ ...all, writable: false }).why, /only a read key/);
++  for (const owns of [null, '', 'member', undefined]) assert.match(PF.offer({ ...all, owns }).why, /not the feedback vault's owner/);
++  assert.match(PF.offer({ ...all, token: false }).why, /no access token/);
++  assert.equal(PF.offer().ok, false);
++});
++
++test('the drawer shows the words whole and escaped, and points to the sealed Feedback drawer', () => {
++  const { path, record } = PF.feedbackFile({ ...base, text: '<img src=x onerror=alert(1)> & more' });
++  const html = PF.confirmHtml({ ...record, sig: 'x' }, path, { esc });
++  assert.match(html, /&lt;img src=x onerror=alert\(1\)&gt; &amp; more/);
++  assert.doesNotMatch(html, /<img/);
++  assert.match(html, /not the vault open here/);
++  for (const state of ['start', 'no', 'box']) assert.match(PF.sectionHtml({ esc, state, why: '<b>', keep: '<i>', pageTitle: '<u>' }), /data-fb-open/);
++  assert.doesNotMatch(PF.sectionHtml({ esc, state: 'box', keep: '<i>', pageTitle: '<u>' }), /<i>|<u>/);
++  assert.match(PF.failLine('a file is already at that place.'), /^Not sent: a file is already at that place\. Nothing was written/);
++});
+diff --git a/crm/tools/drift-check.mjs b/crm/tools/drift-check.mjs
+index 66acf0f..7f70d97 100644
+--- a/crm/tools/drift-check.mjs
++++ b/crm/tools/drift-check.mjs
+@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
+ const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..', '..'), SCHEMAS = join(ROOT, 'crm', 'model', 'schemas');
+ const schemas = Object.fromEntries(readdirSync(SCHEMAS).filter((n) => n.endsWith('.json')).map((n) => { const s = JSON.parse(readFileSync(join(SCHEMAS, n), 'utf8')); return [s.title, s]; }));
+ // Schema names used in the project but outside the ontology so far: agent files, admin pages, the twin, the vault app's demo.
+-const KNOWN_OUTSIDE = ['crm.agent/1', 'crm.admin.team/1', 'crm.vault-app.demo/1', 'crm.proposal/1', 'demo.twin/1', 'crm.experiments/1'];  // crm.experiments/1: the site's own list of experiments (crm/site/experiments.json, R13), not a vault record
++const KNOWN_OUTSIDE = ['crm.agent/1', 'crm.admin.team/1', 'crm.vault-app.demo/1', 'crm.proposal/1', 'demo.twin/1', 'crm.experiments/1', 'crm.page-feedback/1'];  // crm.experiments/1: the site's own list of experiments (crm/site/experiments.json, R13), not a vault record; crm.page-feedback/1: P2b's words about a page, written only to the feedback vault (crm/site/page-feedback.mjs), never to a CRM vault
+ const known = new Set([...Object.keys(schemas), ...Object.values(schemas).flatMap((s) => s['x-crm'].read_as_same), ...KNOWN_OUTSIDE]);
+ 
+ // Every time a record says something happened (fields named at or *_at), with its field path, two levels deep. A deadline
+-- 
+2.43.0
+

@@ -3,26 +3,36 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The CRM code agent: all code changes to the CRM web (SovereignWebsite/Site__Tool__CRM: app, pages, tests, fixes) as reviewed, signed patches in this area; never pushes to Site__Tool__CRM.",
-  "generation": 2,
+  "generation": 3,
   "emoji": "🛠️",
-  "session": "https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U",
-  "started": "2026-12-16T16:35Z",
+  "session": "https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr",
+  "started": "2026-12-16T19:18Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.gen2.md (dev, f6f96ec)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.gen3.md (dev, b9f674e)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.dev.json",
-    "commit": "aced90c",
-    "fingerprint": "sha256:a6bfae902c1e89f1",
-    "signing_fingerprint": "sha256:d21b0e4dda822b32"
+    "commit": "8499458",
+    "fingerprint": "sha256:e6e000dc6b85befd",
+    "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "handing over to gen 3 (restart.md); rows 17 to 26 and the Gmail-tool patch built, 16 to 24 PASS",
+  "state": "row 27 (P2b feedback box) built, to crm.security gen 6; next ChatGPT PRs #10/#11 follow-up",
   "waiting_on": [
     {
-      "what": "yes in infra's session for the landing (21 patches); Gmail OAuth client id and hosting; F1(b) option",
+      "what": "review of row 27 (P2b)",
+      "who": "cl-2.crm.security gen 6",
+      "since": "2026-12-16T19:33Z"
+    },
+    {
+      "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
+      "who": "Dinis Cruz (via cl-2.crm.workflow)",
+      "since": "2026-12-16T19:20Z"
+    },
+    {
+      "what": "yes in infra's session for the landing; Gmail OAuth client id and hosting; F1(b) option",
       "who": "Dinis Cruz",
       "since": "2026-12-16T02:45Z"
     }
@@ -32,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T19:16Z"
+  "updated": "2026-12-16T19:33Z"
 }

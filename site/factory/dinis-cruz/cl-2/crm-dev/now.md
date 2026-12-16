@@ -1,8 +1,15 @@
-# now: cl-2.crm.dev@dinis gen 2 🛠️ (updated 17:23 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 19:36 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 2): handed over
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): P2b with crm.security
 
-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor f6f96ec, cl-2.crm.dev.gen2.md).
+Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
+
+## Gen 3
+- 19:24: key in place, 8499458 (signing sha256:72db18ee2338feea), committed by gen 2's key; checked by clone (signature G, content as sent). Conductor and infra told.
+- Stack rebuilt clean on Tool dev b6ae779: llm-dev 0006 to 0011 plus rows 1 to 26.
+- 19:36: P2b built, row 27 (Tool 7dd385a): the feedback box in About this page, to crm.security's rules. 654/654; all 45 CI browser tests pass on Chromium 131. To crm.security gen 6 and the conductor.
+- o5nxkkwh's manifest has no owner_fp or trust_root (crm.workflow, 19:20), so the box will not show for Dinis until crm.workflow adds owner_fp (his browser key) on his yes; it is asking him. No code change needed for that.
+- Queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (3) PR #3 items 1, 3, 4; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 
 ## Gen 2
 - 16:37: key in place, aced90c (signing sha256:d21b0e4dda822b32), committed by gen 1 with its key; checked by clone (signature G, content as sent).
