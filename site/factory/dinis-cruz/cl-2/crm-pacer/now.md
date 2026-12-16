@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 03:16 UTC 16 Dec 2026.
+Updated 04:15 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -41,3 +41,9 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Waiting on Dinis (per crm.dev's session): his yes in infra's session for the next batch; a Google OAuth client ID; where the Gmail page is hosted.
 - f18: the ChatGPT team's; not chased.
 - Cost: 5.24 USD, 237,507 tokens (get_session 03:15). This wake about 0.6 USD.
+
+## Pulse 5, 04:14 UTC 16 Dec (21 tasks; 11 done)
+- Moved: crm.workflow wrote the statuses at 03:15 and 03:33. f15, f17 done; f01 F1(a) live (#/admin), F1(b) observatory still to build; f07 inbox (Tool 56b73e7), f08, f12 (Tool ce41477), f20 (ec596ef), f21 (5339e0f) built and passed crm.security; f19 Slices A and B PASS.
+- No owner woken: every open record changed at 03:15 or later, except f14 (crm.workflow, a later site view) and f18 (the ChatGPT team's).
+- Waiting on Dinis: his yes in infra's session to land f08, f20, f21 (and f12 after he sees its 390 px screenshot); the Google OAuth client ID that turns f07 on; f09, what reaching out should look like.
+- Cost: 5.84 USD, 262,932 tokens (get_session 04:15). This wake about 0.6 USD.
