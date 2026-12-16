@@ -233,3 +233,27 @@ lw6wfak9 (days 1 to 3, commit {HA}) and 491abuv8 (the event aide's notes, commit
 Still to come: the event aide's full session notes (Dinis is asking it); Issues-FS (issues/) and Email-FS (email/) once the CRM uses them.
 """)
 print(json.dumps(idx['counts']))
+
+# ---- thumbnails for the people list: people/<id>/thumb.jpg, small, from the best photo of the person, with its source
+try:
+    from PIL import Image, ImageOps
+    IMG = re.compile(r'\.(jpe?g|png|webp)$', re.I)
+    dayphotos = [f'{OUT}/days/{d}/photos/{f}' for d in DAYS if os.path.isdir(f'{OUT}/days/{d}/photos') for f in sorted(os.listdir(f'{OUT}/days/{d}/photos')) if IMG.search(f)]
+    rank = lambda f: (0 if re.search(r'portrait|selfie|profile|headshot', f, re.I) else 1 if re.search(r'badge|card', f, re.I) else 2)
+    nthumb = 0
+    for pid in sorted(os.listdir(f'{OUT}/people')):
+        base = f'{OUT}/people/{pid}'
+        if not os.path.isdir(base) or pid == OWNER_ID: continue
+        c = [f'{base}/photos/{f}' for f in sorted(os.listdir(f'{base}/photos'))] if os.path.isdir(f'{base}/photos') else []
+        for root, _, fs in os.walk(f'{base}/materials'):
+            if 'carousel' in root: continue
+            c += [f'{root}/{f}' for f in sorted(fs)]
+        c += [f for f in dayphotos if pid in os.path.basename(f).lower()]
+        c = sorted((x for x in c if IMG.search(x)), key=lambda x: rank(os.path.basename(x)))
+        if not c: continue
+        im = ImageOps.exif_transpose(Image.open(c[0])).convert('RGB'); im.thumbnail((160, 160))
+        im.save(f'{base}/thumb.jpg', quality=82); nthumb += 1
+        wj(f'{base}/thumb.json', {'v': 1, 'from': os.path.relpath(c[0], OUT), 'built_by': BY, 'built_at': NOW})
+    print(json.dumps({'thumbnails': nthumb}))
+except Exception as e:
+    print('thumbnails skipped:', e)
