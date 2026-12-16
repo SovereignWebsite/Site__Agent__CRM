@@ -6,7 +6,7 @@ The raw vaults are never written. Every copied file keeps a record of where it c
 and SOURCES.md at the root). Re-run to rebuild: the output dir is cleared of generated files first (not .sg_vault).
 By cl-2.crm.blackhat-eu@dinis gen 4, 16 Dec 2026.
 """
-import json, os, re, shutil, sys, datetime
+import json, os, re, shutil, sys, datetime, unicodedata
 
 A, B, OUT, HA, HB = sys.argv[1:6]
 NOW = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
@@ -16,7 +16,7 @@ DAYS = {'2026-12-08': ('day-1', 'Tue 8 Dec 2026, Black Hat Europe day 1 (AI Secu
         '2026-12-10': ('day-3', 'Thu 10 Dec 2026, Black Hat Europe day 3')}
 SKIP = re.compile(r'(browser-key|\.qr\.txt$|handover/|sealed|vault-key|token)', re.I)  # never copy keys or invitations
 
-def norm(s): return re.sub(r'[^a-z0-9]', '', (s or '').lower())
+def norm(s): return re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower())
 def slug(s): return re.sub(r'[^a-z0-9]+', '-', (s or '').lower()).strip('-')
 def rj(p):
     try: return json.load(open(p))
@@ -43,6 +43,8 @@ for n in os.listdir(OUT):
     p = os.path.join(OUT, n); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 
 people, orgs, stats = {}, {}, {'copied': 0}
+DAYS_A = {}  # days a person appears in lw6wfak9's day folders
+OWNER_ID = 'p-b8370a6d'  # Dinis Cruz's own record (his browser key): the vault's owner, not a contact
 def person(pid):
     return people.setdefault(pid, {'id': pid, 'names': set(), 'days': set(), 'sources': [], 'role': None, 'org': None, 'met': [], 'in491': False})
 
@@ -54,7 +56,7 @@ for d in DAYS:
     for pid in sorted(os.listdir(f'{base}/people')):
         pdir = f'{base}/people/{pid}'
         if not os.path.isdir(pdir): continue
-        P = person(pid); P['days'].add(d)
+        P = person(pid); P['days'].add(d); DAYS_A.setdefault(pid, set()).add(d)
         r = rj(f'{pdir}/record.json') or {}
         if r.get('name'): P['names'].add(r['name']); names_a[norm(r['name'])] = pid
         names_a[norm(pid)] = pid
@@ -103,7 +105,7 @@ for pid in sorted(os.listdir(f'{B}/people')):
     if not os.path.isdir(pdir): continue
     m = rj(f'{pdir}/meta.json') or {}
     target = names_a.get(norm(m.get('name'))) or names_a.get(norm(pid)) or pid
-    P = person(target); P['in491'] = True
+    P = person(target); P['in491'] = True; P['days'].add('2026-12-08')
     if m.get('name'): P['names'].add(m['name'])
     P['role'] = P['role'] or m.get('role'); P['org_name'] = P.get('org_name') or m.get('org')
     if m.get('met_detail') or m.get('met'): P['met'].append(m.get('met_detail') or m.get('met'))
@@ -172,6 +174,7 @@ for pid, P in sorted(people.items()):
     days = sorted(P['days'])
     if not rec.get('met'): rec['met'] = 'Black Hat Europe 2026' + (f" ({', '.join(DAYS[x][0] for x in days)})" if days else ' (event aide notes)')
     rec.setdefault('added_by', BY); rec.setdefault('added_at', NOW)
+    if pid == OWNER_ID: rec['type'] = 'owner'
     wj(f'{OUT}/people/{pid}/person.json', rec)
     wj(f'{OUT}/people/{pid}/sources.json', {'v': 1, 'person': pid, 'days': days, 'in_event_aide_vault': P['in491'],
         'met_as_noted': P['met'], 'built_at': NOW, 'built_by': BY, 'files': P['sources']})
@@ -180,19 +183,26 @@ for oid, O in sorted(orgs.items()):
     if O['sources']: wj(f'{OUT}/orgs/{oid}/sources.json', {'v': 1, 'org': oid, 'files': O['sources']})
 
 # ---- manifest, README, index
-by_day = {d: sorted(p for p, P in people.items() if d in P['days']) for d in DAYS}
-only491 = sorted(p for p, P in people.items() if P['in491'] and not P['days'])
-both = sorted(p for p, P in people.items() if P['in491'] and P['days'])
+contacts = {p: P for p, P in people.items() if p != OWNER_ID}
+by_day = {d: sorted(p for p, P in contacts.items() if d in P['days']) for d in DAYS}
+only491 = sorted(p for p, P in contacts.items() if P['in491'] and not any(DAYS_A.get(p, ())))
+both = sorted(p for p, P in contacts.items() if P['in491'] and DAYS_A.get(p))
 wj(f'{OUT}/manifest.json', {'schema': 'crm.vault/1', 'synthetic': False, 'name': 'Black Hat Europe 2026 (CRM)', 'owner': 'Dinis Cruz',
     'owner_fp': 'sha256:2213c192d92f5ada', 'access': 'people-and-agents', 'created_at': NOW, 'created_by': f'{BY} (sgit, build_bhcrm.py)',
     'twin': None, 'confidential': True,
     'about': 'Dinis Cruz\'s Black Hat Europe 2026 (7 to 10 Dec, London): people, organisations, days, talks, notes, drafts and sources, '
              'built from vaults lw6wfak9 (days 1 to 3) and 491abuv8 (the event aide\'s notes). Every fact keeps its source. Drafts only: Dinis sends.'})
 idx = {'v': 1, 'built_at': NOW, 'built_by': BY, 'from': {'lw6wfak9': HA, '491abuv8': HB},
-       'counts': {'people': len(people), 'orgs': len(orgs), 'files_copied': stats['copied'], 'people_by_day': {DAYS[d][0]: len(v) for d, v in by_day.items()},
+       'counts': {'people': len(contacts), 'owner_record': OWNER_ID, 'orgs': len(orgs), 'files_copied': stats['copied'], 'people_by_day': {DAYS[d][0]: len(v) for d, v in by_day.items()},
                   'people_in_event_aide_vault': len(both) + len(only491), 'people_only_in_event_aide_vault': len(only491)},
        'people_by_day': {DAYS[d][0]: v for d, v in by_day.items()}, 'people_only_in_event_aide_vault': only491, 'people_in_both': both}
 wj(f'{OUT}/index.json', idx)
+for d, (label, title) in DAYS.items():
+    rp = f'{OUT}/days/{d}/README.md'
+    if os.path.exists(rp):
+        note = (f"\n\n> In this CRM vault ({NOW}): the people of this day are in people/<id>/ (one folder per person), not days/{d}/people/; "
+                f"index.json lists them under people_by_day.{label} ({len(by_day[d])} people). The event aide's capture for the day is in event-aide/.\n")
+        open(rp, 'a').write(note)
 open(f'{OUT}/README.md', 'w').write(f"""# Black Hat Europe 2026 (CRM)
 
 Dinis Cruz's Black Hat Europe 2026 (London, 7 to 10 Dec), as one CRM vault: a folder per day, per person, per organisation and per
