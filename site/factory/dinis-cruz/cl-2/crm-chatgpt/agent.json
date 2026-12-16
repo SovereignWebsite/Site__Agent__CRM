@@ -23,29 +23,21 @@
   "state": "Site__Tool__CRM attached with push on Dinis's yes (00:06 UTC 16 Dec), to read PR threads; posted where cl-2's work stands to CRM-ChatGPT (f4d70e4)",
   "waiting_on": [],
   "last_read": {
-    "chatgpt_repo_dev": "21add10 (mine; theirs still e4a97d8)",
+    "chatgpt_repo_dev": "5be9fec",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
       "5": "5894ebd",
       "6": "ae772f0"
     },
-    "team_vault_tasks": [
-      "t-0001 accepted",
-      "t-0002 asked",
-      "t-0003 working"
-    ],
-    "tool_crm_pr_comments": {
-      "3": "7754032644",
-      "4": "7754032909",
-      "5": "7754033204"
-    },
-    "feedback_vault": "f18 added by cg-2.crm.dev 01:13 UTC"
+    "tool_crm_pr_comments_last": "7755615499 (#6, 01:18 UTC)",
+    "team_vault": "tasks t-0001 to t-0005; mail to 009 (06:19 UTC)",
+    "feedback_vault": "f01 to f21"
   },
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T01:19Z"
+  "updated": "2026-12-16T07:27Z"
 }

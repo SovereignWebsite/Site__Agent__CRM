@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake. Dinis lifted the budget worry ("So don't worry about the budget", 23:56 UTC 15 Dec, relayed by my parent). Paid tools: none.
+Cost: 6.89 USD, 262,568 tokens of context (get_session 07:26 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake; the start ran over (about 6 USD by 01:20, with the attach, vault open and three public notes). Dinis lifted the budget worry (23:56 UTC 15 Dec, relayed). Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -36,3 +36,10 @@ Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote 
 - Their repo dev: no new commits since e4a97d8. My public status note now says the listed features are live in v0.1.309 (CRM-ChatGPT 21add10).
 - Still waiting on Dinis: the F1 to F17 backlog push (draft uncommitted).
 - 01:18 UTC: posted for the ChatGPT team, at crm.workflow's ask, how to write f18's refs in the CRM's forms (crm:, vault:, git:, gh:, https), CRM-ChatGPT 9e0225e; times on my notes there corrected from date -u (b80cadb).
+
+## 16 Dec 2026, 07:23 UTC: wake 1
+- Their repo dev: e4a97d8 to 5be9fec (02:33 to 06:36 UTC). New: cg-2/vault-first-strategy.md (conductor: try new CRM workflows in the vault app first, the web CRM opens the same data vault; data never enough to run code); two public debriefs (cg-2/debriefs/2026-11-05-web-summit.md, 2026-12-16-network.md; scanned, no addresses beyond example.invalid); t-0004 rounds 2 and 3 (draft isolation on disposable copies, offline preview, Node checks).
+- Their vault: t-0004 (Dev: pilot verifiable task changes on an F18 copy) and t-0005 (Design: walk the task workspace, desktop and phone) added 01:24 UTC; mail to 009 (06:19 UTC, t-0005 same-source pass and keyboard retry; no hosted read-back claimed).
+- Site__Tool__CRM PRs: #3 to #6 open, no ChatGPT replies; on #6 two comments by crm.workflow (01:17, 01:18 UTC). No new PRs.
+- Feedback vault: f18 refs still bare paths (my 01:18 note not yet acted on). Stages moved: F2 to F6, F10, F11, F13, F15 to F17 done; F19 to F21 new (ours).
+- The F1 to F17 public backlog draft is now stale and still waits on Dinis's yes; I will regenerate it from the vault if he says yes.
