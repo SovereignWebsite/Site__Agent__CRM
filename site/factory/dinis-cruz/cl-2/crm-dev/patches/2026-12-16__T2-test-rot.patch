@@ -1,0 +1,209 @@
+From 4069c70c32ff2507c7f1ba50cb19d322ef58efab Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:29:17 +0000
+Subject: [PATCH] tests: the rest of the browser suite runs on CI's Playwright
+ 1.49.1 / Chromium 131 (test rot, no app change); into CI
+
+The conductor (02:09 UTC 16 Dec): the tests that failed on 68fef97 with or without our patches are test rot; one patch so CI can run the whole suite. Each, and why:
+- admin-drawers, send, foryou: Playwright 1.49's waitForFunction evaluates in the page, which the CSP refuses; now lib/go.cjs waitFor.
+- foryou also: its made-up decision had fixed dates (needed by 30 Nov), so its seal expired on 14 Dec and the page rightly refused it as a possible replay; the dates are now relative to the run.
+- board-items: F16 added "See them on the Tasks board" to the Board's Tasks list; the expected text allows it.
+- agent-view: F16 made #/tasks the Tasks board for people; its Markdown is checked at #/tasks?view=md.
+- design-fixes: drew the share screen with a bare innerHTML, which Trusted Types (K) refuses; now through the page's own policy (tt.mjs setHTML).
+- vault, zip: say NOT RUN (exit 2) without their local key folder, as add, handover, import and link already do, instead of crashing.
+- app-path, keys, workshop already pass with no argument; vault-app-vov passes after node crm/vault-app/build.mjs vov.
+crm-tests.yml now also runs board-items, agent-view, design-fixes, admin-drawers, send (with a shots folder), app-path, keys, workshop, foryou (without one) and vault-app-vov (after its build). Every one passes on Chromium 131 the way CI calls it. Still local only (they need real test vault keys): add, handover, import, link, vault, zip.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml     | 10 +++++++++-
+ crm/tests/browser-admin-drawers.cjs |  3 ++-
+ crm/tests/browser-agent-view.cjs    |  3 ++-
+ crm/tests/browser-board-items.cjs   |  2 +-
+ crm/tests/browser-design-fixes.cjs  |  4 ++--
+ crm/tests/browser-foryou.cjs        |  7 ++++---
+ crm/tests/browser-send.cjs          |  7 ++++---
+ crm/tests/browser-vault.cjs         |  1 +
+ crm/tests/browser-zip.cjs           |  1 +
+ 9 files changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 67e3412..06eb144 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -64,8 +64,16 @@ jobs:
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/$t"
+           done
++          # These take no shots folder: their first argument is the built site or a key folder (foryou makes its own throwaway key).
++          for t in app-path keys workshop foryou; do
++            echo "== browser-$t"
++            node "crm/tests/browser-$t.cjs"
++          done
++          echo "== browser-vault-app-vov"
++          node crm/vault-app/build.mjs vov
++          node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/tests/browser-admin-drawers.cjs b/crm/tests/browser-admin-drawers.cjs
+index f92014b..3927c0a 100644
+--- a/crm/tests/browser-admin-drawers.cjs
++++ b/crm/tests/browser-admin-drawers.cjs
+@@ -11,6 +11,7 @@
+ //   node crm/scripts/build-site.mjs && NODE_PATH=<folder with @axe-core/playwright@4.10.1>/node_modules:<playwright's node_modules> node crm/tests/browser-admin-drawers.cjs
+ // By cl-2.crm.llm-dev@dinis, 9 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
++const { waitFor } = require('./lib/go.cjs'); /* CSP-safe wait: Playwright 1.49's waitForFunction evals in the page */
+ let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
+ const fs = require('fs'), os = require('os'), path = require('path');
+ const { execFileSync, spawn } = require('child_process');
+@@ -96,7 +97,7 @@ const mode = (p) => p.evaluate(() => (document.body.classList.contains('drawer-s
+       check('[1440]', 'a kept 800 px width leaves the page under 680 px: over the page, not pushed', await mode(p) === 'overlay', await mode(p));
+       await ctx.close(); }
+     { const { ctx, p } = await load(browser, 1440, { block: '/app/feedback-drawer.js' });
+-      await p.click('#fb-open'); await p.waitForFunction(() => /could not load/.test(document.getElementById('admin-drawers-live')?.textContent || ''));
++      await p.click('#fb-open'); await waitFor(p, () => /could not load/.test(document.getElementById('admin-drawers-live')?.textContent || ''));
+       const t = await p.textContent('#admin-drawers-live');
+       const href = await p.getAttribute('#admin-drawers-live a', 'href');
+       check('[1440]', 'Feedback that cannot load says so and links to the app', t === 'Feedback could not load here. Open it in the app; it will say you came from Admin, Requests.' && href.startsWith('/app/#/today?feedback=open&from='), t);
+diff --git a/crm/tests/browser-agent-view.cjs b/crm/tests/browser-agent-view.cjs
+index 0d353fe..34730ff 100644
+--- a/crm/tests/browser-agent-view.cjs
++++ b/crm/tests/browser-agent-view.cjs
+@@ -31,7 +31,8 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     check(v.filters.owner === 'Owner A' && Array.isArray(v.data) && v.data.every((r) => r.owner === 'Owner A'), `${width} board: the owner filter is not applied`);
+     await p.goto(BASE + '#/board?view=md'); await p.waitForSelector('pre.agent-view');
+     check(/^# /.test(await pre()) && /\| /.test(await pre()), `${width} board: Markdown has no heading or table`);
+-    for (const page of ['waiting', 'flows', 'tasks']) {
++    // tasks: F16 made #/tasks the Tasks board for people; its Markdown stays at ?view=md.
++    for (const page of ['waiting', 'flows', 'tasks?view=md']) {
+       await p.goto(BASE + `#/${page}`); await p.waitForSelector('pre.agent-view');
+       check(/^# /.test(await pre()), `${width} ${page}: does not open as Markdown`);
+     }
+diff --git a/crm/tests/browser-board-items.cjs b/crm/tests/browser-board-items.cjs
+index da7c3aa..73f9ef6 100644
+--- a/crm/tests/browser-board-items.cjs
++++ b/crm/tests/browser-board-items.cjs
+@@ -79,7 +79,7 @@ async function read(b, layout) {
+   check(a.decisionLinks.includes('#/decision/org-dec00001'), `Decisions: no link to the decision's page: ${a.decisionLinks.join(', ')}`);
+   check(a.decisionH1 === 'keep contacts in the browser (demo)' && a.decisionForm, `decision page: "${a.decisionH1}", form ${a.decisionForm}`);
+   check(/^draw the welcome page \(demo\) ?Stage ?Working ?Owner ?Owner A ?Next ?Owner A looks at it/.test(a.task), `task page: "${a.task.slice(0, 160)}"`);
+-  check(/^Tasks 1 open Working 1 draw the welcome page \(demo\) Owner A · next: Owner A looks at it/.test(a.boardTasks), `board: tasks "${a.boardTasks}"`);
++  check(/^Tasks 1 open (See them on the Tasks board )?Working 1 draw the welcome page \(demo\) Owner A · next: Owner A looks at it/.test(a.boardTasks), `board: tasks "${a.boardTasks}"`);
+   check(/^Decisions waiting \d+ .*keep contacts in the browser \(demo\)/.test(a.boardDecisions), `board: decisions "${a.boardDecisions}"`);
+   check(/^Also open: 1 task and \d+ decisions? waiting\.$/.test(a.todayItems), `Today: "${a.todayItems}"`);
+   check(a.companyDec === '#/decision/org-dec00001' && a.companyTask === '#/task/org-task0001', `company links: ${a.companyDec}, ${a.companyTask}`);
+diff --git a/crm/tests/browser-design-fixes.cjs b/crm/tests/browser-design-fixes.cjs
+index 505dde6..b978fed 100644
+--- a/crm/tests/browser-design-fixes.cjs
++++ b/crm/tests/browser-design-fixes.cjs
+@@ -19,10 +19,10 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     await p.goto(BASE + '#/today'); await p.waitForSelector('#vaulthead .vh-name');
+     // Share it's step 2 with seven made-up people (a search box past six), drawn by the page's own shareScreen.
+     await p.evaluate(async () => {
+-      const CV = await import('./create.mjs');
++      const CV = await import('./create.mjs'), TT = await import('./tt.mjs'); // the page's own Trusted Types policy (K): a bare innerHTML is refused
+       const code = (n) => `k1.${'A'.repeat(100 + n)}.${'B'.repeat(60)}.${'C'.repeat(4)}`, fp = (n) => `sha256:${String(n).repeat(16).slice(0, 16)}`;
+       const known = CV.offerList(CV.mergeKnown(Array.from({ length: 7 }, (_, i) => ({ fp: fp(i + 1), code: code(i), name: `Person ${i + 1} (made up)`, kind: 'person', from: ['in a made-up vault'] }))), { peopleOnly: true });
+-      document.querySelector('main').innerHTML = CV.shareScreen({ vault: { id: 'v', name: 'Made-up vault', created: true }, known, shareFrom: true });
++      TT.setHTML(document.querySelector('main'), CV.shareScreen({ vault: { id: 'v', name: 'Made-up vault', created: true }, known, shareFrom: true }));
+     });
+     const at = `${scheme} ${width}`;
+     const bg = await p.$eval('#cv-search', (e) => getComputedStyle(e).backgroundColor);
+diff --git a/crm/tests/browser-foryou.cjs b/crm/tests/browser-foryou.cjs
+index fb49347..d7edc74 100644
+--- a/crm/tests/browser-foryou.cjs
++++ b/crm/tests/browser-foryou.cjs
+@@ -7,6 +7,7 @@
+ // the test). for/index.json is answered too, so the page sees this browser listed (QA-001). With a folder, it signs with
+ // <folder>/.sign.pkcs8 as crm.dev.a, as before. Exit 1 unless the decision shows, is answered, and the answer is sealed.
+ const { chromium } = require('playwright'); const fs = require('fs'); const os = require('os'); const path = require('path'); const { execFileSync } = require('child_process');
++const { waitFor } = require('./lib/go.cjs'); /* CSP-safe wait */
+ const T = 'http://localhost:8765/';
+ const S = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'crm-foryou-'));
+ const OWN = !process.argv[2];
+@@ -28,8 +29,8 @@ fs.mkdirSync(path.join(S, 'shots'), { recursive: true });
+   p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && errs.push(m.text())); p.on('dialog', (d) => d.accept());
+   await p.goto(T + '#/me'); await p.fill('#li-name', 'Test Person'); await p.click('#login button[type=submit]'); await p.waitForSelector('#mykey', { timeout: 60000 });
+   const tmp = fs.mkdtempSync(path.join(S, 'fy-')); fs.writeFileSync(path.join(tmp, 'key.txt'), await p.inputValue('#mykey'));
+-  fs.writeFileSync(path.join(tmp, 'd.json'), JSON.stringify({ v: 1, id: 'test-pick', agent: 'test agent', asked_at: '2026-11-24T17:00:00Z', title: 'Pick a colour and a shape (made up)', why: 'A test of the For you page.',
+-    options: ['colour a) Green', 'colour b) Blue', 'shape a) Round', 'shape b) Square'], recommendation: 'colour a, shape a', needed_by: '2026-11-30T18:00:00Z', links: ['https://crm.tool.sovereignweb.site/'] }));
++  fs.writeFileSync(path.join(tmp, 'd.json'), JSON.stringify({ v: 1, id: 'test-pick', agent: 'test agent', asked_at: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), /* dates from now: a fixed date made the seal expire (14 Dec 2026), and the page rightly refused it as a replay */ title: 'Pick a colour and a shape (made up)', why: 'A test of the For you page.',
++    options: ['colour a) Green', 'colour b) Blue', 'shape a) Round', 'shape b) Square'], recommendation: 'colour a, shape a', needed_by: new Date(Date.now() + 6 * 86400e3).toISOString().replace(/\.\d+Z$/, 'Z'), links: ['https://crm.tool.sovereignweb.site/'] }));
+   console.log(execFileSync('node', ['crm/tools/seal-decision.mjs', '--to', path.join(tmp, 'key.txt'), '--decision', path.join(tmp, 'd.json'), '--sign-key', path.join(S, '.sign.pkcs8'), '--from-bundle', FROM, '--site', tmp], { encoding: 'utf8' }).trim().replace(tmp, '<tmp>'));
+   const fp = (await p.textContent('main')).match(/sha256:[0-9a-f]{16}/)[0].replace(':', '-');
+   const idx = fs.readFileSync(path.join(tmp, 'site/app/for', fp, 'index.json'), 'utf8');
+@@ -43,7 +44,7 @@ fs.mkdirSync(path.join(S, 'shots'), { recursive: true });
+   await p.goto(T + '#/today'); await p.waitForSelector('#for-you-note:not([hidden])', { timeout: 30000 }); console.log('today:', (await p.textContent('#for-you-note')).trim());
+   await p.click('#for-you-note a'); await p.waitForSelector('form.decide', { timeout: 30000 }); console.log('page:', await p.textContent('main h2'));
+   await p.check('input[name="g-colour"][value="b"]'); await p.check('input[name="g-shape"][value="a"]');
+-  await p.click('form.decide button[type=submit]'); await p.waitForFunction(() => /Sent|Not sent/.test(document.querySelector('[data-decst]').textContent), null, { timeout: 30000 });
++  await p.click('form.decide button[type=submit]'); await waitFor(p, () => /Sent|Not sent/.test(document.querySelector('[data-decst]').textContent), null, { timeout: 30000 });
+   const answerText = await p.textContent('[data-decst]'); console.log('answer:', answerText);
+   if (!/^Sent/.test(answerText.trim())) errs.push('the answer was not sent: ' + answerText.trim().slice(0, 80));
+   const sealedOk = appended && typeof appended.payload === 'string' && !/colour|shape|test-pick/.test(atob(appended.payload));
+diff --git a/crm/tests/browser-send.cjs b/crm/tests/browser-send.cjs
+index 46bd5ac..1df6d9f 100644
+--- a/crm/tests/browser-send.cjs
++++ b/crm/tests/browser-send.cjs
+@@ -4,7 +4,8 @@
+ // Runs in CI with no arguments (org-task0065, cl-1.crm.qa): the out-folder defaults to a new temporary folder and the key
+ // to crm/team/keys/crm-dev-a-agenticcells.json (public only). Exit 1 unless the request was sent, sealed, with no errors.
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-24. Apache-2.0.
+-const { chromium } = require('playwright'); const fs = require('fs'); const os = require('os'); const path = require('path');
++const { chromium } = require('playwright');
++const { waitFor } = require('./lib/go.cjs'); /* CSP-safe wait: Playwright 1.49's waitForFunction evals in the page */ const fs = require('fs'); const os = require('os'); const path = require('path');
+ const S = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'crm-send-'));
+ const pub = JSON.parse(fs.readFileSync(process.argv[3] || 'crm/team/keys/crm-dev-a-agenticcells.json', 'utf8'));
+ (async () => {
+@@ -18,7 +19,7 @@ const pub = JSON.parse(fs.readFileSync(process.argv[3] || 'crm/team/keys/crm-dev
+   await p.goto('http://localhost:8765/#/me'); await p.waitForSelector('#login'); await p.fill('#li-name', 'Test Person'); await p.click('#login button[type=submit]'); await p.waitForSelector('#mykey', { timeout: 60000 });
+   await p.goto('http://localhost:8765/send/'); await p.waitForSelector('#form:not([hidden])'); console.log('after login:', await p.textContent('#who'));
+   await p.selectOption('#kind', 'feature'); await p.fill('#text', 'Test request: a vault switcher in the top bar.'); await p.click('#send');
+-  await p.waitForFunction(() => /Sent|Not sent/.test(document.querySelector('#status').textContent)); const status = await p.textContent('#status'); console.log('status:', status);
++  await waitFor(p, () => /Sent|Not sent/.test(document.querySelector('#status').textContent)); const status = await p.textContent('#status'); console.log('status:', status);
+   if (!/^Sent/.test(status.trim())) errs.push('status is not Sent');
+   if (posted) { fs.writeFileSync(path.join(S, 'req.enc'), Buffer.from(posted.payload, 'base64').toString()); console.log('token sent:', posted.append_token, '| sealed request saved in', S); }
+   // The keeper's answer reaches this browser (QA-009, org-task0077): crm/tools/answer-request.mjs seals it to this browser and
+@@ -29,7 +30,7 @@ const pub = JSON.parse(fs.readFileSync(process.argv[3] || 'crm/team/keys/crm-dev
+   await addAnswer({ dir: adir, bundle, text: 'Thank you: the vault switcher is on the board.', re: 'a vault switcher' });
+   await ctx.route(/\/send\/answers\/[^/]+\.json$/, (r) => { const f = path.join(adir, r.request().url().split('/').pop()); return fs.existsSync(f) ? r.fulfill({ contentType: 'application/json', body: fs.readFileSync(f, 'utf8') }) : r.fulfill({ status: 404, body: '' }); });
+   await p.goto('http://localhost:8765/send/'); await p.waitForSelector('#form:not([hidden])');
+-  await p.waitForFunction(() => /vault switcher is on the board/.test(document.querySelector('#replies')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
++  await waitFor(p, () => /vault switcher is on the board/.test(document.querySelector('#replies')?.textContent || ''), null, { timeout: 15000 }).catch(() => {});
+   const replies = (await p.textContent('#replies')) || '';
+   if (!/Thank you: the vault switcher is on the board\./.test(replies) || !/about: a vault switcher/.test(replies)) errs.push('the answer did not reach this browser: "' + replies.replace(/\s+/g, ' ').slice(0, 160) + '"');
+   else console.log('answer opened here:', replies.replace(/\s+/g, ' ').trim().slice(0, 100));
+diff --git a/crm/tests/browser-vault.cjs b/crm/tests/browser-vault.cjs
+index b0fa26d..6729bf0 100644
+--- a/crm/tests/browser-vault.cjs
++++ b/crm/tests/browser-vault.cjs
+@@ -6,6 +6,7 @@
+ const { chromium } = require('playwright');
+ const { go } = require('./lib/go.cjs'); // waits for the page asked for, not the previous page's heading
+ const fs = require('fs');
++if (!process.argv[2] || !require('fs').existsSync(process.argv[2])) { console.log('NOT RUN (local only): needs a folder with test vault keys'); process.exit(2); }
+ const S = process.argv[2];
+ const crmKey = fs.readFileSync(S + '/.crm-read', 'utf8').trim(), twinKey = fs.readFileSync(S + '/.twin-read', 'utf8').trim();
+ (async () => {
+diff --git a/crm/tests/browser-zip.cjs b/crm/tests/browser-zip.cjs
+index bbd477e..39a6a90 100644
+--- a/crm/tests/browser-zip.cjs
++++ b/crm/tests/browser-zip.cjs
+@@ -3,6 +3,7 @@
+ //   node crm/tests/browser-zip.cjs <folder with .testcrm-vault, .crm-vault and .sign.pkcs8>   (built site at :8765)
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-25. Apache-2.0.
+ const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
++if (!process.argv[2] || !require('fs').existsSync(process.argv[2])) { console.log('NOT RUN (local only): needs a folder with test vault keys'); process.exit(2); }
+ const S = process.argv[2], T = 'http://localhost:8765/', TMP = fs.mkdtempSync(path.join(S, 'zip-'));
+ (async () => {
+   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 1000 } });
+-- 
+2.43.0
+
