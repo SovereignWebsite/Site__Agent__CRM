@@ -1,0 +1,427 @@
+From ae124b1bcf585c62e5051ba1052731ec3c8aaee8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 17:00:02 +0000
+Subject: [PATCH] crm: F9, one reach-out decision per lead on the Lead board
+ and Today (on T3)
+
+Dinis Cruz, 15 Dec 2026: the Lead board flow "does not fit: everything should be about deciding to reach out".
+crm/site/reach-out.mjs: reachOutQueue (open leads nobody has reached out to yet, whose next-step date has come or who
+have none; oldest date first), laterFiles and notNowFiles (through leadEditFile), and the strip.
+- Lead board (both designs): "Decide who to reach out to" under the heading, the first five, #/board?decide=1 for all.
+  Each lead: Reach out now (the person's page, Write to them opened: a draft only, sent by you from Gmail), Later (the
+  day to decide again, default a week on; leaves the list until then), Not now (Parked, date cleared). The consequences
+  are said before the choice, and each write goes through "Show what will be written".
+- Today: those leads leave the long Needs you list and come as the same decisions under it (yours or no owner's);
+  Next for you says Decide for them and opens the board's decisions.
+- A lead already reached out to and overdue is a follow-up, not this decision: it stays in Needs you as before.
+Tests: reach-out.test.mjs (8); browser-reach-out (new, 390 and 1440, axe, no sideways scroll; in crm-tests.yml).
+635/635; drift none; leak scan OK; board, demo-member, ux, routes, firstvisit, events, design-fixes pass on Chromium 131.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml |   2 +-
+ crm/site/app.js                 |  23 +++++++-
+ crm/site/reach-out.mjs          |  74 +++++++++++++++++++++++
+ crm/site/style.css              |  17 ++++++
+ crm/tests/browser-reach-out.cjs |  86 +++++++++++++++++++++++++++
+ crm/tests/reach-out.test.mjs    | 100 ++++++++++++++++++++++++++++++++
+ 6 files changed, 298 insertions(+), 4 deletions(-)
+ create mode 100644 crm/site/reach-out.mjs
+ create mode 100644 crm/tests/browser-reach-out.cjs
+ create mode 100644 crm/tests/reach-out.test.mjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 7e2651c..48e9c3c 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -75,7 +75,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/app.js b/crm/site/app.js
+index bfca0cb..aee5ca7 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -30,6 +30,7 @@ import { mountAsk } from './ask.js';
+ import * as DR from './drawers.mjs'; // Ask and Feedback: one right-hand drawer at a time, pushing the page aside (Dinis, 8 Dec 23:51 UTC)
+ import { pageView, viewMarkdown, VIEW_PAGES, uxFor, UX_DESIGNS, UX_THEMES } from './crm.mjs';
+ import { boardMigration, boardLayout, TASK_STAGES, joinCode, newTaskFiles, editTaskFiles, editInitiativeFiles, editCommentFiles, deleteRecordFiles, restoreRecordFiles, claimCommentFiles, goneRecord } from './crm.mjs';
++import * as RO from './reach-out.mjs'; // F9: one reach-out decision per lead, on the Lead board and Today
+ import * as BI from './board-items.mjs'; // board items read the same under both layouts (board/1)
+ import * as FV from './firstvisit.mjs'; // the first visit: profile, menu, welcome, Next for you (org-task0064)
+ import * as FB_ from './feedback.mjs'; // Feedback with pasted screenshots (org-task0089)
+@@ -781,7 +782,10 @@ function nextList() {
+ let QUEUE = [];
+ function oneQueue() {
+   if (!V) return [];
+-  return AV.queueFor(V, { now: NOW, profile: profile(), pid: myPersonId(), me: me(), tasks: nextList(), bv: boardV() });
++  const q = AV.queueFor(V, { now: NOW, profile: profile(), pid: myPersonId(), me: me(), tasks: nextList(), bv: boardV() });
++  // F9: a lead waiting on a reach-out decision is decided, not logged: its step opens the board's decisions.
++  const ro = new Set(reachOutQueue().map((r) => `lead:${r.org}`));
++  return q.map((x) => (ro.has(x.id) && x.action?.label !== 'Review the draft' ? { ...x, why: [x.why, 'Reach out now, later, or not now.'].filter(Boolean).join(' '), action: { label: 'Decide', href: '#/board?decide=1' } } : x));
+ }
+ // In cl-1.crm.design's class contract (section.next-for-you, .lbl, .t, p.why, .you-primary).
+ // heading: false inside a section that has its own ("Your next step" on the welcome), so the label is not said twice
+@@ -1920,6 +1924,10 @@ function wireActions() {
+     const note = `${plural(report.orgs, 'new company (with its lead row)', 'new companies (each with its lead row)')}, ${plural(report.people, 'new person', 'new people')}, ${plural(report.actions, 'contact logged as an action', 'contacts logged as actions')}.` + (report.skipped.length ? ` Skipped ${report.skipped.length}: ${report.skipped.join('; ')}.` : '') + (report.unknown_columns.length ? ` Columns ignored: ${report.unknown_columns.join(', ')}.` : '');
+     return { files, note };
+   }); });
++  // F9: Later and Not now on a reach-out decision, through the usual "what will be written" step.
++  const roRow = (org) => reachOutQueue().find((r) => r.org === org);
++  for (const f of document.querySelectorAll('.ro-later-form')) f.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); const r = roRow(f.dataset.org); if (!r) return; ask(`Decide about ${r.name} again later?`, () => RO.laterFiles(V, r, { date: f.elements.day.value, by: me(), at: nowIso(), now: NOW })); });
++  for (const b of document.querySelectorAll('[data-ronot]')) b.addEventListener('click', () => { if (!me()) return askName(); const r = roRow(b.dataset.ronot); if (!r) return; ask(`Not now: park ${r.name}?`, () => ({ files: RO.notNowFiles(V, r, { by: me(), at: nowIso() }), note: 'Parked: it leaves the reach-out list and the open board, and stays under Parked. You can move it back from its page.' })); });
+   $('#log-action')?.addEventListener('submit', (ev) => { ev.preventDefault(); if (!me()) return askName(); { const org = ev.target.dataset.org, person = $('#a-person').value || null, direction = $('#a-dir').value, warn = nudgeWarning(V, { org, person, direction }); const logDraft = Object.fromEntries(['a-kind', 'a-dir', 'a-at', 'a-person', 'a-sum'].map((k) => [k, $('#' + k)?.value ?? ''])); ask(warn ? 'Reached before: log this anyway?' : 'Log this action?', () => { const files = actionFile(V, { id: newId('a'), org, person, kind: $('#a-kind').value, direction, at: $('#a-at').value, by: me(), summary: $('#a-sum').value, logged_at: nowIso() }); return warn ? { files, note: warn + ' Check this is not a second nudge before writing it.' } : files; }); if (PENDING) PENDING.logDraft = logDraft; } });
+   $('#edit-hot')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Change this case?', () => onboardingFile(V, ev.target.dataset.case, { stage: $('#h-stage').value, waits: $('#h-waits').value, next_step: $('#h-next').value.trim(), next_step_due: $('#h-due').value, by: me(), at: nowIso() })); });
+   $('#add-hot')?.addEventListener('submit', (ev) => { ev.preventDefault(); ask('Start a case?', () => onboardingFile(V, newCaseId(), { stage: 'invited', org: $('#h-org').value || null, by: me(), at: nowIso() })); });
+@@ -2080,7 +2088,10 @@ function boardItemsSections() {
+   <ul class="list">${dec.slice(0, 3).map((x) => `<li><a href="${esc(decisionHref(x.id))}">${esc(dTitle(x.d))}</a></li>`).join('')}</ul>
+   <p><a class="button quiet" href="#/decisions">${dec.length > 3 ? `All ${dec.length} on Decisions` : 'Open Decisions'}</a></p></section>` : ''}`;
+ }
+-function board() { return (design() === 'board' ? boardColumns() : boardTable()) + boardItemsSections(); }
++// F9: the reach-out decisions first, on both board designs; #/board?decide=1 shows them all.
++const reachOutQueue = () => RO.reachOutQueue(V, leadBoard(CV(), NOW), NOW);
++const decideAll = () => /(^|&)decide=1(&|$)/.test(location.hash.split('?')[1] || '');
++function board() { const html = design() === 'board' ? boardColumns() : boardTable(), s = RO.strip(reachOutQueue(), { canEdit: canEdit(), all: decideAll(), now: NOW }), i = html.indexOf('</h1>'); return (i < 0 ? s + html : html.slice(0, i + 5) + s + html.slice(i + 5)) + boardItemsSections(); }
+ // F8: on a person's page, after what was captured: their notes and research (crm.comment/1 on the person, dated, never
+ // overwritten; people and agents add them the same way), Ask for research (a task for crm.workflow), and Connected.
+ const isClosed = (t) => ['done', 'parked'].includes(t.stage);
+@@ -2277,12 +2288,16 @@ function dashboardPanel({ quiet = false } = {}) {
+   const d = dashboard(CV(), NOW, { me: me() }), s = d.stats;
+   const inNext = new Set(QUEUE.slice(0, 3).map((x) => x.id)), all = d.needsYou.length;
+   d.needsYou = d.needsYou.filter((r) => !inNext.has(`lead:${r.org}`));
++  // F9: the leads waiting on a reach-out decision leave the list and come as one decision each, below it.
++  const ro = me() ? reachOutQueue().filter((r) => (!r.owner || r.owner === me()) && !inNext.has(`lead:${r.org}`)) : [], roOrgs = new Set(ro.map((r) => r.org));
++  d.needsYou = d.needsYou.filter((r) => !roOrgs.has(r.org));
+   const tile = (n, label, href, cls = '') => `<li class="tile ${cls}${n ? '' : ' zero'}"><a href="${esc(href)}"><strong>${n}</strong><span>${esc(label)}</span></a></li>`;
+   const when = agoWords;
+   return `<section class="dash" aria-label="Dashboard">
+   <div class="dash-you">
+     <h2>${me() ? `Needs you, ${esc(me())}` : 'Needs you'}${d.needsYou.length ? ` <span class="count">${d.needsYou.length}</span>` : ''}</h2>
+-    ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : `<p class="muted">Nothing of yours needs anything now.</p>`}
++    ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all && !ro.length ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : ro.length ? '' : `<p class="muted">Nothing of yours needs anything now.</p>`}
++    ${RO.strip(ro, { canEdit: canEdit(), now: NOW, heading: 'h3' })}
+   </div>
+ ${quiet ? `<p class="dash-quiet small">${[[s.open, s.open === 1 ? 'open lead' : 'open leads', '#/board'], [s.overdue, 'past their next-step date', '#/board?due=overdue'], [s.soon, 'due this week', '#/board?due=soon'], [s.followUps, 'waiting on a reply', '#/board?waiting=1'], [s.drafts, s.drafts === 1 ? 'draft to review' : 'drafts to review', '#/board?draft=draft'], [s.people, 'people', '#/people']].filter(([n]) => n).map(([n, w, h]) => `<a href="${esc(h)}">${n} ${esc(w)}</a>`).join(' · ') || 'Nothing open yet.'}</p>` : `  <ul class="tiles" aria-label="This vault in numbers">
+     ${tile(s.open, 'open leads', '#/board')}
+@@ -2545,6 +2560,8 @@ async function route() {
+   // After "Show what will be written", focus goes to the panel's heading, once (sherpa, walk 19: it stayed on the body).
+   if (PENDING && $('#pending')) { $('#pending').scrollIntoView(); if (PENDING.focus) { PENDING.focus = false; $('#pending h2')?.focus(); } }
+   else if (part && document.getElementById(`${part}-head`)) document.getElementById(`${part}-head`).scrollIntoView();
++  else if (page === 'person' && /(^|&)write=1(&|$)/.test(query || '') && $('#write-email')) { const d = $('#write-email').closest('details'); if (d) d.open = true; $('#write-email').scrollIntoView(); $('#e-subject')?.focus(); } // F9: Reach out now
++  else if (page === 'board' && decideAll() && $('#reach-out')) { $('#reach-out').scrollIntoView(); $('#reach-out-head')?.setAttribute('tabindex', '-1'); $('#reach-out-head')?.focus({ preventScroll: true }); }
+   else if (page === 'company' && /(^|&)log=1/.test(query || '')) { $('#log-action')?.scrollIntoView(); $('#a-sum')?.focus(); }
+   else if (page === 'contacts' && /(^|&)add=1(&|$)/.test(query || '')) { const d = $('#add-one'); if (d) { d.open = true; d.scrollIntoView(); $('#ap-name')?.focus(); } }
+   else if (page === 'board' && /(^|&)add=1(&|$)/.test(query || '')) { const d = $('#add-org')?.closest('details'); if (d) { d.open = true; d.scrollIntoView(); $('#o-name')?.focus(); } }
+diff --git a/crm/site/reach-out.mjs b/crm/site/reach-out.mjs
+new file mode 100644
+index 0000000..0de7a48
+--- /dev/null
++++ b/crm/site/reach-out.mjs
+@@ -0,0 +1,74 @@
++// F9 (Dinis Cruz, 15 Dec 2026: the Lead board flow "does not fit: everything should be about deciding to reach out").
++// One decision per lead, on the Lead board and on Today: Reach out now (the person's page, Write to them: a draft only,
++// nothing is sent from the CRM), Later (the date to decide again), Not now (the lead is parked). Leads not decided yet
++// come first. Pure: the rule and the HTML, so node tests read them; app.js wires the buttons to its sign-off step.
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++import { leadEditFile } from './crm.mjs';
++
++const DAY = 864e5;
++const CLOSED = new Set(['won', 'parked']);
++export const ASK_STEP = 'Decide whether to reach out';
++export const LATER_DAYS = 7;
++export const SHOW = 5;
++
++const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const enc = encodeURIComponent;
++export const isoDay = (t) => new Date(t).toISOString().slice(0, 10);
++
++// Whether anyone has reached out to this company yet: an outbound action logged, an outbound message last, or a sent draft.
++function reached(v, r) {
++  return (v.actions || []).some((a) => a.org === r.org && a.direction === 'out') || r.last_contact?.direction === 'outbound' || r.draft?.state === 'sent';
++}
++
++// The leads waiting on a reach-out decision, from leadBoard(v, now): open (not Won or Parked), not reached out to yet, and
++// with no next-step date or one that has come (today or before). A lead already reached out to and overdue is a follow-up,
++// not this decision: it stays in Needs you as before. Oldest date first (no date last), then the name. Each row adds
++// undecided (always true here) and person (the first person at the company, for Reach out now).
++export function reachOutQueue(v, rows, now = Date.now()) {
++  const today = isoDay(now);
++  const due = (r) => !r.next_step_due || String(r.next_step_due).slice(0, 10) <= today;
++  return rows.filter((r) => !CLOSED.has(r.stage) && due(r))
++    .map((r) => ({ ...r, undecided: !reached(v, r), person: (v.people || []).find((p) => p.org === r.org) || null }))
++    .filter((r) => r.undecided)
++    .sort((a, b) => String(a.next_step_due || '9999').localeCompare(String(b.next_step_due || '9999')) || a.name.localeCompare(b.name));
++}
++
++// Later: the same lead, its next step kept (or "Decide whether to reach out"), due on the chosen day. Not now: Parked, the
++// date cleared so it is no longer overdue. Both go through leadEditFile, so the usual checks hold; the owner stays.
++export function laterFiles(v, r, { date, by, at, now = Date.now() }) {
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) throw new Error('Pick the day to decide again.');
++  if (date <= isoDay(now)) throw new Error('Pick a day after today.');
++  return leadEditFile(v, r.org, { stage: r.stage, owner: r.owner || by, next_step: r.next_step || ASK_STEP, next_step_due: date, at });
++}
++export function notNowFiles(v, r, { by, at }) {
++  if (!v.stages.some((s) => s.id === 'parked')) throw new Error('This vault has no Parked stage.');
++  return leadEditFile(v, r.org, { stage: 'parked', owner: r.owner || by, next_step: r.next_step || '', next_step_due: '', at });
++}
++
++export const CONSEQUENCES = 'Reach out now opens Write to them on their page: it makes a draft only, and you send it from Gmail. '
++  + 'Later sets the day you decide again; the lead leaves this list until then. Not now parks the lead: it leaves this list and the open board, and stays under Parked.';
++
++function row(r, { canEdit, now }) {
++  const state = `<span class="badge ro-new">Not decided yet</span>${r.overdue ? ` <span class="small warn">was due ${esc(r.next_step_due)}</span>` : ''}`;
++  const step = r.next_step ? `<div class="small muted">${esc(r.next_step)}</div>` : '';
++  const people = r.person ? ` <span class="small muted">with <a href="#/person/${enc(r.person.id)}">${esc(r.person.name)}</a></span>` : '';
++  if (!canEdit) return `<li class="ro-row" data-org="${esc(r.org)}"><a href="#/company/${enc(r.org)}">${esc(r.name)}</a>${people} ${state}${step}</li>`;
++  const now_ = r.person ? `<a class="button small" href="#/person/${enc(r.person.id)}?write=1">Reach out now</a>`
++    : `<a class="button small quiet" href="#/company/${enc(r.org)}">Add a person to reach out</a>`;
++  const later = isoDay(now + LATER_DAYS * DAY), min = isoDay(now + DAY);
++  return `<li class="ro-row" data-org="${esc(r.org)}"><a href="#/company/${enc(r.org)}">${esc(r.name)}</a>${people} ${state}${step}
++    <div class="ro-actions">${now_}
++    <details class="ro-later"><summary>Later</summary><form class="ro-later-form inline" data-org="${esc(r.org)}" autocomplete="off"><label class="small">Decide again on <input type="date" name="day" value="${later}" min="${min}" required></label> <button type="submit" class="small">Show what will be written</button></form></details>
++    <button type="button" class="small quiet" data-ronot="${esc(r.org)}">Not now</button></div></li>`;
++}
++
++// The strip: a heading with the count, the consequences in one line, the rows (the first SHOW unless all), and a link to all.
++export function strip(queue, { canEdit = false, all = false, now = Date.now(), allHref = '#/board?decide=1', heading = 'h2' } = {}) {
++  if (!queue.length) return '';
++  const n = queue.length, late = queue.filter((r) => r.overdue).length, shown = all ? queue : queue.slice(0, SHOW);
++  const count = `${n} ${n === 1 ? 'lead' : 'leads'} not reached out to yet${late ? `, ${late} past ${late === 1 ? 'its' : 'their'} date` : ''}`;
++  return `<section class="reach-out" id="reach-out" aria-labelledby="reach-out-head"><${heading} id="reach-out-head">Decide who to reach out to <span class="count">${n}</span></${heading}>
++  <p class="small">${esc(count)}. ${canEdit ? esc(CONSEQUENCES) : 'Open the vault with a key that can write to decide here.'}</p>
++  <ol class="ro-list">${shown.map((r) => row(r, { canEdit, now })).join('')}</ol>
++  ${!all && n > shown.length ? `<p><a href="${esc(allHref)}">All ${n} to decide</a></p>` : ''}</section>`;
++}
+diff --git a/crm/site/style.css b/crm/site/style.css
+index ff46dcc..9c66c3e 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -813,3 +813,20 @@ details.strand summary { cursor: pointer; }
+ .today-by-event .tbe-people li { padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+ .dash-quiet { color: var(--muted); overflow-wrap: anywhere; }
+ .dash-quiet a { color: inherit; }
++/* F9: one reach-out decision per lead, on the Lead board and Today */
++.reach-out { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 12px 0 18px; }
++.reach-out h2, .reach-out h3 { margin: 0 0 4px; }
++.ro-list { list-style: none; padding: 0; margin: 8px 0 0; }
++.ro-row { padding: 8px 0; border-top: 1px solid var(--line); }
++.ro-row:first-child { border-top: 0; }
++.ro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
++.ro-later { display: inline-block; }
++.ro-actions a.button, .ro-actions button, .ro-later > summary { min-height: 36px; padding: 6px 14px; font-size: 14px; font-weight: 600; border-radius: 8px; box-sizing: border-box; display: inline-flex; align-items: center; }
++.ro-actions a.button { background: var(--accent); border: 2px solid var(--accent); color: var(--bg); }
++.ro-actions a.button.quiet, .ro-actions button.quiet, .ro-later > summary { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
++.ro-later > summary { list-style: none; cursor: pointer; }
++.ro-later > summary::-webkit-details-marker { display: none; }
++.ro-later[open] { flex-basis: 100%; }
++.ro-later-form { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
++.ro-later-form button { min-height: 36px; }
++.badge.ro-new { background: var(--chip); color: var(--fg); outline: 1px solid var(--line); }
+diff --git a/crm/tests/browser-reach-out.cjs b/crm/tests/browser-reach-out.cjs
+new file mode 100644
+index 0000000..64a1a8a
+--- /dev/null
++++ b/crm/tests/browser-reach-out.cjs
+@@ -0,0 +1,86 @@
++// Browser check of F9, one reach-out decision per lead (crm/site/reach-out.mjs), in demo mode, at 1440 and 390 px: the
++// Lead board leads with "Decide who to reach out to" (the first five, then all on #/board?decide=1), the consequences said
++// before the choice; Later asks for a day and, once written, the lead leaves the list; Not now parks it; Reach out now opens
++// Write to them on the person's page (a draft only); Today carries the same decisions. Axe, no sideways scroll.
++//   node crm/tests/browser-reach-out.cjs   (built site at http://localhost:8765)
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle, waitFor } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const text = async (p, sel) => ((await p.textContent(sel).catch(() => '')) || '').replace(/\s+/g, ' ').trim();
++
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [1440, 390]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 } });
++    const p = await ctx.newPage();
++    p.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    const wide = async (where) => { const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${width} ${where}: page is ${sw} px wide`); };
++    const axe = async (where) => { const ax = (await new AxeBuilder({ page: p }).analyze()).violations.map((v) => `${v.id} (${v.nodes.length})`); check(!ax.length, `${width} ${where}: axe finds ${ax.join(', ')}`); };
++    const rows = () => p.$$eval('#reach-out .ro-row', (r) => r.map((x) => x.dataset.org));
++    const total = async () => Number(await text(p, '#reach-out-head .count')) || 0;
++
++    // The board: the strip under the heading, the first five, the consequences, three choices each.
++    await go(p, BASE + '#/board'); await settle(p, '#reach-out');
++    const n = await total(), first = await rows();
++    check(n >= 2, `${width} board: ${n} to decide`);
++    check(first.length === Math.min(n, 5), `${width} board: ${first.length} rows shown of ${n}`);
++    const lead = await text(p, '#reach-out > p.small');
++    check(/makes a draft only, and you send it from Gmail/.test(lead) && /stays under Parked/.test(lead), `${width} board: consequences "${lead}"`);
++    check(await p.$$eval('#reach-out .ro-row', (r) => r.every((x) => x.querySelector('[data-ronot]') && x.querySelector('.ro-later-form') && x.querySelector('.ro-actions a.button'))), `${width} board: a row lacks one of its three choices`);
++    check(await p.$eval('#main h1 + #reach-out', () => true).catch(() => false), `${width} board: the strip is not right under the heading`);
++    await wide('board'); await axe('board');
++    if (n > 5) {
++      check(await text(p, '#reach-out a[href="#/board?decide=1"]') === `All ${n} to decide`, `${width} board: no "All ${n} to decide" link`);
++      await go(p, BASE + '#/board?decide=1'); await settle(p, '#reach-out');
++      check((await rows()).length === n, `${width} decide=1: ${(await rows()).length} rows, not ${n}`);
++    }
++
++    // Later on the first row: a day a week on, what will be written, then the lead leaves the list.
++    const a = first[0];
++    await p.click(`.ro-row[data-org="${a}"] .ro-later > summary`);
++    await p.click(`.ro-row[data-org="${a}"] .ro-later-form button[type=submit]`);
++    await p.waitForSelector('#pending');
++    check(/^Decide about .+ again later\?$/.test(await text(p, '#pending h2')), `${width} Later: question "${await text(p, '#pending h2')}"`);
++    await wide('Later confirm');
++    await p.click('#w-go');
++    await waitFor(p, (o) => !document.querySelector('#pending') && !document.querySelector(`#reach-out .ro-row[data-org="${o}"]`), a, { timeout: 15000 }).catch(() => errors.push(`${width} Later: ${a} still on the list`));
++
++    // Not now on the next row: parked, and gone from the list.
++    await go(p, BASE + '#/board'); await settle(p, '#reach-out');
++    const c = (await rows())[0];
++    await p.click(`.ro-row[data-org="${c}"] [data-ronot]`);
++    await p.waitForSelector('#pending');
++    check(/^Not now: park .+\?$/.test(await text(p, '#pending h2')), `${width} Not now: question "${await text(p, '#pending h2')}"`);
++    check(/stays under Parked/.test(await text(p, '#pending')), `${width} Not now: the consequence is not said before writing`);
++    await p.click('#w-go');
++    await waitFor(p, (o) => !document.querySelector('#pending') && !document.querySelector(`#reach-out .ro-row[data-org="${o}"]`), c, { timeout: 15000 }).catch(() => errors.push(`${width} Not now: ${c} still on the list`));
++    await go(p, BASE + `#/company/${c}`); await settle(p, '#main h1');
++    check(/Parked/.test(await text(p, '#main')), `${width} Not now: ${c} does not show Parked on its page`);
++
++    // Reach out now: the person's page, Write to them open; nothing is sent from here.
++    await go(p, BASE + '#/board'); await settle(p, '#reach-out');
++    const href = await p.$eval('#reach-out .ro-row a.button[href*="?write=1"]', (x) => x.getAttribute('href')).catch(() => '');
++    check(/^#\/person\/[^?]+\?write=1$/.test(href), `${width} Reach out now: link "${href}"`);
++    if (href) {
++      await go(p, BASE + href); await settle(p, '#main h1');
++      const open = await p.$eval('#write-email', (f) => f.closest('details').open).catch(() => null);
++      if (open === null) check(await p.$('#write-email-none') || /no email address|give them a company|add them to Contacts/i.test(await text(p, '#main')), `${width} Reach out now: no Write to them and no reason why`);
++      else { check(open, `${width} Reach out now: Write to them is not open`); check(/Nothing is sent from here/.test(await text(p, '#write-email')), `${width} Reach out now: the draft-only line is missing`); }
++      await wide('Reach out now');
++    }
++
++    // Today: the same decisions under Needs you, or Next for you pointing to them.
++    await go(p, BASE + '#/today'); await settle(p, '#main h1');
++    const today = await p.$$eval('#reach-out .ro-row', (r) => r.length), decide = await p.$('.next-for-you [data-next-act]') ? await text(p, '.next-for-you [data-next-act]') : '';
++    check(today > 0 || /Decide/.test(decide), `${width} Today: no reach-out decision (${today} rows, next "${decide}")`);
++    await wide('Today'); await axe('Today');
++    await ctx.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-reach-out (board strip, five then all, consequences, Later, Not now, Reach out now opens a draft, Today, axe, no sideways scroll)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/crm/tests/reach-out.test.mjs b/crm/tests/reach-out.test.mjs
+new file mode 100644
+index 0000000..7bbc7ad
+--- /dev/null
++++ b/crm/tests/reach-out.test.mjs
+@@ -0,0 +1,100 @@
++// F9: one reach-out decision per lead (crm/site/reach-out.mjs). Made-up companies and people only.
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import * as crm from '../model/crm.mjs';
++import * as RO from '../site/reach-out.mjs';
++
++const j = (x) => JSON.stringify(x), AT = '2026-12-10T09:00:00Z', NOW = Date.parse('2026-12-16T12:00:00Z');
++const org = (id, name) => ({ [`orgs/${id}.json`]: j({ schema: 'crm.org/1', id, name, kind: 'customer' }) });
++const lead = (o, x) => ({ [`crm/leads/${o}.json`]: j({ schema: 'crm.lead/1', org: o, stage: 'new', owner: 'Owner A', updated_at: AT, ...x }) });
++const person = (id, o, name) => ({ [`people/${id}.json`]: j({ schema: 'crm.person/1', id, org: o, name, emails: [`${id}@example.com`] }) });
++const files = () => ({
++  'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A' }),
++  'crm/stages.json': j({ schema: 'crm.stages/1', stages: [{ id: 'new', name: 'New' }, { id: 'talking', name: 'Talking' }, { id: 'won', name: 'Won' }, { id: 'parked', name: 'Parked' }] }),
++  ...org('o1', 'Alpha (made up)'), ...lead('o1', { next_step: 'Owner A to decide whether to reach out', next_step_due: '2026-12-11' }), ...person('p1', 'o1', 'Ana Example'),
++  ...org('o2', 'Beta (made up)'), ...lead('o2', { stage: 'talking', next_step: 'Send the deck', next_step_due: '2026-12-12' }),
++  'crm/actions/a1.json': j({ schema: 'crm.action/1', id: 'a1', org: 'o2', kind: 'email', direction: 'out', at: '2026-12-09', by: 'Owner A', summary: 'first note' }),
++  ...org('o3', 'Gamma (made up)'), ...lead('o3', { next_step_due: '2026-12-30' }),
++  ...org('o4', 'Delta (made up)'), ...lead('o4', { stage: 'parked' }),
++  ...org('o5', 'Epsilon (made up)'), ...lead('o5', { stage: 'talking' }),
++  'crm/actions/a5.json': j({ schema: 'crm.action/1', id: 'a5', org: 'o5', kind: 'email', direction: 'out', at: '2026-12-09', by: 'Owner A', summary: 'sent' }),
++  ...org('o6', 'Zeta (made up)'), ...lead('o6', {}),
++});
++const vault = () => crm.readVault(files());
++const queue = (v = vault()) => RO.reachOutQueue(v, crm.leadBoard(v, NOW), NOW);
++
++test('the queue: open leads not reached out to yet, whose date has come or who have none; the oldest date first', () => {
++  const q = queue();
++  assert.deepEqual(q.map((r) => r.org), ['o1', 'o6']);
++  assert.ok(q.every((r) => r.undecided));
++  assert.equal(q[0].person.id, 'p1');
++  assert.equal(q[1].person, null);
++});
++
++test('left out: a later date not yet come (o3), parked (o4), reached (o5), reached and overdue: a follow-up (o2)', () => {
++  const orgs = queue().map((r) => r.org);
++  for (const o of ['o2', 'o3', 'o4', 'o5']) assert.ok(!orgs.includes(o), o);
++});
++
++test('Later writes the lead with the new date, keeps its step and owner, and takes it off the list', () => {
++  const v = vault(), r = queue(v).find((x) => x.org === 'o1');
++  const [f] = RO.laterFiles(v, r, { date: '2026-12-23', by: 'Owner A', at: '2026-12-16T12:00:00Z', now: NOW });
++  assert.equal(f.path, 'crm/leads/o1.json');
++  assert.equal(f.record.next_step_due, '2026-12-23');
++  assert.equal(f.record.next_step, 'Owner A to decide whether to reach out');
++  assert.equal(f.record.stage, 'new');
++  assert.equal(f.record.owner, 'Owner A');
++  const v2 = crm.readVault({ ...files(), [f.path]: f.text });
++  assert.ok(!queue(v2).some((x) => x.org === 'o1'));
++});
++
++test('Later: a step is given when there was none; a past or missing day is refused', () => {
++  const v = vault(), r = queue(v).find((x) => x.org === 'o6');
++  assert.equal(RO.laterFiles(v, r, { date: '2026-12-20', by: 'Owner A', at: AT, now: NOW })[0].record.next_step, RO.ASK_STEP);
++  assert.throws(() => RO.laterFiles(v, r, { date: '2026-12-16', by: 'Owner A', at: AT, now: NOW }), /after today/);
++  assert.throws(() => RO.laterFiles(v, r, { date: '', by: 'Owner A', at: AT, now: NOW }), /Pick the day/);
++});
++
++test('Not now parks the lead and clears its date; it leaves the list', () => {
++  const v = vault(), r = queue(v).find((x) => x.org === 'o1');
++  const [f] = RO.notNowFiles(v, r, { by: 'Owner A', at: AT });
++  assert.equal(f.record.stage, 'parked');
++  assert.equal(f.record.next_step_due, undefined);
++  const v2 = crm.readVault({ ...files(), [f.path]: f.text });
++  assert.ok(!queue(v2).some((x) => x.org === 'o1'));
++  assert.ok(!crm.leadBoard(v2, NOW).find((x) => x.org === 'o1').overdue);
++});
++
++test('Not now is refused where the vault has no Parked stage', () => {
++  const fs = files(); fs['crm/stages.json'] = j({ schema: 'crm.stages/1', stages: [{ id: 'new', name: 'New' }, { id: 'talking', name: 'Talking' }] });
++  const v = crm.readVault(fs), r = queue(v)[0];
++  assert.throws(() => RO.notNowFiles(v, r, { by: 'Owner A', at: AT }), /no Parked stage/);
++});
++
++test('the strip: count, consequences said before the choice, three choices per lead, the first five unless all', () => {
++  const q = queue(), html = RO.strip(q, { canEdit: true, now: NOW });
++  assert.match(html, /Decide who to reach out to <span class="count">2<\/span>/);
++  assert.match(html, /2 leads not reached out to yet, 1 past its date/);
++  assert.match(html, /Not decided yet<\/span> <span class="small warn">was due 2026-12-11/);
++  assert.ok(html.includes('makes a draft only, and you send it from Gmail'));
++  assert.ok(html.includes('stays under Parked'));
++  assert.match(html, /href="#\/person\/p1\?write=1">Reach out now</);
++  assert.match(html, /Add a person to reach out/);
++  assert.equal((html.match(/data-ronot=/g) || []).length, 2);
++  assert.equal((html.match(/class="ro-later-form/g) || []).length, 2);
++  assert.match(html, /type="date" name="day" value="2026-12-23" min="2026-12-17"/);
++  const many = Array.from({ length: 8 }, (_, i) => ({ ...q[0], org: `x${i}`, name: `X${i}` }));
++  const short = RO.strip(many, { canEdit: true, now: NOW });
++  assert.equal((short.match(/class="ro-row"/g) || []).length, 5);
++  assert.match(short, /All 8 to decide/);
++  assert.equal((RO.strip(many, { canEdit: true, all: true, now: NOW }).match(/class="ro-row"/g) || []).length, 8);
++});
++
++test('the strip: read only shows no buttons; nothing to decide shows nothing; names are escaped', () => {
++  const q = queue(), ro = RO.strip(q, { canEdit: false, now: NOW });
++  assert.ok(!ro.includes('Reach out now') && !ro.includes('data-ronot'));
++  assert.equal(RO.strip([], { canEdit: true }), '');
++  const x = RO.strip([{ ...q[0], name: '<b>x</b>' }], { canEdit: true, now: NOW });
++  assert.ok(x.includes('&lt;b&gt;x&lt;/b&gt;') && !x.includes('<b>x</b>'));
++});
+-- 
+2.43.0
+
