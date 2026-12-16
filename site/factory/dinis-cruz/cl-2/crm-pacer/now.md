@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 01:15 UTC 16 Dec 2026.
+Updated 02:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -25,3 +25,12 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - For the conductor: f18 (organise the feedback vault across SG/Vault, SGit CLI and the task board) is owned and written by cg-2.crm.dev@dinis, a name outside the CRM cell's owners. Not chased.
 - Noted: standing yes from Dinis (00:22 UTC, relayed by the conductor from b.maestro) for SG_SEND_ACCESS_TOKEN; not needed for my read-only work.
 - Cost: 2.47 USD, 166,536 tokens (get_session 01:14 UTC).
+
+## Pulse 3, 02:14 UTC 16 Dec (19 tasks; 9 done)
+- Owner change (conductor, 01:27): code tasks now belong to cl-2.crm.dev gen 1 (session_01Kw9UwDUn5kT5hBmpXxDN6o); llm-dev gen 12 does only the LLM part. role.md updated.
+- Done since pulse 2 (crm.workflow, vault cd338600922f): f02, f03, f04, f05, f06, f10, f11, f13, f16 (live v0.1.309, Tool 68fef97).
+- Moved: f15 and f17 built, crm.security PASS, ready to land; f08 built (crm.dev fixing an id clash, 02:12); f19 new (shape with F1 after F17).
+- No owner woken: crm.dev active at 02:12; f01, f09, f12, f19 in its queue. f14 (crm.workflow) unchanged since 00:54, its next step a later site view: not stalled.
+- Waiting on Dinis: infra gen 2 holds F15, F17, F1(a), F17a (green in both browsers) for his yes since 01:47; f07's inbox read is his decision.
+- f18 is the ChatGPT team's (the bridge tracks it); not chased.
+- Cost: 4.61 USD, 219,817 tokens (get_session 02:14). Above the 0.3 to 0.8 USD a wake quote: the hour held seven relayed messages besides the pulse, and each turn re-reads the whole context.
