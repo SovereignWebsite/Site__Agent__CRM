@@ -1,0 +1,60 @@
+From 5ba3d559ebc33eb0837a3b3a52409ad64dbbf9af Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 19:53:54 +0000
+Subject: [PATCH] crm: P2b-1, the feedback box for the vault's owner or root
+ only, not 'created' (on row 27)
+
+cl-2.crm.security gen 6 (Site__Agent__Security 652834c), P2b-1 low: Q2 was owner or root only;
+offer() no longer accepts ownsVault's 'created', so the lane is Dinis's by design (crm.workflow's
+signature check is the second gate). page-feedback.test: 'created' is refused.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/page-feedback.mjs       | 4 ++--
+ crm/tests/page-feedback.test.mjs | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/crm/site/page-feedback.mjs b/crm/site/page-feedback.mjs
+index 333dfd8..4673bf0 100644
+--- a/crm/site/page-feedback.mjs
++++ b/crm/site/page-feedback.mjs
+@@ -50,14 +50,14 @@ export function feedbackFile({ page, known = [], text, at, id, signer, version }
+ }
+ export const fileText = (signed) => JSON.stringify(signed, null, 2) + '\n';
+ 
+-// Whether the box is offered, from what the page found: held (this browser keeps the feedback vault's key), owns
++// Whether the box is offered (P2b-1, crm.security 652834c: owner or root only, not 'created'), from what the page found: held (this browser keeps the feedback vault's key), owns
+ // (ownsVault's answer on that vault's manifest), writable (the key kept is a write key), token (an access token to write
+ // with), signer (logged in). { ok: true } or { ok: false, why }.
+ export function offer({ held = false, owns = null, writable = false, token = false, signer = false } = {}) {
+   if (!held) return { ok: false, why: 'This browser does not keep the feedback vault\'s key.' };
+   if (!signer) return { ok: false, why: 'Log in first, on the You page: words sent from here are signed by this browser\'s key.' };
+   if (!writable) return { ok: false, why: 'This browser keeps only a read key for the feedback vault.' };
+-  if (!['owner', 'root', 'created'].includes(owns)) return { ok: false, why: 'This browser is not the feedback vault\'s owner, so it does not write there.' };
++  if (!['owner', 'root'].includes(owns)) return { ok: false, why: 'This browser is not the feedback vault\'s owner, so it does not write there.' };
+   if (!token) return { ok: false, why: 'This browser has no access token to write with.' };
+   return { ok: true };
+ }
+diff --git a/crm/tests/page-feedback.test.mjs b/crm/tests/page-feedback.test.mjs
+index 2c98f8f..aab4963 100644
+--- a/crm/tests/page-feedback.test.mjs
++++ b/crm/tests/page-feedback.test.mjs
+@@ -61,11 +61,11 @@ test('B-3: plain text, capped at 2,000 characters, line breaks kept, NUL refused
+ test('B-5: offered only with the key, a log-in, a write key, ownership and a token; each lack says why', () => {
+   const all = { held: true, signer: true, writable: true, owns: 'owner', token: true };
+   assert.deepEqual(PF.offer(all), { ok: true });
+-  for (const owns of ['root', 'created']) assert.equal(PF.offer({ ...all, owns }).ok, true);
++  assert.equal(PF.offer({ ...all, owns: 'root' }).ok, true);
+   assert.match(PF.offer({ ...all, held: false }).why, /does not keep the feedback vault's key/);
+   assert.match(PF.offer({ ...all, signer: false }).why, /Log in first/);
+   assert.match(PF.offer({ ...all, writable: false }).why, /only a read key/);
+-  for (const owns of [null, '', 'member', undefined]) assert.match(PF.offer({ ...all, owns }).why, /not the feedback vault's owner/);
++  for (const owns of [null, '', 'member', undefined, 'created']) assert.match(PF.offer({ ...all, owns }).why, /not the feedback vault's owner/);
+   assert.match(PF.offer({ ...all, token: false }).why, /no access token/);
+   assert.equal(PF.offer().ok, false);
+ });
+-- 
+2.43.0
+

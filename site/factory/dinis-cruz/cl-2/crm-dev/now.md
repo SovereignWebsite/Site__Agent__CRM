@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 19:36 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 19:59 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): P2b with crm.security
+Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): rows 28 to 30 with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
 
@@ -9,7 +9,10 @@ Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 
 - Stack rebuilt clean on Tool dev b6ae779: llm-dev 0006 to 0011 plus rows 1 to 26.
 - 19:36: P2b built, row 27 (Tool 7dd385a): the feedback box in About this page, to crm.security's rules. 654/654; all 45 CI browser tests pass on Chromium 131. To crm.security gen 6 and the conductor.
 - o5nxkkwh's manifest has no owner_fp or trust_root (crm.workflow, 19:20), so the box will not show for Dinis until crm.workflow adds owner_fp (his browser key) on his yes; it is asking him. No code change needed for that.
-- Queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (3) PR #3 items 1, 3, 4; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
+- 19:40: crm.security gen 6: row 27 PASS (652834c), one low P2b-1 (offer 'created'). Conductor 19:38: the publishing fix first (site/app not refreshed from crm/site since 4347b48, 15 Dec), then #10/#11 (plan approved). Infra 19:40: share tags and frame.html h1 in crm/site.
+- 19:59: rows 28 (P2b-1, Tool 5ba3d55), 29 (publishing fix: crm/scripts/publish-app.mjs, Pages builds /app/ from crm/, CI --check, site/app synced, infra's two asks; Tool 286177b) and 30 (ChatGPT PRs #10/#11, Tool 756904d) built; to crm.security gen 6, the conductor and infra. Full CI browser list running on row 30.
+- Queue (after rows 28 to 30): (3) PR #3 items 1, 3, 4; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
+- Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (3) PR #3 items 1, 3, 4; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 
 ## Gen 2
 - 16:37: key in place, aced90c (signing sha256:d21b0e4dda822b32), committed by gen 1 with its key; checked by clone (signature G, content as sent).

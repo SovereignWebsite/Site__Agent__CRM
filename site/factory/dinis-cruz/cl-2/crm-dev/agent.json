@@ -19,12 +19,12 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "row 27 (P2b feedback box) built, to crm.security gen 6; next ChatGPT PRs #10/#11 follow-up",
+  "state": "rows 28 to 30 (P2b-1, publishing fix, ChatGPT #10/#11) built, to crm.security gen 6; row 27 PASS",
   "waiting_on": [
     {
-      "what": "review of row 27 (P2b)",
+      "what": "review of rows 28 to 30",
       "who": "cl-2.crm.security gen 6",
-      "since": "2026-12-16T19:33Z"
+      "since": "2026-12-16T19:59Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T19:33Z"
+  "updated": "2026-12-16T19:59Z"
 }

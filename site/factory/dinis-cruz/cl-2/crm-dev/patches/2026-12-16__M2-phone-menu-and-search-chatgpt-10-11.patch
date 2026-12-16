@@ -1,0 +1,318 @@
+From 756904d386328959cdae4762c3a799faa7491210 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 19:41:12 +0000
+Subject: [PATCH] crm: the phone Menu and the header search on a phone, the
+ ChatGPT team's PRs #10 and #11 (on row 29)
+
+From the ChatGPT team's draft PRs on Site__Tool__CRM (riskmandate-agent): #11 (1be24b4, 6328eda) and
+#10 (f3e2160), folded onto the stack after H1, credited to them:
+- #11: the Menu toggle's aria-expanded and its name (its text, Menu or Close menu; no aria-label)
+  follow the menu; aria-controls="main-nav top-search"; Escape closes it and returns focus to the
+  toggle (not while More is open, not above 640 px); route, Feedback and the About drawer's Feedback
+  link close it through one setPhoneMenu.
+- #10: search results at least 44 px, long names wrap, label bold; on a phone the list is at most
+  50dvh, the bar is static while the menu is open, and the search sits before the links (order 6,
+  checked at 390 px).
+- browser-phone-menu.cjs (new, 390 and 1440, axe; in crm-tests.yml).
+- site/app synced (crm/scripts/publish-app.mjs).
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml  |  2 +-
+ crm/site/app.js                  | 19 +++++++--
+ crm/site/index.html              |  4 +-
+ crm/site/style.css               |  9 ++++-
+ crm/tests/browser-phone-menu.cjs | 67 ++++++++++++++++++++++++++++++++
+ site/app/app.js                  | 19 +++++++--
+ site/app/index.html              |  4 +-
+ site/app/pki.js                  |  4 +-
+ site/app/style.css               |  9 ++++-
+ site/app/version.json            |  4 +-
+ 10 files changed, 122 insertions(+), 19 deletions(-)
+ create mode 100644 crm/tests/browser-phone-menu.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index ad7ecfa..6e07bcd 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -79,7 +79,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback phone-menu; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 8adc314..96578b7 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -2665,7 +2665,7 @@ async function route() {
+   else if (page === 'board' && /(^|&)add=1(&|$)/.test(query || '')) { const d = $('#add-org')?.closest('details'); if (d) { d.open = true; d.scrollIntoView(); $('#o-name')?.focus(); } }
+   else if (moved) { window.scrollTo(0, 0); const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+   if (BQ_LIVE !== null && page === 'board' && $('#bq')) { const i = $('#bq'); i.focus(); i.setSelectionRange(BQ_LIVE, BQ_LIVE); } BQ_LIVE = null; // F13: typing goes on where it was
+-  document.body.classList.remove('menu-open');
++  setPhoneMenu(false);
+   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('on', a.getAttribute('href') === `#/${page || 'today'}`);
+   ASK?.refresh();
+   drawAbout().catch(() => {}); // P2a: the open About drawer follows the page (A-4: never throws into route)
+@@ -2683,7 +2683,20 @@ document.addEventListener('click', (e) => {
+   const ans = e.target.closest?.('[data-answer-dec]'); if (ans) { askAnswer(ans.dataset.answerDec, ans.dataset.option, ''); return; }
+   const b = e.target.closest?.('button[id]'); if (b && !document.querySelector('.demo-member')) FV.noteSeen(store(), VAULT_ID, 'clicked', b.id);
+ });
+-$('#menu-toggle')?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
++// The phone Menu (ChatGPT team, Site__Tool__CRM PR #11): one place opens and closes it, so the toggle's aria-expanded and
++// its name (its text, Menu or Close menu) always match; Escape closes it and focus goes back to the toggle (not while
++// More's panel is open, which takes Escape first, nor when the toggle is not shown, above 640 px).
++function setPhoneMenu(open) {
++  document.body.classList.toggle('menu-open', open);
++  const t = $('#menu-toggle'); if (!t) return;
++  t.setAttribute('aria-expanded', String(open)); t.textContent = open ? 'Close menu' : 'Menu';
++}
++$('#menu-toggle')?.addEventListener('click', () => setPhoneMenu(!document.body.classList.contains('menu-open')));
++$('.bar')?.addEventListener('keydown', (e) => {
++  if (e.key !== 'Escape' || e.defaultPrevented || !document.body.classList.contains('menu-open')) return;
++  if ($('.nav-more-btn[aria-expanded="true"]') || !$('#menu-toggle')?.getClientRects().length) return;
++  e.preventDefault(); setPhoneMenu(false); $('#menu-toggle').focus();
++});
+ // ===== Feedback with pasted screenshots (org-task0089; cl-1.crm.design's spec; Dinis Cruz, 2 Dec 2026) =====
+ // A Feedback button in the header on every page (on phones: the Menu's last item), opening Feedback in the drawer slot.
+ // The form and its sending live in feedback-drawer.js, shared with the Admin pages (patch Z).
+@@ -2693,7 +2706,7 @@ $('#about-toggle')?.addEventListener('click', () => ($('#about') && !$('#about')
+ // No floating Feedback button (cl-4.crm.design, 3 Dec 2026): on phones (up to 640 px) Feedback is the Menu's last item.
+ const fbPeopleOnly = () => MODE === 'vault' && ((CRM_MANIFEST?.access ?? 'people') === 'people' || CRM_MANIFEST?.confidential === true);
+ const openFeedback = (opener, page = null) => FBD.openFeedback(opener, { profile: profile(), peopleOnly: fbPeopleOnly(), from: me(), page, fallback: () => $('#menu-toggle') });
+-document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-fb-open]'); if (!b) return; document.body.classList.remove('menu-open'); if (FBD.isOpen()) FBD.close(); else openFeedback(b); }); // pressing Feedback again closes it
++document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-fb-open]'); if (!b) return; setPhoneMenu(false); if (FBD.isOpen()) FBD.close(); else openFeedback(b); }); // pressing Feedback again closes it
+ // More, as a dropdown (org-task0087): the button opens and closes its panel; Esc, a click outside and choosing an item
+ // close it, and focus goes back to the button (except when an item was chosen: the page then takes focus).
+ function moreOpen(open, { focus = false } = {}) {
+diff --git a/crm/site/index.html b/crm/site/index.html
+index b17efe2..65ad424 100644
+--- a/crm/site/index.html
++++ b/crm/site/index.html
+@@ -52,8 +52,8 @@
+ </svg>
+ <header class="bar">
+   <a class="home-mark" href="#/home" aria-label="CRM, home: the whole vault"><strong>CRM</strong></a>
+-  <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu">Menu</button>
+-  <nav class="main-nav">
++  <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav top-search">Menu</button>
++  <nav id="main-nav" class="main-nav">
+     <a href="#/today">Today</a>
+     <a href="#/hot">Hot list</a>
+     <a href="#/board">Lead board</a>
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 8232d8a..778c6a5 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -752,12 +752,17 @@ details.strand summary { cursor: pointer; }
+ .top-search { position: relative; flex: 0 1 240px; min-width: 140px; margin: 0 0 0 auto; }
+ .top-search input { width: 100%; box-sizing: border-box; }
+ .tq-list { position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; list-style: none; background: var(--bg, #fff); color: inherit; border: 1px solid var(--line); border-radius: 8px; max-height: 70vh; overflow: auto; min-width: 260px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+-.tq-list li { padding: 4px 10px; cursor: pointer; }
++.tq-list li { padding: 4px 10px; cursor: pointer; overflow-wrap: anywhere; }
++/* ChatGPT team, Site__Tool__CRM PR #10: results at least 44 px tall, long names wrap, the list half the screen at most on a phone. */
++.tq-list [role="option"] { min-height: 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; }
++.tq-label { font-weight: 600; }
++.tq-list [role="option"]:hover { background: var(--chip); }
++@media (max-width: 640px) { body.menu-open .bar { position: static; } .tq-list { min-width: 0; max-height: 50dvh; } }
+ .tq-list .tq-group { font-size: 12px; color: var(--muted); cursor: default; padding-top: 6px; }
+ .tq-list [aria-selected="true"] { background: var(--chip); outline: 2px solid var(--accent, currentColor); outline-offset: -2px; }
+ .tq-list .tq-sub { font-size: 12px; color: var(--muted); }
+ .tq-list .tq-all { border-top: 1px solid var(--line); margin-top: 4px; }
+-@media (max-width: 640px) { .bar .top-search { display: none; order: 7; flex: 1 1 100%; margin: 0; } body.menu-open .bar .top-search { display: block; } } /* S1: on a phone the search sits in the open Menu, above the links */
++@media (max-width: 640px) { .bar .top-search { display: none; order: 6; flex: 1 1 100%; margin: 0; } body.menu-open .bar .top-search { display: block; } } /* S1: on a phone the search sits in the open Menu, above the links */
+ .top-search + #me { margin-left: 0; }
+ 
+ /* S2: #/home (cl-2.crm.llm-dev gen 11). */
+diff --git a/crm/tests/browser-phone-menu.cjs b/crm/tests/browser-phone-menu.cjs
+new file mode 100644
+index 0000000..89d3b53
+--- /dev/null
++++ b/crm/tests/browser-phone-menu.cjs
+@@ -0,0 +1,67 @@
++// Browser check of row 28, the ChatGPT team's Site__Tool__CRM PRs #10 and #11 folded onto the stack (demo mode):
++//   390 px: the Menu toggle's aria-expanded and its name (its text) follow the menu; aria-controls names the links and the
++//   search, which exist; Escape closes it and focus is back on the toggle; going to a page closes it; the search shows
++//   before the links; result rows are at least 44 px; the list is at most half the screen; no sideways scroll; axe.
++//   1440 px: no toggle shown, Escape in the bar changes nothing, axe.
++//   node crm/tests/browser-phone-menu.cjs   (built site at http://localhost:8765)
++// By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle, waitFor } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const axe = async (p, at) => { const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa']).analyze(); for (const v of r.violations) errors.push(`${at}: axe ${v.id} (${v.nodes.length})`); };
++const toggle = (p) => p.$eval('#menu-toggle', (t) => ({ expanded: t.getAttribute('aria-expanded'), name: t.textContent.trim(), label: t.getAttribute('aria-label'), controls: (t.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean).map((id) => !!document.getElementById(id)) }));
++
++(async () => {
++  const b = await chromium.launch();
++  {
++    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), at = '390';
++    p.on('pageerror', (e) => errors.push(`${at}: page error ${e.message}`));
++    await go(p, BASE + '#/today'); await settle(p, 'main h1');
++    let t = await toggle(p);
++    check(t.expanded === 'false' && t.name === 'Menu' && t.label === null, `${at}: closed toggle reads ${JSON.stringify(t)}`);
++    check(t.controls.length === 2 && t.controls.every(Boolean), `${at}: aria-controls names ${JSON.stringify(t.controls)}`);
++    await p.click('#menu-toggle');
++    t = await toggle(p);
++    check(t.expanded === 'true' && t.name === 'Close menu', `${at}: open toggle reads ${JSON.stringify(t)}`);
++    const y = await p.evaluate(() => ({ search: document.querySelector('#top-search').getBoundingClientRect().top, nav: document.querySelector('header.bar nav').getBoundingClientRect().top }));
++    check(y.search < y.nav, `${at}: the search (${y.search}) is not above the links (${y.nav})`);
++    await axe(p, `${at} menu open`);
++    // Results: 44 px rows, the list at most half the screen.
++    await p.fill('#tq', 'a');
++    await waitFor(p, () => document.querySelectorAll('#tq-list [role="option"]').length > 0, null, { timeout: 10000 }).catch(() => errors.push(`${at}: no search results for "a"`));
++    const rows = await p.$$eval('#tq-list [role="option"]', (xs) => xs.map((x) => x.getBoundingClientRect().height));
++    check(rows.length && rows.every((h) => h >= 44), `${at}: result rows ${rows.map(Math.round).join(', ')} px`);
++    const list = await p.$eval('#tq-list', (l) => l.getBoundingClientRect().height);
++    check(list <= 844 / 2 + 1, `${at}: the list is ${Math.round(list)} px tall`);
++    const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= 390, `${at}: page is ${sw} px wide`);
++    await p.fill('#tq', '');
++    // Escape closes the menu and focus goes back to the toggle.
++    await p.focus('header.bar nav a[href="#/board"]'); await p.keyboard.press('Escape');
++    t = await toggle(p);
++    check(t.expanded === 'false' && t.name === 'Menu', `${at}: after Escape the toggle reads ${JSON.stringify(t)}`);
++    check(!(await p.evaluate(() => document.body.classList.contains('menu-open'))), `${at}: Escape left the menu open`);
++    check(await p.evaluate(() => document.activeElement?.id === 'menu-toggle'), `${at}: after Escape focus is on ${await p.evaluate(() => document.activeElement?.id || document.activeElement?.tagName)}`);
++    // Going to a page closes it, and the toggle says so.
++    await p.click('#menu-toggle'); await p.click('header.bar nav a[href="#/board"]'); await settle(p, 'main h1');
++    t = await toggle(p);
++    check(t.expanded === 'false' && t.name === 'Menu', `${at}: after choosing a page the toggle reads ${JSON.stringify(t)}`);
++    await axe(p, `${at} menu closed`);
++    await ctx.close();
++  }
++  {
++    const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } }), p = await ctx.newPage(), at = '1440';
++    p.on('pageerror', (e) => errors.push(`${at}: page error ${e.message}`));
++    await go(p, BASE + '#/today'); await settle(p, 'main h1');
++    check(!(await p.isVisible('#menu-toggle')), `${at}: the Menu toggle shows`);
++    await p.focus('header.bar nav a[href="#/board"]'); await p.keyboard.press('Escape');
++    check(await p.evaluate(() => document.activeElement?.getAttribute('href') === '#/board'), `${at}: Escape moved focus off the link`);
++    await axe(p, at);
++    await ctx.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-phone-menu (390: aria-expanded and name follow the menu, aria-controls real, Escape closes and returns focus, a page closes it, search above the links, 44 px results, list at most half the screen, axe; 1440: no toggle, axe)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/site/app/app.js b/site/app/app.js
+index 8adc314..96578b7 100644
+--- a/site/app/app.js
++++ b/site/app/app.js
+@@ -2665,7 +2665,7 @@ async function route() {
+   else if (page === 'board' && /(^|&)add=1(&|$)/.test(query || '')) { const d = $('#add-org')?.closest('details'); if (d) { d.open = true; d.scrollIntoView(); $('#o-name')?.focus(); } }
+   else if (moved) { window.scrollTo(0, 0); const h = $('#main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+   if (BQ_LIVE !== null && page === 'board' && $('#bq')) { const i = $('#bq'); i.focus(); i.setSelectionRange(BQ_LIVE, BQ_LIVE); } BQ_LIVE = null; // F13: typing goes on where it was
+-  document.body.classList.remove('menu-open');
++  setPhoneMenu(false);
+   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('on', a.getAttribute('href') === `#/${page || 'today'}`);
+   ASK?.refresh();
+   drawAbout().catch(() => {}); // P2a: the open About drawer follows the page (A-4: never throws into route)
+@@ -2683,7 +2683,20 @@ document.addEventListener('click', (e) => {
+   const ans = e.target.closest?.('[data-answer-dec]'); if (ans) { askAnswer(ans.dataset.answerDec, ans.dataset.option, ''); return; }
+   const b = e.target.closest?.('button[id]'); if (b && !document.querySelector('.demo-member')) FV.noteSeen(store(), VAULT_ID, 'clicked', b.id);
+ });
+-$('#menu-toggle')?.addEventListener('click', () => document.body.classList.toggle('menu-open'));
++// The phone Menu (ChatGPT team, Site__Tool__CRM PR #11): one place opens and closes it, so the toggle's aria-expanded and
++// its name (its text, Menu or Close menu) always match; Escape closes it and focus goes back to the toggle (not while
++// More's panel is open, which takes Escape first, nor when the toggle is not shown, above 640 px).
++function setPhoneMenu(open) {
++  document.body.classList.toggle('menu-open', open);
++  const t = $('#menu-toggle'); if (!t) return;
++  t.setAttribute('aria-expanded', String(open)); t.textContent = open ? 'Close menu' : 'Menu';
++}
++$('#menu-toggle')?.addEventListener('click', () => setPhoneMenu(!document.body.classList.contains('menu-open')));
++$('.bar')?.addEventListener('keydown', (e) => {
++  if (e.key !== 'Escape' || e.defaultPrevented || !document.body.classList.contains('menu-open')) return;
++  if ($('.nav-more-btn[aria-expanded="true"]') || !$('#menu-toggle')?.getClientRects().length) return;
++  e.preventDefault(); setPhoneMenu(false); $('#menu-toggle').focus();
++});
+ // ===== Feedback with pasted screenshots (org-task0089; cl-1.crm.design's spec; Dinis Cruz, 2 Dec 2026) =====
+ // A Feedback button in the header on every page (on phones: the Menu's last item), opening Feedback in the drawer slot.
+ // The form and its sending live in feedback-drawer.js, shared with the Admin pages (patch Z).
+@@ -2693,7 +2706,7 @@ $('#about-toggle')?.addEventListener('click', () => ($('#about') && !$('#about')
+ // No floating Feedback button (cl-4.crm.design, 3 Dec 2026): on phones (up to 640 px) Feedback is the Menu's last item.
+ const fbPeopleOnly = () => MODE === 'vault' && ((CRM_MANIFEST?.access ?? 'people') === 'people' || CRM_MANIFEST?.confidential === true);
+ const openFeedback = (opener, page = null) => FBD.openFeedback(opener, { profile: profile(), peopleOnly: fbPeopleOnly(), from: me(), page, fallback: () => $('#menu-toggle') });
+-document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-fb-open]'); if (!b) return; document.body.classList.remove('menu-open'); if (FBD.isOpen()) FBD.close(); else openFeedback(b); }); // pressing Feedback again closes it
++document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-fb-open]'); if (!b) return; setPhoneMenu(false); if (FBD.isOpen()) FBD.close(); else openFeedback(b); }); // pressing Feedback again closes it
+ // More, as a dropdown (org-task0087): the button opens and closes its panel; Esc, a click outside and choosing an item
+ // close it, and focus goes back to the button (except when an item was chosen: the page then takes focus).
+ function moreOpen(open, { focus = false } = {}) {
+diff --git a/site/app/index.html b/site/app/index.html
+index b17efe2..65ad424 100644
+--- a/site/app/index.html
++++ b/site/app/index.html
+@@ -52,8 +52,8 @@
+ </svg>
+ <header class="bar">
+   <a class="home-mark" href="#/home" aria-label="CRM, home: the whole vault"><strong>CRM</strong></a>
+-  <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu">Menu</button>
+-  <nav class="main-nav">
++  <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="main-nav top-search">Menu</button>
++  <nav id="main-nav" class="main-nav">
+     <a href="#/today">Today</a>
+     <a href="#/hot">Hot list</a>
+     <a href="#/board">Lead board</a>
+diff --git a/site/app/pki.js b/site/app/pki.js
+index b7edcd7..d815ae0 100644
+--- a/site/app/pki.js
++++ b/site/app/pki.js
+@@ -14,8 +14,8 @@
+ // The format code is pki.sgit.ai's own (vendor/pki/v0.2.28, unedited). unsealWith below mirrors
+ // keys.js unseal, taking a CryptoKey because the private key here has no exportable bytes.
+ // By cell.email@AgentiCCells.dinis, 2026-11-16. Apache-2.0.
+-import { bundleOf, seal, parseEnvelope, unb64, verifyBytes, RSA_GEN, EC } from './vendor/pki/v0.2.28/keys.js?v=5ba3d55';
+-import { keyCode, parseQrText, parseCode, verifyMessage, problems, KIND } from './vendor/pki/v0.2.28/message.js?v=5ba3d55';
++import { bundleOf, seal, parseEnvelope, unb64, verifyBytes, RSA_GEN, EC } from './vendor/pki/v0.2.28/keys.js?v=6663f74';
++import { keyCode, parseQrText, parseCode, verifyMessage, problems, KIND } from './vendor/pki/v0.2.28/message.js?v=6663f74';
+ 
+ // Vault keys in text, with or without sgit's prefix. (message.js vaultKeysIn v0.2.28 misses the
+ // prefixed form: its \b after "vault_" cannot match between "_" and the passphrase.)
+diff --git a/site/app/style.css b/site/app/style.css
+index 8232d8a..778c6a5 100644
+--- a/site/app/style.css
++++ b/site/app/style.css
+@@ -752,12 +752,17 @@ details.strand summary { cursor: pointer; }
+ .top-search { position: relative; flex: 0 1 240px; min-width: 140px; margin: 0 0 0 auto; }
+ .top-search input { width: 100%; box-sizing: border-box; }
+ .tq-list { position: absolute; z-index: 30; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 4px 0; list-style: none; background: var(--bg, #fff); color: inherit; border: 1px solid var(--line); border-radius: 8px; max-height: 70vh; overflow: auto; min-width: 260px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+-.tq-list li { padding: 4px 10px; cursor: pointer; }
++.tq-list li { padding: 4px 10px; cursor: pointer; overflow-wrap: anywhere; }
++/* ChatGPT team, Site__Tool__CRM PR #10: results at least 44 px tall, long names wrap, the list half the screen at most on a phone. */
++.tq-list [role="option"] { min-height: 44px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 8px 12px; }
++.tq-label { font-weight: 600; }
++.tq-list [role="option"]:hover { background: var(--chip); }
++@media (max-width: 640px) { body.menu-open .bar { position: static; } .tq-list { min-width: 0; max-height: 50dvh; } }
+ .tq-list .tq-group { font-size: 12px; color: var(--muted); cursor: default; padding-top: 6px; }
+ .tq-list [aria-selected="true"] { background: var(--chip); outline: 2px solid var(--accent, currentColor); outline-offset: -2px; }
+ .tq-list .tq-sub { font-size: 12px; color: var(--muted); }
+ .tq-list .tq-all { border-top: 1px solid var(--line); margin-top: 4px; }
+-@media (max-width: 640px) { .bar .top-search { display: none; order: 7; flex: 1 1 100%; margin: 0; } body.menu-open .bar .top-search { display: block; } } /* S1: on a phone the search sits in the open Menu, above the links */
++@media (max-width: 640px) { .bar .top-search { display: none; order: 6; flex: 1 1 100%; margin: 0; } body.menu-open .bar .top-search { display: block; } } /* S1: on a phone the search sits in the open Menu, above the links */
+ .top-search + #me { margin-left: 0; }
+ 
+ /* S2: #/home (cl-2.crm.llm-dev gen 11). */
+diff --git a/site/app/version.json b/site/app/version.json
+index 1970618..b6db4db 100644
+--- a/site/app/version.json
++++ b/site/app/version.json
+@@ -1,6 +1,6 @@
+ {
+   "site": "crm.tool.sovereignweb.site",
+-  "commit": "5ba3d55",
+-  "built": "2026-12-16T19:53:58Z",
++  "commit": "6663f74",
++  "built": "2026-12-16T19:57:20Z",
+   "from": "Site__Tool__CRM dev crm/"
+ }
+-- 
+2.43.0
+
