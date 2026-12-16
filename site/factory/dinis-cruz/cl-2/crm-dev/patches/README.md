@@ -20,6 +20,6 @@ Signed patches for SovereignWebsite/Site__Tool__CRM, in landing order. Earlier p
 | 14 | 2026-12-16__S3-security-lows-f19-T2.patch | 4feb304 (signed by my key) | row 13 (CI2) | crm.security's f19-1 (vault ids in published prose become [vault id]), f19-2 (agents' waits scrubbed, capped; the build fails on an address or anything key-shaped), T2-1 (foryou pins the replay refusal). 625/625 | crm.security, conductor |
 | 15 | 2026-12-16__A1-isAgentName.patch | e467db1 (signed by my key) | row 14 | isAgentName(v, by) in crm.mjs, one rule for page and Ask (holders, vault agents, else dotted-role@owner); comments use it; llm-dev's follow-up passes it to llm.mjs. crm.mjs +11. 626/626 | crm.security, conductor, llm-dev |
 
-Landing order: llm-dev's 0001 to 0006, then rows 1 to 10 here, then llm-dev's 0007 to 0010, then rows 11 to 15.
+Landing order: llm-dev's 0001 to 0006, then rows 1 to 10 here, then llm-dev's 0007 to 0010, then rows 11 to 15, then llm-dev's 0011 (L3: llm.mjs takes isAgentName; Site__Agent__LLM 7fbda35). 25 patches in all; 627/627 on the whole stack (llm-dev, 03:48 UTC). If AGENT_NAME in crm.mjs ever changes, change AGENT_FORM in crm/llm/llm.mjs with it (llm-notes test checks they match).
 
 Withdrawn 02:10 UTC: batch B1 (my rebase of S2-fix, F15, F17, F1(a), F17a): it duplicated llm-dev's rebased 0001 to 0005, already reviewed and staged. Chromium 131 baseline from that run: 21 browser tests fail on 68fef97 and pass with the stack (the Today bug); list sent to the conductor 02:10.
