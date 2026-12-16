@@ -14,7 +14,7 @@
  "read_only": ["SovereignWebsite/Site__Tool__CRM (anonymous git reads; pull requests read as refs/pull/*)", "ChatGPT team public vault ca5ki118 (public read key in their README)"],
  "key": {"file": "site/keys/cl-2.crm.chatgpt.json", "commit": "bb0441c", "fingerprint": "sha256:3ed3de31216b880d", "signing_fingerprint": "sha256:85f682c97c833f75"},
  "title": "<health> <activity> 🌉 cl-2.crm.chatgpt@dinis (gen 1): <state>",
- "schedule": "two wakes a day set by my parent into this session, about 07:23 and 19:41 UTC",
+ "schedule": "two wakes a day set by my parent into this session, 07:23 and 19:23 UTC (scheduled task trig_012C4zfriZDGNVBLrZ8WB5DD, corrected by my parent, Conductor fd74218)",
  "budget": {"owner": "Dinis Cruz", "estimate_usd": "start about 2, then about 0.5 to 1 a wake", "paid_tools": "none", "cost_line": "now.md"},
  "recycle": {"policy": "compact rather than recycle; recycle only at 600k tokens with a hand-over in restart.md", "handover_file": "restart.md"},
  "credentials_used": {
