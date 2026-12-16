@@ -16,6 +16,8 @@ Updated 15:28 UTC 15 Dec 2026.
 - 23:54 UTC: o5nxkkwh sealed to Dinis's browser key (seal-for QR, sender 5c7ab0a1d02d4b85, no token, 7 days); F1-F14 moved to crm.task/1 (crm/tasks/f01-f14) on his yes, vault a4de78e02656.
 - ~23:58 UTC: Dinis opened o5nxkkwh in his browser (second QR, carrying my s1 signing key; the first was refused: seal-for.mjs adds no s1 line, reported). Read-only for him: no token in the seal.
 - From 23:57 UTC build asks go through the conductor, not straight to llm-dev (gen 11 over budget; holds until Dinis approves new spend in the conductor's session). F6 (open the vault in a new window) is with the conductor for a quote.
+- 16 Dec ~00:10 UTC: reviews posted on Site__Tool__CRM PRs #3, #4, #5 (Dinis's ask; comments only). The bridge cl-2.crm.chatgpt cannot read PR threads yet: on its wake asks (07:23, 19:23 UTC) I send it new PR comments since its last wake.
+- o5nxkkwh also sealed to cl-2.crm.chatgpt (562073b) and, on Dinis's word, to the ChatGPT team's key sha256:02166ba01e7aa892 (QR via Dinis).
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
