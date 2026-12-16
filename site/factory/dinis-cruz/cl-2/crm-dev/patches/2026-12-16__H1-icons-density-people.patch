@@ -1,0 +1,584 @@
+From c7f871b8da3b04b9ca44d0f0aeb11eb5dfcde28b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 17:23:24 +0000
+Subject: [PATCH] crm: H1, icon navigation, a denser owner's bar and decisions,
+ and People as Contacts (R5, R6, R18 S3; on F9)
+
+Dinis Cruz, ~02:07 UTC 8 Dec 2026 (relayed by cl-2.crm.conductor gen 3): "start using the little icons ... so you have
+more space", "look at how inefficient in terms of size ... some of those should be on the main thing". Rebuilt on the
+staged stack from cl-2.crm.designer's patch C (Site__Agent__Design 1a8d71f) and cl-2.crm.ux's density patch
+(Site__Agent__UX 526f494), which never landed and no longer applied.
+- R5: an icon sprite in index.html (patch C's 16, plus Tasks, Vault and Admin, drawn the same way); every menu link,
+  More, Ask and Feedback carry an icon with the name as text (shown on the current page, a tip on hover and focus).
+- R6: the owner's bar adds Hot list, Follow-ups, Contacts and Outbox (FIRST_ROW 8); decision buttons 56 px (was 96),
+  17 px bold, two per row from 720 px. New since 8 Dec: from 960 to 1199 px the header search narrows and the name and
+  vault buttons step down, so the bar is one row from 960 px; under it the bar wraps as before.
+- R18 S3: Today's people count opens Contacts; People leads with Contacts (no "N contacts are on Contacts" stub), the
+  team, agents and synthetic users under it.
+Tests: ux-menu (icons, sprite), ux, firstvisit, demo-member and browser-ux expectations after the bar; browser-home-nav
+(new: icons and names, one row from 960 px, the owner's bar, 56 px decisions, people to Contacts, axe, light and dark,
+390 to 1440; in crm-tests.yml). 636/636; the 41 CI browser tests pass on Playwright 1.49.1 / Chromium 131; drift none.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml   |  2 +-
+ crm/model/crm.mjs                 |  5 ++-
+ crm/site/app.js                   | 19 +++++----
+ crm/site/firstvisit.mjs           | 18 ++++++--
+ crm/site/index.html               | 24 ++++++++++-
+ crm/site/style.css                | 59 ++++++++++++++++++++++++--
+ crm/tests/browser-demo-member.cjs |  6 +--
+ crm/tests/browser-firstvisit.cjs  |  4 +-
+ crm/tests/browser-home-nav.cjs    | 69 +++++++++++++++++++++++++++++++
+ crm/tests/browser-ux.cjs          |  6 +--
+ crm/tests/firstvisit.test.mjs     |  2 +-
+ crm/tests/ux-menu.test.mjs        | 32 +++++++++-----
+ crm/tests/ux.test.mjs             | 10 ++---
+ 13 files changed, 211 insertions(+), 45 deletions(-)
+ create mode 100644 crm/tests/browser-home-nav.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 48e9c3c..fb59a2d 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -75,7 +75,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index 904a942..db924f9 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -341,7 +341,8 @@ export const UX_AGENT_FIELDS = ['design', 'theme', 'home', 'sections', 'features
+ const UX_FIELDS = ['schema', 'person', 'profile', ...UX_AGENT_FIELDS, 'updated_at', 'updated_by', 'proposed_by'];
+ // Built-in profiles, used with no file. They say what the app's menus say today (crm-ux-035, crm/site/firstvisit.mjs
+ // navFor), so reading crm.ux/1 with no file changes nobody's menu (a test holds uxFor and navFor together):
+-//   owner: decisions, today, board, people (fixed, as navFor's OWNER_NAV), nothing under More;
++//   owner: decisions, today, board, hot, follow-ups, contacts, people, outbox (fixed, as navFor's OWNER_NAV; the four
++//   after board added for density, Dinis Cruz 8 Dec 2026, cl-2.crm.ux), nothing under More;
+ //   member: the vault's menu, with import and threads under More; never the hot list; People only under More, as "The
+ //   team", when the vault has a team member or agent to show (cl-1.crm.design after the sherpa's walk 16, via
+ //   cl-1.crm.admin-dev (6), 1 Dec 2026, 22:05 UTC);
+@@ -350,7 +351,7 @@ const UX_FIELDS = ['schema', 'person', 'profile', ...UX_AGENT_FIELDS, 'updated_a
+ export const UX_BUILT_IN = {
+   invitee: { sections: [], more: [], off: ['ask', 'board_filters', 'add_company', 'import', 'requests', 'open_with_key', 'personal_vault'] },
+   member: { sections: null, more: ['import', 'threads'], off: ['import'] },
+-  owner: { sections: ['decisions', 'today', 'board', 'people'], more: [], off: [] },
++  owner: { sections: ['decisions', 'today', 'board', 'hot', 'follow-ups', 'contacts', 'people', 'outbox'], more: [], off: [] },
+   power: { sections: null, more: [], off: [] },
+ };
+ export function checkUx(v, u) {
+diff --git a/crm/site/app.js b/crm/site/app.js
+index aee5ca7..7b375c7 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -646,13 +646,14 @@ function peoplePage() {
+     <td><a class="button small quiet" href="#/company/${esc(p.org)}">Open</a>${sim && canEdit() ? ` <button type="button" class="small" data-simreply="${esc(p.id)}">Reply as them</button>` : ''}</td></tr>`).join('')}</tbody></table></div>` : '<p class="muted">None yet.</p>';
+   // org-task0068 (cl-1.crm.design, the sherpa's walk 05): with no team, agents or synthetic users, the first screen sends
+   // the reader to the contacts, with a full-size button, instead of three empty sections.
+-  const empty = !g.team.length && !g.agent.length && !g.synthetic.length, n = g.contacts;
+-  const toContacts = `<p><a class="button you-primary" href="#/contacts">Open Contacts</a></p>`;
++  const empty = !g.team.length && !g.agent.length && !g.synthetic.length;
+   // F4 (Dinis, 15 Dec 2026, and before): with no team, agents or synthetic users, People is Contacts, straight away.
+   if (empty) return contactsPage();
+-  return `<h1>People</h1>
+-  <p class="muted">The team, our agents and synthetic users, to try the workflows before real emails go out. Twin inboxes are not wired to the CRM yet.</p>
+-  ${n ? `<p>${n} other ${n === 1 ? 'contact is' : 'contacts are'} on Contacts.</p>${toContacts}` : ''}
++  // H1 (R18 S3, the sherpa's walk: "Your N contacts are on Contacts", one extra tap every time): People is Contacts first,
++  // here too; the team, agents and synthetic users follow under it, as before. One h1, Contacts'.
++  return `${contactsPage()}
++  <h2 id="people-team-head">The team, agents and synthetic users</h2>
++  <p class="muted">To try the workflows before real emails go out. Twin inboxes are not wired to the CRM yet.</p>
+   <h2>The team</h2>${table(g.team)}
+   <h2>Agents</h2>${table(g.agent)}
+   <h2>Synthetic users <span class="badge">made up</span></h2>${table(g.synthetic, true)}
+@@ -2299,20 +2300,20 @@ function dashboardPanel({ quiet = false } = {}) {
+     ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all && !ro.length ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : ro.length ? '' : `<p class="muted">Nothing of yours needs anything now.</p>`}
+     ${RO.strip(ro, { canEdit: canEdit(), now: NOW, heading: 'h3' })}
+   </div>
+-${quiet ? `<p class="dash-quiet small">${[[s.open, s.open === 1 ? 'open lead' : 'open leads', '#/board'], [s.overdue, 'past their next-step date', '#/board?due=overdue'], [s.soon, 'due this week', '#/board?due=soon'], [s.followUps, 'waiting on a reply', '#/board?waiting=1'], [s.drafts, s.drafts === 1 ? 'draft to review' : 'drafts to review', '#/board?draft=draft'], [s.people, 'people', '#/people']].filter(([n]) => n).map(([n, w, h]) => `<a href="${esc(h)}">${n} ${esc(w)}</a>`).join(' · ') || 'Nothing open yet.'}</p>` : `  <ul class="tiles" aria-label="This vault in numbers">
++${quiet ? `<p class="dash-quiet small">${[[s.open, s.open === 1 ? 'open lead' : 'open leads', '#/board'], [s.overdue, 'past their next-step date', '#/board?due=overdue'], [s.soon, 'due this week', '#/board?due=soon'], [s.followUps, 'waiting on a reply', '#/board?waiting=1'], [s.drafts, s.drafts === 1 ? 'draft to review' : 'drafts to review', '#/board?draft=draft'], [s.people, 'people', '#/contacts']].filter(([n]) => n).map(([n, w, h]) => `<a href="${esc(h)}">${n} ${esc(w)}</a>`).join(' · ') || 'Nothing open yet.'}</p>` : `  <ul class="tiles" aria-label="This vault in numbers">
+     ${tile(s.open, 'open leads', '#/board')}
+     ${tile(s.overdue, 'overdue', '#/board?due=overdue', 'warn')}
+     ${tile(s.soon, 'due this week', '#/board?due=soon')}
+     ${tile(s.followUps, 'waiting on a reply', '#/board?waiting=1')}
+     ${tile(s.drafts, 'drafts to review', '#/board?draft=draft')}
+     ${tile(s.mine, me() ? 'yours' : 'yours (set your name)', me() ? '#/board?owner=' + encodeURIComponent(me()) : '#/board')}
+-    ${tile(s.people, 'people', '#/people')}
++    ${tile(s.people, 'people', '#/contacts')}
+     ${tile(s.actionsWeek, 'actions this week', '#/board')}
+   </ul>`}
+   <div class="dash-cols">
+     <div><h2>By stage</h2><ul class="bars">${d.stages.map((st) => `<li><a href="#/board?stage=${esc(st.id)}"><span class="bar-label">${esc(st.name)}</span><span class="bar-track"><span class="bar-fill w${Math.round((st.count / Math.max(1, s.companies)) * 10)}"></span></span><strong>${st.count}</strong></a></li>`).join('')}</ul>
+       ${d.owners.length ? `<h2>By owner</h2><ul class="bars">${d.owners.map((o) => `<li><a href="#/board?owner=${esc(encodeURIComponent(o.owner))}"><span class="bar-label">${esc(o.owner)}</span><span class="bar-track"><span class="bar-fill w${Math.round((o.count / Math.max(1, s.companies)) * 10)}"></span></span><strong>${o.count}</strong></a></li>`).join('')}</ul>` : ''}
+-      <p class="small muted">People: ${['team', 'agent', 'synthetic', 'contact'].filter((k) => s.types[k]).map((k) => `<a href="${k === 'contact' ? '#/contacts' : '#/people'}">${s.types[k]} ${k === 'contact' ? (s.types[k] === 1 ? 'contact' : 'contacts') : k === 'synthetic' ? 'synthetic' : k + (s.types[k] === 1 ? '' : 's')}</a>`).join(' · ') || 'none yet'}</p></div>
++      <p class="small muted">People: ${['team', 'agent', 'synthetic', 'contact'].filter((k) => s.types[k]).map((k) => `<a href="${k === 'contact' ? '#/contacts' : '#/people#people-team'}">${s.types[k]} ${k === 'contact' ? (s.types[k] === 1 ? 'contact' : 'contacts') : k === 'synthetic' ? 'synthetic' : k + (s.types[k] === 1 ? '' : 's')}</a>`).join(' · ') || 'none yet'}</p></div>
+     <div><h2>What changed</h2>${d.recent.length ? recentList(d.recent) : '<p class="muted">Nothing yet.</p>'}
+       ${d.stale.length ? `<h2>Gone quiet</h2><ul class="recent">${d.stale.slice(0, 6).map((r) => `<li><a href="#/company/${esc(r.org)}">${esc(r.name)}</a> <span class="small muted">untouched ${r.days} days · ${esc(stageName(r.stage))}</span></li>`).join('')}</ul>` : ''}</div>
+   </div>
+@@ -2588,7 +2589,7 @@ $('#menu-toggle')?.addEventListener('click', () => document.body.classList.toggl
+ // ===== Feedback with pasted screenshots (org-task0089; cl-1.crm.design's spec; Dinis Cruz, 2 Dec 2026) =====
+ // A Feedback button in the header on every page (on phones: the Menu's last item), opening Feedback in the drawer slot.
+ // The form and its sending live in feedback-drawer.js, shared with the Admin pages (patch Z).
+-addHTML($('#ask-toggle'), 'afterend', ' <button type="button" id="fb-open" class="quiet small fb-btn" data-fb-open aria-controls="fb-dialog" aria-expanded="false">Feedback</button>');
++addHTML($('#ask-toggle'), 'afterend', ' <button type="button" id="fb-open" class="quiet small fb-btn" data-fb-open aria-controls="fb-dialog" aria-expanded="false">' + FV.icon('feedback') + '<span class="lbl">Feedback</span></button>'); // R5: icon, name as text (cl-2.crm.designer's patch C)
+ // No floating Feedback button (cl-4.crm.design, 3 Dec 2026): on phones (up to 640 px) Feedback is the Menu's last item.
+ const fbPeopleOnly = () => MODE === 'vault' && ((CRM_MANIFEST?.access ?? 'people') === 'people' || CRM_MANIFEST?.confidential === true);
+ const openFeedback = (opener, page = null) => FBD.openFeedback(opener, { profile: profile(), peopleOnly: fbPeopleOnly(), from: me(), page, fallback: () => $('#menu-toggle') });
+diff --git a/crm/site/firstvisit.mjs b/crm/site/firstvisit.mjs
+index f04c2f5..48d615f 100644
+--- a/crm/site/firstvisit.mjs
++++ b/crm/site/firstvisit.mjs
+@@ -66,7 +66,10 @@ export const plainTitle = (d) => String(d?.title || '').trim() || stripIds(d?.qu
+ // Invitee: no menu until a vault is open. Ask is a button and the theme lives on You, for every profile.
+ // navFor -> { items: [{ id, title }], more: [{ id, title }] }
+ // "Lead board", the page's own name, in the menu too (cl-1.crm.design, org-task0076: one name in both places).
+-export const OWNER_NAV = [{ id: 'decisions', title: 'Decisions' }, { id: 'today', title: 'Today' }, { id: 'board', title: 'Lead board' }, { id: 'people', title: 'People' }];
++// Density (Dinis Cruz, ~02:07 UTC 8 Dec 2026, on his picture 5 of More: "you should show all the ones that are relevant
++// here ... some of those should be on the main thing"; cl-2.crm.ux with cl-2.crm.designer's icons): the owner's bar also
++// carries Hot list, Follow-ups, Contacts and Outbox; More keeps the rare ones (Import, Unlinked threads).
++export const OWNER_NAV = [{ id: 'decisions', title: 'Decisions' }, { id: 'today', title: 'Today' }, { id: 'board', title: 'Lead board' }, { id: 'hot', title: 'Hot list' }, { id: 'follow-ups', title: 'Follow-ups' }, { id: 'contacts', title: 'Contacts' }, { id: 'people', title: 'People' }, { id: 'outbox', title: 'Outbox' }];
+ export const MORE_IDS = ['import', 'threads'];
+ export const MEMBER_NEVER = ['hot'];
+ export const TEAM_TITLE = 'The team';
+@@ -117,7 +120,8 @@ export function menuFor(profile, ux, usable, { team = false } = {}) {
+ // (the site owner's pipeline, design after walk 16); People for a member only as "The team" when there is a team to show
+ // (otherwise it only points to Contacts). The first row holds at most FIRST_ROW pages plus You; the rest go under More,
+ // after what is already there, in the vault's order.
+-export const FIRST_ROW = 4;
++// With icons the bar holds eight pages plus You in one row from 641 px (cl-2.crm.designer's patch C); was 4.
++export const FIRST_ROW = 8;
+ export function mayUse(profile, usable, { team = false } = {}) {
+   if (profile === 'invitee') return [];
+   const ids = (usable || []).map((x) => x?.id).filter((id) => typeof id === 'string' && MENU_HREFS[id] && id !== 'me');
+@@ -156,11 +160,17 @@ export function homeFor(ux, items, fallback) {
+ // pushing the layout (wired in app.js: Esc, a click outside and choosing an item close it, focus back to the button). In
+ // the phone drawer the panel is always listed, after the first row, under a "More" label. The button is marked when the
+ // current page is under it, and that link carries aria-current; absent when more is empty.
++// The icons the sprite in index.html draws, one per menu id (MENU_HREFS), plus more and dot; icon() is the markup for one.
++export const NAV_ICONS = new Set(['today', 'decisions', 'hot', 'board', 'follow-ups', 'contacts', 'people', 'outbox', 'import', 'threads', 'me', 'tasks', 'vault', 'admin']);
++export const icon = (id) => `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${id}"></use></svg>`;
+ export function menuHtml(menu, { hrefs, esc, current = null }) {
+-  const link = (x) => `<a href="${esc(hrefs[x.id])}"${x.id === current ? ' aria-current="page"' : ''}>${esc(x.title)}</a>`;
++  // Icon navigation (cl-2.crm.designer, Dinis Cruz ~02:07 UTC 8 Dec 2026: "start using the little icons ... so you have more
++  // space"): each link carries its icon from the sprite in index.html and its title as text in span.lbl, so the name is
++  // always in the page (shown, or as a tip on hover and focus); an id with no icon of its own gets the dot.
++  const link = (x) => `<a href="${esc(hrefs[x.id])}"${x.id === current ? ' aria-current="page"' : ''}>${icon(NAV_ICONS.has(x.id) ? x.id : 'dot')}<span class="lbl">${esc(x.title)}</span></a>`;
+   const ok = (x) => typeof hrefs[x.id] === 'string';
+   const items = menu.items.filter(ok), more = menu.more.filter(ok), here = more.some((x) => x.id === current);
+-  return items.map(link).join('\n') + (more.length ? `\n<div class="nav-more${here ? ' here' : ''}"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More</button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More</p>${more.map(link).join('')}</div></div>` : '');
++  return items.map(link).join('\n') + (more.length ? `\n<div class="nav-more${here ? ' here' : ''}"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">${icon('more')}<span class="lbl">More</span></button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More</p>${more.map(link).join('')}</div></div>` : '');
+ }
+ // The design and theme a UX asks for, each only if it is on the model's list (designs, themes); null means the browser's
+ // own choice, so an unknown value never breaks the page.
+diff --git a/crm/site/index.html b/crm/site/index.html
+index 18e66fc..46f0764 100644
+--- a/crm/site/index.html
++++ b/crm/site/index.html
+@@ -10,6 +10,28 @@
+ <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
++<!-- Icon sprite (cl-2.crm.designer, 8 Dec 2026): 24 px grid, stroke drawn by style.css (.i), currentColor. -->
++<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false">
++ <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
++ <symbol id="i-decisions" viewBox="0 0 24 24"><path d="M12 3v18M12 6h7l2 2.5-2 2.5h-7M12 13H5l-2 2.5L5 18h7"/></symbol>
++ <symbol id="i-hot" viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.8-7-6.5 0-3 2-5 3.5-6.5.3 2 1.5 3 2.5 3.5C11 8 12 5 14 3c.5 3 5 5.5 5 11 0 4-3 7-7 7z"/></symbol>
++ <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></symbol>
++ <symbol id="i-follow-ups" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
++ <symbol id="i-contacts" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17c.8-2 2.5-3 4.5-3s3.7 1 4.5 3"/></symbol>
++ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .8 3.2 2.6 3.5 5.2"/></symbol>
++ <symbol id="i-outbox" viewBox="0 0 24 24"><path d="M3 14h5l1.5 3h5L16 14h5v6H3z"/><path d="M12 3v9M8.5 6.5 12 3l3.5 3.5"/></symbol>
++ <symbol id="i-import" viewBox="0 0 24 24"><path d="M3 14h5l1.5 3h5L16 14h5v6H3z"/><path d="M12 3v9M8.5 8.5 12 12l3.5-3.5"/></symbol>
++ <symbol id="i-threads" viewBox="0 0 24 24"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M19 9h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-1v3l-4-3h-4"/></symbol>
++ <symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.2-2 3.1-3 5.5-3s4.3 1 5.5 3"/></symbol>
++ <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></symbol>
++ <symbol id="i-requests" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
++ <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9.8 9.2a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 1.8-2.2 3M12 14.8v.2"/></symbol>
++ <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
++ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
++ <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></symbol>
++ <symbol id="i-vault" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v1M12 14.5v1M8.5 12h1M14.5 12h1M6 20v1.5M18 20v1.5"/></symbol>
++ <symbol id="i-admin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></symbol>
++</svg>
+ <header class="bar">
+   <a class="home-mark" href="#/home" aria-label="CRM, home: the whole vault"><strong>CRM</strong></a>
+   <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Menu">Menu</button>
+@@ -26,7 +48,7 @@
+     <a href="#/me">You</a>
+     <a href="send/">Requests</a>
+   </nav>
+-  <button type="button" id="ask-toggle" class="quiet small ask-btn" aria-controls="ask" aria-expanded="false">Ask</button>
++  <button type="button" id="ask-toggle" class="quiet small ask-btn" aria-controls="ask" aria-expanded="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ask"></use></svg><span class="lbl">Ask</span></button>
+   <form id="top-search" class="top-search" role="search" autocomplete="off"><label for="tq" class="vh">Find a person or company</label><input id="tq" type="search" placeholder="Find a person or company" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tq-list"><ul id="tq-list" class="tq-list" role="listbox" aria-label="Results" hidden></ul><p class="vh" aria-live="polite"></p></form>
+   <button type="button" id="me" class="quiet small">Set your name</button>
+   <button type="button" id="mode" class="mode">Vault: Demo ▾</button>
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 9c66c3e..0df50f0 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -434,14 +434,17 @@ html[data-theme="night"] { color-scheme: dark; --bg: #121513; --fg: #e9ece6; --m
+ #d-error:empty { display: none; }
+ .d-question { font-family: var(--serif); font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; margin: 0 0 6px; font-weight: 700; }
+ .d-answer { font-size: 18px; padding: 8px 12px; border-radius: 8px; background: var(--accent-soft); }
+-.d-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+-.d-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 96px; padding: 14px 16px; font-size: 22px; font-weight: 800; text-align: left; border-radius: 12px; border: 3px solid var(--accent); background: transparent; color: var(--fg); justify-self: stretch; }
++/* Density (Dinis Cruz, 8 Dec 2026: "look at how inefficient in terms of size"; cl-2.crm.ux, agreed with cl-2.crm.designer):
++   option buttons 56 px (was 96), 17 px bold (was 22 heavy), 2 px border (was 3), two per row from 720 px. */
++.d-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0 6px; }
++@media (min-width: 720px) { .d-options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
++.d-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 14px; font-size: 17px; font-weight: 700; text-align: left; border-radius: 10px; border: 2px solid var(--accent); background: transparent; color: var(--fg); justify-self: stretch; }
+ .d-opt-first { background: var(--accent); color: var(--bg); }
+ .d-opt-second { border-color: var(--warn); color: var(--warn); }
+ .d-opt:hover { filter: brightness(1.08); }
+-.d-opt .d-then { font-size: 14px; font-weight: 500; opacity: .9; }
++.d-opt .d-then { font-size: 13px; font-weight: 500; opacity: .9; }
+ .d-opt .d-rec { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; background: var(--brass-soft); color: var(--brass); }
+-.d-opt.chosen { outline: 4px solid var(--focus); outline-offset: 2px; }
++.d-opt.chosen { outline: 3px solid var(--focus); outline-offset: 2px; }
+ .d-note { grid-column: 1 / -1; display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+ .d-note input { font: inherit; font-size: 15px; min-height: 40px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+ .dgraph { margin: 6px 0; } .dgraph svg { width: 100%; max-width: 640px; height: auto; display: block; }
+@@ -830,3 +833,51 @@ details.strand summary { cursor: pointer; }
+ .ro-later-form { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+ .ro-later-form button { min-height: 36px; }
+ .badge.ro-new { background: var(--chip); color: var(--fg); outline: 1px solid var(--line); }
++
++/* Icon navigation (cl-2.crm.designer, 8 Dec 2026; Dinis Cruz ~02:07 UTC: "start using the little icons so that they become
++   easier, so you have more space"). From 641 px every page is an icon from the sprite in index.html; the current page keeps
++   its label; the others show it as a tip on hover and keyboard focus (always text in the page, never display:none). The menu
++   no longer takes a row of its own under 1400 px. Phones keep the Menu list with icon and label. Spec and mock-up:
++   design.agents.sovereignweb.site/factory/dinis-cruz/cl-2/crm-designer/nav/ */
++.sprite { display: none; }
++svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
++.bar nav a { position: relative; gap: 6px; }
++.nav-more-panel a { gap: 8px; }
++@media (min-width: 641px) {
++  .bar nav { order: 0; flex-basis: auto; flex-wrap: nowrap; min-width: 0; }
++  .bar .nav-more-btn, .bar .ask-btn, .bar .fb-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; }
++  .bar nav > a, .bar .nav-more-btn { padding: 6px 9px; font-size: 14px; }
++  .bar .nav-more-btn::after { content: none; }
++  .bar .ask-btn, .bar .fb-btn { min-height: 40px; padding: 6px 9px; border-color: transparent; background: transparent; color: var(--accent); }
++  .bar .ask-btn[aria-expanded="true"] { background: var(--chip); color: var(--fg); }
++  .bar nav > a:not([aria-current="page"]) .lbl, .bar .nav-more-btn .lbl, .bar .ask-btn .lbl, .bar .fb-btn .lbl {
++    position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 6px;
++    background: var(--fg); color: var(--bg); font-size: 12px; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .1s; z-index: 40; }
++  .bar nav > a:not([aria-current="page"]):is(:hover, :focus-visible) .lbl, .bar .nav-more-btn:is(:hover, :focus-visible) .lbl,
++  .bar .ask-btn:is(:hover, :focus-visible) .lbl, .bar .fb-btn:is(:hover, :focus-visible) .lbl { opacity: 1; }
++  .bar .nav-more-btn[aria-expanded="true"] .lbl { opacity: 0; }
++}
++/* 641 to 859 px: the mark without its word, and the name and vault buttons a step smaller, so the bar stays one row. */
++@media (min-width: 641px) and (max-width: 859px) {
++  .bar { gap: 6px; }
++  .bar strong:first-child { font-size: 0; gap: 0; }
++  #me { font-size: 12px; padding-inline: 8px; }
++  button.mode, #mode { padding-inline: 10px; font-size: 14px; }
++}
++@media (prefers-reduced-motion: reduce) { .bar .lbl { transition: none; } }
++@media (max-width: 640px) { .bar .ask-btn .i { vertical-align: -5px; margin-right: 4px; } }
++/* Density (cl-2.crm.ux, 8 Dec 2026): with the owner's eight pages in the bar, 641 to 1099 px tightens the icon links and
++   lets the vault button shorten its name (whole name on hover and in the menu it opens), so the bar stays one row. */
++@media (min-width: 641px) and (max-width: 1099px) {
++  .bar { gap: 4px; }
++  .bar nav > a, .bar .nav-more-btn, .bar .ask-btn, .bar .fb-btn { padding-inline: 6px; }
++  button.mode, #mode { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++}
++/* H1 (cl-2.crm.dev gen 2, 16 Dec 2026): the header search came after patch C; from 960 to 1199 px the search narrows and the
++   name and vault buttons take a step down, so the bar stays one row (as patch C and F meant). Under 960 px it wraps as before. */
++@media (min-width: 960px) and (max-width: 1199px) {
++  .bar { flex-wrap: nowrap; gap: 6px; }
++  .bar .top-search { flex: 1 1 130px; min-width: 100px; }
++  .bar #me { font-size: 12px; padding-inline: 8px; white-space: nowrap; }
++  .bar #mode { font-size: 14px; padding-inline: 10px; white-space: nowrap; min-height: 40px; }
++}
+diff --git a/crm/tests/browser-demo-member.cjs b/crm/tests/browser-demo-member.cjs
+index 77add6c..ac99e72 100644
+--- a/crm/tests/browser-demo-member.cjs
++++ b/crm/tests/browser-demo-member.cjs
+@@ -61,8 +61,8 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     await go(p, BASE + '#/today'); await p.locator('header.bar nav a[href="#/me"]').waitFor({ state: 'attached' });
+     const items = await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()));
+     const more = await p.$$eval('header.bar nav .nav-more-panel a', (as) => as.map((a) => a.textContent.trim()));
+-    check(items.join(',') === 'Today,Lead board,Follow-ups,Contacts,You', `${width} member: menu ${items.join(', ')}`);
+-    check(more.join(',') === 'Outbox,Import,Unlinked threads', `${width} member: More ${more.join(', ')}`);
++    check(items.join(',') === 'Today,Lead board,Follow-ups,Contacts,Outbox,You', `${width} member: menu ${items.join(', ')}`);
++    check(more.join(',') === 'Import,Unlinked threads', `${width} member: More ${more.join(', ')}`);
+     check(/You are seeing it as a member, Sam Example \(demo\)\. See it as the owner$/.test(await text('#banner')), `${width} member: the band reads "${await text('#banner')}"`);
+     // Walk 16: one queue (Today's Next for you is You's), no visitor box, no zero badge, the header names the demo member.
+     check(/^Next for you Read the welcome/.test(await text('.next-for-you')), `${width} member: Today's Next for you is "${(await text('.next-for-you')).slice(0, 80)}"`);
+@@ -120,7 +120,7 @@ const check = (ok, what) => { if (!ok) errors.push(what); };
+     check(await text('main h1') === 'You: Sam Example (demo)', `${width} member: You from the menu is not the demo member's ("${await text('main h1')}")`);
+     await go(p, BASE + '#/board'); await p.locator('#banner a[href="#/today?demo=owner"]').waitFor({ state: 'visible' });
+     await p.click('#banner a[href="#/today?demo=owner"]'); await p.locator('header.bar nav a[href="#/decisions"]').waitFor({ state: 'attached' });
+-    check((await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()))).join(',') === 'Decisions,Today,Lead board,People,You', `${width} member: See it as the owner does not give the owner's menu back`);
++    check((await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim()))).join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} member: See it as the owner does not give the owner's menu back`);
+     check(!/as a member/.test(await text('#banner')), `${width} member: the band still says member`);
+     const kept = await p.evaluate(async () => { const ME = await import('./me.js'); return { in: await ME.loggedIn(), n: (await ME.vaults()).length }; });
+     check(!kept.in && kept.n === 0, `${width}: the demo kept something ${JSON.stringify(kept)}`);
+diff --git a/crm/tests/browser-firstvisit.cjs b/crm/tests/browser-firstvisit.cjs
+index 9ec33ff..4188514 100644
+--- a/crm/tests/browser-firstvisit.cjs
++++ b/crm/tests/browser-firstvisit.cjs
+@@ -1,5 +1,5 @@
+ // Browser check of the first visit (org-task0064; cl-1.crm.design's ledger crm-ux-030 to 035), on the demo at 390 and
+-// 1440 px: the owner's menu (Decisions, Today, Board, People, You), the vault's name only in the header, the demo band,
++// 1440 px: the owner's menu (Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You), the vault's name only in the header, the demo band,
+ // no trail on top pages, the theme on You and not in the top bar, the welcome page, and Next for you: drawn from the
+ // vault's tasks for this person, each item finishing by its done_when (a visit, or Mark done and Write it), and the pane
+ // gone when nothing actionable is left; one queue on Today and the welcome (org-task0076); People's way to Contacts when it has no one of its own (org-task0068). The demo bundle is served with a made-up person named Owner A and two tasks.
+@@ -42,7 +42,7 @@ const task = (id, title, done_when) => JSON.stringify({ schema: 'crm.task/1', id
+ 
+     await p.goto(BASE + '#/today'); await p.waitForSelector('.next-for-you', { timeout: 15000 });
+     const menu = await p.$$eval('header.bar nav > a', (as) => as.map((a) => a.textContent.trim())); // the first row; the rest is under More (org-task0087)
+-    check(menu.join(',') === 'Decisions,Today,Lead board,People,You', `${width} menu: ${menu.join(', ')}`);
++    check(menu.join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} menu: ${menu.join(', ')}`);
+     check(!(await p.$('header.bar #theme')), `${width} the theme is still in the top bar`);
+     check((await p.textContent('#vaulthead')).trim() === 'Demo CRM', `${width} header: "${(await p.textContent('#vaulthead')).trim()}"`);
+     check(await p.isVisible('#banner'), `${width} demo: the band is not shown`);
+diff --git a/crm/tests/browser-home-nav.cjs b/crm/tests/browser-home-nav.cjs
+new file mode 100644
+index 0000000..033c66d
+--- /dev/null
++++ b/crm/tests/browser-home-nav.cjs
+@@ -0,0 +1,69 @@
++// Browser check of H1 (Dinis Cruz, ~02:07 UTC 8 Dec 2026: icon navigation at the top, more on the main view, a denser
++// layout; R18 S3: Today's people count went to a stub), in demo mode: every menu link is an icon with its name as text in
++// the page; from 960 px the bar is one row; the owner's bar carries Hot list, Follow-ups, Contacts and Outbox; decision
++// buttons are 56 px, not 96; Today's people tile opens Contacts and People leads with Contacts. Axe, no sideways scroll,
++// light and dark.   node crm/tests/browser-home-nav.cjs   (built site at http://localhost:8765)
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026, after cl-2.crm.designer's patch C and cl-2.crm.ux's density patch. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++
++(async () => {
++  const b = await chromium.launch();
++  for (const [width, scheme] of [[1440, 'light'], [1000, 'dark'], [960, 'light'], [700, 'light'], [390, 'dark']]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 }, colorScheme: scheme });
++    const p = await ctx.newPage();
++    p.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    const at = `${width} ${scheme}`;
++    await go(p, BASE + '#/today'); await settle(p, 'header.bar nav a[href="#/me"]');
++    const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${at}: page is ${sw} px wide`);
++
++    // Every menu link: an icon from the sprite and its name as text; the icon's symbol exists.
++    const links = await p.$$eval('header.bar nav a', (as) => as.map((a) => ({ href: a.getAttribute('href'), use: a.querySelector('svg.i use')?.getAttribute('href') || '', lbl: (a.querySelector('.lbl')?.textContent || '').trim() })));
++    for (const l of links) {
++      check(l.use && l.lbl, `${at}: ${l.href} lacks its icon or name (${l.use}, "${l.lbl}")`);
++      if (l.use) check(await p.$(`svg.sprite symbol${l.use}`) !== null, `${at}: no symbol ${l.use}`);
++    }
++    const names = links.map((l) => l.lbl);
++    for (const n of ['Hot list', 'Follow-ups', 'Contacts', 'Outbox']) check(names.includes(n), `${at}: the owner's bar has no ${n} (${names.join(', ')})`);
++    check(/Ask/.test(await p.textContent('#ask-toggle')) && await p.$('#ask-toggle svg.i'), `${at}: Ask lost its name or icon`);
++    if (width >= 960) {
++      const h = await p.evaluate(() => document.querySelector('header.bar').getBoundingClientRect().height);
++      check(h < 80, `${at}: the bar is ${Math.round(h)} px high, not one row`);
++      // The current page keeps its label in view; another's shows on keyboard focus (a tip, never display:none).
++      check(await p.$eval('header.bar nav a[aria-current="page"] .lbl', (s) => getComputedStyle(s).opacity === '1').catch(() => false), `${at}: the current page's name is not shown`);
++      const other = await p.$('header.bar nav a:not([aria-current="page"])');
++      await other.focus(); await p.waitForTimeout(250);
++      check(await other.$eval('.lbl', (s) => getComputedStyle(s).opacity === '1' && getComputedStyle(s).display !== 'none'), `${at}: a link's name does not show on focus`);
++    }
++
++    // S3: Today's people tile opens Contacts; People leads with Contacts (one h1), the team after it.
++    const tile = await p.$eval('.tile a[href="#/contacts"]', () => true).catch(() => false) || await p.$eval('.dash-quiet a[href="#/contacts"]', () => true).catch(() => false);
++    check(tile, `${at}: Today's people count does not open Contacts`);
++    check(!(await p.$('.tile a[href="#/people"]')), `${at}: a Today tile still goes to #/people`);
++    await go(p, BASE + '#/people'); await settle(p, 'main h1');
++    check((await p.$$eval('main h1', (h) => h.map((x) => x.textContent.trim()))).join() === 'Contacts', `${at}: People's heading is not Contacts alone`);
++    check(!/contacts? (is|are) on Contacts/.test(await p.textContent('main')), `${at}: People still has the "on Contacts" stub`);
++    const sw2 = await p.evaluate(() => document.documentElement.scrollWidth); check(sw2 <= width, `${at} People: page is ${sw2} px wide`);
++
++    // Decision buttons: 56 px high, not 96.
++    await go(p, BASE + '#/decisions'); await settle(p, 'main h1');
++    const d = await p.$('.decisions-waiting a');
++    if (d) {
++      await go(p, BASE + await d.getAttribute('href')); await settle(p, '#decide .d-opt');
++      const hs = await p.$$eval('.d-opt', (o) => o.map((x) => Math.round(x.getBoundingClientRect().height)));
++      check(hs.length && Math.min(...hs) >= 56 && Math.min(...hs) < 96, `${at}: decision buttons ${hs.join(', ')} px`);
++    } else errors.push(`${at}: no decision in the demo to check`);
++
++    await go(p, BASE + '#/today'); await settle(p, 'header.bar nav a[href="#/me"]');
++    const ax = (await new AxeBuilder({ page: p }).analyze()).violations.map((v) => `${v.id} (${v.nodes.length})`);
++    check(!ax.length, `${at}: axe finds ${ax.join(', ')}`);
++    await ctx.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-home-nav (icons with names, one row from 960 px, the owner\'s bar, 56 px decisions, people count to Contacts, axe, light and dark, 390 to 1440)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/crm/tests/browser-ux.cjs b/crm/tests/browser-ux.cjs
+index 7d808a9..6169b26 100644
+--- a/crm/tests/browser-ux.cjs
++++ b/crm/tests/browser-ux.cjs
+@@ -1,5 +1,5 @@
+ // Browser check of org-task0044 slice 1 (a person's CRM UX, read only; cl-1.crm.design's rules), on the demo at 390 and
+-// 1440 px. Owner with no file: today's menu (Decisions, Today, Lead board, People, You), no More, "Built-in for owners" on
++// 1440 px. Owner with no file: the menu (Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You; density, 8 Dec 2026), Import and Unlinked threads under More, "Built-in for owners" on
+ // You. Owner with a made-up ux/pa01.json: its sections first, Today kept, You last, the rest under More (Decisions among them), which opens with
+ // aria-current on its page; an unknown theme leaves the browser's own; its design applies unless this browser chose one;
+ // a hostile why is shown as text; the agent view's menu is the one on the page. Invitee (an invite link): no menu.
+@@ -42,9 +42,9 @@ const opener = async (p, width) => { if (width < 641 && await p.isVisible('.menu
+     // Owner, no file: nobody's menu changes.
+     { const { ctx, p } = await context(b, width, null);
+       await go(p, BASE + '#/today'); await settle(p, 'header.bar nav a[href="#/me"]');
+-      check((await menuOf(p)).join(',') === 'Decisions,Today,Lead board,People,You', `${width} no file: menu ${(await menuOf(p)).join(', ')}`);
++      check((await menuOf(p)).join(',') === 'Decisions,Today,Lead board,Hot list,Follow-ups,Contacts,People,Outbox,You', `${width} no file: menu ${(await menuOf(p)).join(', ')}`);
+       // org-task0087: nothing the owner may use leaves the menu; the demo's other sections are under More.
+-      check((await moreOf(p)).join(',') === 'Hot list,Follow-ups,Contacts,Outbox,Import,Unlinked threads,Tasks board,Vault,Admin', `${width} no file: More ${(await moreOf(p)).join(', ')}`);
++      check((await moreOf(p)).join(',') === 'Import,Unlinked threads,Tasks board,Vault,Admin', `${width} no file: More ${(await moreOf(p)).join(', ')}`);
+       // org-task0088 (b): Add your first contact's Add a company lands on the board with its form open and focused.
+       await go(p, BASE + '#/board?add=1'); await settle(p, '#add-org');
+       check(await p.$eval('#add-org', (f) => f.closest('details').open) && await p.evaluate(() => document.activeElement?.id) === 'o-name', `${width} #/board?add=1: the Add a company form is not open with focus in it`);
+diff --git a/crm/tests/firstvisit.test.mjs b/crm/tests/firstvisit.test.mjs
+index 59afcac..902f7c3 100644
+--- a/crm/tests/firstvisit.test.mjs
++++ b/crm/tests/firstvisit.test.mjs
+@@ -32,7 +32,7 @@ test('profile: a personal vault, or this browser\'s key as the trust root or the
+   assert.equal(FV.personByKey(v, ''), null);
+ });
+ test('menu: owner sees Decisions, Today, Board, People, You; member the vault sections then You; invitee You', () => {
+-  assert.deepEqual(FV.navFor('owner', [{ id: 'hot', title: 'Hot list' }]).items.map((x) => x.title), ['Decisions', 'Today', 'Lead board', 'People', 'You']);
++  assert.deepEqual(FV.navFor('owner', [{ id: 'hot', title: 'Hot list' }]).items.map((x) => x.title), ['Decisions', 'Today', 'Lead board', 'Hot list', 'Follow-ups', 'Contacts', 'People', 'Outbox', 'You']);
+   { const n = FV.navFor('member', [{ id: 'today', title: 'Today' }, { id: 'hot', title: 'Hot list' }]); assert.deepEqual(n.items.map((x) => x.id), ['today', 'me']); assert.deepEqual(n.more.map((x) => x.id), [], 'no Hot list for a member (walk 16)'); }
+   assert.deepEqual(FV.navFor('invitee', [{ id: 'today', title: 'Today' }]), { items: [], more: [] });
+ });
+diff --git a/crm/tests/ux-menu.test.mjs b/crm/tests/ux-menu.test.mjs
+index 6eda28d..2a359f4 100644
+--- a/crm/tests/ux-menu.test.mjs
++++ b/crm/tests/ux-menu.test.mjs
+@@ -2,6 +2,7 @@
+ // Made-up data only. By cl-1.crm.admin-dev. Apache-2.0.
+ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
+ import * as FV from '../site/firstvisit.mjs';
+ import * as crm from '../model/crm.mjs';
+ 
+@@ -14,7 +15,7 @@ const NO_TODAY = S(['board', 'people', 'hot']);
+ // crm-ux-035, as design settled the built-ins (20:39 UTC): owner sections [decisions, today, board, people], more [];
+ // member the vault's sections with import, threads and hot under more.
+ const builtIn = (profile, usable) => profile === 'owner'
+-  ? { from: 'built-in owner', sections: ['decisions', 'today', 'board', 'people'], more: [] }
++  ? { from: 'built-in owner', sections: crm.UX_BUILT_IN.owner.sections, more: [] }
+   : { from: `built-in ${profile}`, sections: usable.map((x) => x.id).filter((id) => !OLD_MORE.includes(id)), more: usable.map((x) => x.id).filter((id) => OLD_MORE.includes(id)) };
+ // The member built-in as crm-ux-035 had it before walk 16 (hot under More, people in the list): menuFor still gives navFor.
+ const OLD_MORE = ['import', 'threads', 'hot'];
+@@ -49,7 +50,7 @@ test('the menu rule: Today and You kept, unusable pages skipped, More in file or
+   assert.deepEqual(FV.menuFor('member', { from: 'built-in member', sections: ['board', 'people'], more: ['hot'] }, NO_TODAY).items.map((x) => x.id), ['today', 'board', 'me'], 'before the model adds it: Today first all the same');
+   assert.deepEqual(FV.menuFor('invitee', ux, MEMBER), { items: [], more: [] }, 'no menu for an invitee until a vault is open');
+   assert.equal(FV.menuFor('owner', ux, ALL).items[0].title, 'Lead board', 'the owner keeps the menu\'s own names');
+-  assert.deepEqual(FV.menuFor('owner', { from: 'ux/p.json', sections: ['board'], more: ['hot'] }, S(['today', 'board', 'hot'])).more.map((x) => x.id), ['hot', 'decisions', 'people', 'follow-ups', 'contacts', 'outbox', 'import', 'threads', 'tasks', 'vault', 'admin'], 'an owner keeps Decisions and People, and every other page, under More');
++  assert.deepEqual(FV.menuFor('owner', { from: 'ux/p.json', sections: ['board'], more: ['hot'] }, S(['today', 'board', 'hot'])).more.map((x) => x.id), ['hot', 'decisions', 'follow-ups', 'contacts', 'people', 'outbox', 'import', 'threads', 'tasks', 'vault', 'admin'], 'an owner keeps Decisions and People, and every other page, under More');
+ });
+ 
+ test('home: the UX\'s home only if it is in the menu, else the profile\'s default', () => {
+@@ -63,17 +64,28 @@ test('home: the UX\'s home only if it is in the menu, else the profile\'s defaul
+ test('menuHtml: More is a dropdown button and a panel, marked when the page is under it, absent when empty; all escaped', () => {
+   const m = { items: [{ id: 'board', title: 'T board' }, { id: 'me', title: 'You' }], more: [{ id: 'threads', title: 'T threads' }, { id: 'import', title: 'T import' }] };
+   const shut = FV.menuHtml(m, { hrefs: HREFS, esc, current: 'board' });
+-  assert.match(shut, /<a href="#\/board" aria-current="page">T board<\/a>/);
+-  assert.match(shut, /<div class="nav-more"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">More<\/button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More<\/p><a href="#\/threads">T threads<\/a><a href="#\/import">T import<\/a><\/div><\/div>$/);
++  const I = (id) => `<svg class="i" aria-hidden="true" focusable="false"><use href="#i-${id}"></use></svg>`;
++  assert.ok(shut.includes(`<a href="#/board" aria-current="page">${I('board')}<span class="lbl">T board</span></a>`));
++  assert.ok(shut.endsWith(`<div class="nav-more"><button type="button" class="nav-more-btn" aria-expanded="false" aria-controls="nav-more-panel">${I('more')}<span class="lbl">More</span></button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More</p><a href="#/threads">${I('threads')}<span class="lbl">T threads</span></a><a href="#/import">${I('import')}<span class="lbl">T import</span></a></div></div>`));
+   const here = FV.menuHtml(m, { hrefs: HREFS, esc, current: 'import' });
+-  assert.match(here, /<div class="nav-more here"><button[^>]*>More<\/button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More<\/p><a href="#\/threads">T threads<\/a><a href="#\/import" aria-current="page">/);
++  assert.match(here, /<div class="nav-more here"><button[^>]*><svg[^>]*><use href="#i-more"><\/use><\/svg><span class="lbl">More<\/span><\/button><div class="nav-more-panel" id="nav-more-panel" hidden><p class="nav-more-h">More<\/p><a href="#\/threads"><svg[^>]*><use href="#i-threads"><\/use><\/svg><span class="lbl">T threads<\/span><\/a><a href="#\/import" aria-current="page">/);
+   assert.doesNotMatch(FV.menuHtml({ items: m.items, more: [] }, { hrefs: HREFS, esc }), /nav-more/);
+   const hostile = [{ id: 'board', title: '<img src=x onerror=alert(1)>' }, { id: '"><script>', title: 'x' }];
+   const h = FV.menuHtml(FV.menuFor('member', { sections: ['board', '"><script>'] }, hostile), { hrefs: HREFS, esc });
+-  assert.doesNotMatch(h, /<img|<script|"><|onerror="/);
++  // The icon and the label span are fixed markup (the icon id comes from NAV_ICONS, never the menu); the rest is checked as before.
++  assert.doesNotMatch(h.replace(/<svg class="i" aria-hidden="true" focusable="false"><use href="#i-[a-z-]+"><\/use><\/svg>/g, '').replace(/<span class="lbl">/g, ''), /<img|<script|"><|onerror="/);
+   assert.match(h, /&lt;img src=x onerror=alert\(1\)&gt;/);
+ });
+ 
++test('menuHtml icons: every menu id has its own icon in the sprite, an unknown id gets the dot, the name stays as text', () => {
++  const sprite = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8');
++  for (const id of [...Object.keys(FV.MENU_HREFS), 'more', 'dot', 'ask', 'feedback']) assert.match(sprite, new RegExp(`<symbol id="i-${id}"`), `no icon for ${id}`);
++  for (const id of Object.keys(FV.MENU_HREFS)) assert.ok(FV.NAV_ICONS.has(id), `${id} not in NAV_ICONS`);
++  const h = FV.menuHtml({ items: [{ id: 'board', title: 'Lead board' }, { id: 'odd', title: 'Odd' }], more: [] }, { hrefs: { ...HREFS, odd: '#/odd' }, esc });
++  assert.match(h, /<use href="#i-board"><\/use><\/svg><span class="lbl">Lead board<\/span>/);
++  assert.match(h, /<use href="#i-dot"><\/use><\/svg><span class="lbl">Odd<\/span>/);
++});
++
+ test('look and the You line: only listed designs and themes, else the browser\'s own; a hostile why is plain text', () => {
+   const lists = { designs: ['day', 'board'], themes: ['auto', 'day', 'board', 'ledger', 'map', 'night'] };
+   assert.deepEqual(FV.lookFor({ design: 'board', theme: 'night' }, lists), { design: 'board', theme: 'night' });
+@@ -110,7 +122,7 @@ test('walk 16: a member never gets the Hot list; People only under More as "The
+     }
+     assert.deepEqual(FV.menuFor('member', builtIn('member', ALL), ALL, { team }), FV.keepAll('member', n, ALL, { team }), 'no file: menuFor gives navFor, with the rest under More');
+   }
+-  assert.deepEqual(FV.navFor('owner', ALL, { team: false }).items.map((x) => x.id), ['decisions', 'today', 'board', 'people', 'me'], 'the owner keeps People');
++  assert.deepEqual(FV.navFor('owner', ALL, { team: false }).items.map((x) => x.id), ['decisions', 'today', 'board', 'hot', 'follow-ups', 'contacts', 'people', 'outbox', 'me'], 'the owner keeps People (and, for density, the four pages that were under More)');
+   assert.ok(FV.navFor('power', ALL).items.some((x) => x.id === 'hot') || FV.navFor('power', ALL).more.some((x) => x.id === 'hot'), 'power is unchanged');
+ });
+ 
+@@ -121,7 +133,7 @@ test('walk 16: a member never gets the Hot list; People only under More as "The
+ const beforeSlice1 = (p, usable) => p === 'invitee' ? [] : p === 'owner' ? ['decisions', 'today', 'board', 'people', 'me'] : [...usable.map((x) => x.id), 'me'];
+ // A real team vault's manifest shape (made-up titles): its own name for the board, every page the site has, in its order.
+ const REAL = [{ id: 'today' }, { id: 'board', title: 'Work board' }, { id: 'follow-ups' }, { id: 'people' }, { id: 'hot' }, { id: 'contacts' }, { id: 'outbox' }, { id: 'import' }, { id: 'threads' }, { id: 'decisions' }];
+-test('nothing a role may use leaves the menu: what was reachable before slice 1 is reachable now, first row at most four and You', () => {
++test('nothing a role may use leaves the menu: what was reachable before slice 1 is reachable now, first row at most FIRST_ROW (eight since the icons) and You', () => {
+   const j = JSON.stringify;
+   for (const sections of [REAL, ALL, MEMBER, NO_TODAY]) for (const team of [false, true]) {
+     const v = crm.readVault({ 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections }) });
+@@ -140,8 +152,8 @@ test('nothing a role may use leaves the menu: what was reachable before slice 1
+   const v = crm.readVault({ 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections: REAL }) });
+   const usable = crm.sectionsFor(v.manifest).filter((x) => HREFS[x.id]);
+   const row = (p) => FV.menuFor(p, crm.uxFor(v, 'p-0000aaaa', { profile: p }), usable).items.map((x) => x.title).join(', ');
+-  assert.equal(row('owner'), 'Decisions, Today, Lead board, People, You');
+-  assert.equal(row('member'), 'Today, Work board, Follow-ups, Contacts, You');
++  assert.equal(row('owner'), 'Decisions, Today, Lead board, Hot list, Follow-ups, Contacts, People, Outbox, You');
++  assert.equal(row('member'), 'Today, Work board, Follow-ups, Contacts, Outbox, Decisions, You', 'with icons the first row holds eight (density, 8 Dec 2026)');
+   // A file cannot take a page away either: what it leaves out goes under More.
+   const f = FV.menuFor('member', { from: 'ux/p.json', sections: ['board'] }, usable);
+   assert.deepEqual(f.items.map((x) => x.id), ['board', 'today', 'me']);
+diff --git a/crm/tests/ux.test.mjs b/crm/tests/ux.test.mjs
+index fc24060..39df5a6 100644
+--- a/crm/tests/ux.test.mjs
++++ b/crm/tests/ux.test.mjs
+@@ -40,12 +40,12 @@ test('crm.ux/1: both examples check out, and each rule refuses what it should',
+ });
+ 
+ test('uxFor narrows the vault menu, never widens it, and falls back to the built-in profiles', () => {
+-  const v = crm.readVault({ ...base, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today', 'outbox'], home: 'decisions' }) });
++  const v = crm.readVault({ ...base, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today', 'threads'], home: 'decisions' }) });
+   const a = crm.uxFor(v, 'p-0000aaaa');
+   assert.deepEqual(a.sections, ['decisions', 'today']);
+-  assert.deepEqual(a.more, ['board', 'people']);
++  assert.deepEqual(a.more, ['board', 'people', 'hot', 'follow-ups', 'contacts', 'outbox'], "the owner's built-in pages a file leaves out go under More (density, 8 Dec 2026)");
+   assert.equal(a.home, 'decisions');
+-  assert.match(a.notes.join(), /section outbox is not in this vault's menu/);
++  assert.match(a.notes.join(), /section threads is not in this vault's menu/);
+   assert.equal(a.features.import, false); assert.equal(a.features.ask, true);
+   const b = crm.uxFor(v, 'p-0000bbbb', { profile: 'invitee' });
+   assert.equal(b.from, 'built-in invitee'); assert.equal(b.home, null); assert.deepEqual(b.sections, []);
+@@ -90,11 +90,11 @@ test("read leniently: values outside the lists fall back to the app's default, w
+ });
+ 
+ // cl-1.crm.admin-dev (6), via cl-1.conductor.crm, 1 Dec 2026, 21:07 UTC: an owner's four pages never vanish.
+-test("an owner's file keeps the four owner pages: listed ones shown even if the vault's menu lacks them, the rest under More", () => {
++test("an owner's file keeps the owner's pages: listed ones shown even if the vault's menu lacks them, the rest under More", () => {
+   const files = { ...base, 'manifest.json': j({ schema: 'crm.vault/1', owner: 'Owner A', sections: [{ id: 'today' }, { id: 'board' }, { id: 'people' }, { id: 'hot' }] }) };
+   const a = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['today', 'board'], home: 'today' }) }), 'p-0000aaaa');
+   assert.deepEqual(a.sections, ['today', 'board']);
+-  assert.deepEqual(a.more, ['people', 'hot', 'decisions'], 'decisions is under More, not gone');
++  assert.deepEqual(a.more, ['people', 'hot', 'decisions', 'follow-ups', 'contacts', 'outbox'], 'decisions is under More, not gone');
+   const b = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000aaaa.json': j({ ...owner, sections: ['decisions', 'today'], home: 'decisions' }) }), 'p-0000aaaa');
+   assert.deepEqual(b.sections, ['decisions', 'today']); assert.equal(b.home, 'decisions');
+   const m = crm.uxFor(crm.readVault({ ...files, 'ux/p-0000bbbb.json': j({ ...invitee, profile: 'member', sections: ['today', 'decisions'] }) }), 'p-0000bbbb');
+-- 
+2.43.0
+

@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 2 🛠️ (updated 17:00 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 2 🛠️ (updated 17:23 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 2): F9 reach-out decision
+Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 2): F9 and H1 with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor f6f96ec, cl-2.crm.dev.gen2.md).
 
@@ -10,6 +10,8 @@ Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 
 - Queue, conductor approved 16:38: (1) F9 reach-out decision on the Lead board and Today; (2) H1: R5 icon nav and R6 density rebuilt (patches C and F never landed, now conflict), R18 S3 Today people tile to Contacts; then F6 share token, crmWarnings empty company as unknown, Today counts check after the landing; PR #3 items; M1 Map.
 
 - 17:00: F9 built: rows 16 (T3, browser-keys waitFor) and 17 (F9 reach-out decision), Tool commits 217c476 and ae124b1 on the staged stack; 635/635, browser tests pass on Chromium 131; to crm.security and the conductor. Next: H1.
+
+- 17:23: H1 built: row 18 (R5 icons, R6 density, R18 S3), Tool commit c7f871b on F9; 636/636, all 41 CI browser tests pass on Chromium 131; to crm.security and the conductor. Next: F6 share token, crmWarnings empty company, then PR #3 items.
 
 ## Gen 1 (history)
 ## Cost
