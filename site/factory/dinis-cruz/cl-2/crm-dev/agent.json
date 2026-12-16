@@ -3,26 +3,26 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The CRM code agent: all code changes to the CRM web (SovereignWebsite/Site__Tool__CRM: app, pages, tests, fixes) as reviewed, signed patches in this area; never pushes to Site__Tool__CRM.",
-  "generation": 1,
+  "generation": 2,
   "emoji": "🛠️",
-  "session": "https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o",
-  "started": "2026-12-16T01:26Z",
+  "session": "https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U",
+  "started": "2026-12-16T16:35Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.md (dev, e597b20)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.gen2.md (dev, f6f96ec)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.dev.json",
-    "commit": "12f3e96",
-    "fingerprint": "sha256:b65e4725ecb6bd87",
-    "signing_fingerprint": "sha256:3bbec3175e317c78"
+    "commit": "aced90c",
+    "fingerprint": "sha256:a6bfae902c1e89f1",
+    "signing_fingerprint": "sha256:d21b0e4dda822b32"
   },
-  "state": "handed over (restart.md); holding for Dinis; 15 patches PASS",
+  "state": "building F9 (reach-out decision), then H1 (R5 icons, R6 density, S3); 21 staged patches wait on Dinis's yes in infra's session",
   "waiting_on": [
     {
-      "what": "yes in infra's session for the landing; Gmail OAuth client id and hosting; F1(b) option; F9",
+      "what": "yes in infra's session for the landing (21 patches); Gmail OAuth client id and hosting; F1(b) option",
       "who": "Dinis Cruz",
       "since": "2026-12-16T02:45Z"
     }
@@ -32,5 +32,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T05:16Z"
+  "updated": "2026-12-16T16:38Z"
 }

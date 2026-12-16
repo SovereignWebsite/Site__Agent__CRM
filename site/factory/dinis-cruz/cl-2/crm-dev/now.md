@@ -1,9 +1,15 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 05:16 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 2 🛠️ (updated 16:38 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 1): handed over, holding
+Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 2): F9 reach-out decision
 
-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
+Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor f6f96ec, cl-2.crm.dev.gen2.md).
 
+## Gen 2
+- 16:37: key in place, aced90c (signing sha256:d21b0e4dda822b32), committed by gen 1 with its key; checked by clone (signature G, content as sent).
+- Stack: Tool dev b6ae779 (v0.1.311, llm-dev 0001 to 0005 already landed) plus 21 staged patches (llm-dev 0006, rows 1 to 15, llm-dev 0007 to 0011) apply clean.
+- Queue, conductor approved 16:38: (1) F9 reach-out decision on the Lead board and Today; (2) H1: R5 icon nav and R6 density rebuilt (patches C and F never landed, now conflict), R18 S3 Today people tile to Contacts; then F6 share token, crmWarnings empty company as unknown, Today counts check after the landing; PR #3 items; M1 Map.
+
+## Gen 1 (history)
 ## Cost
 - Gen 1: 34.19 USD, 600,193 tokens (get_session 05:16 UTC 16 Dec). Pushes today: 26. Paid tools: none.
 
