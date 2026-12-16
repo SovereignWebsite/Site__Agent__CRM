@@ -1,0 +1,90 @@
+From e467db1bdde7deeaa9bc09b9b18d3cfa925186d4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:39:33 +0000
+Subject: [PATCH] crm: isAgentName, one rule for whether a note's author is an
+ agent (crm.security's F8b nit)
+
+crm.security (02:54 UTC 16 Dec): the page's isAgentAuthor (a dotted role before @) and llm.mjs's looksLikeAgent (any name@owner) disagreed, so "dinis.cruz@example.org" read as an agent on the page and "workflow@dinis" only in Ask. Agreed with cl-2.crm.llm-dev (03:34): one rule in crm.mjs, isAgentName(v, by): an agent in crm/holders.json, or a vault person of type agent (by name or id); else the agent-name form, a dotted role and an owner that is a plain word or ends in .dinis, so a person's email address never reads as an agent. Comments use it (followup.mjs); isAgentAuthor stays as the form alone. llm-dev's own patch next passes it to quoteNote and fenceNotes (llm.mjs imports nothing). crm.mjs +11.
+
+Tests: person-more.test.mjs (+1). 626/626; person-more, tasks-board pass on Chromium 131.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/model/crm.mjs              | 11 +++++++++++
+ crm/site/followup.mjs          |  6 +++---
+ crm/tests/person-more.test.mjs |  8 ++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/crm/model/crm.mjs b/crm/model/crm.mjs
+index dcf4e83..904a942 100644
+--- a/crm/model/crm.mjs
++++ b/crm/model/crm.mjs
+@@ -2433,6 +2433,17 @@ export const COMMENT_KINDS = ['comment', 'blocker', 'call', 'resolved', 'challen
+ // Screen words (cl-1.crm.design): the button "Challenge this" under the answer, never beside the options; the form asks
+ // "What is wrong with this decision?" and offers "Post challenge"; the queue heading "Challenged since you answered".
+ export const CHALLENGE_TARGETS = ['decision', 'task', 'page'];
++// Whether a name ("by" on a note or comment) is an agent's, one rule for the page and Ask (crm.security's F8b nit, agreed
++// with cl-2.crm.llm-dev 16 Dec 2026): an agent in crm/holders.json, or a vault person of type agent (by name or id); else
++// the agent-name form <role parts>@<owner>, a dotted role and an owner that is a plain word or ends in .dinis, so a
++// person's email address (dinis.cruz@example.org) is never read as an agent.
++export const AGENT_NAME = /^[a-z0-9-]+(\.[a-z0-9-]+)+@(?:[a-z0-9-]+|(?:[a-z0-9-]+\.)+dinis)$/i;
++export function isAgentName(v, by) {
++  const n = String(by || '').trim(); if (!n) return false;
++  if ((v?.holders?.holders || []).some((h) => h?.kind === 'agent' && h.name === n)) return true;
++  if ((v?.people || []).some((p) => p?.type === 'agent' && (p.name === n || p.id === n))) return true;
++  return AGENT_NAME.test(n);
++}
+ export const COMMENT_TARGETS = ['lead', 'task', 'initiative', 'decision', 'page', 'person']; // person: F8, notes and research on a person
+ export const INITIATIVE_STAGES = [{ id: 'open', name: 'Open' }, { id: 'done', name: 'Done' }, { id: 'parked', name: 'Parked' }];
+ const targetExists = (v, on) => on?.type === 'lead' ? v.orgs.some((o) => o.id === on.id)
+diff --git a/crm/site/followup.mjs b/crm/site/followup.mjs
+index a5dd72e..2c8b072 100644
+--- a/crm/site/followup.mjs
++++ b/crm/site/followup.mjs
+@@ -3,7 +3,7 @@
+ // is cl-1.conductor.crm's and cl-1.crm.ontologist's, in crm/model/crm.mjs. Here: the HTML only, from the vault as read,
+ // and the files a form prepares. Nothing here reads the page or the network; app.js wires the buttons and "Write it".
+ // By cl-1.crm.admin-dev@SovereignWebsite.dinis, 1 Dec 2026. Apache-2.0.
+-import { commentsOn, openBlockers, openCalls, openChallenges, commentFile, initiativeFile, leadInitiativesFile, claimTaskFile, taggedIn, notifyFiles, INITIATIVE_STAGES } from './crm.mjs';
++import { commentsOn, openBlockers, openCalls, openChallenges, commentFile, initiativeFile, leadInitiativesFile, claimTaskFile, taggedIn, notifyFiles, INITIATIVE_STAGES, isAgentName, AGENT_NAME } from './crm.mjs';
+ 
+ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+ const day = (iso) => { const t = Date.parse(iso || ''); return t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''; };
+@@ -43,14 +43,14 @@ function badge(v, c) {
+ // One comment and, under it, its replies (a reply's replies stay under the comment they answer).
+ // F8-2 (crm.security, 01:39 UTC 16 Dec 2026): what an agent writes is untrusted text, so its notes say so on the page. An
+ // agent's name is <role parts>@<owner> (cl-2.crm.workflow@dinis, a.crm.dev@SovereignWebsite.dinis); a person's has no '@'.
+-export const isAgentAuthor = (by) => /^[a-z0-9-]+(\.[a-z0-9-]+)+@[a-z0-9-]+(\.[a-z0-9-]+)*$/i.test(String(by || '').trim());
++export const isAgentAuthor = (by) => AGENT_NAME.test(String(by || '').trim()); // the form only; pages use isAgentName(v, by)
+ function commentItem(v, c, all, canEdit, who = null) {
+   const open = openKind(v, c), replies = all.filter((r) => r.reply_to === c.id);
+   const tags = [...(c.tagged || [])].map((id) => esc(personName(v, id))).join(', ');
+   const withWho = (c.call?.with || []).map((id) => esc(personName(v, id))).join(', ');
+   const mine = canEdit && isAuthorOf(c, who);
+   const acts = canEdit ? `<p class="c-acts"><button type="button" class="small quiet" data-c-reply="${esc(c.id)}" data-c-open="${esc(open)}">Reply</button>${open ? ` <button type="button" class="small quiet" data-c-reply="${esc(c.id)}" data-c-open="${esc(open)}" data-c-as="resolved">Mark resolved</button>` : ''}${open === 'call' ? ` <button type="button" class="small quiet" data-c-reply="${esc(c.id)}" data-c-open="call" data-c-as="book">Book the call</button>` : ''}${mine ? ` <button type="button" class="small quiet" data-delete="comment" data-id="${esc(c.id)}">Delete</button>` : ''}</p>${mine ? commentEditForm(v, c) : ''}${noIdNote(v, c, who)}` : '';
+-  return `<li class="comment${isAgentAuthor(c.by) ? ' by-agent' : ''}" id="c-${esc(c.id)}"><p class="c-head">${badge(v, c)} <strong>${authorHtml(v, c)}</strong>${isAgentAuthor(c.by) ? ' <span class="small warn agent-note">an agent\'s note: its own words, not checked</span>' : ''} <span class="small muted">${esc(day(c.at))}</span></p>
++  return `<li class="comment${isAgentName(v, c.by) ? ' by-agent' : ''}" id="c-${esc(c.id)}"><p class="c-head">${badge(v, c)} <strong>${authorHtml(v, c)}</strong>${isAgentName(v, c.by) ? ' <span class="small warn agent-note">an agent\'s note: its own words, not checked</span>' : ''} <span class="small muted">${esc(day(c.at))}</span></p>
+   <p class="c-text">${esc(c.text)}</p>${withWho ? `<p class="small">On the call: ${withWho}${(c.call.slots || []).length ? `; could be ${c.call.slots.map((s) => esc(when(s))).join(' or ')}` : ''}</p>` : ''}${tags ? `<p class="small muted">Tagged: ${tags}</p>` : ''}
+   ${acts}${replies.length ? `<ul class="list replies">${replies.map((r) => commentItem(v, r, all, canEdit, who)).join('')}</ul>` : ''}</li>`;
+ }
+diff --git a/crm/tests/person-more.test.mjs b/crm/tests/person-more.test.mjs
+index 2709624..e2e0ca5 100644
+--- a/crm/tests/person-more.test.mjs
++++ b/crm/tests/person-more.test.mjs
+@@ -68,3 +68,11 @@ test('F8-2: an agent\'s note says on the page that it is its own words, not chec
+   assert.match(agent, /^ by-agent"/); assert.match(agent, /an agent's note: its own words, not checked/);
+   assert.doesNotMatch(person, /agent's note/);
+ });
++
++test('isAgentName: one rule for the page and Ask: holders and vault agents by name, else the agent-name form; never an email', async () => {
++  const { isAgentName } = await import('../model/crm.mjs');
++  const v = { holders: { holders: [{ kind: 'agent', name: 'research-bot' }, { kind: 'person', name: 'Pat' }] }, people: [{ id: 'p-9', name: 'Made-up Helper', type: 'agent' }, { id: 'p-1', name: 'Pat', type: 'contact' }] };
++  for (const yes of ['cl-2.crm.workflow@dinis', 'a.crm.dev@SovereignWebsite.dinis', 'research-bot', 'Made-up Helper', 'p-9']) assert.ok(isAgentName(v, yes), yes);
++  for (const no of ['Pat', 'Dinis Cruz', 'dinis.cruz@example.org', 'workflow@dinis', 'pat@example.com', '', null]) assert.ok(!isAgentName(v, no), String(no));
++  assert.ok(isAgentName(null, 'cl-2.crm.dev@dinis'), 'no vault: the form alone');
++});
+-- 
+2.43.0
+

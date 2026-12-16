@@ -1,0 +1,147 @@
+From 4feb304342bba79cabf6cf74b55593080ff5683e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:35:50 +0000
+Subject: [PATCH] crm/admin, tests: crm.security's lows f19-1, f19-2 and T2-1
+
+- f19-1: vault ids in what Admin publishes from decision records and agents' waits become "[vault id]" (build-admin.mjs scrubVaultIds: the build's own known ids, and an eight-character id with a digit next to the word vault). The decision record's own link keeps its file name. The Repositories page's Vaults list (by id and purpose, reviewed before) is unchanged.
+- f19-2: agents' waits get the same scrub, vault ids hidden, and a 600 cap; the build fails rather than publish a line from agents' files or decision records holding an address (beyond the agent-name form) or anything key-shaped (publicLineProblems). decisions.json's about line says what it now holds.
+- T2-1: browser-foryou also seals a decision whose needed_by is 30 days back: ME.forYou refuses it ("may be a replay"), the For you page offers no form for it, and nothing is sent. The happy path keeps relative dates.
+
+Tests: admin-f19.test.mjs (+2). 625/625; browser-foryou passes on Chromium 131; on a real build every vault id in prose is hidden.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/scripts/build-admin.mjs  | 33 +++++++++++++++++++++++++++++----
+ crm/tests/admin-f19.test.mjs | 22 ++++++++++++++++++++++
+ crm/tests/browser-foryou.cjs | 14 ++++++++++++++
+ 3 files changed, 65 insertions(+), 4 deletions(-)
+
+diff --git a/crm/scripts/build-admin.mjs b/crm/scripts/build-admin.mjs
+index da1ae40..6f09882 100644
+--- a/crm/scripts/build-admin.mjs
++++ b/crm/scripts/build-admin.mjs
+@@ -225,11 +225,29 @@ export function cloneState(cwd, head, remote) {
+ }
+ 
+ // Text from other agents' files is public already, but the page never carries session links or email addresses.
++// f19-1 (crm.security, 03:16 UTC 16 Dec): vault ids in prose become "[vault id]" on the public pages: the build's own
++// known ids, and any eight-character id (lower case and digits, with a digit) within a few words of "vault".
++export function scrubVaultIds(t, known = VAULTS.map((v) => v.id)) {
++  let out = String(t || '');
++  for (const id of known) out = out.split(id).join('[vault id]');
++  return out.replace(/\b(vaults?\b[^.;:]{0,40}?)\b(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{8}\b/gi, '$1[vault id]')
++    .replace(/\b(?=[a-z0-9]*\d)(?=[a-z0-9]*[a-z])[a-z0-9]{8}\b(?=[^.;:]{0,20}\bvault)/gi, '[vault id]');
++}
++// f19-2: a line Admin publishes from an agent's own files must hold no address (beyond the agent-name form, which scrub
++// keeps) and nothing key-shaped. The build fails rather than publish one.
++const KEY_SHAPED = /-----BEGIN [A-Z ]*PRIVATE KEY-----|\b[km]1\.[A-Za-z0-9_.-]{60,}|sgit_private_|\b[a-z0-9]{24,}:[a-z0-9]{8}\b/;
++export function publicLineProblems(s) {
++  const t = String(s || ''), out = [];
++  if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+/.test(t.replace(/[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\.)*dinis\b/g, ''))) out.push('an address');
++  if (KEY_SHAPED.test(t)) out.push('something key-shaped');
++  return out;
++}
++
+ // f19 (PR #6's Admin review, 16 Dec 2026): what a decision asks, read from its public record in Site__Agent__Conductor
+ // (the fields cl-1.conductor.crm writes: **What it is.**, **Options** (a list), **Recommendation:**, **Blocked:**,
+ // **Answer it**). Each scrubbed (sessions, addresses) and cut at 600 characters; missing fields are left out.
+ export function decisionDetail(text) {
+-  const cut = (x) => { const t = scrub(String(x || '').replace(/\s+/g, ' ').trim()); return t.length > 600 ? t.slice(0, 599) + '…' : t; };
++  const cut = (x) => { const t = scrubVaultIds(scrub(String(x || '').replace(/\s+/g, ' ').trim())); return t.length > 600 ? t.slice(0, 599) + '…' : t; };
+   const field = (re) => { const m = String(text).match(re); return m ? cut(m[1]) : ''; };
+   const what = field(/^\*\*What it is\.?\*\*:?\s*([^\n]+(?:\n(?!\s*\n|\*\*)[^\n]+)*)/m);
+   const optBlock = (String(text).match(/^\*\*Options:?\*\*:?\s*\n((?:\s*(?:[-*]|\d+\.)\s+[^\n]+\n?)+)/m) || [])[1] || '';
+@@ -269,7 +287,8 @@ export function account(s) {
+ 
+ function normaliseWaiting(w) {
+   if (!w) return [];
+-  return (Array.isArray(w) ? w : [w]).map((x) => (typeof x === 'string' ? { what: scrub(x) } : { what: scrub(x.what), who: scrub(x.who || ''), since: x.since || null }));
++  const cap = (x) => { const t = scrubVaultIds(scrub(x)); return t.length > 600 ? t.slice(0, 599) + '…' : t; }; // f19-2: the same scrub and a 600 cap
++  return (Array.isArray(w) ? w : [w]).map((x) => (typeof x === 'string' ? { what: cap(x) } : { what: cap(x.what), who: scrub(x.who || ''), since: x.since || null }));
+ }
+ 
+ // One agent card from any agent.json shape in use (crm.agent/1, Site__Agent__* areas, crm.dev.a's agent.area/1).
+@@ -388,7 +407,7 @@ export async function buildAdmin({ out = join(ROOT, 'crm/site-admin'), tool, con
+       const since = git(conductor, 'log', '--diff-filter=A', '--format=%cI', '--', rel).split('\n').pop() || git(conductor, 'log', '-1', '--format=%cI', '--', rel);
+       const decided = /^##\s*Decided\b/im.test(text);
+       const due = (text.match(/^\*\*Due:?\*\*:?\s*(\d{4}-\d{2}-\d{2})/im) || [])[1] || null;
+-      decisions.push({ ...decisionDetail(text), id: f.replace(/\.md$/, ''), last_changed: git(conductor, 'log', '-1', '--format=%cI', '--', rel) || null, url: `https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/${rel}`, title: scrub(m[1].trim()), decides: 'Dinis Cruz', blocked: 'cl-1.conductor.crm', since: since || null, due, state: decided ? 'decided' : 'open', source: `Site__Agent__Conductor ${rel}` });
++      decisions.push({ ...decisionDetail(text), id: f.replace(/\.md$/, ''), last_changed: git(conductor, 'log', '-1', '--format=%cI', '--', rel) || null, url: `https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/${rel}`, title: scrubVaultIds(scrub(m[1].trim())), decides: 'Dinis Cruz', blocked: 'cl-1.conductor.crm', since: since || null, due, state: decided ? 'decided' : 'open', source: `Site__Agent__Conductor ${rel}` });
+     }
+   }
+   if (agentsCrm && existsSync(join(agentsCrm, 'site/factory/index.json'))) {
+@@ -479,7 +498,13 @@ export async function buildAdmin({ out = join(ROOT, 'crm/site-admin'), tool, con
+ 
+   const team = { schema: 'crm.admin.team/1', read, from: `Site__Tool__CRM ${siteHead}`, sessions_shown: SHOW_SESSIONS, agents: [...agents.values()].sort((a, b) => (a.account || 'z').localeCompare(b.account || 'z') || a.name.localeCompare(b.name)) };
+   const reposOut = { schema: 'crm.admin.repos/1', read, active_days: ACTIVE_DAYS, repos, vaults: VAULTS };
+-  const decisionsOut = { schema: 'crm.admin.decisions/1', read, about: 'Open decisions by title, who decides and who waits. No contents.', decisions };
++  const decisionsOut = { schema: 'crm.admin.decisions/1', read, about: 'Open decisions: title, who decides and who waits, and what each asks (from its public record, scrubbed; vault ids hidden).', decisions };
++  // f19-2: nothing Admin publishes from agents' files or decision records may hold an address or anything key-shaped.
++  const bad = [
++    ...team.agents.flatMap((a) => (a.waiting_on || []).map((w) => [`${a.name}'s waiting_on`, w.what])),
++    ...decisions.flatMap((d) => [d.title, d.what, d.recommendation, d.blocks, d.answer, ...(d.options || [])].map((x) => [`decision ${d.id}`, x])),
++  ].flatMap(([where, x]) => publicLineProblems(x).map((p) => `${where}: ${p}`));
++  if (bad.length) throw new Error(`build-admin: not published, a public line holds ${bad.join('; ')}`);
+ 
+   rmSync(out, { recursive: true, force: true });
+   mkdirSync(join(out, 'data'), { recursive: true });
+diff --git a/crm/tests/admin-f19.test.mjs b/crm/tests/admin-f19.test.mjs
+index ece18bc..d3a73cb 100644
+--- a/crm/tests/admin-f19.test.mjs
++++ b/crm/tests/admin-f19.test.mjs
+@@ -95,3 +95,25 @@ test('f19 Slice B: a request leads with where it stands; commands and paths fold
+   assert.ok(!/\*\.$/.test(mid.head), 'never cut inside a path');
+   assert.equal(splitRequest('Open a person from their name.').rest, '');
+ });
++
++test('f19-1: vault ids in prose become [vault id]: the known ones, and an eight-character id near "vault"', async () => {
++  const { scrubVaultIds, decisionDetail: dd } = await import('../scripts/build-admin.mjs');
++  assert.equal(scrubVaultIds('write access to Our work (yiy6okw9, non-confidential)'), 'write access to Our work ([vault id], non-confidential)');
++  assert.equal(scrubVaultIds('the vault ab12cd34 holds it'), 'the vault [vault id] holds it');
++  assert.equal(scrubVaultIds('ab12cd34 vault, rotated'), '[vault id] vault, rotated');
++  assert.equal(scrubVaultIds('commit 3c1c14b and build 2026dec1 stay'), 'commit 3c1c14b and build 2026dec1 stay', 'not near "vault": kept');
++  assert.equal(scrubVaultIds('a vault named everyone stays'), 'a vault named everyone stays', 'a word with no digit is kept');
++  assert.match(dd('**What it is.** Grant the zxehwe8t read key.').what, /Grant the \[vault id\] read key/);
++});
++
++test('f19-2: a public line with an address or anything key-shaped is refused; agent names pass', async () => {
++  const { publicLineProblems, agentCard: card } = await import('../scripts/build-admin.mjs');
++  assert.deepEqual(publicLineProblems('cl-2.crm.workflow@dinis and a.crm.dev@SovereignWebsite.dinis wait'), []);
++  assert.deepEqual(publicLineProblems('mail ana@example.com about it'), ['an address']);
++  assert.deepEqual(publicLineProblems('k1.' + 'A'.repeat(70)), ['something key-shaped']);
++  assert.deepEqual(publicLineProblems('sgit_private_vault_x'), ['something key-shaped']);
++  const c = card({ agent: 'cl-9.made.up@dinis', waiting_on: [{ what: 'Dinis: write to ana@example.com about vault ab12cd34 ' + 'x'.repeat(700) }] }, 'test');
++  const w = c.waiting_on[0].what;
++  assert.ok(w.length <= 600 && /\[address\]/.test(w) && /\[vault id\]/.test(w) && !/ana@example/.test(w), w.slice(0, 120));
++  assert.deepEqual(publicLineProblems(w), []);
++});
+diff --git a/crm/tests/browser-foryou.cjs b/crm/tests/browser-foryou.cjs
+index d7edc74..93e4d8d 100644
+--- a/crm/tests/browser-foryou.cjs
++++ b/crm/tests/browser-foryou.cjs
+@@ -49,6 +49,20 @@ fs.mkdirSync(path.join(S, 'shots'), { recursive: true });
+   if (!/^Sent/.test(answerText.trim())) errs.push('the answer was not sent: ' + answerText.trim().slice(0, 80));
+   const sealedOk = appended && typeof appended.payload === 'string' && !/colour|shape|test-pick/.test(atob(appended.payload));
+   console.log('appended and sealed (no plain text in it):', sealedOk);
++  // T2-1 (crm.security, 03:30 UTC 16 Dec): a decision sealed long ago is refused as a possible replay and nothing is sent.
++  // Its needed_by is 30 days back, so seal-decision's expiry (needed_by + 14 days) has passed.
++  fs.writeFileSync(path.join(tmp, 'old.json'), JSON.stringify({ v: 1, id: 'test-old', agent: 'test agent', asked_at: new Date(Date.now() - 40 * 86400e3).toISOString().replace(/\.\d+Z$/, 'Z'), title: 'An old question (made up)', why: 'A test that an out-of-date seal is refused.',
++    options: ['a) Yes', 'b) No'], recommendation: 'a', needed_by: new Date(Date.now() - 30 * 86400e3).toISOString().replace(/\.\d+Z$/, 'Z'), links: [] }));
++  execFileSync('node', ['crm/tools/seal-decision.mjs', '--to', path.join(tmp, 'key.txt'), '--decision', path.join(tmp, 'old.json'), '--sign-key', path.join(S, '.sign.pkcs8'), '--from-bundle', FROM, '--site', tmp], { encoding: 'utf8' });
++  const idx2 = fs.readFileSync(path.join(tmp, 'site/app/for', fp, 'index.json'), 'utf8');
++  await p.unroute('**/for/' + fp + '/index.json'); await p.route('**/for/' + fp + '/index.json', (r) => r.fulfill({ contentType: 'application/json', body: idx2 }));
++  appended = null;
++  const replay = await p.evaluate(async () => { const ME = await import('./me.js'); const r = await ME.forYou(); return r.items.find((x) => x.id === 'test-old') || null; });
++  console.log('old decision:', JSON.stringify(replay));
++  if (!replay || !/may be a replay/.test(replay.error || '')) errs.push('an out-of-date sealed decision was not refused as a replay');
++  await p.goto(T + '#/for'); await p.waitForSelector('main h1');
++  if (await p.locator('form.decide[data-id="test-old"], [data-decide="test-old"]').count()) errs.push('the out-of-date decision can be answered');
++  if (appended) errs.push('something was sent for the out-of-date decision');
+   await p.screenshot({ path: path.join(S, 'shots', 'for-you.png') }); fs.rmSync(tmp, { recursive: true, force: true });
+   console.log('errors:', errs); await b.close();
+   if (OWN) fs.rmSync(S, { recursive: true, force: true });
+-- 
+2.43.0
+

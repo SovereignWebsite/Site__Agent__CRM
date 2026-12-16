@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 03:32 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 03:39 UTC 16 Dec 2026, date -u)
 
 Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1, V1, CH1 with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 20 (this one included). Paid tools: none.
+- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 21 (this one included). Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.
@@ -25,7 +25,7 @@ Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 
 - F12 plan sent to the conductor (proposals/2026-12-16__F12-today-plan.md), waiting for its yes. F8b (F8-1, F8-2) built, row 6.
 - 02:54: the conductor's and crm.security's messages from 02:09 on reached me only at 02:54 (all at once). Done since: I1-1 (.pyc out, .gitignore), I1-2, I1-3, CH1-1 in a rebuilt stack (I1 56b73e7, V1 ec596ef, CH1 5339e0f, F8b 16bfdb6). crm.security: B1, F8 fixup, CI1 (CI1-1 low: lockfile later), V1, F8b PASS.
 - 03:10: triage done (row 7, T1): person, search, vault-cache were test faults, not app bugs; fixed and in CI. Next F12, then f19 A and B.
-- 03:09: F12 built (row 8), with a screenshot for Dinis. 03:13: f19 Slice A built (row 9). 03:17: f19 Slice B built (row 10). 03:20: CI1a built (row 11, on llm-dev's 0007 to 0010). 03:29: T2 test rot done (row 12): CI now runs every browser test except six that need local test keys. 03:32: CI2, the CI1-1 lockfile (row 13). Queue left: shared isAgentAuthor, Map search-first, F9 and F1(b) (Dinis).
+- 03:09: F12 built (row 8), with a screenshot for Dinis. 03:13: f19 Slice A built (row 9). 03:17: f19 Slice B built (row 10). 03:20: CI1a built (row 11, on llm-dev's 0007 to 0010). 03:29: T2 test rot done (row 12): CI now runs every browser test except six that need local test keys. 03:32: CI2, the CI1-1 lockfile (row 13). 03:39: row 14 (security lows f19-1, f19-2, T2-1) and row 15 (isAgentName). Conductor (03:29): then a plan for a search-first Map, then HOLD for Dinis's morning review. crm.workflow told Dinis's inbox words (f07) and the task states. Earlier queue note: shared isAgentAuthor, Map search-first, F9 and F1(b) (Dinis).
 - Times: I wrote some times ahead of date -u in this file today (02:16, 02:50, 03:10, 03:24 were really about 02:14, 02:46, 03:01, 03:09); from now each time comes from date -u in the same call.
 - Conductor order (02:55): (1) triage browser-person (picture decode), browser-search (F13 typing), browser-vault-cache on Chromium 131: real bug in older browsers (Dinis uses Safari) or test wording, fix either way; (2) F12, approved; (3) f19 Slice A then B, approved. Also: CI1a, the six Ask tests in crm-tests.yml on top of llm-dev's 0007 to 0010; a test-rot patch so CI runs the whole suite; one shared isAgentAuthor/looksLikeAgent (security nit).
 
