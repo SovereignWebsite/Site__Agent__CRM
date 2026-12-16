@@ -19,7 +19,7 @@
     "fingerprint": "sha256:a6bfae902c1e89f1",
     "signing_fingerprint": "sha256:d21b0e4dda822b32"
   },
-  "state": "building F9 (reach-out decision), then H1 (R5 icons, R6 density, S3); 21 staged patches wait on Dinis's yes in infra's session",
+  "state": "handing over to gen 3 (restart.md); rows 17 to 26 and the Gmail-tool patch built, 16 to 24 PASS",
   "waiting_on": [
     {
       "what": "yes in infra's session for the landing (21 patches); Gmail OAuth client id and hosting; F1(b) option",
@@ -32,5 +32,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T16:38Z"
+  "updated": "2026-12-16T19:16Z"
 }

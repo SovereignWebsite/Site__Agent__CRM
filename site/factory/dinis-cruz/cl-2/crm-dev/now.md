@@ -1,6 +1,6 @@
 # now: cl-2.crm.dev@dinis gen 2 🛠️ (updated 17:23 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 2): F9 and H1 with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 2): handed over
 
 Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor f6f96ec, cl-2.crm.dev.gen2.md).
 
@@ -26,6 +26,8 @@ Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U, started 16:35 
 - 18:58: Dinis "Drafts only" (crm.workflow's session ~18:42). E reworked: Gmail-tool patch 0ac43e3 (/app/draft/, never sends, gmail.modify on the Save press), CRM row 23 (links say Drafts). Row 24: crm.security's P1-1 and P1-2. All to crm.security gen 6. Next: Admin Pages view, side panel, feedback box (conductor 18:53: "super, super critical"); then PR #3 items 1, 3, 4. Context 434k at 18:53; recycle near 600k.
 
 - 19:13: P2a built, row 25 (Tool a25d6e1): About this page drawer and Admin Pages; to crm.security gen 6. Next: P2b feedback box after security's answers, then PR #3 items 1, 3, 4.
+
+- 19:16: row 26 (P2a A-3/A-4, Tool 61dc1a0). Handing over: restart.md top block; P2b is gen 3's first item.
 
 ## Gen 1 (history)
 ## Cost

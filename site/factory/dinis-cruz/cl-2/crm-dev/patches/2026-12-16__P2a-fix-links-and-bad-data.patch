@@ -1,0 +1,94 @@
+From 61dc1a01853c0acc5c32c28b4bfb346af33f3a34 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 19:16:39 +0000
+Subject: [PATCH] crm: P2a's A-3 and A-4, links checked again when drawn and a
+ bad pages.json read as none (on row 25)
+
+cl-2.crm.security gen 6's P2a points (Site__Agent__Security 47423cf):
+- A-3: an item's link is drawn only when its url is https on a host check-pages allows (github.com and the two tool
+  sites), checked again in about-page.mjs; otherwise its ref shows as text.
+- A-4: pages.json goes through AB.sane (pages a list, each with an id and title, items objects with a title); anything
+  else reads as no data, and drawAbout never throws into route(). A-1 and A-2 were met in row 25.
+Tests: about-page.test (+1). 648/648; browser-about-page, home-nav, routes, admin-drawers pass on Chromium 131.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/about-page.mjs       | 12 +++++++++++-
+ crm/site/app.js               |  4 ++--
+ crm/tests/about-page.test.mjs |  9 +++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
+
+diff --git a/crm/site/about-page.mjs b/crm/site/about-page.mjs
+index c16548f..047bd09 100644
+--- a/crm/site/about-page.mjs
++++ b/crm/site/about-page.mjs
+@@ -8,6 +8,16 @@ const KIND = { story: 'Story', feature: 'Feature', bug: 'Bug', risk: 'Risk' };
+ const STATUS = { asked: 'asked', accepted: 'accepted', building: 'building', 'in-review': 'in review', live: 'live', parked: 'parked' };
+ export const SRC = 'https://github.com/SovereignWebsite/Site__Tool__CRM/tree/dev/crm/pages/';
+ const notLive = (x) => !['live', 'parked'].includes(x.status);
++// A-3 (crm.security): a link is drawn only when its url is https on a host the checker allows, checked again here.
++export const LINK_HOSTS = ['github.com', 'crm.tool.sovereignweb.site', 'gmail.google.tool.sovereignweb.site'];
++export const okUrl = (u) => { try { const x = new URL(String(u)); return x.protocol === 'https:' && LINK_HOSTS.includes(x.hostname); } catch { return false; } };
++// A-4: anything that is not the built-in shape reads as no data, so a bad file never throws into the page.
++export function sane(d) {
++  if (!d || typeof d !== 'object' || !Array.isArray(d.pages)) return null;
++  const pages = d.pages.filter((p) => p && typeof p === 'object' && typeof p.id === 'string' && typeof p.title === 'string')
++    .map((p) => ({ ...p, purpose: String(p.purpose ?? ''), route: String(p.route ?? ''), items: Array.isArray(p.items) ? p.items.filter((x) => x && typeof x === 'object' && typeof x.title === 'string') : [] }));
++  return { schema: d.schema, pages };
++}
+ 
+ // The page id for a route: its first segment (#/person/p1 is person), '' is today; the drawers and pages outside the
+ // router keep their own ids. Unknown: null.
+@@ -20,7 +30,7 @@ export const byId = (data, id) => (data?.pages || []).find((p) => p.id === id) |
+ function itemHtml(x, esc) {
+   const words = x.source?.words ? `<blockquote class="ab-words">${esc(x.source.words)}</blockquote>` : '';
+   const from = `<span class="small muted">${esc(x.source?.by || '')}${x.source?.at ? `, ${esc(String(x.source.at).slice(0, 10))}` : ''}${x.source?.where ? `, ${esc(x.source.where)}` : ''}</span>`;
+-  const links = (x.links || []).map((l) => (l.url && /^https:\/\//.test(l.url) ? `<a href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.ref)}</a>` : esc(l.ref))).join(', ');
++  const links = (x.links || []).map((l) => (l.url && okUrl(l.url) ? `<a href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.ref)}</a>` : esc(l.ref))).join(', ');
+   return `<li class="ab-item ab-${esc(x.kind)}"><span class="badge">${esc(KIND[x.kind] || x.kind)}</span> <span class="badge ab-st">${esc(STATUS[x.status] || x.status)}</span> <strong>${esc(x.title)}</strong>
+     <p>${esc(x.text)}</p>${words}<p>${from}${links ? ` <span class="small">· ${links}</span>` : ''}</p></li>`;
+ }
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 177feb8..9e1f1ba 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -2103,7 +2103,7 @@ function boardItemsSections() {
+ let PAGES;
+ async function pagesData() {
+   if (PAGES !== undefined) return PAGES;
+-  try { const r = await fetch('data/pages.json', { cache: 'no-cache' }); PAGES = r.ok ? await r.json() : null; } catch { PAGES = null; }
++  try { const r = await fetch('data/pages.json', { cache: 'no-cache' }); PAGES = r.ok ? AB.sane(await r.json()) : null; } catch { PAGES = null; } // A-4
+   return PAGES;
+ }
+ const pageHref = (p) => (/^#\/[a-z-]+$/.test(p.route) ? p.route : /^\/[a-z/-]+\/$/.test(p.route) ? p.route : null);
+@@ -2611,7 +2611,7 @@ async function route() {
+   document.body.classList.remove('menu-open');
+   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('on', a.getAttribute('href') === `#/${page || 'today'}`);
+   ASK?.refresh();
+-  drawAbout(); // P2a: the open About drawer follows the page
++  drawAbout().catch(() => {}); // P2a: the open About drawer follows the page (A-4: never throws into route)
+ }
+ 
+ $('#me')?.addEventListener('click', askName); showName();
+diff --git a/crm/tests/about-page.test.mjs b/crm/tests/about-page.test.mjs
+index 34457ee..951931c 100644
+--- a/crm/tests/about-page.test.mjs
++++ b/crm/tests/about-page.test.mjs
+@@ -37,3 +37,12 @@ test('Admin Pages: busy pages first with counts, quiet ones named, links only to
+   assert.match(h, /Nothing recorded yet: A person\./);
+   assert.match(AB.pagesSection(null, { esc }), /not in this build/);
+ });
++
++test('A-3 and A-4: links only https on the checker\'s hosts; a bad pages.json reads as no data', () => {
++  const p = { id: 'board', title: 'B', purpose: 'x', items: [it('board-0009', { links: [{ kind: 'pr', ref: 'elsewhere', url: 'https://example.com/x' }, { kind: 'pr', ref: 'ours', url: 'https://github.com/a/b' }] })] };
++  const h = AB.aboutHtml(p, { esc });
++  assert.ok(!h.includes('href="https://example.com/x"') && h.includes('elsewhere') && h.includes('href="https://github.com/a/b"'));
++  for (const bad of [null, 'x', {}, { pages: 'x' }, { pages: [null, 5, { id: 1 }] }]) { const d = AB.sane(bad); assert.ok(d === null || d.pages.length === 0); assert.doesNotThrow(() => AB.pagesSection(d, { esc })); }
++  const d = AB.sane({ pages: [{ id: 'board', title: 'B', items: [null, { title: 'ok' }, 3] }] });
++  assert.equal(d.pages[0].items.length, 1);
++});
+-- 
+2.43.0
+
