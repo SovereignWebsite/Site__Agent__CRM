@@ -1,0 +1,216 @@
+From ce41477581491c6abb2ccb3e94ca4a553e9a8e56 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:09:41 +0000
+Subject: [PATCH] crm: F12, Today for a vault with events: by event first, the
+ numbers in one quiet line
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Dinis, 15 Dec 2026, of the Black Hat vault's Today: "this is not a bad view. This should be quite presented"; his priority that day: "I want to send an email ... I also want to understand everything I know about a particular person". crm.workflow's reading (01:37 UTC 16 Dec): 37 overdue beside 0 actions this week alarms with nothing to act on. Plan approved by the conductor (02:48).
+
+For a vault with events (record or derived from day folders), Today now reads: Next for you (unchanged), then By event (events-view.mjs todayByEvent): each event newest first, the first two open, the rest folded; who was met, how many wait for you, how many are overdue (marked, never colour alone), follow-ups sent and to send with drafts waiting for approval, then the people waiting for you (at most 6, the rest as a link), each linked to their row at the event with the next step and its due date. Then Needs you, and the eight tiles become one quiet line of links ("14 open leads · 2 past their next-step date · ..."); By stage, By owner and What changed follow. The one-line event summary is replaced. A vault without events keeps today's layout. Read only; crm.mjs +0.
+
+Tests: today-events.test.mjs (3, made-up vault); browser-events checks the By event block, its links, axe on Today, no sideways scroll, no tiles (390, 900, 1440). 613/613; recent-words, routes, ux, firstvisit, coldwalk, demo-member, hot, actions, ask, debriefs, person pass on Chromium 131.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/app.js                 | 12 ++++---
+ crm/site/events-view.mjs        | 31 ++++++++++++++++++
+ crm/site/style.css              |  9 ++++++
+ crm/tests/browser-events.cjs    | 10 ++++--
+ crm/tests/today-events.test.mjs | 57 +++++++++++++++++++++++++++++++++
+ 5 files changed, 112 insertions(+), 7 deletions(-)
+ create mode 100644 crm/tests/today-events.test.mjs
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 75b0240..4078dd9 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -702,10 +702,12 @@ function todayPage(query = '') {
+   <p id="for-you-note" hidden></p>
+   ${(() => { const nt = notifyNow(); const l = nt ? NT.todayLine(nt.list, nt.seen) : ''; return l ? `<p class="notify-today">${l}</p>` : ''; })()}
+   ${FU.taggedLine(V, myPersonId())}
+-  ${dashboardPanel()}
++  ${(() => { // F12: a vault with events leads with them, and its numbers become one quiet line (dashboardPanel's quiet).
++    const ev = V ? EVV.todayByEvent(V, { now: NOW }) : [];
++    return ev.length ? EVV.todayByEventHtml(ev) + dashboardPanel({ quiet: true }) : dashboardPanel(); })()}
+   <h2 class="everyone">${mineOnly ? 'Your companies today' : 'Everyone, today'}</h2>
+   <p class="today-count">${d.cards.length ? `${d.cards.length} ${d.cards.length === 1 ? 'company' : 'companies'} need you: ${parts.join(', ')}.` : 'Nothing needs doing today.'}</p>
+-  ${V ? EVV.todayLine(V, { now: NOW }) : ''}
++  ${V && !EV.gatherings(V).length ? EVV.todayLine(V, { now: NOW }) : ''}
+   ${(() => { const t = openTasks().length, n = openDecisions().length; return t || n ? `<p class="today-items">Also open: ${[t ? `<a href="#/board#tasks">${t} ${t === 1 ? 'task' : 'tasks'}</a>` : '', n ? `<a href="#/decisions">${n} ${n === 1 ? 'decision waiting' : 'decisions waiting'}</a>` : ''].filter(Boolean).join(' and ')}.</p>` : ''; })()}
+   ${switcher}
+   <p class="stages">${d.stages.map((s) => `<a class="stage s-${esc(s.id)}" href="#/board?stage=${esc(s.id)}">${esc(s.name)} <strong>${s.count}</strong></a>`).join(' ')}</p>
+@@ -2269,7 +2271,7 @@ const welcomeHidden = () => { try { return localStorage.getItem(WELCOME_KEY) ===
+ const WHY_TEXT = AV.WHY_TEXT;
+ // Needs you lists only what Next for you and After that do not already show (cl-1.crm.design, walk 09: Today repeated
+ // its items); todayPage draws Next for you first, so QUEUE is this page's.
+-function dashboardPanel() {
++function dashboardPanel({ quiet = false } = {}) {
+   const d = dashboard(CV(), NOW, { me: me() }), s = d.stats;
+   const inNext = new Set(QUEUE.slice(0, 3).map((x) => x.id)), all = d.needsYou.length;
+   d.needsYou = d.needsYou.filter((r) => !inNext.has(`lead:${r.org}`));
+@@ -2280,7 +2282,7 @@ function dashboardPanel() {
+     <h2>${me() ? `Needs you, ${esc(me())}` : 'Needs you'}${d.needsYou.length ? ` <span class="count">${d.needsYou.length}</span>` : ''}</h2>
+     ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : `<p class="muted">Nothing of yours needs anything now.</p>`}
+   </div>
+-  <ul class="tiles" aria-label="This vault in numbers">
++${quiet ? `<p class="dash-quiet small">${[[s.open, s.open === 1 ? 'open lead' : 'open leads', '#/board'], [s.overdue, 'past their next-step date', '#/board?due=overdue'], [s.soon, 'due this week', '#/board?due=soon'], [s.followUps, 'waiting on a reply', '#/board?waiting=1'], [s.drafts, s.drafts === 1 ? 'draft to review' : 'drafts to review', '#/board?draft=draft'], [s.people, 'people', '#/people']].filter(([n]) => n).map(([n, w, h]) => `<a href="${esc(h)}">${n} ${esc(w)}</a>`).join(' · ') || 'Nothing open yet.'}</p>` : `  <ul class="tiles" aria-label="This vault in numbers">
+     ${tile(s.open, 'open leads', '#/board')}
+     ${tile(s.overdue, 'overdue', '#/board?due=overdue', 'warn')}
+     ${tile(s.soon, 'due this week', '#/board?due=soon')}
+@@ -2289,7 +2291,7 @@ function dashboardPanel() {
+     ${tile(s.mine, me() ? 'yours' : 'yours (set your name)', me() ? '#/board?owner=' + encodeURIComponent(me()) : '#/board')}
+     ${tile(s.people, 'people', '#/people')}
+     ${tile(s.actionsWeek, 'actions this week', '#/board')}
+-  </ul>
++  </ul>`}
+   <div class="dash-cols">
+     <div><h2>By stage</h2><ul class="bars">${d.stages.map((st) => `<li><a href="#/board?stage=${esc(st.id)}"><span class="bar-label">${esc(st.name)}</span><span class="bar-track"><span class="bar-fill w${Math.round((st.count / Math.max(1, s.companies)) * 10)}"></span></span><strong>${st.count}</strong></a></li>`).join('')}</ul>
+       ${d.owners.length ? `<h2>By owner</h2><ul class="bars">${d.owners.map((o) => `<li><a href="#/board?owner=${esc(encodeURIComponent(o.owner))}"><span class="bar-label">${esc(o.owner)}</span><span class="bar-track"><span class="bar-fill w${Math.round((o.count / Math.max(1, s.companies)) * 10)}"></span></span><strong>${o.count}</strong></a></li>`).join('')}</ul>` : ''}
+diff --git a/crm/site/events-view.mjs b/crm/site/events-view.mjs
+index b328c04..7032d6a 100644
+--- a/crm/site/events-view.mjs
++++ b/crm/site/events-view.mjs
+@@ -186,3 +186,34 @@ export function materialsBlock(v, g, m, { canSet = true } = {}) {
+   return `<section aria-labelledby="mat-h" class="materials" data-event="${esc(g.id)}" data-slug="${esc(m.slug)}"><h2 id="mat-h">Materials asked for</h2>
+   ${rs.length ? `<ul>${rs.map(row).join('')}</ul>` : '<p class="muted">Nothing asked for yet.</p>'}<span class="warn" id="mat-error" role="alert"></span>${form}</section>`;
+ }
++
++// F12 (Dinis, 15 Dec 2026, of the Black Hat vault's Today: "this is not a bad view. This should be quite presented"; his
++// priority: "I want to send an email ... I also want to understand everything I know about a particular person"): Today
++// for a vault with events, by event, newest first. Each event says who was met, how many wait for you, how many are
++// overdue, follow-ups sent and still to send; then the people waiting for you (at most perEvent), each linked to their
++// row at the event, with the next step and its due date. The first `open` events start open, the rest folded. Read only.
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++export function todayByEvent(v, { now = Date.now(), open = 2, perEvent = 6 } = {}) {
++  const gs = gatherings(v).slice().sort((a, b) => String(b.starts).localeCompare(String(a.starts)) || a.name.localeCompare(b.name));
++  return gs.map((g) => {
++    const rows = eventBatch(v, g.id, { now });
++    const fu = (st) => rows.filter((r) => r.strands['follow-up'].state === st).length;
++    const yours = rows.filter((r) => r.next.who === 'you');
++    return { id: g.id, name: g.name, when: dates(g), met: rows.length, yours: yours.length, overdue: overdueCount(rows),
++      sent: fu('sent'), toSend: rows.length - fu('sent'), drafts: fu('waiting'),
++      people: yours.slice(0, perEvent).map((r) => ({ slug: r.slug, name: r.name, org: r.org, step: r.next.step, due: r.due })), more: Math.max(0, yours.length - perEvent) };
++  }).map((e, i) => ({ ...e, open: i < open }));
++}
++
++export function todayByEventHtml(list) {
++  if (!list.length) return '';
++  const n = (x, one, many) => `${x} ${x === 1 ? one : many}`;
++  return `<section class="today-by-event" aria-labelledby="tbe-h"><h2 id="tbe-h">By event</h2>
++  ${list.map((e) => `<details class="tbe"${e.open ? ' open' : ''}><summary><strong>${esc(e.name)}</strong> <span class="small muted">${esc(e.when)}</span></summary>
++    <p class="tbe-counts small">${[`<a href="#/event/${enc(e.id)}">${n(e.met, 'person met', 'people met')}</a>`,
++      e.yours ? `<a href="#/event/${enc(e.id)}?show=waiting">${e.yours} waiting for you</a>` : '0 waiting for you',
++      e.overdue ? `<a href="#/event/${enc(e.id)}?show=overdue"><span class="due-mark" aria-hidden="true">!</span> ${e.overdue} overdue</a>` : '',
++      `follow-ups: ${e.sent} sent, ${e.toSend} to send${e.drafts ? ` (${n(e.drafts, 'draft', 'drafts')} waiting for your approval)` : ''}`].filter(Boolean).join(' · ')}</p>
++    ${e.people.length ? `<ul class="tbe-people">${e.people.map((p) => `<li><a href="#/event/${enc(e.id)}/${enc(p.slug)}">${esc(p.name)}</a>${p.org ? ` <span class="small muted">${esc(p.org)}</span>` : ''}<br><span>${esc(p.step)}</span>${p.due?.counts ? ` ${dueHtml(p.due)}` : ''}</li>`).join('')}</ul>${e.more ? `<p class="small"><a href="#/event/${enc(e.id)}?show=waiting">${e.more} more waiting for you</a></p>` : ''}` : '<p class="small muted">Nothing here waits for you.</p>'}
++  </details>`).join('')}</section>`;
++}
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 12ed05e..ff46dcc 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -804,3 +804,12 @@ details.strand summary { cursor: pointer; }
+ .vault-menu .vault-list li { margin: 2px 0; }
+ .vault-menu .vault-list button { min-height: 44px; width: 100%; text-align: left; overflow-wrap: anywhere; }
+ .vault-menu .current { display: block; min-height: 44px; padding: 10px 0; font-weight: 600; overflow-wrap: anywhere; }
++/* F12: Today by event (cl-2.crm.dev, 16 Dec 2026). */
++.today-by-event { margin: 1rem 0; }
++.today-by-event .tbe { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
++.today-by-event .tbe summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .5rem; }
++.today-by-event .tbe-counts { margin: 4px 0; overflow-wrap: anywhere; }
++.today-by-event .tbe-people { list-style: none; padding: 0; margin: 4px 0; }
++.today-by-event .tbe-people li { padding: 6px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
++.dash-quiet { color: var(--muted); overflow-wrap: anywhere; }
++.dash-quiet a { color: inherit; }
+diff --git a/crm/tests/browser-events.cjs b/crm/tests/browser-events.cjs
+index 04a7ead..6213985 100644
+--- a/crm/tests/browser-events.cjs
++++ b/crm/tests/browser-events.cjs
+@@ -49,8 +49,14 @@ async function open(browser, width) {
+     for (const width of [390, 900, 1440]) {
+       const tag = `[${width}]`, { ctx, p, writes } = await open(browser, width);
+       await p.goto(`${ORIGIN}/#/today`); await p.waitForSelector('#main h1');
+-      const line = await p.locator('.today-events').textContent().catch(() => '');
+-      check(tag, 'Today names the event with its counts', /4 met, 2 waiting for you, 1 overdue/.test(line || ''), line);
++      // F12: Today shows the event as a By event block (it was one line, .today-events).
++      const line = ((await p.locator('.today-by-event .tbe-counts').first().textContent().catch(() => '')) || '').replace(/\s+/g, ' ');
++      check(tag, 'Today names the event with its counts', /4 people met · 2 waiting for you · ! 1 overdue/.test(line), line);
++      check(tag, 'F12: the people waiting for you link to their row at the event', await p.locator('.today-by-event .tbe-people a[href^="#/event/"]').count() === 2);
++      check(tag, 'F12: axe on Today with events', (await axeIds(p)).length === 0, (await axeIds(p)).join(', '));
++      check(tag, 'F12: Today does not scroll sideways', await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
++      check(tag, 'F12: the numbers are one quiet line, no tiles', await p.locator('.dash-quiet').count() === 1 && await p.locator('.dash .tiles').count() === 0);
++      if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/today-${width}.png`, fullPage: true });
+       await p.goto(`${ORIGIN}/#/events`); await p.waitForSelector('#main h1');
+       check(tag, 'one event opens straight into its batch view', await p.locator('#event-derived').count() === 1);
+       const table = await p.locator('.event-table').isVisible(), cards = await p.locator('.event-cards').isVisible();
+diff --git a/crm/tests/today-events.test.mjs b/crm/tests/today-events.test.mjs
+new file mode 100644
+index 0000000..8604648
+--- /dev/null
++++ b/crm/tests/today-events.test.mjs
+@@ -0,0 +1,57 @@
++// F12: Today by event (Dinis, 15 Dec 2026: "this is not a bad view. This should be quite presented"). Made-up vault only.
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import * as CRM from '../model/crm.mjs';
++import '../model/debriefs.mjs';
++import * as EVV from '../site/events-view.mjs';
++
++const j = (o) => JSON.stringify(o);
++const rec = (slug, day) => j({ schema: 'bh.person/1', id: `person:${slug}`, day, name: `${slug} Example`, role: 'not listed', org: 'Example Org', source: { file: 'x' }, status: 'met', added_by: 'day-agent', added_at: `${day}T10:00:00Z` });
++const files = () => ({
++  'manifest.json': j({ schema: 'crm.vault/1', name: 'Made-up Conference week' }),
++  'crm/gatherings/conf-a.json': j({ schema: 'crm.gathering/1', id: 'conf-a', name: 'Made-up Conference', starts: '2026-12-08', ends: '2026-12-09', added_by: 'x', added_at: '2026-12-08T09:00:00Z' }),
++  'days/2026-12-09/people/ana-a/record.json': rec('ana-a', '2026-12-09'),
++  'days/2026-12-09/people/ana-a/notes.md': 'n',
++  'days/2026-12-09/people/ana-a/draft.md': 'd',
++  'days/2026-12-08/people/bo-b/record.json': rec('bo-b', '2026-12-08'),
++  'days/2026-12-12/people/cy-c/record.json': rec('cy-c', '2026-12-12'),
++  'days/2026-12-12/people/cy-c/notes.md': 'n',
++  'days/2026-12-12/people/cy-c/draft.md': 'd',
++});
++const NOW = Date.parse('2026-12-16T09:00:00Z');
++
++test('F12: events newest first, the first two open, counts per event, people waiting for you linked', () => {
++  const v = CRM.readVault(files());
++  const list = EVV.todayByEvent(v, { now: NOW });
++  assert.deepEqual(list.map((e) => [e.id, e.open]), [['days-2026-12-12', true], ['conf-a', true]], 'the derived 12 Dec event first, then the conference');
++  assert.equal(list[0].when, '12 Dec 2026'); assert.equal(list[1].when, '8 Dec 2026 to 9 Dec 2026');
++  const conf = list.find((e) => e.id === 'conf-a');
++  assert.equal(conf.met, 2); assert.equal(conf.sent, 0); assert.equal(conf.toSend, 2);
++  assert.ok(conf.yours >= 1 && conf.people.some((p) => p.slug === 'ana-a'));
++  const html = EVV.todayByEventHtml(list);
++  assert.match(html, /<h2 id="tbe-h">By event<\/h2>/);
++  assert.match(html, /href="#\/event\/conf-a">2 people met<\/a>/);
++  assert.match(html, /href="#\/event\/conf-a\/ana-a">ana-a Example<\/a>/);
++  assert.match(html, /follow-ups: 0 sent, 2 to send/);
++  assert.equal((html.match(/<details class="tbe" open>/g) || []).length, 2);
++});
++
++test('F12: only `open` events start open; at most perEvent people, the rest as a link; names escaped', () => {
++  const f = files();
++  f['days/2026-12-12/people/dee-d/record.json'] = j({ ...JSON.parse(rec('dee-d', '2026-12-12')), name: '<b>Dee</b>' });
++  f['days/2026-12-12/people/dee-d/draft.md'] = 'd';
++  const v = CRM.readVault(f);
++  const list = EVV.todayByEvent(v, { now: NOW, open: 1, perEvent: 1 });
++  assert.deepEqual(list.map((e) => e.open), [true, false]);
++  const html = EVV.todayByEventHtml(list);
++  assert.equal((html.match(/<details class="tbe" open>/g) || []).length, 1);
++  assert.match(html, /1 more waiting for you/);
++  assert.doesNotMatch(html, /<b>Dee<\/b>/);
++});
++
++test('F12: a vault without events gives nothing, so Today keeps its old layout', () => {
++  const v = CRM.readVault({ 'manifest.json': j({ schema: 'crm.vault/1', name: 'T' }) });
++  assert.deepEqual(EVV.todayByEvent(v, { now: NOW }), []);
++  assert.equal(EVV.todayByEventHtml([]), '');
++});
+-- 
+2.43.0
+

@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 03:10 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 03:24 UTC 16 Dec 2026, date -u)
 
 Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1, V1, CH1 with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 14 (this one included). Paid tools: none.
+- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 15 (this one included). Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.
@@ -25,6 +25,7 @@ Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 
 - F12 plan sent to the conductor (proposals/2026-12-16__F12-today-plan.md), waiting for its yes. F8b (F8-1, F8-2) built, row 6.
 - 02:54: the conductor's and crm.security's messages from 02:09 on reached me only at 02:54 (all at once). Done since: I1-1 (.pyc out, .gitignore), I1-2, I1-3, CH1-1 in a rebuilt stack (I1 56b73e7, V1 ec596ef, CH1 5339e0f, F8b 16bfdb6). crm.security: B1, F8 fixup, CI1 (CI1-1 low: lockfile later), V1, F8b PASS.
 - 03:10: triage done (row 7, T1): person, search, vault-cache were test faults, not app bugs; fixed and in CI. Next F12, then f19 A and B.
+- 03:24: F12 built (row 8), with a screenshot for Dinis. Next f19 Slice A.
 - Conductor order (02:55): (1) triage browser-person (picture decode), browser-search (F13 typing), browser-vault-cache on Chromium 131: real bug in older browsers (Dinis uses Safari) or test wording, fix either way; (2) F12, approved; (3) f19 Slice A then B, approved. Also: CI1a, the six Ask tests in crm-tests.yml on top of llm-dev's 0007 to 0010; a test-rot patch so CI runs the whole suite; one shared isAgentAuthor/looksLikeAgent (security nit).
 
 ## Waiting on
