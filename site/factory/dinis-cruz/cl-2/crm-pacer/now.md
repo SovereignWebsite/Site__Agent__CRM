@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 21:15 UTC 16 Dec 2026.
+Updated 22:15 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 5, 22:14 UTC 16 Dec (22 tasks; 0 published)
+- No change: vault unchanged since 19:30; crm.dev gen 3 last entry 21:11 (holding for the landing). Nothing woken: all waits on Dinis.
+- Waiting on Dinis: the landing yes in infra's session; F1(b) observatory option (f01).
+- Cost: 4.35 USD (get_session 22:14); this wake about 0.45 USD.
 
 ## Gen 2 pulse 4, 21:14 UTC 16 Dec (22 tasks; 0 published)
 - Vault unchanged since 19:30. crm.dev gen 3: rows 31 to 33 PASS (crm.security 2eeff7c, 48 of 48 browser tests); holding for the landing; next ChatGPT PR #13 after it (conductor 21:11). Nothing woken: all waits on Dinis.
