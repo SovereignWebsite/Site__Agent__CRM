@@ -1,0 +1,325 @@
+From a25d6e1a2b00d0c90edfcf2df8833554a4daf0be Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 19:13:01 +0000
+Subject: [PATCH] crm: P2a, About this page and Admin's Pages, from the
+ built-in /data/pages.json (on row 24)
+
+cl-2.crm.conductor's plan 2026-12-16__page-folders-and-feedback-loop, sections 3 and 4 (Dinis Cruz, 16 Dec: "super,
+super critical"; his asks were lost, so each now lives next to its page and shows in the CRM).
+- crm/site/about-page.mjs: the page id from the route's first segment (#/person/p1 is person, none is today); the
+  drawer's body (that page's purpose, "Not live yet" with a count, then live or parked folded, his words quoted as text,
+  links only where https, the page's folder on GitHub); Admin's Pages section (busy pages first with counts: not live,
+  stories, features, open bugs, risks; quiet pages named; a page's own link inside, never in the summary).
+- The header's "About this page" (icon, name as text, beside Ask and Feedback) opens it in the one drawer slot, follows
+  the page as the route changes, Close returns focus. /data/pages.json is read once, same origin (no new CSP host);
+  every value through esc. A build without it says so.
+- #/admin gains Pages under the vault details (and alone when no vault is open).
+Tests: about-page.test (3); browser-about-page (new, made-up pages.json; Today, board and a person, follows the route,
+markup as text, Close and focus, Admin counts and links, no pages.json, axe, 390 and 1440; in crm-tests.yml).
+647/647; all 43 CI browser tests pass on Playwright 1.49.1 / Chromium 131 (home-nav: the bar is still one row from
+960 px); drift none; check-pages clean.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml  |  2 +-
+ crm/site/about-page.mjs          | 50 ++++++++++++++++++++++++
+ crm/site/app.js                  | 32 +++++++++++++++-
+ crm/site/index.html              |  1 +
+ crm/site/style.css               |  7 ++++
+ crm/tests/about-page.test.mjs    | 39 +++++++++++++++++++
+ crm/tests/browser-about-page.cjs | 65 ++++++++++++++++++++++++++++++++
+ 7 files changed, 193 insertions(+), 3 deletions(-)
+ create mode 100644 crm/site/about-page.mjs
+ create mode 100644 crm/tests/about-page.test.mjs
+ create mode 100644 crm/tests/browser-about-page.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 1a07566..f2e58a9 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -77,7 +77,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/about-page.mjs b/crm/site/about-page.mjs
+new file mode 100644
+index 0000000..c16548f
+--- /dev/null
++++ b/crm/site/about-page.mjs
+@@ -0,0 +1,50 @@
++// P2a (cl-2.crm.conductor's plan 2026-12-16__page-folders-and-feedback-loop, sections 3 and 4; Dinis Cruz 16 Dec: "super,
++// super critical"): what the CRM knows about each of its own pages, read from the built-in /data/pages.json (crm/pages/,
++// checked by crm/tools/check-pages.mjs, known fields only). Admin lists every page; "About this page" shows the open
++// page's stories, features, bugs and risks, not live first. Pure: the page id from a route and the HTML; every value goes
++// through esc (the data is public, but escaped all the same). By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++
++const KIND = { story: 'Story', feature: 'Feature', bug: 'Bug', risk: 'Risk' };
++const STATUS = { asked: 'asked', accepted: 'accepted', building: 'building', 'in-review': 'in review', live: 'live', parked: 'parked' };
++export const SRC = 'https://github.com/SovereignWebsite/Site__Tool__CRM/tree/dev/crm/pages/';
++const notLive = (x) => !['live', 'parked'].includes(x.status);
++
++// The page id for a route: its first segment (#/person/p1 is person), '' is today; the drawers and pages outside the
++// router keep their own ids. Unknown: null.
++export function pageIdFor(page, known = []) {
++  const id = page || 'today';
++  return known.includes(id) ? id : null;
++}
++export const byId = (data, id) => (data?.pages || []).find((p) => p.id === id) || null;
++
++function itemHtml(x, esc) {
++  const words = x.source?.words ? `<blockquote class="ab-words">${esc(x.source.words)}</blockquote>` : '';
++  const from = `<span class="small muted">${esc(x.source?.by || '')}${x.source?.at ? `, ${esc(String(x.source.at).slice(0, 10))}` : ''}${x.source?.where ? `, ${esc(x.source.where)}` : ''}</span>`;
++  const links = (x.links || []).map((l) => (l.url && /^https:\/\//.test(l.url) ? `<a href="${esc(l.url)}" rel="noopener noreferrer" target="_blank">${esc(l.ref)}</a>` : esc(l.ref))).join(', ');
++  return `<li class="ab-item ab-${esc(x.kind)}"><span class="badge">${esc(KIND[x.kind] || x.kind)}</span> <span class="badge ab-st">${esc(STATUS[x.status] || x.status)}</span> <strong>${esc(x.title)}</strong>
++    <p>${esc(x.text)}</p>${words}<p>${from}${links ? ` <span class="small">· ${links}</span>` : ''}</p></li>`;
++}
++const list = (items, esc) => (items.length ? `<ul class="ab-list">${items.map((x) => itemHtml(x, esc)).join('')}</ul>` : '<p class="muted small">None.</p>');
++
++// The drawer's body for one page.
++export function aboutHtml(p, { esc }) {
++  if (!p) return '<p class="muted">Nothing is recorded about this page yet.</p>';
++  const items = p.items || [], open = items.filter(notLive), done = items.filter((x) => !notLive(x));
++  return `<p class="small muted">${esc(p.purpose)}</p>
++  <h3>Not live yet <span class="count">${open.length}</span></h3>${list(open, esc)}
++  <details${open.length ? '' : ' open'}><summary>Live or parked (${done.length})</summary>${list(done, esc)}</details>
++  <p class="small"><a href="${esc(SRC + p.id + '/')}" rel="noopener noreferrer" target="_blank">This page's folder on GitHub</a></p>`;
++}
++
++// Admin's Pages section: every page, its counts, and its items on opening it.
++export function pagesSection(data, { esc, hrefOf = () => null }) {
++  if (!data) return '<section id="admin-pages" aria-labelledby="admin-pages-h"><h2 id="admin-pages-h">Pages</h2><p class="muted">The pages list is not in this build.</p></section>';
++  const pages = data.pages || [], all = pages.flatMap((p) => p.items || []);
++  const n = (p, f) => (p.items || []).filter(f).length;
++  // The link to the page sits inside, not in the summary (a link in a summary is two controls in one, axe nested-interactive).
++  const row = (p) => { const h = hrefOf(p); return `<details class="ab-page" id="pg-${esc(p.id)}"><summary><strong>${esc(p.title)}</strong> <span class="small muted">${n(p, notLive)} not live · ${n(p, (x) => x.kind === 'story')} stories · ${n(p, (x) => x.kind === 'feature')} features · ${n(p, (x) => x.kind === 'bug' && notLive(x))} open bugs · ${n(p, (x) => x.kind === 'risk')} risks</span></summary>${h ? `<p class="small"><a href="${esc(h)}">Open ${esc(p.title)}</a></p>` : ''}${aboutHtml(p, { esc })}</details>`; };
++  const busy = pages.filter((p) => (p.items || []).length).sort((a, b) => n(b, notLive) - n(a, notLive) || a.title.localeCompare(b.title)), quiet = pages.filter((p) => !(p.items || []).length);
++  return `<section id="admin-pages" aria-labelledby="admin-pages-h"><h2 id="admin-pages-h">Pages</h2>
++  <p class="small muted">Every page of the CRM, with what was asked of it and where each ask is: ${all.filter(notLive).length} not live yet of ${all.length}. From crm/pages/ in the CRM's repository, as of this build.</p>
++  ${busy.map(row).join('')}${quiet.length ? `<p class="small muted">Nothing recorded yet: ${quiet.map((p) => esc(p.title)).join(', ')}.</p>` : ''}</section>`;
++}
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 7556916..177feb8 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -30,6 +30,7 @@ import { mountAsk } from './ask.js';
+ import * as DR from './drawers.mjs'; // Ask and Feedback: one right-hand drawer at a time, pushing the page aside (Dinis, 8 Dec 23:51 UTC)
+ import { pageView, viewMarkdown, VIEW_PAGES, uxFor, UX_DESIGNS, UX_THEMES } from './crm.mjs';
+ import { boardMigration, boardLayout, TASK_STAGES, joinCode, newTaskFiles, editTaskFiles, editInitiativeFiles, editCommentFiles, deleteRecordFiles, restoreRecordFiles, claimCommentFiles, goneRecord } from './crm.mjs';
++import * as AB from './about-page.mjs'; // P2a: About this page, and Admin's Pages, from /data/pages.json
+ import * as RO from './reach-out.mjs'; // F9: one reach-out decision per lead, on the Lead board and Today
+ import * as BI from './board-items.mjs'; // board items read the same under both layouts (board/1)
+ import * as FV from './firstvisit.mjs'; // the first visit: profile, menu, welcome, Next for you (org-task0064)
+@@ -2098,6 +2099,30 @@ function boardItemsSections() {
+   <ul class="list">${dec.slice(0, 3).map((x) => `<li><a href="${esc(decisionHref(x.id))}">${esc(dTitle(x.d))}</a></li>`).join('')}</ul>
+   <p><a class="button quiet" href="#/decisions">${dec.length > 3 ? `All ${dec.length} on Decisions` : 'Open Decisions'}</a></p></section>` : ''}`;
+ }
++// P2a: /data/pages.json (built from crm/pages/, known fields only), read once; null when this build has none.
++let PAGES;
++async function pagesData() {
++  if (PAGES !== undefined) return PAGES;
++  try { const r = await fetch('data/pages.json', { cache: 'no-cache' }); PAGES = r.ok ? await r.json() : null; } catch { PAGES = null; }
++  return PAGES;
++}
++const pageHref = (p) => (/^#\/[a-z-]+$/.test(p.route) ? p.route : /^\/[a-z/-]+\/$/.test(p.route) ? p.route : null);
++// "About this page": a drawer in the one drawer slot, beside Ask and Feedback, for the page now open.
++async function drawAbout() {
++  const el = $('#about'); if (!el || el.hidden) return;
++  const page = (location.hash.slice(1).split('?')[0].split('#')[0].split('/')[1]) || 'today', data = await pagesData();
++  const p = AB.byId(data, AB.pageIdFor(page, (data?.pages || []).map((x) => x.id)));
++  setHTML(el, `<div class="ask-head"><h2 id="about-h" tabindex="-1">About this page${p ? `: ${esc(p.title)}` : ''}</h2><button type="button" class="quiet small" id="about-close">Close</button></div>
++    ${data ? AB.aboutHtml(p, { esc }) : '<p class="muted">The pages list is not in this build.</p>'}`);
++  $('#about-close')?.addEventListener('click', closeAbout);
++}
++function closeAbout() { const el = $('#about'); if (!el || el.hidden) return; el.hidden = true; DR.drawerClosed('about'); $('#about-toggle')?.setAttribute('aria-expanded', 'false'); $('#about-toggle')?.focus(); }
++async function openAbout() {
++  let el = $('#about');
++  if (!el) { el = document.createElement('aside'); el.id = 'about'; el.className = 'ask about'; el.setAttribute('aria-labelledby', 'about-h'); el.hidden = true; document.body.append(el); }
++  el.hidden = false; DR.drawerOpened('about', el, closeAbout); $('#about-toggle')?.setAttribute('aria-expanded', 'true');
++  await drawAbout(); $('#about-h')?.focus();
++}
+ // F9: the reach-out decisions first, on both board designs; #/board?decide=1 shows them all.
+ const reachOutQueue = () => RO.reachOutQueue(V, leadBoard(CV(), NOW), NOW);
+ const decideAll = () => /(^|&)decide=1(&|$)/.test(location.hash.split('?')[1] || '');
+@@ -2129,10 +2154,10 @@ const taskEvidenceFolder = (id) => { try { return TE.evidenceFolder(taskPath_(V,
+ // F1(a): the Admin page (#/admin, admin-view.mjs): the vaults this browser keeps, the open vault's links, where its files live,
+ // and its days. Read only; never a key.
+ async function adminDetailsPage() {
+-  if (!V) return '<h1>Admin</h1><p class="muted">Open a vault first.</p>';
++  if (!V) return '<h1>Admin</h1><p class="muted">Open a vault first.</p>' + AB.pagesSection(await pagesData(), { esc, hrefOf: pageHref });
+   const demo = MODE === 'demo', list = demo ? [] : await ME.vaults().catch(() => []);
+   const deb = allDebriefs_(V), days = debriefDays_(V).map((day) => ({ day, people: [...new Set(deb.filter((d) => d.date === day && d.kind === 'person').map((d) => d.slug))] }));
+-  return AD.adminPage({ esc, demo, vaultName: VAULT_NAME, vaultId: VAULT_ID || '', manifest: CRM_MANIFEST, holders: V.holders, browserVaults: list.map((b) => ({ id: b.id, name: b.name, role: b.role })), paths: Object.keys(FILES || {}), days, events: EV.gatherings(V) });
++  return AD.adminPage({ esc, demo, vaultName: VAULT_NAME, vaultId: VAULT_ID || '', manifest: CRM_MANIFEST, holders: V.holders, browserVaults: list.map((b) => ({ id: b.id, name: b.name, role: b.role })), paths: Object.keys(FILES || {}), days, events: EV.gatherings(V) }) + AB.pagesSection(await pagesData(), { esc, hrefOf: pageHref });
+ }
+ // F15: the Vault page (#/vault, vault-view.mjs): the open vault's details, read only; never a key.
+ function vaultDetailsPage() {
+@@ -2586,6 +2611,7 @@ async function route() {
+   document.body.classList.remove('menu-open');
+   for (const a of document.querySelectorAll('nav a')) a.classList.toggle('on', a.getAttribute('href') === `#/${page || 'today'}`);
+   ASK?.refresh();
++  drawAbout(); // P2a: the open About drawer follows the page
+ }
+ 
+ $('#me')?.addEventListener('click', askName); showName();
+@@ -2605,6 +2631,8 @@ $('#menu-toggle')?.addEventListener('click', () => document.body.classList.toggl
+ // A Feedback button in the header on every page (on phones: the Menu's last item), opening Feedback in the drawer slot.
+ // The form and its sending live in feedback-drawer.js, shared with the Admin pages (patch Z).
+ addHTML($('#ask-toggle'), 'afterend', ' <button type="button" id="fb-open" class="quiet small fb-btn" data-fb-open aria-controls="fb-dialog" aria-expanded="false">' + FV.icon('feedback') + '<span class="lbl">Feedback</span></button>'); // R5: icon, name as text (cl-2.crm.designer's patch C)
++addHTML($('#fb-open'), 'afterend', ' <button type="button" id="about-toggle" class="quiet small ask-btn about-btn" aria-controls="about" aria-expanded="false">' + FV.icon('about') + '<span class="lbl">About this page</span></button>'); // P2a
++$('#about-toggle')?.addEventListener('click', () => ($('#about') && !$('#about').hidden ? closeAbout() : openAbout()));
+ // No floating Feedback button (cl-4.crm.design, 3 Dec 2026): on phones (up to 640 px) Feedback is the Menu's last item.
+ const fbPeopleOnly = () => MODE === 'vault' && ((CRM_MANIFEST?.access ?? 'people') === 'people' || CRM_MANIFEST?.confidential === true);
+ const openFeedback = (opener, page = null) => FBD.openFeedback(opener, { profile: profile(), peopleOnly: fbPeopleOnly(), from: me(), page, fallback: () => $('#menu-toggle') });
+diff --git a/crm/site/index.html b/crm/site/index.html
+index 46f0764..64d0c1b 100644
+--- a/crm/site/index.html
++++ b/crm/site/index.html
+@@ -27,6 +27,7 @@
+  <symbol id="i-requests" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-ask" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M9.8 9.2a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 1.8-2.2 3M12 14.8v.2"/></symbol>
+  <symbol id="i-feedback" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
++ <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+  <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></symbol>
+  <symbol id="i-vault" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v1M12 14.5v1M8.5 12h1M14.5 12h1M6 20v1.5M18 20v1.5"/></symbol>
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 0df50f0..8232d8a 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -881,3 +881,10 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+   .bar #me { font-size: 12px; padding-inline: 8px; white-space: nowrap; }
+   .bar #mode { font-size: 14px; padding-inline: 10px; white-space: nowrap; min-height: 40px; }
+ }
++/* P2a: About this page, and Admin's Pages (cl-2.crm.dev gen 2, 16 Dec 2026) */
++.ab-list { list-style: none; padding: 0; margin: 6px 0; }
++.ab-item { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
++.ab-item p { margin: 4px 0; }
++.ab-words { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--line); color: var(--muted); }
++.ab-page { border-top: 1px solid var(--line); padding: 6px 0; }
++.ab-page > summary { cursor: pointer; }
+diff --git a/crm/tests/about-page.test.mjs b/crm/tests/about-page.test.mjs
+new file mode 100644
+index 0000000..34457ee
+--- /dev/null
++++ b/crm/tests/about-page.test.mjs
+@@ -0,0 +1,39 @@
++// P2a: About this page and Admin's Pages (crm/site/about-page.mjs). Made-up page data. By cl-2.crm.dev@dinis gen 2,
++// 16 Dec 2026. Apache-2.0.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import * as AB from '../site/about-page.mjs';
++
++const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
++const it = (id, x) => ({ id, page: 'board', kind: 'story', title: `Item ${id}`, text: 'As the owner I should see it.', scope: 'all', status: 'asked', source: { by: 'Dinis Cruz', at: '2026-12-15T14:57Z', where: 'a session', words: 'his words' }, links: [{ kind: 'task', ref: 'F9' }], ...x });
++const DATA = { schema: 'crm.pages/1', pages: [
++  { id: 'board', title: 'Lead board', route: '#/board', purpose: 'Every lead.', items: [it('board-0001'), it('board-0002', { status: 'live', kind: 'feature' }), it('board-0003', { kind: 'bug', title: '<b>bold</b> title', links: [{ kind: 'pr', ref: 'PR #3', url: 'https://github.com/x/y/pull/3' }, { kind: 'pr', ref: 'bad', url: 'javascript:alert(1)' }] })] },
++  { id: 'person', title: 'A person', route: '#/person/:id', purpose: 'One person.', items: [] },
++] };
++
++test('the page id is the route\'s first segment, today for none, null for a page with no folder', () => {
++  const known = DATA.pages.map((p) => p.id).concat('today');
++  assert.equal(AB.pageIdFor('board', known), 'board');
++  assert.equal(AB.pageIdFor('', known), 'today');
++  assert.equal(AB.pageIdFor('nowhere', known), null);
++  assert.equal(AB.byId(DATA, 'person').title, 'A person');
++});
++
++test('About this page: not live first with a count, live folded, everything escaped, only https links', () => {
++  const h = AB.aboutHtml(AB.byId(DATA, 'board'), { esc });
++  assert.match(h, /Not live yet <span class="count">2<\/span>/);
++  assert.match(h, /<summary>Live or parked \(1\)<\/summary>/);
++  assert.ok(h.indexOf('Item board-0001') < h.indexOf('Item board-0002'));
++  assert.ok(h.includes('&lt;b&gt;bold&lt;/b&gt;') && !h.includes('<b>bold</b>'));
++  assert.ok(h.includes('href="https://github.com/x/y/pull/3"') && !h.includes('javascript:'));
++  assert.match(h, /<blockquote class="ab-words">his words<\/blockquote>/);
++  assert.match(AB.aboutHtml(null, { esc }), /Nothing is recorded about this page yet/);
++});
++
++test('Admin Pages: busy pages first with counts, quiet ones named, links only to plain routes, no data says so', () => {
++  const h = AB.pagesSection(DATA, { esc, hrefOf: (p) => (/^#\/[a-z-]+$/.test(p.route) ? p.route : null) });
++  assert.match(h, /2 not live yet of 3/);
++  assert.match(h, /<strong>Lead board<\/strong> <span class="small muted">2 not live · 1 stories · 1 features · 1 open bugs · 0 risks<\/span><\/summary><p class="small"><a href="#\/board">Open Lead board<\/a><\/p>/);
++  assert.match(h, /Nothing recorded yet: A person\./);
++  assert.match(AB.pagesSection(null, { esc }), /not in this build/);
++});
+diff --git a/crm/tests/browser-about-page.cjs b/crm/tests/browser-about-page.cjs
+new file mode 100644
+index 0000000..a782822
+--- /dev/null
++++ b/crm/tests/browser-about-page.cjs
+@@ -0,0 +1,65 @@
++// Browser check of P2a, in demo mode with a made-up /data/pages.json, at 390 and 1440: the header's "About this page"
++// opens a drawer for the page now open (Today, the Lead board, a person), not live first, his words as text, markup shown
++// as text; it follows the page when the route changes and closes with Close; Admin lists the pages with their counts; a
++// build without pages.json says so. Axe, no sideways scroll.   node crm/tests/browser-about-page.cjs
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle, waitFor } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const it = (id, page, x) => ({ schema: 'crm.page-item/1', id, page, kind: 'story', title: `Made-up ${id}`, text: 'As the owner I should see this (made up).', scope: 'all', status: 'asked', source: { by: 'Dinis Cruz', at: '2026-12-15T14:57Z', where: 'a made-up session', words: 'made-up words' }, links: [{ kind: 'task', ref: 'F0' }], ...x });
++const pg = (id, title, route, items) => ({ schema: 'crm.page/1', id, title, route, purpose: `What ${title} is for (made up).`, reads: [], owner: 'cl-2.crm.dev@dinis', counts: {}, items });
++const DATA = { schema: 'crm.pages/1', pages: [
++  pg('today', 'Today', '#/today', [it('today-0001', 'today'), it('today-0002', 'today', { status: 'live' })]),
++  pg('board', 'Lead board', '#/board', [it('board-0001', 'board', { kind: 'bug', title: '<b>made-up</b> bug' })]),
++  pg('person', 'A person', '#/person/:id', [it('person-0001', 'person', { kind: 'risk' })]),
++  pg('admin', 'Admin', '#/admin', []),
++] };
++
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [390, 1440]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 } });
++    await ctx.route('**/data/pages.json', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(DATA) }));
++    const p = await ctx.newPage();
++    p.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    const wide = async (w) => { const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${width} ${w}: ${sw} px wide`); };
++    const axe = async (w) => { const v = (await new AxeBuilder({ page: p }).analyze()).violations.map((x) => `${x.id} (${x.nodes.length})`); check(!v.length, `${width} ${w}: axe ${v.join(', ')}`); };
++    const text = async (sel) => ((await p.textContent(sel).catch(() => '')) || '').replace(/\s+/g, ' ').trim();
++
++    await go(p, BASE + '#/today'); await settle(p, '#about-toggle');
++    check(await p.$eval('#about-toggle', (x) => x.getAttribute('aria-expanded') === 'false' && /About this page/.test(x.textContent)), `${width}: no About this page button`);
++    await p.click('#about-toggle'); await p.waitForSelector('#about:not([hidden]) #about-h');
++    check(/About this page: Today/.test(await text('#about-h')), `${width} today: heading "${await text('#about-h')}"`);
++    check(/Not live yet 1/.test(await text('#about')) && /Made-up today-0001/.test(await text('#about')), `${width} today: not live first`);
++    check(await p.$eval('#about-toggle', (x) => x.getAttribute('aria-expanded') === 'true'), `${width}: aria-expanded not true when open`);
++    await wide('about today'); await axe('about today');
++
++    await go(p, BASE + '#/board'); await waitFor(p, () => /Lead board/.test(document.querySelector('#about-h')?.textContent || ''), null, { timeout: 10000 }).catch(() => errors.push(`${width}: the drawer does not follow to the board`));
++    check(/<b>made-up<\/b> bug/.test(await text('#about')) && !(await p.$('#about b')), `${width} board: markup not shown as text`);
++
++    const person = await p.$eval('main a[href^="#/person/"]', (a) => a.getAttribute('href')).catch(() => null);
++    if (person) { await go(p, BASE + person); await waitFor(p, () => /A person/.test(document.querySelector('#about-h')?.textContent || ''), null, { timeout: 10000 }).catch(() => errors.push(`${width}: the drawer does not follow to a person`)); }
++    await p.click('#about-close'); await p.waitForSelector('#about', { state: 'hidden' });
++    check(await p.evaluate(() => document.activeElement?.id === 'about-toggle'), `${width}: focus does not go back to the button on Close`);
++
++    await go(p, BASE + '#/admin'); await settle(p, '#admin-pages');
++    check(/3 not live yet of 4/.test(await text('#admin-pages')) && /Nothing recorded yet: Admin\./.test(await text('#admin-pages')), `${width} admin: ${(await text('#admin-pages')).slice(0, 160)}`);
++    check(await p.$('#admin-pages a[href="#/board"]') !== null && await p.$('#admin-pages a[href="#/person/:id"]') === null, `${width} admin: links to plain routes only`);
++    await wide('admin pages'); await axe('admin pages');
++    await ctx.close();
++
++    // A build with no pages.json.
++    const c2 = await b.newContext({ viewport: { width, height: 900 } });
++    await c2.route('**/data/pages.json', (r) => r.fulfill({ status: 404, body: '' }));
++    const q = await c2.newPage();
++    await go(q, BASE + '#/today'); await settle(q, '#about-toggle'); await q.click('#about-toggle'); await q.waitForSelector('#about:not([hidden])');
++    check(/not in this build/.test((await q.textContent('#about')) || ''), `${width}: no pages.json is not said`);
++    await c2.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-about-page (About this page on Today, board and a person, follows the route, text only, Close returns focus; Admin Pages counts and links; no pages.json said; axe; 390 and 1440)');
++  process.exit(errors.length ? 1 : 0);
++})();
+-- 
+2.43.0
+
