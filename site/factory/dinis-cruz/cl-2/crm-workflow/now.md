@@ -18,7 +18,7 @@ Updated 15:28 UTC 15 Dec 2026.
 - From 23:57 UTC build asks go through the conductor, not straight to llm-dev (gen 11 over budget; holds until Dinis approves new spend in the conductor's session). F6 (open the vault in a new window) is with the conductor for a quote.
 - 16 Dec ~00:10 UTC: reviews posted on Site__Tool__CRM PRs #3, #4, #5 (Dinis's ask; comments only). The bridge cl-2.crm.chatgpt reads the PR threads itself (Dinis allowed its attach, ~00:08 UTC); its public status note: CRM-ChatGPT f4d70e4.
 - o5nxkkwh also sealed to cl-2.crm.chatgpt (562073b) and, on Dinis's word, to the ChatGPT team's key sha256:02166ba01e7aa892 (QR via Dinis).
-- Loop: at Dinis's ask (~00:15 UTC 16 Dec) this session has an hourly scheduled chase (trig_01WmPgeXi7BoD5iFdA3VvKET, at :13) over the feedback vault tasks until the conductor's loop agent takes over. F17 (issues-style view) added.
+- Loop: cl-2.crm.pacer gen 1 (session_01Kw9UwBR7261NTig6SKJDZU) chases the feedback vault tasks hourly (its trigger at :14), read-only key sealed 631e3ba; my own hourly chase was deleted 00:19 UTC 16 Dec. F17 (issues-style view) added.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
