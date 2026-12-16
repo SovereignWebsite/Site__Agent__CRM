@@ -1,0 +1,36 @@
+From c95822de00ce02aacce6c511d41a9d74d8968c82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 20:09:52 +0000
+Subject: [PATCH] crm/scripts/publish-app.mjs: leave the commit stamp alone
+ when nothing else changed (on row 30)
+
+A sync wrote version.json and pki.js every time, with the commit it ran on, so two rows synced on
+different commits clashed over those two files when stacked (found rebasing rows 31 and 32 onto
+the landed order). Now only files that differ beyond the stamp are written; --check already ignores
+the stamp, and Pages writes the real one at deploy.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/scripts/publish-app.mjs | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/crm/scripts/publish-app.mjs b/crm/scripts/publish-app.mjs
+index 534d388..cb40799 100644
+--- a/crm/scripts/publish-app.mjs
++++ b/crm/scripts/publish-app.mjs
+@@ -42,7 +42,9 @@ export function compare(built, app) {
+ export function sync(built, app) {
+   mkdirSync(app, { recursive: true });
+   const { changed, missing, extra } = compare(built, app);
+-  for (const p of [...missing, ...changed, 'version.json', 'pki.js'].filter((p, i, a) => a.indexOf(p) === i && existsSync(join(built, p)))) { mkdirSync(dirname(join(app, p)), { recursive: true }); writeFileSync(join(app, p), readFileSync(join(built, p))); }
++  // Only what differs: a file whose only change is the commit stamp is left as it is, so two rows synced on different
++  // commits do not clash over version.json and pki.js (Pages writes the real stamp at deploy).
++  for (const p of [...missing, ...changed]) { mkdirSync(dirname(join(app, p)), { recursive: true }); writeFileSync(join(app, p), readFileSync(join(built, p))); }
+   for (const p of extra) unlinkSync(join(app, p));
+   const prune = (d) => { for (const x of readdirSync(d, { withFileTypes: true })) if (x.isDirectory()) { prune(join(d, x.name)); if (!readdirSync(join(d, x.name)).length) rmdirSync(join(d, x.name)); } };
+   prune(app);
+-- 
+2.43.0
+

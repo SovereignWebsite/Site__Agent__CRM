@@ -1,0 +1,247 @@
+From b70ee1be475a9d7eaf21019de1c7623a0a81679d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 20:05:09 +0000
+Subject: [PATCH] crm: each Decisions option says what follows, and the board's
+ urgency apart from its stages (PR #3 items 3 and 4; on row 32)
+
+The ChatGPT team's design review (Site__Tool__CRM PR #3, 952a053), items 3 and 4, credited to them.
+- Item 3: on #/decisions every option's button carries its consequence (the decision record's own
+  "then", tied by aria-describedby), so "No" says the lead is parked and "later" that it waits; each
+  card links "Add a note first" to the decision's page, where the note goes before the choice.
+- Item 4: on the Lead board (table) Overdue leaves the stage row for its own Urgency line with Due
+  soon, so the stage counts add up; "Showing N of M" is always shown, with Clear all; owner names stay
+  on one line. Overdue with a stage gives their intersection (filterBoard, pinned by a unit test).
+- board-scan.test.mjs (new) and browser-board-scan.cjs (new; intersection, Clear all, back from a
+  company keeps the filter, consequences, note link; axe; 390 and 1440; in crm-tests.yml).
+- site/app synced.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml  |  2 +-
+ crm/site/app.js                  | 12 ++++---
+ crm/site/style.css               |  6 ++++
+ crm/tests/board-scan.test.mjs    | 19 +++++++++++
+ crm/tests/browser-board-scan.cjs | 58 ++++++++++++++++++++++++++++++++
+ site/app/app.js                  | 12 ++++---
+ site/app/style.css               |  6 ++++
+ 7 files changed, 104 insertions(+), 11 deletions(-)
+ create mode 100644 crm/tests/board-scan.test.mjs
+ create mode 100644 crm/tests/browser-board-scan.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 9857204..72be2d8 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -79,7 +79,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback phone-menu demo-story; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback phone-menu demo-story board-scan; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 0991936..16323cc 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -356,13 +356,14 @@ function filterValue(k, v) { return k === 'stage' ? stageName(v) : k === 'owner'
+ function boardTable() {
+   const rows = leadBoard(CV(), NOW), f = boardQuery(), shown = filterBoard(rows, f, NOW);
+   const link = (patch, text, cls = '') => `<a class="${cls}" href="${esc(boardHref({ ...f, ...patch }))}">${text}</a>`;
+-  const counts = V.stages.map((s) => ({ ...s, n: rows.filter((r) => r.stage === s.id).length })), overdue = rows.filter((r) => r.overdue).length;
++  const counts = V.stages.map((s) => ({ ...s, n: rows.filter((r) => r.stage === s.id).length })), overdue = rows.filter((r) => r.overdue).length, soon = filterBoard(rows, { due: 'soon' }, NOW).length; // PR #3 item 4: urgency apart from the stages
+   const owners = [...new Set(rows.map((r) => r.owner).filter(Boolean))].sort(), kinds = [...new Set(rows.map((r) => r.kind).filter(Boolean))].sort();
+   const active = Object.entries(f);
+   return `<h1>${esc(boardTitle())}</h1>
+-  <p class="stages">${overdue ? link({ due: f.due === 'overdue' ? '' : 'overdue' }, `Overdue <strong>${overdue}</strong>`, 'stage warn' + (f.due === 'overdue' ? ' on' : '')) + ' ' : ''}${counts.map((s) => link({ stage: f.stage === s.id ? '' : s.id }, `${esc(s.name)} <strong>${s.n}</strong>`, `stage s-${esc(s.id)}${f.stage === s.id ? ' on' : ''}`)).join(' ')}</p>
++  <p class="stages" aria-label="Stages">${counts.map((s) => link({ stage: f.stage === s.id ? '' : s.id }, `${esc(s.name)} <strong>${s.n}</strong>`, `stage s-${esc(s.id)}${f.stage === s.id ? ' on' : ''}`)).join(' ')}</p>
+   <form class="board-search" id="board-search" role="search"><label for="bq">Search the board</label> <input id="bq" name="q" value="${esc(f.q || '')}" placeholder="company, owner, next step"> <button type="submit" class="quiet">Search</button></form>
+-  ${active.length ? `<p class="filters active-filters">Showing ${shown.length} of ${rows.length}: ${active.map(([k, v]) => link({ [k]: '' }, `${esc(FILTER_LABEL[k])}: ${esc(filterValue(k, v))} <span aria-hidden="true">×</span><span class="vh">remove</span>`, 'chip-on')).join(' ')} <a href="#/board">Clear all</a></p>` : ''}
++  <p class="filters urgency">Urgency: ${link({ due: f.due === 'overdue' ? '' : 'overdue' }, `Overdue <strong>${overdue}</strong>`, 'warn' + (f.due === 'overdue' ? ' on' : ''))} ${link({ due: f.due === 'soon' ? '' : 'soon' }, `Due soon <strong>${soon}</strong>`, f.due === 'soon' ? 'on' : '')}</p>
++  <p class="filters active-filters" id="board-total">Showing ${shown.length} of ${rows.length}${active.length ? `: ${active.map(([k, v]) => link({ [k]: '' }, `${esc(FILTER_LABEL[k])}: ${esc(filterValue(k, v))} <span aria-hidden="true">×</span><span class="vh">remove</span>`, 'chip-on')).join(' ')} <a href="#/board">Clear all</a>` : ''}</p>
+   ${addCompanyForm()}
+   <p class="filters">Owner: ${link({ owner: '' }, 'all', f.owner ? '' : 'on')} ${owners.map((o) => link({ owner: f.owner === o ? '' : o }, esc(o), o === f.owner ? 'on' : '')).join(' ')}${rows.some((r) => !r.owner) ? ' ' + link({ owner: f.owner === '-' ? '' : '-' }, 'no owner', f.owner === '-' ? 'on' : '') : ''}</p>
+   ${kinds.length > 1 ? `<p class="filters">Kind: ${link({ kind: '' }, 'all', f.kind ? '' : 'on')} ${kinds.map((k) => link({ kind: f.kind === k ? '' : k }, esc(k), k === f.kind ? 'on' : '')).join(' ')}</p>` : ''}
+@@ -371,7 +372,7 @@ function boardTable() {
+   <tbody>${shown.length ? shown.map((r) => `<tr>
+     <td><a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${(() => { const x = openDecisions().find((y) => y.org === r.org); return x ? ` <a class="badge q-wait${x.overdue ? ' q-overdue' : ''}" href="#/company/${esc(r.org)}">${x.overdue ? 'Question for you, overdue' : 'Question for you'}</a>` : ''; })()}<div class="muted small">${link({ kind: r.kind }, esc(r.kind))} · <a href="#/company/${esc(r.org)}">${r.people} ${r.people === 1 ? 'person' : 'people'}</a> · ${r.threads} ${r.threads === 1 ? 'thread' : 'threads'}</div></td>
+     <td>${link({ stage: r.stage }, esc(stageName(r.stage)), `stage s-${esc(r.stage)}`)}</td>
+-    <td>${r.owner ? link({ owner: r.owner }, esc(r.owner)) : link({ owner: '-' }, '–')}</td>
++    <td class="owner">${r.owner ? link({ owner: r.owner }, esc(r.owner)) : link({ owner: '-' }, '–')}</td>
+     <td>${r.draft.state === 'draft' ? draftBadge(r.draft, r.org) : link({ draft: r.draft.state }, { sent: 'Sent', none: 'No draft' }[r.draft.state] || esc(r.draft.state), `badge d-${esc(r.draft.state)}`)}</td>
+     <td>${day(r.last_contact?.date)} <span class="muted small">${r.last_contact ? (r.last_contact.direction === 'outbound' ? 'we wrote' : 'they wrote') : ''}</span>${r.waiting ? `<div class="small">${link({ waiting: '1' }, `${r.waiting.count === 1 ? '1 thread' : r.waiting.count + ' threads'} waiting, ${r.waiting.days} days`, 'warn')}</div>` : ''}</td>
+     <td>${esc(r.next_step || '–')}<div class="small">${r.next_step_due ? link({ due: r.overdue ? 'overdue' : 'soon' }, (r.overdue ? 'overdue, ' : 'due ') + r.next_step_due, r.overdue ? 'warn' : 'muted') : ''}</div></td>
+@@ -914,7 +915,8 @@ function decisionsPage() {
+   <section class="decisions-waiting" aria-labelledby="h-wait"><h2 id="h-wait">Waiting for you <b>${q.length}</b></h2>
+   ${q.length ? `<ul class="d-cards">${q.map((x) => `<li class="d-card-wrap"><p class="d-top">${x.d.one_way ? '<span class="badge">One way</span> ' : ''}<span class="badge d-tier t-${esc(x.tier)}">${tier(x.tier)}</span> ${dueText(x)} <a class="small" href="${esc(decisionHref(x.id))}">Open the decision</a></p>
+     <h3 class="d-q">${esc(dTitle(x.d))}</h3>${x.d.why ? `<p class="small">${esc(x.d.why)}</p>` : ''}
+-    <p class="d-opts">${(x.d.options || []).map((o) => `<button type="button" class="${o.id === x.d.recommendation ? 'you-primary' : 'quiet'}" data-answer-dec="${esc(x.id)}" data-option="${esc(o.id)}">${esc(o.label)}</button>`).join(' ')}</p>
++    <ul class="d-opts d-opts-then">${(x.d.options || []).map((o) => { const tid = `dt-${String(x.id).replace(/[^a-z0-9-]/gi, '-')}-${String(o.id).replace(/[^a-z0-9-]/gi, '-')}`; return `<li><button type="button" class="${o.id === x.d.recommendation ? 'you-primary' : 'quiet'}" data-answer-dec="${esc(x.id)}" data-option="${esc(o.id)}"${o.then ? ` aria-describedby="${tid}"` : ''}>${esc(o.label)}</button>${o.then ? ` <span class="small muted d-then" id="${tid}">Then ${esc(o.then)}.</span>` : ''}</li>`; }).join('')}</ul>
++    <p class="small"><a href="${esc(decisionHref(x.id))}">Add a note first</a> <span class="muted">(on the decision's page, before you choose)</span></p>
+     <details class="record"><summary>Show the record</summary><p class="small mono">${esc(x.id)}${x.d.decider ? ` · decider ${esc(x.d.decider)}` : ''}${x.d.asked_by ? ` · asked by ${esc(x.d.asked_by)}` : ''}${(x.d.refs || []).length ? ` · refs ${x.d.refs.map(esc).join(', ')}` : ''}</p></details></li>`).join('')}</ul>` : '<p class="muted">Nothing waits for you.</p>'}</section>
+   ${(() => { const ch = challengedDecisions(V); return ch.length ? `<section class="challenged" aria-labelledby="h-ch"><h2 id="h-ch">Challenged since you answered <b>${ch.length}</b></h2><ul class="d-cards">${ch.map((c) => `<li class="d-card"><p class="d-top"><span class="badge">${esc(c.label)}</span></p><h3 class="d-q"><a href="${esc(decisionHref(c.id))}">${esc(dTitle(decisionFor(V, c.id) || { question: c.title }))}</a></h3>${c.challenges[0] ? `<p class="small">Challenged by ${esc(c.challenges[0].by)}: ${esc(String(c.challenges[0].text).split('\n')[0])}</p>` : ''}<details class="record"><summary>Show the record</summary><p class="small mono">${esc(c.id)} · ${esc(c.state)} · ${c.challenges.map((x) => esc(x.id)).join(', ')}</p></details></li>`).join('')}</ul></section>` : ''; })()}
+   ${delegated.length ? `<section class="decided-for-you" aria-labelledby="h-for"><h2 id="h-for">Decided for you <b>${delegated.length}</b></h2><ul class="d-cards">${delegated.map((d) => { const o = (d.options || []).find((y) => y.id === d.delegated.option);
+diff --git a/crm/site/style.css b/crm/site/style.css
+index 778c6a5..fc7d4f7 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -893,3 +893,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+ .ab-words { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--line); color: var(--muted); }
+ .ab-page { border-top: 1px solid var(--line); padding: 6px 0; }
+ .ab-page > summary { cursor: pointer; }
++
++/* PR #3 items 3 and 4 (the ChatGPT team's design review): each Decisions card says what each answer leads to; the board's
++   owner names stay on one line. */
++.d-opts-then { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
++.d-opts-then li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
++.grid td.owner, .filters a { white-space: nowrap; }
+diff --git a/crm/tests/board-scan.test.mjs b/crm/tests/board-scan.test.mjs
+new file mode 100644
+index 0000000..22f7e27
+--- /dev/null
++++ b/crm/tests/board-scan.test.mjs
+@@ -0,0 +1,19 @@
++// PR #3 item 4 (the ChatGPT team's design review): the board's urgency filters cut across the stages, so Overdue and a
++// stage give their intersection and Due soon never counts an overdue lead. crm.mjs filterBoard, made-up rows.
++// By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { filterBoard } from '../model/crm.mjs';
++
++const NOW = Date.parse('2026-11-23T12:00:00Z');
++const row = (id, stage, due, overdue) => ({ org: id, name: `Example ${id}`, stage, owner: 'Owner A', next_step: 'x', next_step_due: due, overdue, draft: { state: 'none' }, waiting: null });
++const ROWS = [row('a', 'new', '2026-11-01', true), row('b', 'talking', '2026-11-02', true), row('c', 'talking', '2026-11-25', false), row('d', 'new', '2026-12-30', false), row('e', 'talking', '', false)];
++
++test('Overdue with a stage is the intersection; Due soon leaves overdue out; no filter is the total', () => {
++  assert.deepEqual(filterBoard(ROWS, { due: 'overdue' }, NOW).map((r) => r.org), ['a', 'b']);
++  assert.deepEqual(filterBoard(ROWS, { due: 'overdue', stage: 'talking' }, NOW).map((r) => r.org), ['b']);
++  assert.deepEqual(filterBoard(ROWS, { due: 'soon' }, NOW).map((r) => r.org), ['c']);
++  assert.equal(filterBoard(ROWS, {}, NOW).length, ROWS.length);
++  const byStage = ['new', 'talking'].reduce((n, s) => n + filterBoard(ROWS, { stage: s }, NOW).length, 0);
++  assert.equal(byStage, ROWS.length, 'the stage counts add up to the total; urgency is apart');
++});
+diff --git a/crm/tests/browser-board-scan.cjs b/crm/tests/browser-board-scan.cjs
+new file mode 100644
+index 0000000..3dc4830
+--- /dev/null
++++ b/crm/tests/browser-board-scan.cjs
+@@ -0,0 +1,58 @@
++// Browser check of PR #3 items 3 and 4 (the ChatGPT team's design review, Site__Tool__CRM PR #3, 952a053), demo mode:
++//   board: Overdue is not in the stage row but on its own Urgency line with Due soon; "Showing N of M" is always there;
++//   Overdue with a stage is the intersection; Clear all restores the total; back from a company the filter holds;
++//   owner names do not wrap; no sideways scroll; axe.
++//   Decisions: every option on a card says what it leads to (its "then", tied by aria-describedby), "No" says the lead
++//   is parked, and a link leads to the note before choosing; axe.
++//   node crm/tests/browser-board-scan.cjs   (built site at http://localhost:8765)
++// By cl-2.crm.dev@dinis gen 3, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const axe = async (p, at) => { const r = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa']).analyze(); for (const v of r.violations) errors.push(`${at}: axe ${v.id} (${v.nodes.length})`); };
++const total = async (p) => { const m = /Showing (\d+) of (\d+)/.exec(await p.textContent('#board-total').catch(() => '')); return m ? [+m[1], +m[2]] : null; };
++
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [1440, 390]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 } }), p = await ctx.newPage(), at = String(width);
++    p.on('pageerror', (e) => errors.push(`${at}: page error ${e.message}`));
++    await go(p, BASE + '#/board'); await settle(p, 'main h1');
++    check(!/Overdue/.test(await p.textContent('.stages')), `${at}: Overdue is still in the stage row`);
++    const urg = (await p.textContent('.urgency')).replace(/\s+/g, ' ');
++    const od = +(/Overdue (\d+)/.exec(urg) || [])[1], ds = /Due soon \d+/.test(urg);
++    check(od > 0 && ds, `${at}: the Urgency line reads "${urg}"`);
++    const all = await total(p); check(all && all[0] === all[1] && all[1] > 0, `${at}: no total with no filter (${all})`);
++    check(await p.$eval('table.grid td.owner', (td) => getComputedStyle(td).whiteSpace === 'nowrap').catch(() => false), `${at}: owner names can wrap`);
++    const sw = await p.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${at}: page is ${sw} px wide`);
++    await axe(p, `${at} board`);
++    // Overdue alone, then with a stage: the intersection.
++    await p.click('.urgency a.warn'); await settle(p, 'main h1');
++    const o = await total(p); check(o && o[0] === od && o[1] === all[1], `${at}: Overdue shows ${o} (expected ${od} of ${all[1]})`);
++    const stage = await p.$eval('table.grid tbody tr td:nth-child(2) a', (a) => new URL(a.href).hash.match(/stage=([a-z-]+)/)?.[1] || '');
++    await go(p, BASE + `#/board?due=overdue&stage=${stage}`); await settle(p, 'main h1');
++    const both = await total(p), stages = await p.$$eval('table.grid tbody tr td:nth-child(2)', (xs) => xs.map((x) => x.textContent.trim()));
++    const dues = await p.$$eval('table.grid tbody tr td:nth-child(6)', (xs) => xs.map((x) => /overdue,/.test(x.textContent)));
++    check(both && both[0] >= 1 && both[0] <= o[0] && dues.every(Boolean) && new Set(stages).size === 1, `${at}: Overdue with ${stage} is not the intersection (${both}, ${stages.join('/')})`);
++    // Back from a company, the filter holds.
++    await p.click('table.grid tbody tr td:first-child a'); await settle(p, 'main h1');
++    await p.goBack(); await settle(p, 'main h1');
++    const back = await total(p); check(back && back[0] === both[0] && /due=overdue/.test(p.url()), `${at}: back from a company the board shows ${back} at ${p.url()}`);
++    await p.click('#board-total a[href="#/board"]'); await settle(p, 'main h1');
++    const cleared = await total(p); check(cleared && cleared[0] === all[1], `${at}: Clear all shows ${cleared}`);
++    // Decisions: each option says what follows.
++    await go(p, BASE + '#/decisions'); await settle(p, 'main h1');
++    const opts = await p.$$eval('.d-opts-then li', (xs) => xs.map((li) => { const bt = li.querySelector('button'), d = bt?.getAttribute('aria-describedby'); return { label: bt?.textContent.trim(), then: d ? document.getElementById(d)?.textContent.trim() : '' }; }));
++    check(opts.length >= 3 && opts.every((x) => /^Then .+\.$/.test(x.then)), `${at}: options without their consequence: ${JSON.stringify(opts.filter((x) => !x.then)).slice(0, 200)}`);
++    check(opts.some((x) => x.label === 'No' && /park the lead/.test(x.then)), `${at}: "No" does not say the lead is parked`);
++    check(await p.$$eval('.d-card-wrap a', (as) => as.some((a) => /^Add a note first$/.test(a.textContent.trim()))), `${at}: no way to the note before choosing`);
++    await axe(p, `${at} decisions`);
++    await ctx.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-board-scan (Urgency apart from the stages, Showing N of M always, Overdue with a stage the intersection, Clear all restores, back keeps the filter, owners on one line; Decisions options say what follows, No parks, note first; axe; 390 and 1440)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/site/app/app.js b/site/app/app.js
+index 0991936..16323cc 100644
+--- a/site/app/app.js
++++ b/site/app/app.js
+@@ -356,13 +356,14 @@ function filterValue(k, v) { return k === 'stage' ? stageName(v) : k === 'owner'
+ function boardTable() {
+   const rows = leadBoard(CV(), NOW), f = boardQuery(), shown = filterBoard(rows, f, NOW);
+   const link = (patch, text, cls = '') => `<a class="${cls}" href="${esc(boardHref({ ...f, ...patch }))}">${text}</a>`;
+-  const counts = V.stages.map((s) => ({ ...s, n: rows.filter((r) => r.stage === s.id).length })), overdue = rows.filter((r) => r.overdue).length;
++  const counts = V.stages.map((s) => ({ ...s, n: rows.filter((r) => r.stage === s.id).length })), overdue = rows.filter((r) => r.overdue).length, soon = filterBoard(rows, { due: 'soon' }, NOW).length; // PR #3 item 4: urgency apart from the stages
+   const owners = [...new Set(rows.map((r) => r.owner).filter(Boolean))].sort(), kinds = [...new Set(rows.map((r) => r.kind).filter(Boolean))].sort();
+   const active = Object.entries(f);
+   return `<h1>${esc(boardTitle())}</h1>
+-  <p class="stages">${overdue ? link({ due: f.due === 'overdue' ? '' : 'overdue' }, `Overdue <strong>${overdue}</strong>`, 'stage warn' + (f.due === 'overdue' ? ' on' : '')) + ' ' : ''}${counts.map((s) => link({ stage: f.stage === s.id ? '' : s.id }, `${esc(s.name)} <strong>${s.n}</strong>`, `stage s-${esc(s.id)}${f.stage === s.id ? ' on' : ''}`)).join(' ')}</p>
++  <p class="stages" aria-label="Stages">${counts.map((s) => link({ stage: f.stage === s.id ? '' : s.id }, `${esc(s.name)} <strong>${s.n}</strong>`, `stage s-${esc(s.id)}${f.stage === s.id ? ' on' : ''}`)).join(' ')}</p>
+   <form class="board-search" id="board-search" role="search"><label for="bq">Search the board</label> <input id="bq" name="q" value="${esc(f.q || '')}" placeholder="company, owner, next step"> <button type="submit" class="quiet">Search</button></form>
+-  ${active.length ? `<p class="filters active-filters">Showing ${shown.length} of ${rows.length}: ${active.map(([k, v]) => link({ [k]: '' }, `${esc(FILTER_LABEL[k])}: ${esc(filterValue(k, v))} <span aria-hidden="true">×</span><span class="vh">remove</span>`, 'chip-on')).join(' ')} <a href="#/board">Clear all</a></p>` : ''}
++  <p class="filters urgency">Urgency: ${link({ due: f.due === 'overdue' ? '' : 'overdue' }, `Overdue <strong>${overdue}</strong>`, 'warn' + (f.due === 'overdue' ? ' on' : ''))} ${link({ due: f.due === 'soon' ? '' : 'soon' }, `Due soon <strong>${soon}</strong>`, f.due === 'soon' ? 'on' : '')}</p>
++  <p class="filters active-filters" id="board-total">Showing ${shown.length} of ${rows.length}${active.length ? `: ${active.map(([k, v]) => link({ [k]: '' }, `${esc(FILTER_LABEL[k])}: ${esc(filterValue(k, v))} <span aria-hidden="true">×</span><span class="vh">remove</span>`, 'chip-on')).join(' ')} <a href="#/board">Clear all</a>` : ''}</p>
+   ${addCompanyForm()}
+   <p class="filters">Owner: ${link({ owner: '' }, 'all', f.owner ? '' : 'on')} ${owners.map((o) => link({ owner: f.owner === o ? '' : o }, esc(o), o === f.owner ? 'on' : '')).join(' ')}${rows.some((r) => !r.owner) ? ' ' + link({ owner: f.owner === '-' ? '' : '-' }, 'no owner', f.owner === '-' ? 'on' : '') : ''}</p>
+   ${kinds.length > 1 ? `<p class="filters">Kind: ${link({ kind: '' }, 'all', f.kind ? '' : 'on')} ${kinds.map((k) => link({ kind: f.kind === k ? '' : k }, esc(k), k === f.kind ? 'on' : '')).join(' ')}</p>` : ''}
+@@ -371,7 +372,7 @@ function boardTable() {
+   <tbody>${shown.length ? shown.map((r) => `<tr>
+     <td><a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${(() => { const x = openDecisions().find((y) => y.org === r.org); return x ? ` <a class="badge q-wait${x.overdue ? ' q-overdue' : ''}" href="#/company/${esc(r.org)}">${x.overdue ? 'Question for you, overdue' : 'Question for you'}</a>` : ''; })()}<div class="muted small">${link({ kind: r.kind }, esc(r.kind))} · <a href="#/company/${esc(r.org)}">${r.people} ${r.people === 1 ? 'person' : 'people'}</a> · ${r.threads} ${r.threads === 1 ? 'thread' : 'threads'}</div></td>
+     <td>${link({ stage: r.stage }, esc(stageName(r.stage)), `stage s-${esc(r.stage)}`)}</td>
+-    <td>${r.owner ? link({ owner: r.owner }, esc(r.owner)) : link({ owner: '-' }, '–')}</td>
++    <td class="owner">${r.owner ? link({ owner: r.owner }, esc(r.owner)) : link({ owner: '-' }, '–')}</td>
+     <td>${r.draft.state === 'draft' ? draftBadge(r.draft, r.org) : link({ draft: r.draft.state }, { sent: 'Sent', none: 'No draft' }[r.draft.state] || esc(r.draft.state), `badge d-${esc(r.draft.state)}`)}</td>
+     <td>${day(r.last_contact?.date)} <span class="muted small">${r.last_contact ? (r.last_contact.direction === 'outbound' ? 'we wrote' : 'they wrote') : ''}</span>${r.waiting ? `<div class="small">${link({ waiting: '1' }, `${r.waiting.count === 1 ? '1 thread' : r.waiting.count + ' threads'} waiting, ${r.waiting.days} days`, 'warn')}</div>` : ''}</td>
+     <td>${esc(r.next_step || '–')}<div class="small">${r.next_step_due ? link({ due: r.overdue ? 'overdue' : 'soon' }, (r.overdue ? 'overdue, ' : 'due ') + r.next_step_due, r.overdue ? 'warn' : 'muted') : ''}</div></td>
+@@ -914,7 +915,8 @@ function decisionsPage() {
+   <section class="decisions-waiting" aria-labelledby="h-wait"><h2 id="h-wait">Waiting for you <b>${q.length}</b></h2>
+   ${q.length ? `<ul class="d-cards">${q.map((x) => `<li class="d-card-wrap"><p class="d-top">${x.d.one_way ? '<span class="badge">One way</span> ' : ''}<span class="badge d-tier t-${esc(x.tier)}">${tier(x.tier)}</span> ${dueText(x)} <a class="small" href="${esc(decisionHref(x.id))}">Open the decision</a></p>
+     <h3 class="d-q">${esc(dTitle(x.d))}</h3>${x.d.why ? `<p class="small">${esc(x.d.why)}</p>` : ''}
+-    <p class="d-opts">${(x.d.options || []).map((o) => `<button type="button" class="${o.id === x.d.recommendation ? 'you-primary' : 'quiet'}" data-answer-dec="${esc(x.id)}" data-option="${esc(o.id)}">${esc(o.label)}</button>`).join(' ')}</p>
++    <ul class="d-opts d-opts-then">${(x.d.options || []).map((o) => { const tid = `dt-${String(x.id).replace(/[^a-z0-9-]/gi, '-')}-${String(o.id).replace(/[^a-z0-9-]/gi, '-')}`; return `<li><button type="button" class="${o.id === x.d.recommendation ? 'you-primary' : 'quiet'}" data-answer-dec="${esc(x.id)}" data-option="${esc(o.id)}"${o.then ? ` aria-describedby="${tid}"` : ''}>${esc(o.label)}</button>${o.then ? ` <span class="small muted d-then" id="${tid}">Then ${esc(o.then)}.</span>` : ''}</li>`; }).join('')}</ul>
++    <p class="small"><a href="${esc(decisionHref(x.id))}">Add a note first</a> <span class="muted">(on the decision's page, before you choose)</span></p>
+     <details class="record"><summary>Show the record</summary><p class="small mono">${esc(x.id)}${x.d.decider ? ` · decider ${esc(x.d.decider)}` : ''}${x.d.asked_by ? ` · asked by ${esc(x.d.asked_by)}` : ''}${(x.d.refs || []).length ? ` · refs ${x.d.refs.map(esc).join(', ')}` : ''}</p></details></li>`).join('')}</ul>` : '<p class="muted">Nothing waits for you.</p>'}</section>
+   ${(() => { const ch = challengedDecisions(V); return ch.length ? `<section class="challenged" aria-labelledby="h-ch"><h2 id="h-ch">Challenged since you answered <b>${ch.length}</b></h2><ul class="d-cards">${ch.map((c) => `<li class="d-card"><p class="d-top"><span class="badge">${esc(c.label)}</span></p><h3 class="d-q"><a href="${esc(decisionHref(c.id))}">${esc(dTitle(decisionFor(V, c.id) || { question: c.title }))}</a></h3>${c.challenges[0] ? `<p class="small">Challenged by ${esc(c.challenges[0].by)}: ${esc(String(c.challenges[0].text).split('\n')[0])}</p>` : ''}<details class="record"><summary>Show the record</summary><p class="small mono">${esc(c.id)} · ${esc(c.state)} · ${c.challenges.map((x) => esc(x.id)).join(', ')}</p></details></li>`).join('')}</ul></section>` : ''; })()}
+   ${delegated.length ? `<section class="decided-for-you" aria-labelledby="h-for"><h2 id="h-for">Decided for you <b>${delegated.length}</b></h2><ul class="d-cards">${delegated.map((d) => { const o = (d.options || []).find((y) => y.id === d.delegated.option);
+diff --git a/site/app/style.css b/site/app/style.css
+index 778c6a5..fc7d4f7 100644
+--- a/site/app/style.css
++++ b/site/app/style.css
+@@ -893,3 +893,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+ .ab-words { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--line); color: var(--muted); }
+ .ab-page { border-top: 1px solid var(--line); padding: 6px 0; }
+ .ab-page > summary { cursor: pointer; }
++
++/* PR #3 items 3 and 4 (the ChatGPT team's design review): each Decisions card says what each answer leads to; the board's
++   owner names stay on one line. */
++.d-opts-then { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
++.d-opts-then li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
++.grid td.owner, .filters a { white-space: nowrap; }
+-- 
+2.43.0
+

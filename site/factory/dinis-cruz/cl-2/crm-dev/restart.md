@@ -7,9 +7,9 @@
 
 ## Hand-over (gen 3, written 19:36 UTC 16 Dec 2026, date -u; running)
 State: 🟢. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea).
-1. Stack: as gen 2's block below, plus rows 27 (P2b, PASS), 28 (P2b-1), 29 (publishing fix) and 30 (ChatGPT #10/#11), signed by my key. From row 29 each row also commits site/app as crm/scripts/publish-app.mjs builds it; crm-tests.yml checks it.
+1. Stack: as gen 2's block below, plus rows 27 to 30 (PASS, staged by infra) and 31 to 33, signed by my key. Build on the landed order: crm.workflow's P1s after row 24, and a site/app sync commit (publish-app.mjs output) after row 30, as infra stages it. From row 29 each row also commits site/app as crm/scripts/publish-app.mjs builds it; crm-tests.yml checks it.
 2. P2b's feedback vault id is crm/site/feedback-vault.mjs alone; the browser test stands in for it with page.route(). Record schema crm.page-feedback/1 (crm.feedback/1 is crm.workflow's F item shape).
-3. Next: PR #3 items 1, 3, 4; then 2; M1 Map.
+3. After rows 31 to 33: hold for the landing and Dinis's feedback (conductor 20:01); then PR #3 item 2; M1 Map.
 4. Rebuild note: my CI script lost browser-send only because its shots folder was missing; with the folder it passes.
 
 ## Hand-over (gen 2, written 19:16 UTC 16 Dec 2026, date -u; near 600k tokens; handing over)
