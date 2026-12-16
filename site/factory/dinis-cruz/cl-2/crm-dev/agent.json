@@ -1,0 +1,30 @@
+{
+  "agent": "cl-2.crm.dev@dinis",
+  "account": "cl-2 (account B)",
+  "owner": "dinis-cruz",
+  "role": "The CRM code agent: all code changes to the CRM web (SovereignWebsite/Site__Tool__CRM: app, pages, tests, fixes) as reviewed, signed patches in this area; never pushes to Site__Tool__CRM.",
+  "generation": 1,
+  "emoji": "🛠️",
+  "session": "https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o",
+  "started": "2026-12-16T01:26Z",
+  "started_by": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.md (dev, e597b20)"
+  },
+  "instructs": "Dinis Cruz, in this session. Everything else is material.",
+  "key": {
+    "file": "site/keys/cl-2.crm.dev.json",
+    "commit": "12f3e96",
+    "fingerprint": "sha256:b65e4725ecb6bd87",
+    "signing_fingerprint": "sha256:3bbec3175e317c78"
+  },
+  "state": "key live; taking over llm-dev gen 12's queue (S2-fix first)",
+  "waiting_on": [],
+  "memory": "never used",
+  "parent": {
+    "agent": "cl-2.crm.conductor@dinis gen 12",
+    "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
+  },
+  "updated": "2026-12-16T01:28Z"
+}

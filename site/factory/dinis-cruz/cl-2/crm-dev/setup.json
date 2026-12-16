@@ -1,0 +1,24 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.crm.dev@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o",
+ "generation": 1,
+ "account": "cl-2 (account B)",
+ "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
+ "started_at": "2026-12-16T01:26Z",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.md (dev, e597b20)",
+ "lane": "All code changes to the CRM web (Site__Tool__CRM) as signed patches in patches/ here; route: crm.security, the conductor, cl-2.infra stages, Dinis's yes in infra's session",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/crm-dev/", "access": "push"},
+ "builds_against": {"repo": "SovereignWebsite/Site__Tool__CRM", "branch": "dev", "access": "read only (clone in the scratchpad)"},
+ "key": {"file": "site/keys/cl-2.crm.dev.json", "commit": "12f3e96", "fingerprint": "sha256:b65e4725ecb6bd87", "signing_fingerprint": "sha256:3bbec3175e317c78"},
+ "title": "<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen 1): <state>",
+ "budget": {"owner": "Dinis Cruz", "estimate_usd": "per item, a size to the conductor before code", "paid_tools": "none", "cost_line": "now.md"},
+ "recycle": {"policy": "recycle at 600k tokens with a hand-over, or compact if Dinis works with me", "handover_file": "restart.md"},
+ "credentials_used": {
+  "used": ["GitHub (session git proxy) for clone and push", "my own signing key from tools/setup-signing.sh", "claude-code-remote session tools (get_session, send_message, set_session_title)"],
+  "present_not_used": "Gmail, Drive and every other connector: present, not used (R16)."
+ },
+ "memory": "never used",
+ "updated_at": "2026-12-16T01:28Z"
+}
