@@ -1,0 +1,719 @@
+From 9c87e2e7566e1a914c691067df72b8be65ec9958 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 02:25:47 +0000
+Subject: [PATCH] crm: I1, read the inbox on the Gmail page, read only; and the
+ page loads again
+
+Dinis, 16 Dec 2026, in cl-2.crm.dev's session: "the ability to access the inbox"; asked how, "Build now, wire later". On the Gmail page (own origin), "Your inbox (read only)": its own sign-in on its own press asking exactly gmail.readonly, with G0's checks (single-use state, exact scope, tokeninfo, account domain), the token in page memory only, revoked on Disconnect. The newest 25 conversations, Gmail search, Older; a conversation's messages as plain text only (text/plain, or the HTML stripped to text; never rendered, no remote pictures, no links followed), hidden characters flagged, 64 KB a message, attachments by name and size only; Find them in the CRM (the address after '#') and Open in Gmail. api.mjs adds threads list and get only: nothing changes, moves or sends mail. Works once Dinis adds the OAuth client id to config.mjs; until then it says Not set up yet and never goes to Google.
+
+Fix: the page's build copied vault.js without the modules it now imports (writeresult.mjs from RB1, vault-cache.mjs from C1), so the Gmail page has stayed blank since they landed. Copied now, with a test that walks the page's imports.
+
+Tests: gmail-inbox.test.mjs (9), browser-gmail-inbox.cjs (new, stand-in Google, 390 and 1440, axe, added to crm-tests.yml). 608/608.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml               |   2 +-
+ crm/gmail/README.md                           |   3 +-
+ crm/gmail/api.mjs                             |  15 ++-
+ crm/gmail/gmail.css                           |  10 ++
+ crm/gmail/gmail.js                            |  90 +++++++++++--
+ crm/gmail/inbox.mjs                           |  89 +++++++++++++
+ crm/gmail/index.html                          |  16 +++
+ crm/gmail/oauth.mjs                           |  11 +-
+ crm/scripts/build-gmail.mjs                   |   4 +-
+ crm/tests/browser-gmail-inbox.cjs             |  96 ++++++++++++++
+ crm/tests/gmail-inbox.test.mjs                | 123 ++++++++++++++++++
+ crm/tests/gmail.test.mjs                      |   2 +-
+ .../__pycache__/envelope_v3.cpython-313.pyc   | Bin 0 -> 3542 bytes
+ 13 files changed, 444 insertions(+), 17 deletions(-)
+ create mode 100644 crm/gmail/inbox.mjs
+ create mode 100644 crm/tests/browser-gmail-inbox.cjs
+ create mode 100644 crm/tests/gmail-inbox.test.mjs
+ create mode 100644 crm/tools/__pycache__/envelope_v3.cpython-313.pyc
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index d04f04a..62bc9a1 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -60,7 +60,7 @@ jobs:
+           echo "== browser-vault-app"
+           node crm/tests/browser-vault-app.cjs crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/vault-app"
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/gmail/README.md b/crm/gmail/README.md
+index 094e958..ec6367c 100644
+--- a/crm/gmail/README.md
++++ b/crm/gmail/README.md
+@@ -6,8 +6,9 @@ An experiment, off by default (`experiment.json`, for the shared Experiments lis
+ - `oauth.mjs`: G0. Redirect sign-in (no Google script), gmail.compose only, single-use state, exact-scope check, tokeninfo and account checks. The token is kept in memory only; Disconnect revokes it at Google.
+ - `api.mjs`: the only calls to Google (tokeninfo, revoke, profile, drafts create, get, delete). No send.
+ - `add.mjs`: G1. Re-checks the sign-off against the approvers pinned in `config.mjs` (APPROVERS, signing fingerprints; empty until the keeper adds them with Dinis's yes, and until then no draft passes); the vault's key record only supplies the key, the person's basis and the Gmail tool's rules; writes `drafts/<id>.placed.json`, shown first, never the draft.
++- `inbox.mjs`: I1, the inbox read only (Dinis, 16 Dec 2026). Its own sign-in on its own press, exactly gmail.readonly, the same G0 checks, the token in memory only; threads list and get only; mail shown as plain text only (HTML stripped, never rendered, no remote pictures), hidden characters flagged, 64 KB a message, attachments by name only; "Find them in the CRM" passes the sender's address after '#'.
+ - `index.html`, `gmail.js`, `gmail.css`: the page. CSP `default-src 'none'`, no inline script, Referrer-Policy no-referrer, hidden when framed.
+ 
+-Build: `node crm/scripts/build-gmail.mjs [out] [own-origin|crm-origin]` (default `crm/_build/gmail`). Tests: `node --test crm/tests/gmail.test.mjs` (made-up mail, a stand-in for Google). On its own origin the host should also send `frame-ancestors 'none'` as a header where it can.
++Build: `node crm/scripts/build-gmail.mjs [out] [own-origin|crm-origin]` (default `crm/_build/gmail`). Tests: `node --test crm/tests/gmail.test.mjs crm/tests/gmail-inbox.test.mjs` and `node crm/tests/browser-gmail-inbox.cjs` (made-up mail, a stand-in for Google). On its own origin the host should also send `frame-ancestors 'none'` as a header where it can.
+ 
+ By cl-2.crm.gmail@dinis. Apache-2.0.
+diff --git a/crm/gmail/api.mjs b/crm/gmail/api.mjs
+index 7c9bc1d..9a32f88 100644
+--- a/crm/gmail/api.mjs
++++ b/crm/gmail/api.mjs
+@@ -1,5 +1,5 @@
+ // The only calls the Gmail page makes to Google, with fetch passed in, so tests run them against a stand-in. Endpoints:
+-// oauth2.googleapis.com (tokeninfo, revoke) and gmail.googleapis.com (users.getProfile, users.drafts create, get, delete).
++// oauth2.googleapis.com (tokeninfo, revoke) and gmail.googleapis.com (users.getProfile, users.drafts create, get, delete; I1: users.threads list and get, read only).
+ // There is no sending here: neither Gmail's message send nor its draft send (tests/gmail.test.mjs reads this file to keep it so). The token is passed in
+ // for each call and never kept by this module. By cl-2.crm.gmail@dinis gen 2, 9 Dec 2026. Apache-2.0.
+ import { TOKENINFO, REVOKE } from './oauth.mjs';
+@@ -38,5 +38,18 @@ const draftId = (id) => { if (!/^[A-Za-z0-9_-]{1,200}$/.test(id || '')) throw ne
+ export const getDraft = (fetchFn, token, id) => call(fetchFn, `${GMAIL}/drafts/${draftId(id)}?format=metadata`, token);
+ export const deleteDraft = (fetchFn, token, id) => call(fetchFn, `${GMAIL}/drafts/${draftId(id)}`, token, { method: 'DELETE' });
+ 
++// I1, the inbox, read only (gmail.readonly): threads.list and threads.get. Nothing here changes, labels, moves or
++// deletes mail. q is Gmail's own search words, sent as a query parameter to Gmail only.
++const threadId = (id) => { if (!/^[0-9a-f]{1,32}$/.test(id || '')) throw new Error('not a Gmail thread id'); return id; };
++export function listThreads(fetchFn, token, { q = '', pageToken = '', max = 25 } = {}) {
++  const u = new URLSearchParams({ maxResults: String(Math.min(Math.max(1, max | 0), 50)) });
++  if (q) u.set('q', String(q).slice(0, 500));
++  if (pageToken) { if (!/^[A-Za-z0-9_-]{1,200}$/.test(pageToken)) throw new Error('not a Gmail page token'); u.set('pageToken', pageToken); }
++  return call(fetchFn, `${GMAIL}/threads?${u}`, token);
++}
++export const threadHeads = (fetchFn, token, id) => call(fetchFn, `${GMAIL}/threads/${threadId(id)}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date`, token);
++export const getThread = (fetchFn, token, id) => call(fetchFn, `${GMAIL}/threads/${threadId(id)}?format=full`, token);
++export const openThreadInGmail = (id) => `https://mail.google.com/mail/u/0/#all/${threadId(id)}`;
++
+ // Open in Gmail: the draft's own compose window (by its message id), in the signed-in account.
+ export const openInGmail = (messageId) => `https://mail.google.com/mail/u/0/#drafts?compose=${encodeURIComponent(messageId)}`;
+diff --git a/crm/gmail/gmail.css b/crm/gmail/gmail.css
+index 551f606..d809931 100644
+--- a/crm/gmail/gmail.css
++++ b/crm/gmail/gmail.css
+@@ -11,3 +11,13 @@ pre { white-space: pre-wrap; word-break: break-word; border: 1px solid var(--lin
+ .muted, .note { color: var(--muted); }
+ .bad { color: var(--bad); }
+ .ok { color: var(--ok); }
++/* I1, the inbox (read only). */
++.threads { list-style: none; padding: 0; margin: 0.5rem 0; }
++.threads li { border-bottom: 1px solid var(--line); padding: 0.25rem 0; }
++.threads li.unread strong { text-decoration: underline; }
++button.thread { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 0.25rem 0; margin: 0; cursor: pointer; }
++button.thread span { display: block; overflow-wrap: anywhere; }
++.snippet { margin: 0; overflow-wrap: anywhere; }
++.small { font-size: 0.9rem; }
++.message { border-top: 1px dashed var(--line); padding-top: 0.5rem; }
++pre.mail { max-height: 60vh; overflow: auto; }
+diff --git a/crm/gmail/gmail.js b/crm/gmail/gmail.js
+index 64b6bad..ab54ca5 100644
+--- a/crm/gmail/gmail.js
++++ b/crm/gmail/gmail.js
+@@ -1,8 +1,9 @@
+-// The Add to Gmail page (G0 Connect, G1 Add to Gmail). Wiring only: the checks are in oauth.mjs, api.mjs and add.mjs.
++// The Add to Gmail page (G0 Connect, G1 Add to Gmail) and the inbox, read only (I1, cl-2.crm.dev, 16 Dec 2026). Wiring only: the checks are in oauth.mjs, api.mjs and add.mjs.
+ // The Gmail token, the vault key and the write token live in this module's variables only: never in storage, never in
+ // the URL after the first line below runs. By cl-2.crm.gmail@dinis gen 2, 9 Dec 2026. Apache-2.0.
+ import { CONFIG } from './config.mjs';
+-import { authUrl, newState, keepState, takeState, parseFragment, tokenInfoProblems, accountProblems } from './oauth.mjs';
++import { authUrl, newState, keepState, takeState, keepWant, takeWant, parseFragment, tokenInfoProblems, accountProblems } from './oauth.mjs';
++import { threadRow, messageView, addressOf, crmSearch } from './inbox.mjs';
+ import * as API from './api.mjs';
+ import { pinnedKeys, addCheck, placedFile, unplacedFile, placedFor, readGmailVault as readVault } from './add.mjs';
+ import { openVault, readAll, writeFiles } from './vault.js';
+@@ -17,26 +18,37 @@ const $ = (s) => document.querySelector(s);
+ const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.append(...kids); return e; };
+ const say = (sel, text, cls = 'muted') => { const e = $(sel); e.textContent = text; e.className = cls; };
+ const WANT = 'crm.gmail.draft';
+-let TOKEN = '', VAULT = null, V = null, PINNED = [];
++let TOKEN = '', READ = '', NEXT = '', VAULT = null, V = null, PINNED = [];
+ 
+ function nowIso() { return new Date().toISOString().replace(/\.\d+Z$/, 'Z'); }
+ 
+ async function connect() {
+   if (!CONFIG.client_id) return say('#g-status', 'Not set up yet: this page has no Google sign-in client. Nothing was sent to Google.', 'bad');
+   const state = newState(crypto.getRandomValues(new Uint8Array(16)));
+-  keepState(sessionStorage, state);
++  keepState(sessionStorage, state); keepWant(sessionStorage, 'compose');
+   const id = $('#d-id').value.trim(); if (id) sessionStorage.setItem(WANT, id);
+   location.assign(authUrl(CONFIG, state, 'compose'));
+ }
+ 
++// I1: the inbox, read only, its own token on its own press.
++function connectRead() {
++  if (!CONFIG.client_id) return say('#i-status', 'Not set up yet: this page has no Google sign-in client. Nothing was sent to Google.', 'bad');
++  const state = newState(crypto.getRandomValues(new Uint8Array(16)));
++  keepState(sessionStorage, state); keepWant(sessionStorage, 'inbox');
++  location.assign(authUrl(CONFIG, state, 'inbox'));
++}
++
+ async function arrive() {
+-  const a = parseFragment(HASH, takeState(sessionStorage), 'compose');
++  const want = takeWant(sessionStorage);
++  const at = want === 'inbox' ? '#i-status' : '#g-status';
++  const a = parseFragment(HASH, takeState(sessionStorage), want);
+   if (a.none) return;
+-  if (a.error) return say('#g-status', a.error, 'bad');
+-  say('#g-status', 'Checking the token with Google…');
+-  const bad = tokenInfoProblems(await API.tokenInfo(fetch, a.token), CONFIG, 'compose');
++  if (a.error) return say(at, a.error, 'bad');
++  say(at, 'Checking the token with Google…');
++  const bad = tokenInfoProblems(await API.tokenInfo(fetch, a.token), CONFIG, want);
+   if (!bad.length) { try { bad.push(...accountProblems(await API.profile(fetch, a.token), CONFIG)); } catch (e) { bad.push(e.message); } }
+-  if (bad.length) { await API.revoke(fetch, a.token).catch(() => {}); return say('#g-status', 'Not used, and revoked: ' + bad.join('; '), 'bad'); }
++  if (bad.length) { await API.revoke(fetch, a.token).catch(() => {}); return say(at, 'Not used, and revoked: ' + bad.join('; '), 'bad'); }
++  if (want === 'inbox') { READ = a.token; say('#i-status', 'Connected: read only, for this tab. Disconnect when you are done.', 'ok'); $('#i-connect').hidden = true; $('#i-disconnect').hidden = false; $('#i-box').hidden = false; return listInbox(); }
+   TOKEN = a.token;
+   say('#g-status', 'Connected: drafts only, for this tab. Disconnect when you are done.', 'ok');
+   $('#g-connect').hidden = true; $('#g-disconnect').hidden = false;
+@@ -49,6 +61,59 @@ async function disconnect() {
+   say('#g-status', r.ok ? 'Disconnected, and revoked at Google.' : 'Forgotten here; Google did not confirm the revoke: remove access at myaccount.google.com.', r.ok ? 'muted' : 'bad');
+ }
+ 
++async function disconnectRead() {
++  const t = READ; READ = ''; NEXT = '';
++  $('#i-connect').hidden = false; $('#i-disconnect').hidden = true; $('#i-box').hidden = true;
++  $('#i-list').replaceChildren(); $('#i-thread').replaceChildren();
++  const r = t ? await API.revoke(fetch, t).catch(() => ({ ok: false })) : { ok: true };
++  say('#i-status', r.ok ? 'Disconnected, and revoked at Google.' : 'Forgotten here; Google did not confirm the revoke: remove access at myaccount.google.com.', r.ok ? 'muted' : 'bad');
++}
++
++async function listInbox(more = false) {
++  if (!READ) return;
++  if (!more) { NEXT = ''; $('#i-list').replaceChildren(); $('#i-thread').replaceChildren(); }
++  say('#i-status', 'Reading your inbox…');
++  let page;
++  try { page = await API.listThreads(fetch, READ, { q: $('#i-q').value.trim(), pageToken: more ? NEXT : '' }); }
++  catch (e) { return say('#i-status', 'Not read: ' + e.message, 'bad'); }
++  const ids = (page.threads || []).map((t) => t.id);
++  const rows = await Promise.all(ids.map((id) => API.threadHeads(fetch, READ, id).then(threadRow, () => null)));
++  for (const r of rows.filter(Boolean)) {
++    const li = el('li', { class: r.unread ? 'unread' : '' });
++    const b = el('button', { type: 'button', class: 'thread', 'data-id': r.id }, el('strong', {}, r.subject), el('span', { class: 'small muted' }, ` ${r.from} · ${r.date}${r.count > 1 ? ` · ${r.count} messages` : ''}`));
++    b.addEventListener('click', () => openThread(r.id));
++    li.append(b, el('p', { class: 'small muted snippet' }, r.snippet));
++    $('#i-list').append(li);
++  }
++  NEXT = page.nextPageToken || '';
++  $('#i-more').hidden = !NEXT;
++  const n = $('#i-list').children.length;
++  say('#i-status', `Connected: read only. ${n} conversation${n === 1 ? '' : 's'} shown${NEXT ? '; press Older for more' : ''}.`, 'ok');
++}
++
++async function openThread(id) {
++  const out = $('#i-thread'); out.replaceChildren(el('p', { class: 'muted' }, 'Opening…'));
++  let t; try { t = await API.getThread(fetch, READ, id); } catch (e) { return out.replaceChildren(el('p', { class: 'bad' }, 'Not opened: ' + e.message)); }
++  const msgs = (t.messages || []).map(messageView);
++  const art = el('article', { 'aria-labelledby': 'i-subject' });
++  art.append(el('h3', { id: 'i-subject' }, msgs[0]?.subject || '(no subject)'));
++  for (const m of msgs) {
++    const sec = el('section', { class: 'message' });
++    sec.append(el('p', { class: 'small' }, `From: ${m.from}`), el('p', { class: 'small muted' }, `To: ${m.to}${m.cc ? `; Cc: ${m.cc}` : ''} · ${m.date}`));
++    if (m.hidden) sec.append(el('p', { class: 'bad' }, 'This message holds hidden or direction-changing characters: read it with care.'));
++    if (m.fromHtml) sec.append(el('p', { class: 'small muted' }, 'Shown as text from the HTML version; pictures and links are not loaded.'));
++    sec.append(el('pre', { class: 'mail' }, m.text));
++    if (m.cut) sec.append(el('p', { class: 'small muted' }, 'Cut at 64 KB here; open it in Gmail for the rest.'));
++    if (m.attachments.length) sec.append(el('p', { class: 'small muted' }, 'Attachments (not opened here): ' + m.attachments.map((a) => `${a.name} (${Math.ceil(a.size / 1024)} KB)`).join(', ')));
++    const addr = addressOf(m.from);
++    if (addr) sec.append(el('a', { href: crmSearch(CONFIG.crm, addr), target: '_blank', rel: 'noopener noreferrer' }, `Find ${addr} in the CRM`));
++    art.append(sec);
++  }
++  art.append(el('p', {}, el('a', { href: API.openThreadInGmail(id), target: '_blank', rel: 'noopener noreferrer' }, 'Open in Gmail')));
++  out.replaceChildren(art);
++  art.querySelector('h3').setAttribute('tabindex', '-1'); art.querySelector('h3').focus();
++}
++
+ async function openIt() {
+   const key = $('#v-key').value.trim(); $('#v-key').value = '';
+   if (!key) return say('#v-status', 'Give the vault key first.', 'bad');
+@@ -126,9 +191,14 @@ if (!FRAMED) {
+   sessionStorage.removeItem(WANT);
+   if (/^[A-Za-z0-9._-]{1,80}$/.test(want)) $('#d-id').value = want;
+   $('#g-connect').addEventListener('click', connect);
++  $('#i-connect').addEventListener('click', connectRead);
++  $('#i-disconnect').addEventListener('click', disconnectRead);
++  $('#i-search').addEventListener('click', () => listInbox());
++  $('#i-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') listInbox(); });
++  $('#i-more').addEventListener('click', () => listInbox(true));
+   $('#g-disconnect').addEventListener('click', disconnect);
+   $('#v-open').addEventListener('click', openIt);
+   $('#d-check').addEventListener('click', check);
+-  addEventListener('pagehide', () => { TOKEN = ''; VAULT = null; V = null; });
++  addEventListener('pagehide', () => { TOKEN = ''; READ = ''; VAULT = null; V = null; });
+   arrive();
+ }
+diff --git a/crm/gmail/inbox.mjs b/crm/gmail/inbox.mjs
+new file mode 100644
+index 0000000..8b35d87
+--- /dev/null
++++ b/crm/gmail/inbox.mjs
+@@ -0,0 +1,89 @@
++// I1: the inbox, read only, as pure functions over Gmail's answers (no page access), so tests run them. Mail is shown as
++// plain text only: the text/plain part, or tags stripped from the HTML part; never HTML, never a remote image, never a
++// followed link. Hidden and direction-changing characters are flagged; a message's text is cut at 64 KB; attachments are
++// listed by name and size only and never fetched. Dinis, 16 Dec 2026: "the ability to access the inbox" (only he sends).
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++
++export const MAX_TEXT = 64 * 1024;
++// Bidi controls, zero-width and other invisible characters (as the CRM flags them in drafts, R38-4a).
++export const HIDDEN = /[‪-‮⁦-⁩​-‏⁠-⁤﻿­]/;
++
++export const header = (msg, name) => {
++  const h = (msg?.payload?.headers || []).find((x) => String(x?.name || '').toLowerCase() === name.toLowerCase());
++  return h ? String(h.value || '') : '';
++};
++
++// Gmail's snippets come HTML-escaped; turn the common entities back into text (shown with textContent only).
++export function decodeEntities(s) {
++  return String(s || '').replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (m, e) => {
++    const k = e.toLowerCase();
++    if (k[0] === '#') { const n = k[1] === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : ''; }
++    return { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }[k];
++  });
++}
++
++// One row of the list, from a threads.get?format=metadata answer: the last message's From, Subject, Date.
++export function threadRow(t) {
++  const msgs = Array.isArray(t?.messages) ? t.messages : [];
++  const last = msgs[msgs.length - 1] || {};
++  const first = msgs[0] || {};
++  return {
++    id: String(t?.id || ''),
++    from: header(last, 'From'),
++    subject: header(first, 'Subject') || '(no subject)',
++    date: header(last, 'Date'),
++    count: msgs.length,
++    snippet: decodeEntities(t?.snippet || last.snippet || ''),
++    unread: msgs.some((m) => (m.labelIds || []).includes('UNREAD')),
++  };
++}
++
++export function b64urlToText(data) {
++  const b = String(data || '').replace(/-/g, '+').replace(/_/g, '/');
++  try { const bin = atob(b); const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0)); return new TextDecoder('utf-8', { fatal: false }).decode(bytes); }
++  catch { return ''; }
++}
++
++// HTML to plain text: drop head, style and script with their contents, turn block ends into line breaks, drop every
++// other tag, decode entities, tidy blank lines. The result is only ever shown as text.
++export function htmlToText(html) {
++  let s = String(html || '');
++  s = s.replace(/<(head|style|script|title)\b[\s\S]*?<\/\1\s*>/gi, '');
++  s = s.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|tr|h[1-6]|blockquote)\s*>/gi, '\n');
++  s = s.replace(/<[^>]*>/g, '');
++  s = decodeEntities(s);
++  return s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
++}
++
++// Walk a message's parts: the first text/plain body wins, else the first text/html stripped; attachments by name.
++export function messageText(msg) {
++  const plain = [], html = [], attachments = [];
++  const walk = (p, depth = 0) => {
++    if (!p || depth > 20) return;
++    const mime = String(p.mimeType || '').toLowerCase();
++    if (p.filename) attachments.push({ name: String(p.filename).slice(0, 200), size: Number(p.body?.size || 0) });
++    else if (mime === 'text/plain' && p.body?.data) plain.push(b64urlToText(p.body.data));
++    else if (mime === 'text/html' && p.body?.data) html.push(b64urlToText(p.body.data));
++    for (const c of p.parts || []) walk(c, depth + 1);
++  };
++  walk(msg?.payload);
++  let text = plain.length ? plain.join('\n') : html.length ? htmlToText(html.join('\n')) : decodeEntities(msg?.snippet || '');
++  text = text.replace(/\r\n?/g, '\n');
++  const cut = text.length > MAX_TEXT;
++  if (cut) text = text.slice(0, MAX_TEXT);
++  return { text, cut, hidden: HIDDEN.test(text), fromHtml: !plain.length && html.length > 0, attachments };
++}
++
++export function messageView(msg) {
++  return { from: header(msg, 'From'), to: header(msg, 'To'), cc: header(msg, 'Cc'), date: header(msg, 'Date'), subject: header(msg, 'Subject'), ...messageText(msg) };
++}
++
++// The address in a From header ("Name <a@b>" or "a@b"), lower case, or '' if none looks like one.
++export function addressOf(from) {
++  const m = String(from || '').match(/<([^<>\s]+@[^<>\s]+)>/) || String(from || '').match(/([^\s<>"',;]+@[^\s<>"',;]+)/);
++  const a = m ? m[1].toLowerCase() : '';
++  return /^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(a) ? a : '';
++}
++
++// The CRM's live search for an address, after '#', so no server sees it.
++export const crmSearch = (crmBase, address) => (address ? `${crmBase}#/search?q=${encodeURIComponent(address)}` : '');
+diff --git a/crm/gmail/index.html b/crm/gmail/index.html
+index c42cc6c..865cfa9 100644
+--- a/crm/gmail/index.html
++++ b/crm/gmail/index.html
+@@ -29,6 +29,22 @@
+   <h1>Add to Gmail</h1>
+   <p class="note">An experiment, off by default. This page puts a signed-off Outbox draft into your own Gmail drafts. It never sends: you send from Gmail yourself. Your Gmail access stays in this tab's memory and is gone when you close it.</p>
+ 
++  <section aria-labelledby="h-inbox">
++    <h2 id="h-inbox">Your inbox (read only)</h2>
++    <p class="note">Reads your Gmail in this tab, with its own read-only access: nothing is changed, moved or sent, and nothing is kept once you close the tab. Mail is shown as plain text; pictures and links in it are not loaded.</p>
++    <p id="i-status" class="muted">Not connected.</p>
++    <button type="button" id="i-connect">Read my inbox</button>
++    <button type="button" id="i-disconnect" hidden>Disconnect</button>
++    <div id="i-box" hidden>
++      <label for="i-q">Search your mail (Gmail's own search words)</label>
++      <input id="i-q" type="search" autocomplete="off" spellcheck="false">
++      <button type="button" id="i-search">Search</button>
++      <ul id="i-list" class="threads"></ul>
++      <button type="button" id="i-more" hidden>Older</button>
++      <div id="i-thread"></div>
++    </div>
++  </section>
++
+   <section aria-labelledby="h-connect">
+     <h2 id="h-connect">1. Gmail</h2>
+     <p id="g-status" class="muted">Not connected.</p>
+diff --git a/crm/gmail/oauth.mjs b/crm/gmail/oauth.mjs
+index 7536e69..a549796 100644
+--- a/crm/gmail/oauth.mjs
++++ b/crm/gmail/oauth.mjs
+@@ -11,9 +11,12 @@ export const AUTH_ENDPOINT = 'https://accounts.google.com/o/oauth2/v2/auth';
+ export const TOKENINFO = 'https://oauth2.googleapis.com/tokeninfo';
+ export const REVOKE = 'https://oauth2.googleapis.com/revoke';
+ export const COMPOSE_SCOPE = 'https://www.googleapis.com/auth/gmail.compose';
+-// The scopes this page may ever ask for, by POC. Only G1's is here: G2 to G8 add theirs only on the page's own origin.
+-export const SCOPES = { compose: COMPOSE_SCOPE };
++// I1 (Dinis 16 Dec 2026, "the ability to access the inbox"; cl-2.crm.dev): read only, its own token on its own press.
++export const READ_SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
++// The scopes this page may ever ask for, by POC, each as a separate token: G1's compose and I1's inbox read.
++export const SCOPES = { compose: COMPOSE_SCOPE, inbox: READ_SCOPE };
+ export const STATE_KEY = 'crm.gmail.state';
++export const WANT_KEY = 'crm.gmail.want';
+ 
+ export const newState = (randomBytes) => Array.from(randomBytes, (b) => b.toString(16).padStart(2, '0')).join('');
+ 
+@@ -30,6 +33,10 @@ export function authUrl(cfg, state, want = 'compose') {
+ // reading it removes it, so a replayed or second answer finds none.
+ export function keepState(store, state) { store.setItem(STATE_KEY, state); }
+ export function takeState(store) { const s = store.getItem(STATE_KEY); store.removeItem(STATE_KEY); return s || ''; }
++// Which scope the attempt asked for (compose or inbox), kept beside the state and used once the same way; anything else
++// reads as compose, so an unknown value never widens what the answer is checked against.
++export function keepWant(store, want) { store.setItem(WANT_KEY, want); }
++export function takeWant(store) { const w = store.getItem(WANT_KEY); store.removeItem(WANT_KEY); return w === 'inbox' ? 'inbox' : 'compose'; }
+ 
+ // Google's answer from the fragment: { none } | { error } | { token, expiresIn, scope }. want: the scope asked for.
+ export function parseFragment(hash, expectedState, want = 'compose') {
+diff --git a/crm/scripts/build-gmail.mjs b/crm/scripts/build-gmail.mjs
+index 93b8f1e..15bf954 100644
+--- a/crm/scripts/build-gmail.mjs
++++ b/crm/scripts/build-gmail.mjs
+@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
+ import { configFor, HOME } from '../gmail/config.mjs';
+ 
+ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+-const SRC = ['config.mjs', 'oauth.mjs', 'api.mjs', 'add.mjs', 'gmail.js', 'gmail.css'];
++const SRC = ['config.mjs', 'oauth.mjs', 'api.mjs', 'add.mjs', 'inbox.mjs', 'gmail.js', 'gmail.css'];
+ 
+ export function buildGmail(out = join(ROOT, 'crm/_build/gmail'), home = HOME) {
+   const cfg = configFor(home);
+@@ -22,6 +22,8 @@ export function buildGmail(out = join(ROOT, 'crm/_build/gmail'), home = HOME) {
+   writeFileSync(join(out, 'index.html'), readFileSync(join(ROOT, 'crm/gmail/index.html'), 'utf8').replaceAll('__URL__', cfg.redirect_uri));
+   cpSync(join(ROOT, 'crm/model/crm.mjs'), join(out, 'crm.mjs'));
+   cpSync(join(ROOT, 'crm/site/vault.js'), join(out, 'vault.js'));
++  // vault.js's own imports (RB1, C1): without them the page's module graph fails and the page stays blank (found by I1).
++  for (const f of ['writeresult.mjs', 'vault-cache.mjs']) cpSync(join(ROOT, 'crm/site', f), join(out, f));
+   cpSync(join(ROOT, 'crm/vendor/gmail-signoff/e31d4c2/signoff.mjs'), join(out, 'signoff.mjs'));
+   cpSync(join(ROOT, 'crm/vendor/gmail-send/e31d4c2/send.js'), join(out, 'gmail-send.js'));
+   cpSync(join(ROOT, 'crm/vendor/sg-vault'), join(out, 'vendor/sg-vault'), { recursive: true });
+diff --git a/crm/tests/browser-gmail-inbox.cjs b/crm/tests/browser-gmail-inbox.cjs
+new file mode 100644
+index 0000000..93f7f95
+--- /dev/null
++++ b/crm/tests/browser-gmail-inbox.cjs
+@@ -0,0 +1,96 @@
++// Browser check of I1, the inbox read only on the Gmail page (Dinis, 16 Dec 2026: "the ability to access the inbox"). The
++// page is built to a temp folder and served here; Google is a stand-in (Playwright routes): its consent screen answers
++// at once with a made-up read-only token, tokeninfo and Gmail answer with made-up mail at example domains. The built
++// config gets a test client id in the route only. At 390 and 1440: Read my inbox, the list, search, Older, a thread shown
++// as plain text (a script and a remote picture in its HTML do nothing), Find in the CRM, Disconnect revokes; axe.
++//   node crm/tests/browser-gmail-inbox.cjs [shots-dir]
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const http = require('node:http');
++const fs = require('node:fs');
++const path = require('node:path');
++const os = require('node:os');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++
++const ROOT = path.join(__dirname, '..', '..');
++const PORT = 8781, BASE = `http://localhost:${PORT}/`;
++const READ = 'https://www.googleapis.com/auth/gmail.readonly';
++const TOKEN = 'test-read-token-not-real';
++const b64u = (s) => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++const hdrs = (o) => Object.entries(o).map(([name, value]) => ({ name, value }));
++const THREADS = Array.from({ length: 30 }, (_, i) => ({ id: (0x18c00000 + i).toString(16), from: i === 0 ? 'Ana Example <ana@example.com>' : `Person ${i} <p${i}@example.net>`, subject: i === 0 ? 'The plan for Thursday' : `Note ${i}` }));
++const thread = (t, full) => ({ id: t.id, snippet: `About ${t.subject} &amp; more`, messages: [{ id: t.id + 'a', labelIds: t.id === THREADS[0].id ? ['UNREAD'] : [], payload: { mimeType: 'multipart/alternative', headers: hdrs({ From: t.from, To: 'me@example.org', Subject: t.subject, Date: 'Tue, 15 Dec 2026 10:00:00 +0000' }), parts: full ? [{ mimeType: 'text/html', body: { data: b64u('<p>Hello Dinis,</p><script>window.__pwned=1</script><img src="https://tracker.example.com/p.gif"><p>Thursday at 10?</p>') } }, { mimeType: 'application/pdf', filename: 'agenda.pdf', body: { size: 4096 } }] : [] } }] });
++
++const out = path.join(os.tmpdir(), 'gmail-inbox-site-' + process.pid);
++require('node:child_process').execFileSync('node', [path.join(ROOT, 'crm/scripts/build-gmail.mjs'), out]);
++const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
++const srv = http.createServer((req, res) => { let p = decodeURIComponent(new URL(req.url, BASE).pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(out, p); if (!f.startsWith(out) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); });
++
++let failed = 0;
++// Polls from Node: Playwright 1.49's waitForFunction evaluates a string, which this page's CSP (no unsafe-eval) refuses.
++const until = async (fn, ms = 15000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await new Promise((r) => setTimeout(r, 100)); } throw new Error('timed out waiting'); };
++const check = (ok, what, extra = '') => { console.log(`${what} ${ok ? 'ok' : 'FAIL ' + extra}`); if (!ok) failed++; };
++
++(async () => {
++  await new Promise((r) => srv.listen(PORT, r));
++  const browser = await chromium.launch();
++  for (const width of [390, 1440]) {
++    const ctx = await browser.newContext({ viewport: { width, height: 900 } });
++    const page = await ctx.newPage();
++    const errors = []; page.on('pageerror', (e) => errors.push(e.message));
++    const google = { revoked: 0, queries: [], pageTokens: [], tracker: 0 };
++    await page.route(`${BASE}config.mjs`, async (r) => { const t = fs.readFileSync(path.join(out, 'config.mjs'), 'utf8').replace("export const CLIENT_ID = '';", "export const CLIENT_ID = '123-test.apps.googleusercontent.com';").replace("origin: 'https://gmail.crm.tool.sovereignweb.site', path: '/'", `origin: 'http://localhost:${PORT}', path: '/'`); r.fulfill({ contentType: 'text/javascript', body: t }); });
++    await page.route('https://accounts.google.com/**', (r) => { const u = new URL(r.request().url()); check(u.searchParams.get('scope') === READ, `[${width}] asks Google for gmail.readonly only`, u.searchParams.get('scope')); r.fulfill({ status: 302, headers: { location: `${u.searchParams.get('redirect_uri')}#access_token=${TOKEN}&token_type=Bearer&expires_in=3599&scope=${encodeURIComponent(READ)}&state=${u.searchParams.get('state')}` } }); });
++    await page.route('https://oauth2.googleapis.com/tokeninfo', (r) => r.fulfill({ json: { aud: '123-test.apps.googleusercontent.com', scope: READ, expires_in: '3500' } }));
++    await page.route('https://oauth2.googleapis.com/revoke', (r) => { google.revoked++; r.fulfill({ status: 200, body: '' }); });
++    await page.route('https://tracker.example.com/**', (r) => { google.tracker++; r.abort(); });
++    await page.route('https://gmail.googleapis.com/**', (r) => {
++      const u = new URL(r.request().url()); const auth = r.request().headers().authorization;
++      if (auth !== `Bearer ${TOKEN}` || r.request().method() !== 'GET') return r.fulfill({ status: 403, json: { error: { message: 'stand-in refused' } } });
++      if (u.pathname.endsWith('/profile')) return r.fulfill({ json: { emailAddress: 'dinis@riskmandate.ai' } });
++      if (u.pathname.endsWith('/threads')) { google.queries.push(u.searchParams.get('q') || ''); google.pageTokens.push(u.searchParams.get('pageToken') || ''); const q = u.searchParams.get('q'); const list = q ? THREADS.filter((t) => t.subject.includes('plan')) : u.searchParams.get('pageToken') ? THREADS.slice(25) : THREADS.slice(0, 25); return r.fulfill({ json: { threads: list.map((t) => ({ id: t.id })), nextPageToken: !q && !u.searchParams.get('pageToken') ? 'page2' : undefined } }); }
++      const m = u.pathname.match(/\/threads\/([0-9a-f]+)$/); const t = m && THREADS.find((x) => x.id === m[1]);
++      if (!t) return r.fulfill({ status: 404, json: { error: { message: 'no such thread' } } });
++      return r.fulfill({ json: thread(t, u.searchParams.get('format') === 'full') });
++    });
++    await page.goto(BASE);
++    await page.click('#i-connect');
++    await page.waitForSelector('#i-list li', { timeout: 15000 });
++    check((await page.textContent('#i-status')).includes('read only'), `[${width}] connected, read only`);
++    check(!(await page.url()).includes(TOKEN), `[${width}] the token is out of the address bar`);
++    check(await page.locator('#i-list li').count() === 25, `[${width}] 25 conversations listed`, String(await page.locator('#i-list li').count()));
++    check((await page.textContent('#i-list li:first-child')).includes('The plan for Thursday') && (await page.textContent('#i-list li:first-child')).includes('& more'), `[${width}] subject, sender and snippet as text`);
++    await page.click('#i-more'); await until(async () => (await page.locator('#i-list li').count()) === 30);
++    check(google.pageTokens.includes('page2'), `[${width}] Older reads the next page`);
++    check(await page.locator('#i-more').isHidden(), `[${width}] no Older after the last page`);
++    await page.fill('#i-q', 'plan'); await page.press('#i-q', 'Enter');
++    await until(async () => (await page.locator('#i-list li').count()) === 1);
++    check(google.queries.includes('plan'), `[${width}] search goes to Gmail as its own words`);
++    await page.click('#i-list button.thread');
++    await page.waitForSelector('#i-thread article pre.mail');
++    const txt = await page.textContent('#i-thread pre.mail');
++    check(/Hello Dinis,\s+Thursday at 10\?/.test(txt) && !/[<>]/.test(txt), `[${width}] the message as plain text`, txt);
++    check(await page.evaluate(() => !window.__pwned && !document.querySelector('#i-thread script, #i-thread img')), `[${width}] its script and picture do nothing`);
++    check(google.tracker === 0, `[${width}] the remote picture was never fetched`);
++    check((await page.textContent('#i-thread')).includes('agenda.pdf (4 KB)'), `[${width}] attachment by name and size only`);
++    const find = await page.getAttribute('#i-thread a[href*="#/search"]', 'href');
++    check(find === 'https://crm.tool.sovereignweb.site/app/#/search?q=ana%40example.com', `[${width}] Find in the CRM, the address after #`, find);
++    const res = await new AxeBuilder({ page }).analyze();
++    check(!res.violations.length, `[${width}] axe finds nothing`, res.violations.map((v) => v.id).join(' '));
++    const sw = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
++    check(sw, `[${width}] no sideways scroll`);
++    if (process.argv[2]) { fs.mkdirSync(process.argv[2], { recursive: true }); await page.screenshot({ path: path.join(process.argv[2], `inbox-${width}.png`), fullPage: true }); }
++    check(await page.evaluate(() => !JSON.stringify({ ...sessionStorage }).includes('test-read') && !JSON.stringify({ ...localStorage }).includes('test-read')), `[${width}] the token is in no storage`);
++    await page.click('#i-disconnect'); await until(async () => /Disconnected/.test(await page.textContent('#i-status')));
++    check(google.revoked === 1 && await page.locator('#i-box').isHidden() && !(await page.textContent('body')).includes('Thursday at 10'), `[${width}] Disconnect revokes and clears the mail`);
++    check(!errors.length, `[${width}] no page errors`, errors.join(' | '));
++    await ctx.close();
++  }
++  // Not set up: no client id, so nothing goes to Google.
++  const ctx = await browser.newContext(); const page = await ctx.newPage(); let went = 0;
++  await page.route('https://accounts.google.com/**', (r) => { went++; r.abort(); });
++  await page.goto(BASE); await page.click('#i-connect');
++  check(/Not set up yet/.test(await page.textContent('#i-status')) && went === 0, 'without a client id it says so and never goes to Google');
++  await browser.close(); srv.close(); fs.rmSync(out, { recursive: true, force: true });
++  console.log(failed ? `${failed} FAILED` : 'all passed'); process.exit(failed ? 1 : 0);
++})().catch((e) => { console.error('FAILED', e); process.exit(1); });
+diff --git a/crm/tests/gmail-inbox.test.mjs b/crm/tests/gmail-inbox.test.mjs
+new file mode 100644
+index 0000000..476cb0f
+--- /dev/null
++++ b/crm/tests/gmail-inbox.test.mjs
+@@ -0,0 +1,123 @@
++// Tests for I1, the inbox read only on the Gmail page (Dinis, 16 Dec 2026: "the ability to access the inbox"), with
++// made-up mail at reserved example domains and a stand-in for Google: no real token, no call to Google.
++// By cl-2.crm.dev@dinis gen 1, 16 Dec 2026. Apache-2.0.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync, mkdtempSync } from 'node:fs';
++import { join } from 'node:path';
++import { tmpdir } from 'node:os';
++import { buildGmail } from '../scripts/build-gmail.mjs';
++
++const OUT = buildGmail(mkdtempSync(join(tmpdir(), 'gmail-inbox-')));
++const G = (f) => import(join(OUT, f));
++const O = await G('oauth.mjs'), A = await G('api.mjs'), I = await G('inbox.mjs'), C = await G('config.mjs');
++const CFG = C.configFor('own-origin', '123-test.apps.googleusercontent.com');
++const STATE = 'cd'.repeat(16);
++const FAKE = 'test-token-not-real';
++const b64u = (s) => Buffer.from(s, 'utf8').toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
++
++test('I1: the inbox asks for exactly gmail.readonly, as its own token', () => {
++  const u = new URL(O.authUrl(CFG, STATE, 'inbox'));
++  assert.equal(u.searchParams.get('scope'), 'https://www.googleapis.com/auth/gmail.readonly');
++  assert.equal(u.searchParams.get('response_type'), 'token');
++  assert.equal(u.searchParams.get('include_granted_scopes'), 'false');
++  assert.equal(u.searchParams.get('access_type'), null);
++  assert.deepEqual(Object.keys(O.SCOPES).sort(), ['compose', 'inbox']);
++  const ok = O.parseFragment(`#access_token=${FAKE}&token_type=Bearer&expires_in=3599&scope=${encodeURIComponent(O.READ_SCOPE)}&state=${STATE}`, STATE, 'inbox');
++  assert.equal(ok.token, FAKE);
++  // compose granted when inbox was asked, or both together: refused.
++  assert.ok(O.parseFragment(`#access_token=${FAKE}&token_type=Bearer&scope=${encodeURIComponent(O.COMPOSE_SCOPE)}&state=${STATE}`, STATE, 'inbox').error);
++  assert.ok(O.parseFragment(`#access_token=${FAKE}&token_type=Bearer&scope=${encodeURIComponent(O.READ_SCOPE + ' ' + O.COMPOSE_SCOPE)}&state=${STATE}`, STATE, 'inbox').error);
++  assert.ok(O.parseFragment(`#access_token=${FAKE}&token_type=Bearer&scope=${encodeURIComponent(O.READ_SCOPE)}&state=${STATE}`, STATE, 'compose').error, 'a read token is never taken as compose');
++  const info = { aud: CFG.client_id, scope: O.READ_SCOPE, expires_in: '3000' };
++  assert.deepEqual(O.tokenInfoProblems(info, CFG, 'inbox'), []);
++  assert.ok(O.tokenInfoProblems(info, CFG, 'compose').length);
++});
++
++test('I1: which scope was asked is kept beside the state, used once, and anything odd reads as compose', () => {
++  const m = new Map(); const store = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) };
++  O.keepWant(store, 'inbox'); assert.equal(O.takeWant(store), 'inbox'); assert.equal(O.takeWant(store), 'compose');
++  O.keepWant(store, 'send'); assert.equal(O.takeWant(store), 'compose');
++});
++
++test('I1: only threads list and get, read only; ids and page tokens checked; token in the header only', async () => {
++  const calls = [];
++  const f = async (url, init) => { calls.push({ url, init }); return { ok: true, status: 200, json: async () => ({ threads: [{ id: '18c0ffee' }], nextPageToken: 'n1' }) }; };
++  const page = await A.listThreads(f, FAKE, { q: 'from:ana@example.com', max: 500 });
++  assert.equal(page.nextPageToken, 'n1');
++  const u = new URL(calls[0].url);
++  assert.equal(u.pathname, '/gmail/v1/users/me/threads');
++  assert.equal(u.searchParams.get('maxResults'), '50');
++  assert.equal(u.searchParams.get('q'), 'from:ana@example.com');
++  assert.equal(calls[0].init.method, undefined, 'a GET');
++  assert.equal(calls[0].init.headers.Authorization, `Bearer ${FAKE}`);
++  assert.ok(!calls[0].url.includes(FAKE));
++  assert.equal(calls[0].init.credentials, 'omit'); assert.equal(calls[0].init.referrerPolicy, 'no-referrer');
++  await A.threadHeads(f, FAKE, '18c0ffee'); assert.match(calls[1].url, /threads\/18c0ffee\?format=metadata&metadataHeaders=From/);
++  await A.getThread(f, FAKE, '18c0ffee'); assert.match(calls[2].url, /threads\/18c0ffee\?format=full$/);
++  assert.throws(() => A.getThread(f, FAKE, '../drafts'), /thread id/);
++  assert.throws(() => A.listThreads(f, FAKE, { pageToken: 'a b' }), /page token/);
++  const src = readFileSync(join(OUT, 'api.mjs'), 'utf8');
++  assert.ok(!/\/(modify|batchModify|trash|untrash|import|send)\b|\/labels\b|\/messages['"`?\/]/.test(src), 'api.mjs changes no mail and reads threads only');
++  assert.equal(A.openThreadInGmail('18c0ffee'), 'https://mail.google.com/mail/u/0/#all/18c0ffee');
++});
++
++const MSG = (parts, headers = {}) => ({ id: 'm1', labelIds: ['INBOX'], snippet: 'It&#39;s ready &amp; waiting', payload: { mimeType: 'multipart/alternative', headers: Object.entries({ From: 'Ana Example <ANA@example.com>', To: 'me@example.org', Subject: 'The plan', Date: 'Tue, 15 Dec 2026 10:00:00 +0000', ...headers }).map(([name, value]) => ({ name, value })), parts } });
++
++test('I1: a row from metadata: last sender, first subject, count, unread, snippet as text', () => {
++  const r = I.threadRow({ id: 't1', snippet: 'It&#39;s ready &amp; waiting &lt;b&gt;', messages: [MSG([]), { ...MSG([], { From: 'Bo <bo@example.net>', Subject: 'Re: The plan' }), labelIds: ['UNREAD'] }] });
++  assert.equal(r.subject, 'The plan'); assert.equal(r.from, 'Bo <bo@example.net>'); assert.equal(r.count, 2); assert.equal(r.unread, true);
++  assert.equal(r.snippet, "It's ready & waiting <b>");
++  assert.equal(I.threadRow({ id: 't2', messages: [] }).subject, '(no subject)');
++});
++
++test('I1: text/plain wins; HTML only is stripped to text, never kept as HTML; attachments by name only', () => {
++  const m = I.messageView(MSG([{ mimeType: 'text/plain', body: { data: b64u('Hello Ana,\r\nsee you.') } }, { mimeType: 'text/html', body: { data: b64u('<p>Hello</p>') } }, { mimeType: 'application/pdf', filename: 'deck.pdf', body: { size: 20480, attachmentId: 'x' } }]));
++  assert.equal(m.text, 'Hello Ana,\nsee you.'); assert.equal(m.fromHtml, false);
++  assert.deepEqual(m.attachments, [{ name: 'deck.pdf', size: 20480 }]);
++  const h = I.messageView(MSG([{ mimeType: 'text/html', body: { data: b64u('<html><head><style>p{}</style><script>alert(1)</script></head><body><p>Hi &amp; welcome</p><img src="https://tracker.example.com/p.gif"><a href="https://example.com/x">link</a><br>Bye</body></html>') } }]));
++  assert.equal(h.fromHtml, true);
++  assert.equal(h.text, 'Hi & welcome\nlink\nBye');
++  assert.ok(!/[<>]|alert|tracker/.test(h.text));
++  const nested = I.messageView(MSG([{ mimeType: 'multipart/mixed', parts: [{ mimeType: 'multipart/alternative', parts: [{ mimeType: 'text/plain', body: { data: b64u('deep text') } }] }] }]));
++  assert.equal(nested.text, 'deep text');
++  assert.equal(I.messageView(MSG([])).text, "It's ready & waiting", 'no body: the snippet, as text');
++});
++
++test('I1: hidden characters flagged; text cut at 64 KB', () => {
++  assert.equal(I.messageView(MSG([{ mimeType: 'text/plain', body: { data: b64u('pay ‮otni‬ now') } }])).hidden, true);
++  assert.equal(I.messageView(MSG([{ mimeType: 'text/plain', body: { data: b64u('plain') } }])).hidden, false);
++  const big = I.messageView(MSG([{ mimeType: 'text/plain', body: { data: b64u('x'.repeat(70000)) } }]));
++  assert.equal(big.cut, true); assert.equal(big.text.length, I.MAX_TEXT);
++});
++
++test('I1: the sender\'s address, and the CRM search link carries it only after #', () => {
++  assert.equal(I.addressOf('Ana Example <ANA@example.com>'), 'ana@example.com');
++  assert.equal(I.addressOf('bo@example.net'), 'bo@example.net');
++  assert.equal(I.addressOf('"Weird" <not an address>'), '');
++  assert.equal(I.crmSearch(CFG.crm, 'ana@example.com'), 'https://crm.tool.sovereignweb.site/app/#/search?q=ana%40example.com');
++  assert.equal(I.crmSearch(CFG.crm, ''), '');
++});
++
++test('I1: the page shows mail with textContent only, keeps the read token in memory only, and has its own section', () => {
++  const js = readFileSync(join(OUT, 'gmail.js'), 'utf8'), html = readFileSync(join(OUT, 'index.html'), 'utf8');
++  assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(js), 'no HTML insertion');
++  assert.ok(!/(local|session)Storage\.setItem\([^)]*READ/.test(js), 'the read token is never stored');
++  assert.match(js, /pagehide', \(\) => \{ TOKEN = ''; READ = '';/);
++  assert.match(html, /id="i-connect">Read my inbox</);
++  assert.match(html, /read only/);
++});
++
++test('the Gmail page build holds every module its scripts import (vault.js grew writeresult.mjs and vault-cache.mjs)', () => {
++  const seen = new Set(); const todo = ['gmail.js'];
++  while (todo.length) {
++    const f = todo.pop(); if (seen.has(f)) continue; seen.add(f);
++    const src = readFileSync(join(OUT, f), 'utf8');
++    for (const m of src.matchAll(/^\s*import[^'"]*['"](\.\/[^'"]+)['"]/gm)) {
++      const dep = join(f, '..', m[1]).replace(/^\.\//, '');
++      assert.ok(readFileSync(join(OUT, dep), 'utf8').length > 0, `${f} imports ${m[1]}, which the build must copy`);
++      todo.push(dep);
++    }
++  }
++  assert.ok(seen.has('writeresult.mjs') && seen.has('vault-cache.mjs'));
++});
+diff --git a/crm/tests/gmail.test.mjs b/crm/tests/gmail.test.mjs
+index 32f2127..8424416 100644
+--- a/crm/tests/gmail.test.mjs
++++ b/crm/tests/gmail.test.mjs
+@@ -35,7 +35,7 @@ test('gmail page: the main CRM page CSP is unchanged', () => {
+ });
+ 
+ test('gmail page: no send call anywhere in its own code, and only the agreed hosts', () => {
+-  for (const f of ['oauth.mjs', 'api.mjs', 'add.mjs', 'gmail.js', 'config.mjs']) {
++  for (const f of ['oauth.mjs', 'api.mjs', 'add.mjs', 'inbox.mjs', 'gmail.js', 'config.mjs']) {
+     const src = readFileSync(join(OUT, f), 'utf8');
+     assert.ok(!/messages\/send|messages\.send|drafts\/send|drafts\.send|\/send['"`?]/.test(src), `${f} sends nothing`);
+     assert.ok(!/refresh_token['"]?\s*:|access_type=offline|localStorage\.setItem/.test(src) || f === 'oauth.mjs', `${f} keeps nothing at rest`);
+diff --git a/crm/tools/__pycache__/envelope_v3.cpython-313.pyc b/crm/tools/__pycache__/envelope_v3.cpython-313.pyc
+new file mode 100644
+index 0000000000000000000000000000000000000000..fba2ecb3ef6c79fa4837c02ef809066436ba7ba8
+GIT binary patch
+literal 3542
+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
+G=lmB$F2D@{
+
+literal 0
+HcmV?d00001
+
+-- 
+2.43.0
+

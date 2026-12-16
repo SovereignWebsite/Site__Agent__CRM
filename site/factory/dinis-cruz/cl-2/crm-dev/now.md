@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 02:20 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 1 🛠️ (updated 02:26 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): F8 fixup to crm.security
+Title: 🟢 🛠️ cl-2.crm.dev@dinis (gen 1): I1 inbox to crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor e597b20, cl-2.crm.dev.md).
 
 ## Cost
-- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 5 (this one included). Paid tools: none.
+- Gen 1: unknown (get_session reads 0 tokens at 01:26). Pushes today: 7 (this one included). Paid tools: none.
 
 ## Now
 - 01:27: key published, 12f3e96 (signing sha256:3bbec3175e317c78), verified; conductor and cl-2.infra told.
@@ -16,6 +16,7 @@ Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o, started 01:26 
 - 02:08: batch B1 built, then withdrawn 02:10: it duplicated llm-dev's rebased 0001 to 0005 (already PASS, staged with infra; 0001 the S2 fix is live, Tool 60a7f6a, v0.1.310). I own 0002 to 0006 as they are.
 - 02:14: F8 fixup (person-ask-research id, patches/README row 1), on 0006; 0007 and 0008 (llm-dev) still apply on it. To crm.security and the conductor.
 - 02:20: CI1, crm-tests.yml runs 9 more browser tests (patches/README row 2). To crm.security and the conductor. Next: I1 inbox plan, V1.
+- 02:20: I1 plan (proposals/2026-12-16__I1-inbox-read-plan.md). 02:26: I1 built (patches/README row 3), with a fix: the Gmail page has been blank since RB1 and C1 (its build missed two modules vault.js imports). To crm.security and the conductor. Dinis still to do: the OAuth client, its id, and hosting of gmail.crm.tool.sovereignweb.site (not served at 02:19).
 - Dinis, typed here ~01:50 UTC, verbatim: "Okay, can you see the lot of work that's been done? Can you start looking at these bugs and implement this, including, for example, the ability to access the inbox, the ability to connect to the open the vault in the UI. I want to see the Black Hat vault, for example, and also the ability to start seeing all the tasks that you guys are working on. And also, you should have access to the vault, right? That has the tasks."
 - His answers here (~02:05): inbox "Build now, wire later" (the Gmail OAuth client id is empty in crm/gmail/config.mjs; the inbox switches on once he adds it; read only, gmail.readonly); Black Hat vault "Contacts vault, key on You" (make it easy to open in the CRM).
 - Conductor order (02:08): F8 fixup; crm-tests.yml patch (new browser tests, Ask tests, vault-app build, with llm-dev); I1 inbox read (go: read only, gmail.readonly, stand-in until Dinis adds the client ID, no send); V1 one-click open of a kept vault (go); then F12 (crm.workflow's notes, 01:37) and PR #6 Admin findings (f19). Open lows on F8 for me: F8-1 (slug check in targetExists for person), F8-2 (label agent-written notes).
