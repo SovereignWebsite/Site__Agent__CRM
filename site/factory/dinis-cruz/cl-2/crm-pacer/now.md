@@ -1,6 +1,6 @@
 # cl-2.crm.pacer: now
 
-Updated 17:16 UTC 16 Dec 2026.
+Updated 18:16 UTC 16 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
@@ -76,3 +76,8 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Woken: crm.workflow, to write f09 and the owner change.
 - Waiting on Dinis: the landing yes in infra; f07 Google client ID and Gmail host; f12 screenshot; F1(b) data source.
 - Cost: 14.35 USD, 394,692 tokens (get_session 17:15). This wake about 0.4 USD.
+
+## Pulse 11, 18:14 UTC 16 Dec (22 tasks; 11 done)
+- Moved: crm.workflow wrote f09 (17:15) and new f22 (H1, 17:26). crm.dev gen 2 (now.md 18:05): F9 and H1 PASS by crm.security; VK built (row 19, Tool 7a6e256), with crm.security gen 6; next check-pages.mjs, then row 20 (F6 line, crmWarnings), PR #3 items. Nothing woken.
+- Waiting on Dinis: the landing yes in infra's session; the Gmail page host (crm.security E-1 keeps it off the CRM origin) and Google client ID (f07); f12 screenshot; F1(b) data source.
+- Cost: 17.99 USD, 413,769 tokens (get_session 18:15). This wake about 3.6 USD: the tools reconnected again and the whole context was re-cached. Asked the conductor to recycle me (hand-over in restart.md); a fresh session would wake for well under 1 USD.
