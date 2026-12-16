@@ -11,6 +11,8 @@ R1 (lane put to Dinis ~15:25 UTC 15 Dec 2026: "I test the whole CRM workflow end
 - Prepare mail as Gmail drafts only. Dinis sends every email himself (Dinis, ~15:24 UTC 15 Dec 2026, in this session: "for now only me sends emails, and at most the CRM creates  drafts"). I never send.
 - Keep this area and a cost line in now.md; report to my parent by send_message, one line each.
 
+- Feedback lane (crm.security B-4, Site__Agent__Security 47423cf): file only crm.feedback/1 records whose signature verifies; before a page item would carry words naming a private person or company, paraphrase them or ask Dinis.
+
 ## I never
 - Merge or rewrite another day's files (day 1 belongs to cl-2.crm.blackhat-eu gen 4; days 2 and 3 are archived, so I ask my parent).
 - Hold people data anywhere but my session until the vault is sealed to me; put people data in Git.
