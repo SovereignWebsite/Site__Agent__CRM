@@ -1,0 +1,80 @@
+From 9f2bc5b9f4af94c386c254c376850fea4de6f6ce Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 18:56:03 +0000
+Subject: [PATCH] crm: E drafts only, the CRM's links say Drafts and open
+ Sovereign Mail's Draft page (on row 22)
+
+Dinis Cruz, asked Keep Send or Drafts only: "Drafts only" (cl-2.crm.workflow's session, ~18:42 UTC 16 Dec). The Gmail
+tool's page is now /app/draft/ and never sends; crm.security gen 6's D-4 wording:
+- More: "Email (Inbox, Drafts, Received)".
+- A person's Write to them: "Or write a Gmail draft in Sovereign Mail", /app/draft/#to=<address> (still after '#'),
+  "it saves a draft, and you send it from Gmail yourself".
+Tests: ux-menu, browser-person (the new path and words), home-nav, ux. 642/642.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/site/app.js              | 2 +-
+ crm/site/firstvisit.mjs      | 2 +-
+ crm/tests/browser-person.cjs | 4 ++--
+ crm/tests/ux-menu.test.mjs   | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 9343a5e..7556916 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -600,7 +600,7 @@ function personWriteBox(id) {
+     <label>Text <textarea id="e-text" rows="6" required></textarea></label>
+     <button type="submit">Show what will be written</button> <span id="form-error" class="warn"></span>
+     <p class="muted small">It goes to the Outbox, to be signed off and added to your Gmail drafts with the Gmail tool; you send it from Gmail. Nothing is sent from here.</p></form></details>
+-  <p class="small"><a href="${esc(FV.EMAIL_SITE)}/app/send/#to=${encodeURIComponent(p.emails[0])}" target="_blank" rel="noopener noreferrer" id="write-in-mail">Or write it in Sovereign Mail and send it yourself ↗</a> <span class="muted">(your Gmail, in a new tab; you see it before you press Send)</span></p>`;
++  <p class="small"><a href="${esc(FV.EMAIL_SITE)}/app/draft/#to=${encodeURIComponent(p.emails[0])}" target="_blank" rel="noopener noreferrer" id="write-in-mail">Or write a Gmail draft in Sovereign Mail ↗</a> <span class="muted">(your Gmail, in a new tab; it saves a draft, and you send it from Gmail yourself)</span></p>`;
+ }
+ function writeEmailForm(c) {
+   if (!canEdit() || !c.contacts.length) return '';
+diff --git a/crm/site/firstvisit.mjs b/crm/site/firstvisit.mjs
+index 3ca9e99..6c8e9a1 100644
+--- a/crm/site/firstvisit.mjs
++++ b/crm/site/firstvisit.mjs
+@@ -166,7 +166,7 @@ export const icon = (id) => `<svg class="i" aria-hidden="true" focusable="false"
+ // E (Dinis Cruz, 16 Dec 2026: "use the existing Gmail tool site for the email pages"): Email, Sovereign Mail's own site, in
+ // a new tab, never an iframe or script of it here; in More, after the pages. A fixed address, nothing from a vault.
+ export const EMAIL_SITE = 'https://gmail.google.tool.sovereignweb.site';
+-export const emailLink = () => `<a href="${EMAIL_SITE}/app/mailbox/" target="_blank" rel="noopener noreferrer" class="nav-out">${icon('outbox')}<span class="lbl">Email (Inbox, Send, Received) ↗</span></a>`;
++export const emailLink = () => `<a href="${EMAIL_SITE}/app/mailbox/" target="_blank" rel="noopener noreferrer" class="nav-out">${icon('outbox')}<span class="lbl">Email (Inbox, Drafts, Received) ↗</span></a>`;
+ export function menuHtml(menu, { hrefs, esc, current = null, email = false }) {
+   // Icon navigation (cl-2.crm.designer, Dinis Cruz ~02:07 UTC 8 Dec 2026: "start using the little icons ... so you have more
+   // space"): each link carries its icon from the sprite in index.html and its title as text in span.lbl, so the name is
+diff --git a/crm/tests/browser-person.cjs b/crm/tests/browser-person.cjs
+index b6b2128..fb48b0c 100644
+--- a/crm/tests/browser-person.cjs
++++ b/crm/tests/browser-person.cjs
+@@ -98,9 +98,9 @@ const axeIds = async (page) => (await new AxeBuilder({ page }).include('#main').
+       await p.goto(`${ORIGIN}/#/person/p02`); await p.waitForSelector('#main h1');
+       check(tag, 'E1: no basis, no form, and it says where to record one', await p.locator('#write-email').count() === 0 && /No basis for email is recorded for them yet/.test(await p.locator('#main').textContent()));
+       await p.goto(`${ORIGIN}/#/person/p01`); await p.waitForSelector('#main h1');
+-      // E: beside the form, Send in Sovereign Mail (its own site, new tab, no opener or referrer), To after '#' only.
++      // E: beside the form, a Gmail draft in Sovereign Mail (its own site, new tab, no opener or referrer), To after '#' only.
+       const wm = await p.$eval('#write-in-mail', (x) => ({ href: x.getAttribute('href'), target: x.target, rel: x.rel })).catch(() => null);
+-      check(tag, 'E: Write to them offers Send in Sovereign Mail with To after #', !!wm && /^https:\/\/gmail\.google\.tool\.sovereignweb\.site\/app\/send\/#to=[^?#]+(@|%40)[^?#]+$/.test(wm.href) && wm.target === '_blank' && wm.rel === 'noopener noreferrer', JSON.stringify(wm));
++      check(tag, 'E: Write to them offers a Gmail draft in Sovereign Mail with To after #', !!wm && /^https:\/\/gmail\.google\.tool\.sovereignweb\.site\/app\/draft\/#to=[^?#]+(@|%40)[^?#]+$/.test(wm.href) && wm.target === '_blank' && wm.rel === 'noopener noreferrer', JSON.stringify(wm));
+       await p.click('text=Write to them'); await p.fill('#e-subject', 'Made-up subject'); await p.fill('#e-text', 'Made-up text.');
+       await p.click('#write-email button[type=submit]'); await p.waitForSelector('#pending', { timeout: 5000 }).catch(() => {});
+       const pend = (await p.locator('#pending').textContent().catch(() => '')) || '';
+diff --git a/crm/tests/ux-menu.test.mjs b/crm/tests/ux-menu.test.mjs
+index e25380c..afe56c3 100644
+--- a/crm/tests/ux-menu.test.mjs
++++ b/crm/tests/ux-menu.test.mjs
+@@ -182,6 +182,6 @@ test('E: the owner\'s More ends with Email, Sovereign Mail\'s own site in a new
+   const m = { items: [{ id: 'today', title: 'Today' }], more: [{ id: 'import', title: 'Import' }] };
+   const on = FV.menuHtml(m, { hrefs: HREFS, esc, email: true }), off = FV.menuHtml(m, { hrefs: HREFS, esc });
+   assert.ok(on.includes('<a href="https://gmail.google.tool.sovereignweb.site/app/mailbox/" target="_blank" rel="noopener noreferrer" class="nav-out">'));
+-  assert.ok(on.indexOf('Email (Inbox, Send, Received)') > on.indexOf('Import'), 'after the pages, inside More');
++  assert.ok(on.indexOf('Email (Inbox, Drafts, Received)') > on.indexOf('Import'), 'after the pages, inside More');
+   assert.ok(!off.includes('gmail.google.tool'));
+ });
+-- 
+2.43.0
+

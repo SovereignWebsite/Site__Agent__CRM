@@ -1,0 +1,107 @@
+From 91d18f53095a89560906134a3afb591cbedb2f9c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 18:57:42 +0000
+Subject: [PATCH] crm/tools: check-pages refuses unknown fields and publishes
+ only known ones; agent names end where they end (P1-1, P1-2)
+
+cl-2.crm.security gen 6's conditions on row 21 (Site__Agent__Security e24c989):
+- P1-1 (medium): a field the schema does not have, at any level (page.json, the item, source, links[], history[]), is
+  refused; pagesJson publishes only the schema's fields, so nothing unscanned reaches /data/pages.json.
+- P1-2 (low): the agent-name strip stops at the name's end, so jo@dinis.example.org is an email address again.
+Tests: check-pages.test (+2: each level refused and nothing unknown published; the address after the fix, agent names
+still pass). 644/644; crm.workflow's 55 drafts still pass; leak scan OK.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/check-pages.test.mjs | 18 ++++++++++++++++++
+ crm/tools/check-pages.mjs      | 20 ++++++++++++++++++--
+ 2 files changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/crm/tests/check-pages.test.mjs b/crm/tests/check-pages.test.mjs
+index 392575f..e1e5487 100644
+--- a/crm/tests/check-pages.test.mjs
++++ b/crm/tests/check-pages.test.mjs
+@@ -85,3 +85,21 @@ test('the real crm/pages/: every page the router has (and those outside it) has
+   assert.deepEqual(r.errors, []);
+   assert.equal(r.pages.length, ids.length);
+ });
++
++test('P1-1: a field the schema does not have is refused at every level, and only known fields are published', () => {
++  const refused = (x, re, p = page('board')) => assert.match(run(tree([['board', p, [item('board', '0001', x)]]]), { ids: ['board'] }).errors.join('\n'), re);
++  const leak = 'call +44 20 7946 0958, jane@example.com';
++  refused({ extra: leak }, /extra is not a crm\.page-item\/1 field/);
++  refused({ source: { by: 'Dinis Cruz', at: '2026-12-15T14:57Z', where: 'x', note: leak } }, /source\.note is not a field/);
++  refused({ links: [{ kind: 'task', ref: 'F9', note: leak }] }, /links\[0\]\.note is not a field/);
++  refused({ history: [{ status: 'asked', at: '2026-12-15T14:57Z', by: 'cl-2.crm.workflow@dinis', note: leak }] }, /history\[0\]\.note is not a field/);
++  refused({}, /notes is not a crm\.page\/1 field/, page('board', { notes: leak }));
++  const j = JSON.stringify(CP.pagesJson([{ page: { ...page('board'), notes: leak }, items: [{ ...item('board', '0001'), extra: leak, source: { ...item('board', '0001').source, note: leak } }] }]));
++  assert.ok(!j.includes('jane@example.com') && !j.includes('7946'), 'pagesJson publishes only known fields');
++});
++
++test('P1-2: an address that starts like an agent name is still an address', () => {
++  const r = run(tree([['board', page('board'), [item('board', '0001', { text: 'write to jo@dinis.example.org please' })]]]), { ids: ['board'] });
++  assert.match(r.errors.join(), /text holds an email address/);
++  assert.deepEqual(run(tree([['board', page('board'), [item('board', '0001', { text: 'cl-2.crm.dev@dinis. Then a.crm.dev@SovereignWebsite.dinis, and so on.' })]]]), { ids: ['board'] }).errors, []);
++});
+diff --git a/crm/tools/check-pages.mjs b/crm/tools/check-pages.mjs
+index 265bcf1..cc93db1 100644
+--- a/crm/tools/check-pages.mjs
++++ b/crm/tools/check-pages.mjs
+@@ -20,7 +20,8 @@ const PAGE_ID = /^[a-z][a-z0-9-]{1,30}$/;
+ const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
+ // Who may be named: Dinis Cruz, and agents by their names (role@dinis, a.role@SovereignWebsite.dinis).
+ const AGENT = /^[a-z0-9][a-z0-9.-]*@(?:SovereignWebsite\.)?dinis$/;
+-const AGENT_IN_TEXT = /\b[a-z0-9][a-z0-9.-]*@(?:SovereignWebsite\.)?dinis\b/g;
++// P1-2 (crm.security): an agent name ends there, so jo@dinis.example.org is not stripped to ".example.org".
++const AGENT_IN_TEXT = /\b[a-z0-9][a-z0-9.-]*@(?:SovereignWebsite\.)?dinis(?![\w-]|\.[A-Za-z])/g;
+ const who = (s) => s === 'Dinis Cruz' || AGENT.test(String(s || ''));
+ 
+ // Public-safe: the folders are in a public repository, so words about the CRM only. Machine checks for what a machine can
+@@ -34,11 +35,20 @@ export const REFUSE = [
+   [/[<>]|javascript:/i, 'markup (plain text only)'],
+ ];
+ const safe = (v) => { const s = String(v ?? '').replace(AGENT_IN_TEXT, ''); for (const [re, what] of REFUSE) if (re.test(s)) return what; return null; };
++// P1-1 (crm.security): only the schema's keys, at every level; anything else is refused, and only these are published.
++export const KEYS = {
++  page: ['schema', 'id', 'title', 'route', 'purpose', 'reads', 'owner', 'workflow'],
++  item: ['schema', 'id', 'page', 'kind', 'title', 'text', 'scope', 'status', 'source', 'links', 'updated_at', 'history'],
++  source: ['by', 'at', 'where', 'words'], link: ['kind', 'ref', 'url'], history: ['status', 'at', 'by'],
++};
++const extra = (o, keys) => (o && typeof o === 'object' && !Array.isArray(o) ? Object.keys(o).filter((k) => !keys.includes(k)) : []);
++const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o?.[k] !== undefined).map((k) => [k, o[k]]));
+ const len = (v, n) => typeof v === 'string' && v.trim() && v.length <= n;
+ 
+ export function checkPage(dir, id, page, { root } = {}) {
+   const e = [], at = `crm/pages/${id}/page.json`;
+   if (!page || page.schema !== 'crm.page/1') return [`${at}: schema is not crm.page/1`];
++  for (const k of extra(page, KEYS.page)) e.push(`${at}: ${k} is not a crm.page/1 field`);
+   if (page.id !== id) e.push(`${at}: id ${page.id} is not its folder ${id}`);
+   if (!len(page.title, 80)) e.push(`${at}: title missing or longer than 80`);
+   if (!len(page.route, 80)) e.push(`${at}: route missing`);
+@@ -54,6 +64,11 @@ export function checkPage(dir, id, page, { root } = {}) {
+ export function checkItem(id, file, it) {
+   const e = [], at = `crm/pages/${id}/items/${file}`;
+   if (!it || it.schema !== 'crm.page-item/1') return [`${at}: schema is not crm.page-item/1`];
++  for (const k of extra(it, KEYS.item)) e.push(`${at}: ${k} is not a crm.page-item/1 field`);
++  if (it.source != null && (typeof it.source !== 'object' || Array.isArray(it.source))) e.push(`${at}: source is not an object`);
++  for (const k of extra(it.source, KEYS.source)) e.push(`${at}: source.${k} is not a field`);
++  for (const [i, l] of (Array.isArray(it.links) ? it.links : []).entries()) for (const k of extra(l, KEYS.link)) e.push(`${at}: links[${i}].${k} is not a field`);
++  for (const [i, h] of (Array.isArray(it.history) ? it.history : []).entries()) for (const k of extra(h, KEYS.history)) e.push(`${at}: history[${i}].${k} is not a field`);
+   if (!new RegExp(`^${id}-\\d{4}$`).test(it.id || '')) e.push(`${at}: id ${it.id} is not ${id}-NNNN`);
+   if (`${it.id}.json` !== file) e.push(`${at}: the file name is not its id`);
+   if (it.page !== id) e.push(`${at}: page ${it.page} is not its folder ${id}`);
+@@ -122,7 +137,8 @@ export function checkPages(root, { ids = [], write = false } = {}) {
+ // The built-in data: each page with its items and counts by kind and status, for Admin's Pages view and the side panel.
+ export function pagesJson(pages) {
+   const count = (items, key) => Object.fromEntries([...new Set(items.map((x) => x[key]))].sort().map((k) => [k, items.filter((x) => x[key] === k).length]));
+-  return { schema: 'crm.pages/1', pages: pages.map(({ page, items }) => ({ ...page, counts: { kind: count(items, 'kind'), status: count(items, 'status') }, items })) };
++  const item = (x) => ({ ...pick(x, KEYS.item), source: pick(x.source, KEYS.source), links: (x.links || []).map((l) => pick(l, KEYS.link)), ...(x.history ? { history: x.history.map((h) => pick(h, KEYS.history)) } : {}) });
++  return { schema: 'crm.pages/1', pages: pages.map(({ page, items }) => ({ ...pick(page, KEYS.page), counts: { kind: count(items, 'kind'), status: count(items, 'status') }, items: items.map(item) })) };
+ }
+ 
+ // The router's pages (app.js KNOWN_PAGES, less '' and the agent views' 'for') and the pages outside it (P1's table).
+-- 
+2.43.0
+

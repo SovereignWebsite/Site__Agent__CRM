@@ -1,27 +1,28 @@
-From 72e7d5fc960c58e05eedd6eb802d07f95b7a4497 Mon Sep 17 00:00:00 2001
+From 0ac43e3997e0fbea9ae7fb12b828bdd36fd2d20e Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 16 Dec 2026 18:14:29 +0000
-Subject: [PATCH] app: Send and Received pages beside the Inbox, on this site's
- own gmail-session.mjs (E, for the CRM)
+Subject: [PATCH] app: Draft and Received pages beside the Inbox, on this
+ site's own gmail-session.mjs (E, for the CRM)
 
-Dinis Cruz, 16 Dec 2026 (in cl-2.crm.conductor's session, 17:03 UTC): "a specific UI to send emails, a specific UI to
-just see the emails received, and a specific UI that embeds all the inbox"; and in cl-2.crm.dev's session, 18:11 UTC:
-"use the existing Gmail tool site for the email pages". The Inbox is this site's /app/mailbox/, unchanged.
-- /app/send/: To (may be prefilled by ?to=, never sent from it), Cc, Subject, plain text; checked by mailbox/mail.mjs
-  validateDraft; "Show what will be sent" shows From, To, Cc, Subject and the text and calls nothing; only the Send
-  press sends (G17 send, gmail.send asked on its own press).
+Dinis Cruz, 16 Dec 2026: "a specific UI to send emails, a specific UI to just see the emails received, and a specific UI
+that embeds all the inbox" (cl-2.crm.conductor's session, 17:03 UTC); "use the existing Gmail tool site for the email
+pages" (cl-2.crm.dev's session, 18:11 UTC); and, asked Keep Send or Drafts only, "Drafts only" (cl-2.crm.workflow's
+session, ~18:42 UTC). The Inbox is this site's /app/mailbox/, unchanged but for its links and the frame check.
+- /app/draft/: To (may be prefilled by #to= or ?to=, nothing saved from it), Cc, Subject, plain text; checked by
+  mailbox/mail.mjs validateDraft; "Show what the draft will hold" calls nothing; "Save as draft in Gmail" asks for
+  gmail.modify on that press (G17 v0.8.0 makes drafts only with it; the page says what it also allows) and makes one
+  G17 createDraft of what was shown. It never sends: no gmail.send, no send, reply or draft-send call (crm.security D-1).
 - /app/received/: INBOX newest first, From, Subject and Date (gmail.metadata); opening one asks for gmail.readonly on
   that press and shows messageText's text only (an HTML message as text, no images); Show older pages on.
 - Both: the site's createSession (G17 v0.8.0 as vendored), token in memory only, no Remember, Sign out revokes; the
   Connect page's CSP and head (OG and Twitter tags); textContent only. Links from Connect, the Inbox and the home page.
-E-6 (crm.security gen 6): core/no-frame.js hides a page framed by another site, and send.js, received.js and the
-mailbox do not start there (Pages cannot send frame-ancestors). To may also come from #to=, never sent to the server.
-No new Gmail logic and no change to G17 or gmail-session.mjs; mailbox.mjs only gains the frame check on its last line. Reviewed for the CRM by cl-2.crm.security
-gen 6 (conditions E-1 to E-5, Site__Agent__Security 67208fe).
+- E-6 (crm.security gen 6): core/no-frame.js hides a page framed by another site; draft.js, received.js and the mailbox
+  do not start there (Pages cannot send frame-ancestors).
+No new Gmail logic and no change to G17 or gmail-session.mjs; mailbox.mjs only gains the frame check on its last line.
 Tests: tests/browser-mail-pages.cjs (new; stand-ins for GIS, the account check and Gmail; 390 and 1440): prefill only,
-nothing called before Send, one send of what was shown, metadata list, readonly on open, text only, no storage, the only
-off-site script is accounts.google.com/gsi/client, axe. tools/check.sh passed (unit, build, share-check, quality, HTML,
-axe on /app/send/ and /app/received/).
+nothing called before Save, gmail.modify asked only on Save and gmail.send never, one POST /drafts holding what was shown
+and nothing to a send endpoint, metadata list, readonly on open, text only, no storage, the only off-site script is
+accounts.google.com/gsi/client, not in a frame, axe. tools/check.sh passed.
 
 Agent: cl-2.crm.dev@dinis
 Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
@@ -30,25 +31,25 @@ Co-Authored-By: Claude <noreply@anthropic.com>
  site/app/connect/index.html   |   2 +-
  site/app/core/mail-pages.css  |  13 ++++
  site/app/core/no-frame.js     |   4 ++
+ site/app/draft/draft.js       |  57 ++++++++++++++++
+ site/app/draft/index.html     |  69 +++++++++++++++++++
  site/app/mailbox/index.html   |   3 +-
  site/app/mailbox/mailbox.mjs  |   2 +-
- site/app/received/index.html  |  61 ++++++++++++++++++
- site/app/received/received.js |  68 ++++++++++++++++++++
- site/app/send/index.html      |  69 ++++++++++++++++++++
- site/app/send/send.js         |  59 +++++++++++++++++
+ site/app/received/index.html  |  61 +++++++++++++++++
+ site/app/received/received.js |  68 +++++++++++++++++++
  site/index.html               |   2 +
- tests/browser-mail-pages.cjs  | 116 ++++++++++++++++++++++++++++++++++
- 11 files changed, 396 insertions(+), 3 deletions(-)
+ tests/browser-mail-pages.cjs  | 122 ++++++++++++++++++++++++++++++++++
+ 11 files changed, 400 insertions(+), 3 deletions(-)
  create mode 100644 site/app/core/mail-pages.css
  create mode 100644 site/app/core/no-frame.js
+ create mode 100644 site/app/draft/draft.js
+ create mode 100644 site/app/draft/index.html
  create mode 100644 site/app/received/index.html
  create mode 100644 site/app/received/received.js
- create mode 100644 site/app/send/index.html
- create mode 100644 site/app/send/send.js
  create mode 100644 tests/browser-mail-pages.cjs
 
 diff --git a/site/app/connect/index.html b/site/app/connect/index.html
-index cf2ea47..aa0f050 100644
+index cf2ea47..2ea226b 100644
 --- a/site/app/connect/index.html
 +++ b/site/app/connect/index.html
 @@ -28,7 +28,7 @@
@@ -56,7 +57,7 @@ index cf2ea47..aa0f050 100644
  <header class="bar">
    <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Connect</span></a></h1>
 -  <nav class="links" aria-label="This site"><a href="/app/connect/">Connect</a> <a href="/designs/">Designs</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></nav>
-+  <nav class="links" aria-label="This site"><a href="/app/connect/">Connect</a> <a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/designs/">Designs</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></nav>
++  <nav class="links" aria-label="This site"><a href="/app/connect/">Connect</a> <a href="/app/mailbox/">Inbox</a> <a href="/app/draft/">Draft</a> <a href="/app/received/">Received</a> <a href="/designs/">Designs</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></nav>
  </header>
  <main id="main" class="doc">
  <h2>Connect your Google account</h2>
@@ -89,8 +90,146 @@ index 0000000..10ca037
 +// a page that signs in to Gmail refuses to show inside another site's frame: it hides itself here, before anything draws,
 +// and its own script does not start (send.js, received.js, mailbox.mjs check the same). By cl-2.crm.dev@dinis gen 2. Apache-2.0.
 +if (window.top !== window.self) document.documentElement.hidden = true;
+diff --git a/site/app/draft/draft.js b/site/app/draft/draft.js
+new file mode 100644
+index 0000000..71c30ff
+--- /dev/null
++++ b/site/app/draft/draft.js
+@@ -0,0 +1,57 @@
++// Draft (Dinis Cruz, 16 Dec 2026, "Drafts only", in cl-2.crm.workflow's session ~18:42 UTC; before that "for now only me
++// sends emails, and at most the CRM creates drafts"): write, see exactly what the draft will hold, then save it to Gmail
++// Drafts. This page never sends: it calls no send, reply or draft-send, only G17 createDraft, once per Save press.
++// G17 v0.8.0 makes drafts only with gmail.modify (crm.security D-2): asked on the Save press itself, and the page says
++// what it allows. To may come prefilled from #to= (or ?to=), nothing is saved from the address. Sign-in and the call are
++// the site's own gmail-session.mjs on G17; the token stays in memory. Text only (textContent), never innerHTML.
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++if (window.top !== window.self) throw new Error('This page does not run inside another site\'s frame.'); // E-6, with core/no-frame.js
++import { createSession } from '../gmail-session.mjs';
++import { validateDraft, parseCc } from '../mailbox/mail.mjs';
++
++const cfg = window.GMAIL_CONFIG || {};
++const $ = (id) => document.getElementById(id);
++let s = createSession({ clientId: cfg.clientId, domain: cfg.domain });
++let draft = null;
++const say = (m, err) => { $('status').textContent = m || ''; $('status').className = 'status' + (err ? ' err' : ''); };
++function show() {
++  const on = s.isSignedIn();
++  $('signin').hidden = on; $('signout').hidden = !on;
++  $('who').textContent = on ? `Signed in as ${s.email()}.` : '';
++  $('save').disabled = !draft || !on;
++}
++const act = (p, ok) => p.then((r) => { say(ok(r)); show(); }, (e) => { say(e.message, true); show(); });
++
++const pre = new URLSearchParams(location.hash.slice(1)).get('to') || new URLSearchParams(location.search).get('to');
++if (pre && pre.length <= 320 && !/[\r\n]/.test(pre)) $('to').value = pre;
++
++if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
++$('signin').addEventListener('click', () => act(s.signIn(), (r) => `Connected as ${r.email}.`));
++$('signout').addEventListener('click', () => { const p = s.signOut(); s = createSession({ clientId: cfg.clientId, domain: cfg.domain }); act(p, () => 'Signed out, and the token revoked at Google.'); });
++
++$('compose').addEventListener('submit', (ev) => {
++  ev.preventDefault();
++  try {
++    draft = validateDraft({ to: $('to').value, subject: $('subject').value, text: $('text').value, cc: parseCc($('cc').value) });
++  } catch (e) { draft = null; say(e.message, true); show(); return; }
++  $('r-from').textContent = s.isSignedIn() ? s.email() : 'you, once signed in';
++  $('r-to').textContent = draft.to;
++  $('r-cc').textContent = (draft.cc || []).join(', ');
++  $('r-cc').hidden = $('r-cc-label').hidden = !(draft.cc || []).length;
++  $('r-subject').textContent = draft.subject || '(no subject)';
++  $('r-text').textContent = draft.text;
++  $('compose').hidden = true; $('review').hidden = false; $('review-h').focus();
++  say(s.isSignedIn() ? 'Check it, then save it as a draft.' : 'Sign in, then save it as a draft.');
++  show();
++});
++$('change').addEventListener('click', () => { draft = null; $('review').hidden = true; $('compose').hidden = false; $('to').focus(); say(''); show(); });
++// The one write: on this press, ask for gmail.modify if not held, then create the draft that was shown. Never a send.
++$('save').addEventListener('click', () => {
++  if (!draft) return;
++  const d = draft; $('save').disabled = true; say('Saving the draft…');
++  (s.has('modify') ? Promise.resolve() : s.grant(['modify'])).then(() => s.gmail.createDraft(d)).then(() => {
++    draft = null; $('compose').reset(); $('review').hidden = true; $('compose').hidden = false;
++    say(`Saved in your Gmail Drafts, to ${d.to}. Open Gmail to read it again and send it yourself.`); show();
++  }, (e) => { say(`Not saved: ${e.message}`, true); show(); });
++});
++show();
+diff --git a/site/app/draft/index.html b/site/app/draft/index.html
+new file mode 100644
+index 0000000..69bf985
+--- /dev/null
++++ b/site/app/draft/index.html
+@@ -0,0 +1,69 @@
++<!doctype html>
++<html lang="en-GB">
++<head>
++<meta charset="utf-8">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://gmail.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
++<meta name="referrer" content="no-referrer">
++<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++<link rel="stylesheet" href="/app/core/tool.css">
++<link rel="stylesheet" href="/app/core/mail-pages.css">
++<title>Draft · Sovereign Mail</title>
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Sovereign Mail, for Gmail™">
++<meta property="og:locale" content="en_GB">
++<meta property="og:url" content="https://gmail.google.tool.sovereignweb.site/app/draft/">
++<meta property="og:title" content="Draft · Sovereign Mail">
++<meta property="og:description" content="Write an email and save it as a draft in your own Gmail: you see exactly what the draft will hold, and you send it from Gmail yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta property="og:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<meta property="og:image:type" content="image/jpeg">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="Sovereign Mail, for Gmail™">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Draft · Sovereign Mail">
++<meta name="twitter:description" content="Write an email and save it as a draft in your own Gmail: you see exactly what the draft will hold, and you send it from Gmail yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta name="twitter:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<link rel="canonical" href="https://gmail.google.tool.sovereignweb.site/app/draft/">
++<meta name="description" content="Write an email and save it as a draft in your own Gmail: you see exactly what the draft will hold, and you send it from Gmail yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++</head>
++<body>
++<header class="bar">
++  <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Draft</span></a></h1>
++  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/draft/">Send</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
++</header>
++<main id="main" class="doc">
++<h2>Write a Gmail draft</h2>
++<p>Write it, see exactly what the draft will hold, then save it to your Gmail Drafts. This page never sends: you open the draft in Gmail and send it from there yourself. Your token stays in this page's memory: reloading or leaving the page signs you out.</p>
++<p id="notready" class="demo-banner" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off.</p>
++<p class="actions">
++  <button id="signin" type="button" class="primary">Sign in with Google</button>
++  <button id="signout" type="button" hidden>Sign out</button>
++</p>
++<p id="who" role="status" aria-live="polite"></p>
++<form id="compose" autocomplete="off" novalidate>
++  <p><label for="to">To</label><br><input id="to" type="email" inputmode="email" required></p>
++  <p><label for="cc">Cc <span class="muted">(optional, commas between addresses)</span></label><br><input id="cc" type="text" inputmode="email"></p>
++  <p><label for="subject">Subject</label><br><input id="subject" type="text" maxlength="240"></p>
++  <p><label for="text">Message <span class="muted">(plain text)</span></label><br><textarea id="text" rows="10" required></textarea></p>
++  <p><button id="preview" type="submit">Show what the draft will hold</button></p>
++</form>
++<section id="review" aria-labelledby="review-h" hidden>
++  <h3 id="review-h" tabindex="-1">This is what the draft will hold</h3>
++  <dl class="review">
++    <dt>From</dt><dd id="r-from"></dd>
++    <dt>To</dt><dd id="r-to"></dd>
++    <dt id="r-cc-label">Cc</dt><dd id="r-cc"></dd>
++    <dt>Subject</dt><dd id="r-subject"></dd>
++  </dl>
++  <pre id="r-text" class="mail-text"></pre>
++  <p id="modify-note" class="muted">Saving a draft asks Google for <code>gmail.modify</code>, the only permission this site's Google library has that can make a draft. It also allows reading, labelling and deleting mail, and Google lets it send; this page only ever saves the one draft you see here, and never sends.</p>
++  <p class="actions"><button id="save" type="button" class="primary">Save as draft in Gmail</button> <button id="change" type="button">Change it</button></p>
++</section>
++<p id="status" class="status" role="status" aria-live="polite"></p>
++</main>
++<script src="/app/core/no-frame.js"></script>
++<script src="/app/config.js"></script>
++<script type="module" src="./draft.js"></script>
++<script src="https://accounts.google.com/gsi/client" async></script>
++</body>
++</html>
 diff --git a/site/app/mailbox/index.html b/site/app/mailbox/index.html
-index 40a0b81..c3a717d 100644
+index 40a0b81..d628bbb 100644
 --- a/site/app/mailbox/index.html
 +++ b/site/app/mailbox/index.html
 @@ -30,7 +30,7 @@
@@ -98,7 +237,7 @@ index 40a0b81..c3a717d 100644
  <header class="bar">
    <h1 class="brand-h1"><a class="brand" href="/"><span class="envelope" aria-hidden="true"></span>Sovereign Mail</a></h1>
 -  <nav class="links" aria-label="This site"><a href="/designs/">Designs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
-+  <nav class="links" aria-label="This site"><a href="/app/send/">Send</a><a href="/app/received/">Received</a><a href="/designs/">Designs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
++  <nav class="links" aria-label="This site"><a href="/app/draft/">Draft</a><a href="/app/received/">Received</a><a href="/designs/">Designs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
  </header>
  <main id="main">
    <noscript>Enable JavaScript to open this mailbox.</noscript>
@@ -122,7 +261,7 @@ index 67d87a3..6d1c5c4 100644
 +if (typeof document !== 'undefined' && window.top === window.self) mount(document, window.GMAIL_CONFIG); // E-6: never inside another site's frame (core/no-frame.js hides it)
 diff --git a/site/app/received/index.html b/site/app/received/index.html
 new file mode 100644
-index 0000000..8235b0a
+index 0000000..962bab5
 --- /dev/null
 +++ b/site/app/received/index.html
 @@ -0,0 +1,61 @@
@@ -157,7 +296,7 @@ index 0000000..8235b0a
 +<body>
 +<header class="bar">
 +  <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Received</span></a></h1>
-+  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
++  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/draft/">Draft</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
 +</header>
 +<main id="main" class="doc">
 +<h2>Email received</h2>
@@ -261,169 +400,29 @@ index 0000000..0dbf852
 +$('more').addEventListener('click', () => run(load(next)));
 +$('close').addEventListener('click', () => { open = null; $('reader').hidden = true; $('list').hidden = false; say(''); show(); $('list').querySelector('button')?.focus(); });
 +show();
-diff --git a/site/app/send/index.html b/site/app/send/index.html
-new file mode 100644
-index 0000000..34a7c56
---- /dev/null
-+++ b/site/app/send/index.html
-@@ -0,0 +1,69 @@
-+<!doctype html>
-+<html lang="en-GB">
-+<head>
-+<meta charset="utf-8">
-+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://gmail.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
-+<meta name="referrer" content="no-referrer">
-+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-+<link rel="stylesheet" href="/app/core/tool.css">
-+<link rel="stylesheet" href="/app/core/mail-pages.css">
-+<title>Send · Sovereign Mail</title>
-+<meta property="og:type" content="website">
-+<meta property="og:site_name" content="Sovereign Mail, for Gmail™">
-+<meta property="og:locale" content="en_GB">
-+<meta property="og:url" content="https://gmail.google.tool.sovereignweb.site/app/send/">
-+<meta property="og:title" content="Send · Sovereign Mail">
-+<meta property="og:description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
-+<meta property="og:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
-+<meta property="og:image:type" content="image/jpeg">
-+<meta property="og:image:width" content="1200">
-+<meta property="og:image:height" content="630">
-+<meta property="og:image:alt" content="Sovereign Mail, for Gmail™">
-+<meta name="twitter:card" content="summary_large_image">
-+<meta name="twitter:title" content="Send · Sovereign Mail">
-+<meta name="twitter:description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
-+<meta name="twitter:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
-+<link rel="canonical" href="https://gmail.google.tool.sovereignweb.site/app/send/">
-+<meta name="description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
-+</head>
-+<body>
-+<header class="bar">
-+  <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Send</span></a></h1>
-+  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
-+</header>
-+<main id="main" class="doc">
-+<h2>Send an email</h2>
-+<p>Write it, see exactly what will be sent, then press Send yourself. Nothing is sent before that press. Your token stays in this page's memory: reloading or leaving the page signs you out.</p>
-+<p id="notready" class="demo-banner" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off.</p>
-+<p class="actions">
-+  <button id="signin" type="button" class="primary">Sign in with Google</button>
-+  <button id="signout" type="button" hidden>Sign out</button>
-+</p>
-+<p id="who" role="status" aria-live="polite"></p>
-+<p><button id="g-send" type="button" disabled>Allow sending</button> <code>gmail.send</code></p>
-+<form id="compose" autocomplete="off" novalidate>
-+  <p><label for="to">To</label><br><input id="to" type="email" inputmode="email" required></p>
-+  <p><label for="cc">Cc <span class="muted">(optional, commas between addresses)</span></label><br><input id="cc" type="text" inputmode="email"></p>
-+  <p><label for="subject">Subject</label><br><input id="subject" type="text" maxlength="240"></p>
-+  <p><label for="text">Message <span class="muted">(plain text)</span></label><br><textarea id="text" rows="10" required></textarea></p>
-+  <p><button id="preview" type="submit">Show what will be sent</button></p>
-+</form>
-+<section id="review" aria-labelledby="review-h" hidden>
-+  <h3 id="review-h" tabindex="-1">This is what will be sent</h3>
-+  <dl class="review">
-+    <dt>From</dt><dd id="r-from"></dd>
-+    <dt>To</dt><dd id="r-to"></dd>
-+    <dt id="r-cc-label">Cc</dt><dd id="r-cc"></dd>
-+    <dt>Subject</dt><dd id="r-subject"></dd>
-+  </dl>
-+  <pre id="r-text" class="mail-text"></pre>
-+  <p class="actions"><button id="send" type="button" class="primary">Send</button> <button id="change" type="button">Change it</button></p>
-+</section>
-+<p id="status" class="status" role="status" aria-live="polite"></p>
-+</main>
-+<script src="/app/core/no-frame.js"></script>
-+<script src="/app/config.js"></script>
-+<script type="module" src="./send.js"></script>
-+<script src="https://accounts.google.com/gsi/client" async></script>
-+</body>
-+</html>
-diff --git a/site/app/send/send.js b/site/app/send/send.js
-new file mode 100644
-index 0000000..91a5493
---- /dev/null
-+++ b/site/app/send/send.js
-@@ -0,0 +1,59 @@
-+// Send (Dinis Cruz, 16 Dec 2026: "a specific UI to send emails"): write, see exactly what will be sent, then press Send.
-+// Nothing goes to Google before that press: the form only checks the message here (mail.mjs validateDraft). To may come
-+// prefilled from the address (#to=, or ?to=), never sent from it. Sign-in, the one permission (gmail.send) and the call are the
-+// site's own gmail-session.mjs on G17; the token stays in memory. Text only (textContent), never innerHTML.
-+// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
-+import { createSession } from '../gmail-session.mjs';
-+import { validateDraft, parseCc } from '../mailbox/mail.mjs';
-+
-+if (window.top !== window.self) throw new Error('This page does not run inside another site\'s frame.'); // E-6, with core/no-frame.js
-+const cfg = window.GMAIL_CONFIG || {};
-+const $ = (id) => document.getElementById(id);
-+let s = createSession({ clientId: cfg.clientId, domain: cfg.domain });
-+let draft = null;
-+const say = (m, err) => { $('status').textContent = m || ''; $('status').className = 'status' + (err ? ' err' : ''); };
-+function show() {
-+  const on = s.isSignedIn();
-+  $('signin').hidden = on; $('signout').hidden = !on;
-+  $('who').textContent = on ? `Signed in as ${s.email()}.` : '';
-+  $('g-send').disabled = !on || s.has('send');
-+  $('g-send').textContent = s.has('send') ? 'Allowed: sending' : 'Allow sending';
-+  $('send').disabled = !draft || !on || !s.has('send');
-+}
-+const act = (p, ok) => p.then((r) => { say(ok(r)); show(); }, (e) => { say(e.message, true); show(); });
-+
-+// #to= (or ?to=) fills To only; the person still writes, checks and presses Send. Callers use #to=: what follows '#'
-+// is never sent to a server, so a contact's address stays out of this site's request logs.
-+const pre = new URLSearchParams(location.hash.slice(1)).get('to') || new URLSearchParams(location.search).get('to');
-+if (pre && pre.length <= 320 && !/[\r\n]/.test(pre)) $('to').value = pre;
-+
-+if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
-+$('signin').addEventListener('click', () => act(s.signIn(), (r) => `Connected as ${r.email}.`));
-+$('signout').addEventListener('click', () => { const p = s.signOut(); s = createSession({ clientId: cfg.clientId, domain: cfg.domain }); act(p, () => 'Signed out, and the token revoked at Google.'); });
-+$('g-send').addEventListener('click', () => act(s.grant(['send']), () => 'Sending allowed for this page.'));
-+
-+$('compose').addEventListener('submit', (ev) => {
-+  ev.preventDefault();
-+  try {
-+    draft = validateDraft({ to: $('to').value, subject: $('subject').value, text: $('text').value, cc: parseCc($('cc').value) });
-+  } catch (e) { draft = null; say(e.message, true); show(); return; }
-+  $('r-from').textContent = s.isSignedIn() ? s.email() : 'you, once signed in';
-+  $('r-to').textContent = draft.to;
-+  $('r-cc').textContent = (draft.cc || []).join(', ');
-+  $('r-cc').hidden = $('r-cc-label').hidden = !(draft.cc || []).length;
-+  $('r-subject').textContent = draft.subject || '(no subject)';
-+  $('r-text').textContent = draft.text;
-+  $('compose').hidden = true; $('review').hidden = false; $('review-h').focus();
-+  say(!s.isSignedIn() ? 'Sign in, then allow sending, to send it.' : !s.has('send') ? 'Allow sending, then press Send.' : 'Check it, then press Send.');
-+  show();
-+});
-+$('change').addEventListener('click', () => { draft = null; $('review').hidden = true; $('compose').hidden = false; $('to').focus(); say(''); show(); });
-+$('send').addEventListener('click', () => {
-+  if (!draft) return;
-+  const d = draft; $('send').disabled = true; say('Sending…');
-+  s.gmail.send(d).then(() => {
-+    draft = null; $('compose').reset(); $('review').hidden = true; $('compose').hidden = false;
-+    say(`Sent to ${d.to}. It is in your Gmail Sent folder.`); show();
-+  }, (e) => { say(`Not sent: ${e.message}`, true); show(); });
-+});
-+show();
 diff --git a/site/index.html b/site/index.html
-index 352d681..4fc14a1 100644
+index 352d681..4f7cc80 100644
 --- a/site/index.html
 +++ b/site/index.html
 @@ -103,6 +103,8 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
  <ul class="plain">
  <li><a href="/designs/send/">Send</a>: pick a contact, see the draft, edit, press Send.</li>
  <li><a href="/designs/batch/">Signed batch</a>: emails you signed off are checked and sent on one confirmation.</li>
-+<li><a href="/app/send/">Send an email</a>: write it, see exactly what will be sent, then press Send yourself.</li>
++<li><a href="/app/draft/">Write a Gmail draft</a>: write it, see what the draft will hold, save it to your Gmail Drafts, and send it from Gmail yourself.</li>
 +<li><a href="/app/received/">Email received</a>: your inbox, newest first, opened as plain text.</li>
  <li><a href="/app/connect/">Connect</a>: sign in with your Google account, one permission per feature (<a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>).</li>
  <li><a href="/designs/">All designs</a>, and <a href="/docs/api/">the API</a> other sites use to send through this tool.</li>
  </ul>
 diff --git a/tests/browser-mail-pages.cjs b/tests/browser-mail-pages.cjs
 new file mode 100644
-index 0000000..2ac714b
+index 0000000..256f8df
 --- /dev/null
 +++ b/tests/browser-mail-pages.cjs
-@@ -0,0 +1,116 @@
-+// Browser check of Send (/app/send/) and Received (/app/received/), with stand-ins for Google (no account, no network):
+@@ -0,0 +1,122 @@
++// Browser check of Draft (/app/draft/) and Received (/app/received/), with stand-ins for Google (no account, no network):
 +// the GIS script, the account check and the Gmail API are answered by this test. At 390 and 1440 px:
-+//   Send: ?to= fills To only; "Show what will be sent" shows From, To, Subject and the text and calls nothing; only the
-+//   Send press sends, once, with what was shown; nothing is kept in the browser's storage.
++//   Draft: #to= or ?to= fills To only; "Show what the draft will hold" calls nothing; the Save press asks for gmail.modify
++//   and makes one POST /drafts holding what was shown; nothing ever goes to a send endpoint (D-1); nothing kept in storage.
 +//   Received: the inbox as From, Subject, Date after gmail.metadata; opening one asks for gmail.readonly, then shows the
 +//   text only (an HTML message is shown as text, no element in it); nothing kept in storage.
 +//   Both: the only script from another site is accounts.google.com/gsi/client; axe finds nothing; no sideways scroll;
@@ -440,7 +439,7 @@ index 0000000..2ac714b
 +const b64url = (s) => Buffer.from(s).toString('base64url');
 +
 +const GIS = `window.google = { accounts: { oauth2: {
-+  initTokenClient: (o) => ({ requestAccessToken: () => setTimeout(() => o.callback({ access_token: 'stand-in-token', expires_in: 3600, scope: o.scope }), 0) }),
++  initTokenClient: (o) => ({ requestAccessToken: () => (window.__scopes = window.__scopes || []).push(o.scope) && setTimeout(() => o.callback({ access_token: 'stand-in-token', expires_in: 3600, scope: o.scope }), 0) }),
 +  revoke: (t, cb) => cb && cb() } } };`;
 +const MSGS = {
 +  m1: { headers: { From: 'Alex Example <alex@example.com>', Subject: 'Plain hello (made up)', Date: 'Tue, 15 Dec 2026 10:00:00 +0000' }, part: { mimeType: 'text/plain', body: { data: b64url('Hello from a made-up sender.\nSecond line.') } } },
@@ -452,7 +451,8 @@ index 0000000..2ac714b
 +  await ctx.route('https://gmail.googleapis.com/**', (r) => {
 +    const req = r.request(), u = new URL(req.url());
 +    log.push({ method: req.method(), path: u.pathname, search: u.search, body: req.postData() });
-+    if (u.pathname.endsWith('/messages/send')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 's1', threadId: 't1' }) });
++    if (u.pathname.endsWith('/messages/send') || u.pathname.endsWith('/drafts/send')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 's1', threadId: 't1' }) });
++    if (u.pathname.endsWith('/drafts')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 'd1', message: { id: 'm9', threadId: 't9' } }) });
 +    if (u.pathname.endsWith('/messages')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ messages: [{ id: 'm1', threadId: 't1' }, { id: 'm2', threadId: 't2' }] }) });
 +    const id = u.pathname.split('/').pop(), m = MSGS[id];
 +    if (!m) return r.fulfill({ status: 404, body: '{}' });
@@ -481,24 +481,29 @@ index 0000000..2ac714b
 +    const wide = async (w) => { const sw = await P.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${width} ${w}: ${sw} px wide`); };
 +    const axe = async (w) => { const v = (await new AxeBuilder({ page: P }).analyze()).violations.map((x) => `${x.id} (${x.nodes.length})`); check(!v.length, `${width} ${w}: axe ${v.join(', ')}`); };
 +
-+    // Send.
-+    await P.goto(base + (width === 390 ? '/app/send/#to=friend@example.com' : '/app/send/?to=friend@example.com')); await P.waitForSelector('#compose');
-+    check(await P.inputValue('#to') === 'friend@example.com', `${width} send: #to= or ?to= did not fill To`);
++    // Draft (D-1 to D-3).
++    await P.goto(base + (width === 390 ? '/app/draft/#to=friend@example.com' : '/app/draft/?to=friend@example.com')); await P.waitForSelector('#compose');
++    check(await P.inputValue('#to') === 'friend@example.com', `${width} draft: #to= or ?to= did not fill To`);
++    check(!(await P.$('#send')) && !(await P.$('#g-send')), `${width} draft: a Send button is on the page`);
 +    await P.fill('#subject', 'A made-up subject'); await P.fill('#text', 'A made-up message.\nLine two.');
 +    await P.click('#preview'); await P.waitForSelector('#review:not([hidden])');
-+    check(await P.textContent('#r-to') === 'friend@example.com' && await P.textContent('#r-subject') === 'A made-up subject', `${width} send: the review does not show what will be sent`);
-+    check(await P.isDisabled('#send'), `${width} send: Send is pressable before sign-in and permission`);
-+    check(!log.length, `${width} send: Gmail was called before Send (${log.map((x) => x.path).join(', ')})`);
-+    await wide('send review'); await axe('send review');
++    check(await P.textContent('#r-to') === 'friend@example.com' && await P.textContent('#r-subject') === 'A made-up subject', `${width} draft: the review does not show what the draft will hold`);
++    check(/gmail\.modify/.test(await P.textContent('#modify-note')) && /never sends/.test(await P.textContent('#modify-note')), `${width} draft: the page does not say what gmail.modify allows`);
++    check(await P.isDisabled('#save'), `${width} draft: Save is pressable before sign-in`);
++    check(!log.length, `${width} draft: Gmail was called before Save (${log.map((x) => x.path).join(', ')})`);
++    await wide('draft review'); await axe('draft review');
 +    await P.click('#signin'); await P.waitForSelector('#signout:not([hidden])');
-+    await P.click('#g-send'); await waitFor(P, () => !document.querySelector('#send').disabled);
-+    check(!log.length, `${width} send: Gmail was called before the Send press`);
-+    await P.click('#send'); await waitFor(P, () => /^Sent to /.test(document.querySelector('#status').textContent));
-+    const sends = log.filter((x) => x.path.endsWith('/messages/send'));
-+    check(sends.length === 1, `${width} send: ${sends.length} sends`);
-+    const raw = sends[0] ? Buffer.from(JSON.parse(sends[0].body).raw, 'base64url').toString() : '';
-+    check(/^To: friend@example\.com\r?$/m.test(raw) && /^Subject: A made-up subject\r?$/m.test(raw) && Buffer.from(raw.split('\r\n\r\n')[1] || '', 'base64').toString() === 'A made-up message.\nLine two.', `${width} send: the message sent is not the one shown`);
-+    const st1 = await stored(P); check(!st1.local && !st1.session && !st1.idb, `${width} send: something kept in storage ${JSON.stringify(st1)}`);
++    check(!log.length, `${width} draft: Gmail was called before the Save press`);
++    check(!(await P.evaluate(() => (window.__scopes || []).join(' '))).includes('gmail.modify'), `${width} draft: gmail.modify asked before the Save press`);
++    await P.click('#save'); await waitFor(P, () => /^Saved in your Gmail Drafts/.test(document.querySelector('#status').textContent));
++    const scopes = await P.evaluate(() => (window.__scopes || []).join(' '));
++    check(/gmail\.modify/.test(scopes) && !/gmail\.send/.test(scopes), `${width} draft: scopes asked ${scopes}`);
++    const posts = log.filter((x) => x.method !== 'GET'), drafts = posts.filter((x) => /\/drafts$/.test(x.path));
++    check(drafts.length === 1 && posts.length === 1, `${width} draft: Gmail writes ${posts.map((x) => x.method + ' ' + x.path).join(', ')}`);
++    check(!log.some((x) => /\/send$/.test(x.path)), `${width} draft: something went to a send endpoint`);
++    const raw = drafts[0] ? Buffer.from(JSON.parse(drafts[0].body).message.raw, 'base64url').toString() : '';
++    check(/^To: friend@example\.com\r?$/m.test(raw) && /^Subject: A made-up subject\r?$/m.test(raw) && Buffer.from(raw.split('\r\n\r\n')[1] || '', 'base64').toString() === 'A made-up message.\nLine two.', `${width} draft: the draft does not hold what was shown`);
++    const st1 = await stored(P); check(!st1.local && !st1.session && !st1.idb, `${width} draft: something kept in storage ${JSON.stringify(st1)}`);
 +
 +    // Received.
 +    log.length = 0;
@@ -519,7 +524,7 @@ index 0000000..2ac714b
 +    const st2 = await stored(P); check(!st2.local && !st2.session && !st2.idb, `${width} received: something kept in storage ${JSON.stringify(st2)}`);
 +
 +    // E-6: framed by another site, each page hides itself and its script does not start.
-+    for (const pg of ['/app/send/', '/app/received/', '/app/mailbox/']) {
++    for (const pg of ['/app/draft/', '/app/received/', '/app/mailbox/']) {
 +      const F = await ctx.newPage();
 +      await F.setContent(`<!doctype html><title>framer</title><iframe title="framed" src="${base}${pg}" width="800" height="600"></iframe>`);
 +      const fr = await (await F.waitForSelector('iframe')).contentFrame(); await fr.waitForLoadState('load'); await F.waitForTimeout(300);
@@ -533,7 +538,7 @@ index 0000000..2ac714b
 +    await ctx.close();
 +  }
 +  await b.close(); server?.close();
-+  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-mail-pages (Send: prefill only, review before send, one send of what was shown; Received: metadata list, readonly on open, text only; no storage; only GIS off-site; not in a frame; axe; 390 and 1440)');
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-mail-pages (Draft: prefill only, review first, gmail.modify on the press, one draft of what was shown, never a send; Received: metadata list, readonly on open, text only; no storage; only GIS off-site; not in a frame; axe; 390 and 1440)');
 +  process.exit(errors.length ? 1 : 0);
 +})();
 -- 
