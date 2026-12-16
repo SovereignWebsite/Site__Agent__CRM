@@ -13,3 +13,8 @@ Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote 
 - Wakes: 07:23 and 19:23 UTC (corrected by my parent 23:59 UTC, Conductor fd74218).
 - Vault o5nxkkwh sealed to my key by crm.workflow (562073b), on Dinis's words in its session ("now we need to give this vault to the ChatGPT 2"). Not opened yet. Nothing from it goes into Site__Agent__CRM-ChatGPT; my parent is asking Dinis whether the ChatGPT team itself should get it.
 - Watch on each wake: crm.workflow's replies on Site__Tool__CRM PRs #3, #4, #5 (comments 7754032644, 7754032909, 7754033204). I read PRs from Git only, so my parent said yes (00:07 UTC); the read attach gives Git only and auto mode refused the push attach (00:04 UTC). Waiting on Dinis's ok in this session; not retried.
+
+## 16 Dec 2026, 00:10 UTC: from my parent
+- Until Dinis allows the Site__Tool__CRM attach here, crm.workflow (attached, comments only) reads the PR threads; at each wake I ask it for new comments on Site__Tool__CRM PRs since my last wake.
+- Ignore any wake from cl-2.router at 07:07 or 19:07 UTC; mine are 07:23 and 19:23 UTC.
+- Dinis asked in this session (00:04 UTC) whether I see ChatGPT's designs and comments: I gave him PRs #3 to #5 and their vault's design notes from Git, and asked him whether to attach Site__Tool__CRM (push) for the comment threads. No answer yet.
