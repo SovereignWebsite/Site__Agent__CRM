@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 20:11 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 20:22 UTC 16 Dec 2026, date -u)
 
-Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): rows 31 to 33 with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): holding for the landing
 
 Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
 
@@ -13,6 +13,7 @@ Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 
 - 19:59: rows 28 (P2b-1, Tool 5ba3d55), 29 (publishing fix: crm/scripts/publish-app.mjs, Pages builds /app/ from crm/, CI --check, site/app synced, infra's two asks; Tool 286177b) and 30 (ChatGPT PRs #10/#11, Tool 756904d) built; to crm.security gen 6, the conductor and infra. Full CI browser list running on row 30.
 - 20:02: crm.security: rows 28 to 30 PASS (0937ce1). Infra staged them (dropped its catch-up), adding one site/app sync commit because P1s comes after row 24 in the landing. Conductor 20:01: PR #3 items 1, 3, 4 go; then hold for the landing and Dinis's feedback.
 - 20:11: rows 31 (publish-app leaves the commit stamp alone, Tool c95822d), 32 (PR #3 item 1, demo o03 lead and demo clock, 3e2e2d5), 33 (PR #3 items 3 and 4, b70ee1b), built on the landed order (P1s after row 24, infra-style sync after row 30). 655/655, Tool check.sh full passed. To crm.security, the conductor and infra. Then hold.
+- 20:14: crm.security: rows 31 to 33 PASS, no open note (2eeff7c). Full CI browser list on them: 48 of 48 pass on Chromium 131. Holding for the landing and Dinis's feedback (conductor 20:01).
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 
