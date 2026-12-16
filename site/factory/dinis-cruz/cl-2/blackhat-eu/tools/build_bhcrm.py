@@ -24,9 +24,16 @@ def rj(p):
 def wj(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(json.dumps(d, indent=2, ensure_ascii=False) + '\n')
+KEYPAT = re.compile(r'[A-Za-z0-9_+/=\-]{16,}:([a-z0-9]{8})\b')  # a vault key written out in text: never copied
 def cp(src, dst):
     if SKIP.search(src): return False
-    os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(src, dst); return True
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    if src.endswith(('.md', '.json', '.txt', '.html', '.js', '.csv')):
+        t = open(src, errors='ignore').read()
+        open(dst, 'w').write(KEYPAT.sub(lambda m: '[vault key for ' + m.group(1) + ' removed]', t))
+    else:
+        shutil.copy2(src, dst)
+    return True
 def srcref(vault, head, path): return {'vault': vault, 'commit': head, 'path': path}
 
 # clear generated output (keep .sg_vault)
