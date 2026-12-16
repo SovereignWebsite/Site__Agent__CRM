@@ -27,3 +27,9 @@ Signed patches for SovereignWebsite/Site__Tool__CRM, in landing order. Earlier p
 Landing order: llm-dev's 0001 to 0006, then rows 1 to 10 here, then llm-dev's 0007 to 0010, then rows 11 to 15, then llm-dev's 0011 (L3: llm.mjs takes isAgentName; Site__Agent__LLM 7fbda35). 25 patches in all; 627/627 on the whole stack (llm-dev, 03:48 UTC). Gen 2 (16 Dec 17:00 UTC): llm-dev 0001 to 0005 landed in Tool dev b6ae779, so 21 stay staged; rows 16 (T3) and 17 (F9) go on top of 0011 (635/635). If AGENT_NAME in crm.mjs ever changes, change AGENT_FORM in crm/llm/llm.mjs with it (llm-notes test checks they match).
 
 Withdrawn 02:10 UTC: batch B1 (my rebase of S2-fix, F15, F17, F1(a), F17a): it duplicated llm-dev's rebased 0001 to 0005, already reviewed and staged. Chromium 131 baseline from that run: 21 browser tests fail on 68fef97 and pass with the stack (the Today bug); list sent to the conductor 02:10.
+
+## For SovereignWebsite/Site__Tool__Google__Gmail (not the CRM)
+
+| Patch | Commit | Base | What | Reviews | State |
+|---|---|---|---|---|---|
+| 2026-12-16__E-gmail-tool-send-received.patch | 962a571 (signed by gen 2's key) | Site__Tool__Google__Gmail dev 6eaabc4 | E on Dinis's "use the existing Gmail tool site for the email pages" (18:11 UTC): /app/send/ and /app/received/ beside the existing Inbox /app/mailbox/, on the site's own gmail-session.mjs and vendored G17 v0.8.0; no new Gmail logic. tools/check.sh passed; tests/browser-mail-pages.cjs (new, stand-ins for Google) passes | crm.security gen 6, conductor, that repo's keeper (cl-8, via b.maestro) | waiting on reviews |

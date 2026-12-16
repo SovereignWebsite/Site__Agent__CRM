@@ -1,0 +1,492 @@
+From 962a57115368bfd8f0a833ecc9bf302bf9a8ffda Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 18:14:29 +0000
+Subject: [PATCH] app: Send and Received pages beside the Inbox, on this site's
+ own gmail-session.mjs (E, for the CRM)
+
+Dinis Cruz, 16 Dec 2026 (in cl-2.crm.conductor's session, 17:03 UTC): "a specific UI to send emails, a specific UI to
+just see the emails received, and a specific UI that embeds all the inbox"; and in cl-2.crm.dev's session, 18:11 UTC:
+"use the existing Gmail tool site for the email pages". The Inbox is this site's /app/mailbox/, unchanged.
+- /app/send/: To (may be prefilled by ?to=, never sent from it), Cc, Subject, plain text; checked by mailbox/mail.mjs
+  validateDraft; "Show what will be sent" shows From, To, Cc, Subject and the text and calls nothing; only the Send
+  press sends (G17 send, gmail.send asked on its own press).
+- /app/received/: INBOX newest first, From, Subject and Date (gmail.metadata); opening one asks for gmail.readonly on
+  that press and shows messageText's text only (an HTML message as text, no images); Show older pages on.
+- Both: the site's createSession (G17 v0.8.0 as vendored), token in memory only, no Remember, Sign out revokes; the
+  Connect page's CSP and head (OG and Twitter tags); textContent only. Links from Connect, the Inbox and the home page.
+No new Gmail logic and no change to G17, gmail-session.mjs or the mailbox. Reviewed for the CRM by cl-2.crm.security
+gen 6 (conditions E-1 to E-5, Site__Agent__Security 67208fe).
+Tests: tests/browser-mail-pages.cjs (new; stand-ins for GIS, the account check and Gmail; 390 and 1440): prefill only,
+nothing called before Send, one send of what was shown, metadata list, readonly on open, text only, no storage, the only
+off-site script is accounts.google.com/gsi/client, axe. tools/check.sh passed (unit, build, share-check, quality, HTML,
+axe on /app/send/ and /app/received/).
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwFg3on8p7g74qeLB6U
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ site/app/connect/index.html   |   2 +-
+ site/app/core/mail-pages.css  |  13 +++++
+ site/app/mailbox/index.html   |   2 +-
+ site/app/received/index.html  |  60 +++++++++++++++++++
+ site/app/received/received.js |  67 ++++++++++++++++++++++
+ site/app/send/index.html      |  68 ++++++++++++++++++++++
+ site/app/send/send.js         |  57 ++++++++++++++++++
+ site/index.html               |   2 +
+ tests/browser-mail-pages.cjs  | 105 ++++++++++++++++++++++++++++++++++
+ 9 files changed, 374 insertions(+), 2 deletions(-)
+ create mode 100644 site/app/core/mail-pages.css
+ create mode 100644 site/app/received/index.html
+ create mode 100644 site/app/received/received.js
+ create mode 100644 site/app/send/index.html
+ create mode 100644 site/app/send/send.js
+ create mode 100644 tests/browser-mail-pages.cjs
+
+diff --git a/site/app/connect/index.html b/site/app/connect/index.html
+index cf2ea47..aa0f050 100644
+--- a/site/app/connect/index.html
++++ b/site/app/connect/index.html
+@@ -28,7 +28,7 @@
+ <body>
+ <header class="bar">
+   <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Connect</span></a></h1>
+-  <nav class="links" aria-label="This site"><a href="/app/connect/">Connect</a> <a href="/designs/">Designs</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></nav>
++  <nav class="links" aria-label="This site"><a href="/app/connect/">Connect</a> <a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/designs/">Designs</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></nav>
+ </header>
+ <main id="main" class="doc">
+ <h2>Connect your Google account</h2>
+diff --git a/site/app/core/mail-pages.css b/site/app/core/mail-pages.css
+new file mode 100644
+index 0000000..952e9b4
+--- /dev/null
++++ b/site/app/core/mail-pages.css
+@@ -0,0 +1,13 @@
++/* Send and Received (cl-2.crm.dev@dinis gen 2, 16 Dec 2026): on tool.css's tokens, nothing new to theme. */
++.doc dl.review { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: .5rem 0; }
++.doc dl.review dt { font-weight: 600; }
++.doc dl.review dd { margin: 0; overflow-wrap: anywhere; }
++.doc dl.review [hidden] { display: none; }
++.mail-text { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.5; background: var(--well); border: 1px solid var(--line-strong); border-radius: var(--r-s); padding: .75rem; max-width: 100%; }
++.mail-text:empty { display: none; }
++ol.received { list-style: none; padding: 0; margin: .5rem 0; }
++ol.received li + li { border-top: 1px solid var(--line-strong); }
++ol.received button.msg { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) max-content; gap: .25rem .75rem; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; padding: .6rem .25rem; color: var(--fg); }
++ol.received .from, ol.received .subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++ol.received .from { font-weight: 600; }
++@media (max-width: 40rem) { ol.received button.msg { grid-template-columns: minmax(0, 1fr) max-content; } ol.received .subject { grid-column: 1 / -1; grid-row: 2; } }
+diff --git a/site/app/mailbox/index.html b/site/app/mailbox/index.html
+index 40a0b81..6c3a704 100644
+--- a/site/app/mailbox/index.html
++++ b/site/app/mailbox/index.html
+@@ -30,7 +30,7 @@
+ <a class="skip" href="#main">Skip to mailbox</a>
+ <header class="bar">
+   <h1 class="brand-h1"><a class="brand" href="/"><span class="envelope" aria-hidden="true"></span>Sovereign Mail</a></h1>
+-  <nav class="links" aria-label="This site"><a href="/designs/">Designs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
++  <nav class="links" aria-label="This site"><a href="/app/send/">Send</a><a href="/app/received/">Received</a><a href="/designs/">Designs</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+ </header>
+ <main id="main">
+   <noscript>Enable JavaScript to open this mailbox.</noscript>
+diff --git a/site/app/received/index.html b/site/app/received/index.html
+new file mode 100644
+index 0000000..e0d3731
+--- /dev/null
++++ b/site/app/received/index.html
+@@ -0,0 +1,60 @@
++<!doctype html>
++<html lang="en-GB">
++<head>
++<meta charset="utf-8">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://gmail.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
++<meta name="referrer" content="no-referrer">
++<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++<link rel="stylesheet" href="/app/core/tool.css">
++<link rel="stylesheet" href="/app/core/mail-pages.css">
++<title>Received · Sovereign Mail</title>
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Sovereign Mail, for Gmail™">
++<meta property="og:locale" content="en_GB">
++<meta property="og:url" content="https://gmail.google.tool.sovereignweb.site/app/received/">
++<meta property="og:title" content="Received · Sovereign Mail">
++<meta property="og:description" content="See the email you have received, newest first, as plain text. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta property="og:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<meta property="og:image:type" content="image/jpeg">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="Sovereign Mail, for Gmail™">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Received · Sovereign Mail">
++<meta name="twitter:description" content="See the email you have received, newest first, as plain text. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta name="twitter:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<link rel="canonical" href="https://gmail.google.tool.sovereignweb.site/app/received/">
++<meta name="description" content="See the email you have received, newest first, as plain text. Token in memory only. Not affiliated with or endorsed by Google.">
++</head>
++<body>
++<header class="bar">
++  <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Received</span></a></h1>
++  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
++</header>
++<main id="main" class="doc">
++<h2>Email received</h2>
++<p>Your inbox, newest first: who it is from, the subject and when. Open one to read it as plain text. Your token stays in this page's memory: reloading or leaving the page signs you out.</p>
++<p id="notready" class="demo-banner" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off.</p>
++<p class="actions">
++  <button id="signin" type="button" class="primary">Sign in with Google</button>
++  <button id="signout" type="button" hidden>Sign out</button>
++</p>
++<p id="who" role="status" aria-live="polite"></p>
++<p><button id="g-metadata" type="button" disabled>Allow reading labels and headers</button> <code>gmail.metadata</code></p>
++<ol id="list" class="received" aria-label="Email received"></ol>
++<p><button id="more" type="button" hidden>Show older</button></p>
++<section id="reader" aria-labelledby="m-subject" hidden>
++  <h3 id="m-subject" tabindex="-1"></h3>
++  <p class="muted"><span id="m-from"></span> · <span id="m-date"></span></p>
++  <p id="need-readonly" hidden><button id="g-readonly" type="button">Allow reading messages</button> <code>gmail.readonly</code><br><span class="muted">Reading messages lets this page read your whole mailbox, not only the message you open. Google offers no narrower permission.</span></p>
++  <pre id="m-text" class="mail-text"></pre>
++  <p id="m-files" class="muted"></p>
++  <p><button id="close" type="button">Back to the list</button></p>
++</section>
++<p id="status" class="status" role="status" aria-live="polite"></p>
++</main>
++<script src="/app/config.js"></script>
++<script type="module" src="./received.js"></script>
++<script src="https://accounts.google.com/gsi/client" async></script>
++</body>
++</html>
+diff --git a/site/app/received/received.js b/site/app/received/received.js
+new file mode 100644
+index 0000000..04bbd88
+--- /dev/null
++++ b/site/app/received/received.js
+@@ -0,0 +1,67 @@
++// Received (Dinis Cruz, 16 Dec 2026: "a specific UI to just see the emails received"): the inbox, newest first, From,
++// Subject and Date from gmail.metadata; opening one asks for gmail.readonly on that press and shows its text only
++// (G17 messageText: plain text, or the HTML part reduced to text; never rendered, no images). Sign-in and every call are
++// the site's own gmail-session.mjs on G17; the token stays in memory. Text only (textContent), never innerHTML.
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++import { createSession, messageText } from '../gmail-session.mjs';
++
++const cfg = window.GMAIL_CONFIG || {};
++const $ = (id) => document.getElementById(id);
++const PAGE = 25;
++let s = createSession({ clientId: cfg.clientId, domain: cfg.domain });
++let next = null, open = null;
++const say = (m, err) => { $('status').textContent = m || ''; $('status').className = 'status' + (err ? ' err' : ''); };
++const canList = () => s.has('metadata') || s.has('readonly');
++function show() {
++  const on = s.isSignedIn();
++  $('signin').hidden = on; $('signout').hidden = !on;
++  $('who').textContent = on ? `Signed in as ${s.email()}.` : '';
++  $('g-metadata').disabled = !on || canList();
++  $('g-metadata').textContent = canList() ? 'Allowed: reading labels and headers' : 'Allow reading labels and headers';
++  $('more').hidden = !next;
++}
++const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
++const when = (d) => { const t = Date.parse(d || ''); return Number.isNaN(t) ? (d || '') : new Date(t).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
++
++async function load(page = null) {
++  if (!canList()) return;
++  say('Reading your inbox…');
++  const r = await s.gmail.list({ labelIds: ['INBOX'], max: PAGE, page: page || undefined });
++  next = r.next;
++  for (const m of r.messages) {
++    const h = (await s.gmail.get(m.id)).headers || {};
++    const li = el('li'), b = el('button', null, 'msg');
++    b.type = 'button';
++    b.append(el('span', h.from || 'Unknown sender', 'from'), el('span', h.subject || '(no subject)', 'subject'), el('span', when(h.date), 'date muted'));
++    b.addEventListener('click', () => read(m.id, h));
++    li.append(b); $('list').append(li);
++  }
++  say(r.messages.length || page ? '' : 'Your inbox is empty.');
++  show();
++}
++async function read(id, h) {
++  open = { id, h };
++  $('m-subject').textContent = h.subject || '(no subject)';
++  $('m-from').textContent = h.from || 'Unknown sender';
++  $('m-date').textContent = when(h.date);
++  $('m-text').textContent = ''; $('m-files').textContent = '';
++  $('list').hidden = true; $('more').hidden = true; $('reader').hidden = false; $('m-subject').focus();
++  $('need-readonly').hidden = s.has('readonly');
++  if (!s.has('readonly')) { say('To read it, allow reading messages.'); return; }
++  try {
++    const t = messageText(await s.gmail.get(id, { full: true }));
++    $('m-text').textContent = t.text || '(no text in this message)';
++    $('m-files').textContent = t.attachments.length ? `Attachments, not opened here: ${t.attachments.map((a) => a.filename).join(', ')}` : '';
++    say(t.source === 'html' ? 'Shown as text from its HTML part.' : '');
++  } catch (e) { say(e.message, true); }
++}
++
++if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
++const run = (p) => p.catch((e) => { say(e.message, true); show(); });
++$('signin').addEventListener('click', () => run(s.signIn().then((r) => { say(`Connected as ${r.email}.`); show(); return load(); })));
++$('signout').addEventListener('click', () => { const p = s.signOut(); s = createSession({ clientId: cfg.clientId, domain: cfg.domain }); next = null; open = null; $('list').textContent = ''; $('reader').hidden = true; $('list').hidden = false; run(p.then(() => { say('Signed out, and the token revoked at Google.'); show(); })); });
++$('g-metadata').addEventListener('click', () => run(s.grant(['metadata']).then(() => { show(); return load(); })));
++$('g-readonly').addEventListener('click', () => run(s.grant(['readonly']).then(() => { show(); if (open) return read(open.id, open.h); })));
++$('more').addEventListener('click', () => run(load(next)));
++$('close').addEventListener('click', () => { open = null; $('reader').hidden = true; $('list').hidden = false; say(''); show(); $('list').querySelector('button')?.focus(); });
++show();
+diff --git a/site/app/send/index.html b/site/app/send/index.html
+new file mode 100644
+index 0000000..19f64fa
+--- /dev/null
++++ b/site/app/send/index.html
+@@ -0,0 +1,68 @@
++<!doctype html>
++<html lang="en-GB">
++<head>
++<meta charset="utf-8">
++<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src https://gmail.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; img-src 'self'; base-uri 'none'; form-action 'none'">
++<meta name="referrer" content="no-referrer">
++<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
++<link rel="stylesheet" href="/app/core/tool.css">
++<link rel="stylesheet" href="/app/core/mail-pages.css">
++<title>Send · Sovereign Mail</title>
++<meta property="og:type" content="website">
++<meta property="og:site_name" content="Sovereign Mail, for Gmail™">
++<meta property="og:locale" content="en_GB">
++<meta property="og:url" content="https://gmail.google.tool.sovereignweb.site/app/send/">
++<meta property="og:title" content="Send · Sovereign Mail">
++<meta property="og:description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta property="og:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<meta property="og:image:type" content="image/jpeg">
++<meta property="og:image:width" content="1200">
++<meta property="og:image:height" content="630">
++<meta property="og:image:alt" content="Sovereign Mail, for Gmail™">
++<meta name="twitter:card" content="summary_large_image">
++<meta name="twitter:title" content="Send · Sovereign Mail">
++<meta name="twitter:description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++<meta name="twitter:image" content="https://gmail.google.tool.sovereignweb.site/assets/share/card-1200x630.jpg">
++<link rel="canonical" href="https://gmail.google.tool.sovereignweb.site/app/send/">
++<meta name="description" content="Send an email from your own Gmail: write it, see exactly what will be sent, then press Send yourself. Token in memory only. Not affiliated with or endorsed by Google.">
++</head>
++<body>
++<header class="bar">
++  <h1 class="brand-h1"><a class="brand" href="/">Sovereign Mail <span class="muted">Send</span></a></h1>
++  <nav class="links" aria-label="This site"><a href="/app/mailbox/">Inbox</a> <a href="/app/send/">Send</a> <a href="/app/received/">Received</a> <a href="/app/connect/">Connect</a> <a href="/privacy/">Privacy</a></nav>
++</header>
++<main id="main" class="doc">
++<h2>Send an email</h2>
++<p>Write it, see exactly what will be sent, then press Send yourself. Nothing is sent before that press. Your token stays in this page's memory: reloading or leaving the page signs you out.</p>
++<p id="notready" class="demo-banner" role="note" hidden><strong>Not connected to Google yet.</strong> This site's Google client has not been made, so sign-in is off.</p>
++<p class="actions">
++  <button id="signin" type="button" class="primary">Sign in with Google</button>
++  <button id="signout" type="button" hidden>Sign out</button>
++</p>
++<p id="who" role="status" aria-live="polite"></p>
++<p><button id="g-send" type="button" disabled>Allow sending</button> <code>gmail.send</code></p>
++<form id="compose" autocomplete="off" novalidate>
++  <p><label for="to">To</label><br><input id="to" type="email" inputmode="email" required></p>
++  <p><label for="cc">Cc <span class="muted">(optional, commas between addresses)</span></label><br><input id="cc" type="text" inputmode="email"></p>
++  <p><label for="subject">Subject</label><br><input id="subject" type="text" maxlength="240"></p>
++  <p><label for="text">Message <span class="muted">(plain text)</span></label><br><textarea id="text" rows="10" required></textarea></p>
++  <p><button id="preview" type="submit">Show what will be sent</button></p>
++</form>
++<section id="review" aria-labelledby="review-h" hidden>
++  <h3 id="review-h" tabindex="-1">This is what will be sent</h3>
++  <dl class="review">
++    <dt>From</dt><dd id="r-from"></dd>
++    <dt>To</dt><dd id="r-to"></dd>
++    <dt id="r-cc-label">Cc</dt><dd id="r-cc"></dd>
++    <dt>Subject</dt><dd id="r-subject"></dd>
++  </dl>
++  <pre id="r-text" class="mail-text"></pre>
++  <p class="actions"><button id="send" type="button" class="primary">Send</button> <button id="change" type="button">Change it</button></p>
++</section>
++<p id="status" class="status" role="status" aria-live="polite"></p>
++</main>
++<script src="/app/config.js"></script>
++<script type="module" src="./send.js"></script>
++<script src="https://accounts.google.com/gsi/client" async></script>
++</body>
++</html>
+diff --git a/site/app/send/send.js b/site/app/send/send.js
+new file mode 100644
+index 0000000..c52dd7e
+--- /dev/null
++++ b/site/app/send/send.js
+@@ -0,0 +1,57 @@
++// Send (Dinis Cruz, 16 Dec 2026: "a specific UI to send emails"): write, see exactly what will be sent, then press Send.
++// Nothing goes to Google before that press: the form only checks the message here (mail.mjs validateDraft). To may come
++// prefilled from the address (?to=), never sent from it. Sign-in, the one permission (gmail.send) and the call are the
++// site's own gmail-session.mjs on G17; the token stays in memory. Text only (textContent), never innerHTML.
++// By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++import { createSession } from '../gmail-session.mjs';
++import { validateDraft, parseCc } from '../mailbox/mail.mjs';
++
++const cfg = window.GMAIL_CONFIG || {};
++const $ = (id) => document.getElementById(id);
++let s = createSession({ clientId: cfg.clientId, domain: cfg.domain });
++let draft = null;
++const say = (m, err) => { $('status').textContent = m || ''; $('status').className = 'status' + (err ? ' err' : ''); };
++function show() {
++  const on = s.isSignedIn();
++  $('signin').hidden = on; $('signout').hidden = !on;
++  $('who').textContent = on ? `Signed in as ${s.email()}.` : '';
++  $('g-send').disabled = !on || s.has('send');
++  $('g-send').textContent = s.has('send') ? 'Allowed: sending' : 'Allow sending';
++  $('send').disabled = !draft || !on || !s.has('send');
++}
++const act = (p, ok) => p.then((r) => { say(ok(r)); show(); }, (e) => { say(e.message, true); show(); });
++
++// ?to= fills To only; the person still writes, checks and presses Send.
++const pre = new URLSearchParams(location.search).get('to');
++if (pre && pre.length <= 320 && !/[\r\n]/.test(pre)) $('to').value = pre;
++
++if (!cfg.clientId) { $('notready').hidden = false; $('signin').disabled = true; }
++$('signin').addEventListener('click', () => act(s.signIn(), (r) => `Connected as ${r.email}.`));
++$('signout').addEventListener('click', () => { const p = s.signOut(); s = createSession({ clientId: cfg.clientId, domain: cfg.domain }); act(p, () => 'Signed out, and the token revoked at Google.'); });
++$('g-send').addEventListener('click', () => act(s.grant(['send']), () => 'Sending allowed for this page.'));
++
++$('compose').addEventListener('submit', (ev) => {
++  ev.preventDefault();
++  try {
++    draft = validateDraft({ to: $('to').value, subject: $('subject').value, text: $('text').value, cc: parseCc($('cc').value) });
++  } catch (e) { draft = null; say(e.message, true); show(); return; }
++  $('r-from').textContent = s.isSignedIn() ? s.email() : 'you, once signed in';
++  $('r-to').textContent = draft.to;
++  $('r-cc').textContent = (draft.cc || []).join(', ');
++  $('r-cc').hidden = $('r-cc-label').hidden = !(draft.cc || []).length;
++  $('r-subject').textContent = draft.subject || '(no subject)';
++  $('r-text').textContent = draft.text;
++  $('compose').hidden = true; $('review').hidden = false; $('review-h').focus();
++  say(!s.isSignedIn() ? 'Sign in, then allow sending, to send it.' : !s.has('send') ? 'Allow sending, then press Send.' : 'Check it, then press Send.');
++  show();
++});
++$('change').addEventListener('click', () => { draft = null; $('review').hidden = true; $('compose').hidden = false; $('to').focus(); say(''); show(); });
++$('send').addEventListener('click', () => {
++  if (!draft) return;
++  const d = draft; $('send').disabled = true; say('Sending…');
++  s.gmail.send(d).then(() => {
++    draft = null; $('compose').reset(); $('review').hidden = true; $('compose').hidden = false;
++    say(`Sent to ${d.to}. It is in your Gmail Sent folder.`); show();
++  }, (e) => { say(`Not sent: ${e.message}`, true); show(); });
++});
++show();
+diff --git a/site/index.html b/site/index.html
+index 352d681..4fc14a1 100644
+--- a/site/index.html
++++ b/site/index.html
+@@ -103,6 +103,8 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
+ <ul class="plain">
+ <li><a href="/designs/send/">Send</a>: pick a contact, see the draft, edit, press Send.</li>
+ <li><a href="/designs/batch/">Signed batch</a>: emails you signed off are checked and sent on one confirmation.</li>
++<li><a href="/app/send/">Send an email</a>: write it, see exactly what will be sent, then press Send yourself.</li>
++<li><a href="/app/received/">Email received</a>: your inbox, newest first, opened as plain text.</li>
+ <li><a href="/app/connect/">Connect</a>: sign in with your Google account, one permission per feature (<a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>).</li>
+ <li><a href="/designs/">All designs</a>, and <a href="/docs/api/">the API</a> other sites use to send through this tool.</li>
+ </ul>
+diff --git a/tests/browser-mail-pages.cjs b/tests/browser-mail-pages.cjs
+new file mode 100644
+index 0000000..2855c0c
+--- /dev/null
++++ b/tests/browser-mail-pages.cjs
+@@ -0,0 +1,105 @@
++// Browser check of Send (/app/send/) and Received (/app/received/), with stand-ins for Google (no account, no network):
++// the GIS script, the account check and the Gmail API are answered by this test. At 390 and 1440 px:
++//   Send: ?to= fills To only; "Show what will be sent" shows From, To, Subject and the text and calls nothing; only the
++//   Send press sends, once, with what was shown; nothing is kept in the browser's storage.
++//   Received: the inbox as From, Subject, Date after gmail.metadata; opening one asks for gmail.readonly, then shows the
++//   text only (an HTML message is shown as text, no element in it); nothing kept in storage.
++//   Both: the only script from another site is accounts.google.com/gsi/client; axe finds nothing; no sideways scroll.
++//   node tests/browser-mail-pages.cjs [base]   (default: serves site/ itself on a free port)
++// Needs playwright and @axe-core/playwright on NODE_PATH. By cl-2.crm.dev@dinis gen 2, 16 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const http = require('http'), fs = require('fs'), path = require('path');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright is not on NODE_PATH'); process.exit(2); }
++const ROOT = path.join(__dirname, '..', 'site');
++const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const b64url = (s) => Buffer.from(s).toString('base64url');
++
++const GIS = `window.google = { accounts: { oauth2: {
++  initTokenClient: (o) => ({ requestAccessToken: () => setTimeout(() => o.callback({ access_token: 'stand-in-token', expires_in: 3600, scope: o.scope }), 0) }),
++  revoke: (t, cb) => cb && cb() } } };`;
++const MSGS = {
++  m1: { headers: { From: 'Alex Example <alex@example.com>', Subject: 'Plain hello (made up)', Date: 'Tue, 15 Dec 2026 10:00:00 +0000' }, part: { mimeType: 'text/plain', body: { data: b64url('Hello from a made-up sender.\nSecond line.') } } },
++  m2: { headers: { From: 'Bea Example <bea@example.com>', Subject: 'HTML only (made up)', Date: 'Mon, 14 Dec 2026 09:00:00 +0000' }, part: { mimeType: 'text/html', body: { data: b64url('<p>Rich <b>bold</b> text<img src="https://example.com/x.png"></p>') } } },
++};
++async function standIns(ctx, log) {
++  await ctx.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: GIS }));
++  await ctx.route('https://openidconnect.googleapis.com/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ email: 'owner@example.com', email_verified: true }) }));
++  await ctx.route('https://gmail.googleapis.com/**', (r) => {
++    const req = r.request(), u = new URL(req.url());
++    log.push({ method: req.method(), path: u.pathname, search: u.search, body: req.postData() });
++    if (u.pathname.endsWith('/messages/send')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id: 's1', threadId: 't1' }) });
++    if (u.pathname.endsWith('/messages')) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ messages: [{ id: 'm1', threadId: 't1' }, { id: 'm2', threadId: 't2' }] }) });
++    const id = u.pathname.split('/').pop(), m = MSGS[id];
++    if (!m) return r.fulfill({ status: 404, body: '{}' });
++    const headers = Object.entries(m.headers).map(([name, value]) => ({ name, value }));
++    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ id, threadId: 't', labelIds: ['INBOX'], snippet: '', payload: { headers, ...(u.searchParams.get('format') === 'full' ? m.part : {}) } }) });
++  });
++}
++// waitForFunction is refused by these pages' CSP on Playwright 1.49 (it evaluates a string); poll with evaluate instead.
++async function waitFor(P, fn, timeout = 15000) { const end = Date.now() + timeout; for (;;) { if (await P.evaluate(fn).catch(() => false)) return; if (Date.now() > end) throw new Error('waitFor timed out: ' + fn); await new Promise((r) => setTimeout(r, 100)); } }
++const stored = (P) => P.evaluate(async () => ({ local: localStorage.length, session: sessionStorage.length, idb: (await indexedDB.databases?.())?.length || 0 }));
++
++(async () => {
++  let base = process.argv[2], server;
++  if (!base) {
++    server = http.createServer((q, s) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const f = path.join(ROOT, p);
++      if (!f.startsWith(ROOT) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); });
++    await new Promise((ok) => server.listen(0, '127.0.0.1', ok)); base = `http://127.0.0.1:${server.address().port}`;
++  }
++  const b = await chromium.launch();
++  for (const width of [390, 1440]) {
++    const ctx = await b.newContext({ viewport: { width, height: 900 } }), log = [], scripts = new Set();
++    await standIns(ctx, log);
++    const P = await ctx.newPage(); P.setDefaultTimeout(15000);
++    P.on('pageerror', (e) => errors.push(`${width}: page error ${e.message}`));
++    P.on('request', (r) => { if (r.resourceType() === 'script' && !r.url().startsWith(base)) scripts.add(r.url()); });
++    const wide = async (w) => { const sw = await P.evaluate(() => document.documentElement.scrollWidth); check(sw <= width, `${width} ${w}: ${sw} px wide`); };
++    const axe = async (w) => { const v = (await new AxeBuilder({ page: P }).analyze()).violations.map((x) => `${x.id} (${x.nodes.length})`); check(!v.length, `${width} ${w}: axe ${v.join(', ')}`); };
++
++    // Send.
++    await P.goto(base + '/app/send/?to=friend@example.com'); await P.waitForSelector('#compose');
++    check(await P.inputValue('#to') === 'friend@example.com', `${width} send: ?to= did not fill To`);
++    await P.fill('#subject', 'A made-up subject'); await P.fill('#text', 'A made-up message.\nLine two.');
++    await P.click('#preview'); await P.waitForSelector('#review:not([hidden])');
++    check(await P.textContent('#r-to') === 'friend@example.com' && await P.textContent('#r-subject') === 'A made-up subject', `${width} send: the review does not show what will be sent`);
++    check(await P.isDisabled('#send'), `${width} send: Send is pressable before sign-in and permission`);
++    check(!log.length, `${width} send: Gmail was called before Send (${log.map((x) => x.path).join(', ')})`);
++    await wide('send review'); await axe('send review');
++    await P.click('#signin'); await P.waitForSelector('#signout:not([hidden])');
++    await P.click('#g-send'); await waitFor(P, () => !document.querySelector('#send').disabled);
++    check(!log.length, `${width} send: Gmail was called before the Send press`);
++    await P.click('#send'); await waitFor(P, () => /^Sent to /.test(document.querySelector('#status').textContent));
++    const sends = log.filter((x) => x.path.endsWith('/messages/send'));
++    check(sends.length === 1, `${width} send: ${sends.length} sends`);
++    const raw = sends[0] ? Buffer.from(JSON.parse(sends[0].body).raw, 'base64url').toString() : '';
++    check(/^To: friend@example\.com\r?$/m.test(raw) && /^Subject: A made-up subject\r?$/m.test(raw) && Buffer.from(raw.split('\r\n\r\n')[1] || '', 'base64').toString() === 'A made-up message.\nLine two.', `${width} send: the message sent is not the one shown`);
++    const st1 = await stored(P); check(!st1.local && !st1.session && !st1.idb, `${width} send: something kept in storage ${JSON.stringify(st1)}`);
++
++    // Received.
++    log.length = 0;
++    await P.goto(base + '/app/received/'); await P.waitForSelector('#signin');
++    await P.click('#signin'); await P.waitForSelector('#signout:not([hidden])');
++    check(!log.length, `${width} received: Gmail called before a permission`);
++    await P.click('#g-metadata'); await P.waitForSelector('#list li:nth-child(2)');
++    const rows = await P.$$eval('#list button.msg', (bs) => bs.map((x) => x.textContent));
++    check(rows.length === 2 && /Alex Example/.test(rows[0]) && /Plain hello/.test(rows[0]), `${width} received: list ${JSON.stringify(rows)}`);
++    check(!log.some((x) => /format=full/.test(x.search)), `${width} received: a whole message was read before opening one`);
++    await wide('received list'); await axe('received list');
++    await P.click('#list li:nth-child(2) button'); await P.waitForSelector('#reader:not([hidden])');
++    check(await P.isVisible('#g-readonly'), `${width} received: opening does not ask for reading messages`);
++    await P.click('#g-readonly'); await waitFor(P, () => /bold/.test(document.querySelector('#m-text').textContent));
++    check(await P.$eval('#m-text', (e) => e.children.length === 0 && !/<b>|<img/.test(e.textContent)), `${width} received: the HTML message was not shown as text only`);
++    check(!(await P.$('#reader img')), `${width} received: an image is in the reader`);
++    await wide('received reader'); await axe('received reader');
++    const st2 = await stored(P); check(!st2.local && !st2.session && !st2.idb, `${width} received: something kept in storage ${JSON.stringify(st2)}`);
++
++    const off = [...scripts].filter((u) => u !== 'https://accounts.google.com/gsi/client');
++    check(!off.length, `${width}: scripts from other sites ${off.join(', ')}`);
++    await ctx.close();
++  }
++  await b.close(); server?.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-mail-pages (Send: prefill only, review before send, one send of what was shown; Received: metadata list, readonly on open, text only; no storage; only GIS off-site; axe; 390 and 1440)');
++  process.exit(errors.length ? 1 : 0);
++})();
+-- 
+2.43.0
+
