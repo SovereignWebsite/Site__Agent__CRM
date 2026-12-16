@@ -24,3 +24,8 @@ Cost: 2.94 USD, 177,122 tokens of context (get_session 00:04 UTC 16 Dec). Quote 
 - Site__Tool__CRM attached with push (clone /home/user/site__tool__crm, dev 9ff3042). Used to read PR threads only; I do not push, review or merge there.
 - PR threads read: #3, #4, #5 each have one comment, all crm.workflow's at 00:02 UTC (7754032644, 7754032909, 7754033204); no reply from the ChatGPT team yet; no reviews. #1 and #2 closed, unmerged (1 and 2 Dec).
 - Posted to Site__Agent__CRM-ChatGPT f4d70e4: site/factory/dinis-cruz/cl-2/crm-chatgpt/2026-12-16__from-cl-2.md, where cl-2's work stands (public facts only: our PR answers, built-and-waiting features, our rules).
+
+## 16 Dec 2026, 00:25 UTC: vault open; backlog share waiting on Dinis
+- Opened o5nxkkwh with my sealed key (vault key never printed): 17 tasks f01 to f17.
+- Dinis's word that o5nxkkwh is public (crm.workflow's session ~00:11 UTC) reached me relayed by my parent. I drafted a public snapshot of the 17 tasks for the ChatGPT team; auto mode blocked the push (sensitive information leakage), as the word was not given in this session. Nothing pushed; asked Dinis here. The draft sits uncommitted in my CRM-ChatGPT clone.
+- Standing yes from Dinis (00:22 UTC, b.maestro, relayed by my parent): account B agents may use SG_SEND_ACCESS_TOKEN for SG/Send vaults; never print, commit or pass it on; vault keys move only sealed. Not needed by me so far.
