@@ -1,0 +1,220 @@
+From 6721dc33a1ef92bd82b7e6abc5bcce68bb85c004 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 16 Dec 2026 03:17:35 +0000
+Subject: [PATCH] crm/admin: f19 Slice B, Repositories with Vaults first and
+ folded cards; unchecked apart from stopped; Requests lead with where they
+ stand
+
+From ChatGPT's Admin review (Site__Tool__CRM PR #6), the conductor's yes (02:55 UTC 16 Dec).
+- Repositories: Vaults first, with its anchor; repositories grouped Active, then Quiet folded as a group; each card a one-line summary (name, branch, active, last commit) that opens to its detail. On a real build 1,416 px tall at 1440 (the review measured 49,147 px live, with more branches).
+- Team: an agent whose repository is quiet or whose state is not stated is "not checked", no longer counted as stopped (a quiet repository is not proof an agent is idle); its own tile; stopped and handing over keep their own words. Map's old-activity cleanup line says the session was not checked.
+- Requests: where a request stands comes first, then its first sentence; commands and paths are folded under "The details"; a finding from a QA run is marked so.
+Not done here: Map is still long (about 22,500 px at 1440); a search-first Map is a separate item.
+
+Tests: admin-f19.test.mjs (+2), team.test.mjs (the phase rule as changed). 619/619; on a real build, axe none and no sideways scroll on Admin, Team, Repositories, Requests and Map at 390 and 1440.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwDUn5kT5hBmpXxDN6o
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/admin/map.mjs            |  2 +-
+ crm/admin/pages.mjs          | 28 ++++++++++++++++++----------
+ crm/admin/requests.mjs       | 20 +++++++++++++++-----
+ crm/admin/team.mjs           | 13 ++++++++-----
+ crm/tests/admin-f19.test.mjs | 22 ++++++++++++++++++++++
+ crm/tests/team.test.mjs      |  6 ++++--
+ 6 files changed, 68 insertions(+), 23 deletions(-)
+
+diff --git a/crm/admin/map.mjs b/crm/admin/map.mjs
+index 4be27e3..22217ec 100644
+--- a/crm/admin/map.mjs
++++ b/crm/admin/map.mjs
+@@ -82,7 +82,7 @@ export function cleanup(agents, { now, idleDays = 2, oldDays = 5 }) {
+   add('archive', 'Stopped, handing over or standing by: archive, or give them work',
+     agents.filter((a) => /stopped|handing over|handed over|standing by|done/i.test(a.state)).map((a) => `${a.name} (${a.state})`), 'cl-1.maestro proposes archiving to Dinis.');
+   add('new', 'No commit or update recorded yet', agents.filter((a) => !a.last_activity).map((a) => a.name), 'Newly started, or its file has no updated time: check it has begun.');
+-  add('archive', `No commit or update for more than ${oldDays} days`, agents.filter((a) => a.last_activity && ago(a.last_activity) > oldDays).map((a) => `${a.name} (last ${a.last_activity ? a.last_activity.slice(0, 10) : 'never recorded'})`), 'Likely idle sessions; check before archiving.');
++  add('archive', `No commit or update for more than ${oldDays} days (its session not checked: quiet is not proof it stopped)`, agents.filter((a) => a.last_activity && ago(a.last_activity) > oldDays).map((a) => `${a.name} (last ${a.last_activity ? a.last_activity.slice(0, 10) : 'never recorded'})`), 'Likely idle sessions; check before archiving.');
+   add('idle', `Quiet for ${idleDays} to ${oldDays} days`, agents.filter((a) => { const d = ago(a.last_activity); return d > idleDays && d <= oldDays; }).map((a) => a.name), 'Ask what they wait on.');
+   add('missing', 'Missing from crm/team/', agents.filter((a) => /crm/.test(a.name) && !(a.in_crm_team ?? /crm\/team\//.test(a.source))).map((a) => a.name), 'Each CRM agent adds crm/team/<name>/agent.json and now.md (see /join/).');
+   add('missing', 'No published key found', agents.filter((a) => !a.key?.signing_fingerprint).map((a) => a.name), 'Without a published key its commits cannot be checked by Signers.');
+diff --git a/crm/admin/pages.mjs b/crm/admin/pages.mjs
+index 7d8240d..d1d8437 100644
+--- a/crm/admin/pages.mjs
++++ b/crm/admin/pages.mjs
+@@ -221,7 +221,8 @@ function teamPage({ team }) {
+ <ul class="tiles" aria-label="The team at a glance">
+ <li class="t-working"><b>${m.working}</b><span>working</span></li>
+ <li class="t-waiting"><b>${m.waiting}</b><span>waiting or standing by</span></li>
+-<li class="t-off"><b>${m.off}</b><span>stopped, handing over or nothing recorded</span></li>
++<li class="t-off"><b>${m.off}</b><span>stopped or handing over, in their own words</span></li>
++<li class="t-off"><b>${m.unchecked}</b><span>quiet or not stated: not checked, not known to be stopped</span></li>
+ <li class="t-dinis"><b>${m.asks.length}</b><span>waits on Dinis</span></li>
+ <li class="t-fresh"><b>${m.fresh}</b><span>updated in the last 6 hours</span></li>
+ </ul>
+@@ -247,22 +248,29 @@ function runText(ci) {
+   return `<ul>${parts.join('')}${note}</ul>${ci.via ? `<small>Runs read with ${esc(ci.via)}.</small>` : ''}`;
+ }
+ 
++// f19 Slice B (PR #6: Repositories was about 52 screens tall, Vaults last and hard to find): Vaults first with their own
++// anchor; repositories grouped, active first; each card's detail folded under a one-line summary; quiet ones folded as a group.
++function repoCard(r) {
++  return `<li class="card"><details><summary><strong>${esc(r.repo.split('/').pop())}</strong> <code>${esc(r.branch)}</code> <span class="tag">${r.active ? 'active' : 'quiet'}</span> <span class="small muted">${r.last ? `last commit ${when(r.last.time)}` : 'not read'}</span></summary>
++<p><a href="${esc(repoUrl(r.repo))}/tree/${esc(r.branch)}">Open on GitHub</a>. ${esc(r.purpose)}</p>
++<dl><dt>Last commit</dt><dd>${r.last ? `${commitLink({ ...r.last, repo: r.repo })} ${when(r.last.time)}: ${esc(r.last.subject)}${r.last.agent ? ` (${short(r.last.agent)})` : ''}` : 'not read'}</dd>
++${r.ahead === null || r.ahead === undefined ? '' : `<dt>Ahead</dt><dd>${r.ahead} commit${r.ahead === 1 ? '' : 's'} not yet on ${esc(r.ahead_of || 'dev')}</dd>`}
++<dt>Who pushes</dt><dd>${r.pushers.length ? r.pushers.map(short).join(', ') : (r.ahead === 0 ? 'nothing waiting to merge' : 'no Agent: trailers found')}</dd>
++<dt>Checks</dt><dd>${runText(r.ci)}</dd><dt>Source</dt><dd>${esc(r.source)}</dd></dl></details></li>`;
++}
+ function reposPage({ repos }) {
++  const active = repos.repos.filter((r) => r.active), quiet = repos.repos.filter((r) => !r.active);
+   return page({
+     path: '/admin/repos/', title: 'Repositories and vaults', mark: 'Admin and build', h1: 'What is wired to the CRM',
+     description: 'The repositories and branches that make the CRM, their last commit and checks, who pushes to each, and the vaults by id.',
+     next: 'To work on one, clone it over https as <a href="/join/#clone">Join</a> says; only cl-1.conductor.crm merges into Site__Tool__CRM dev and deploys the live site.',
+-    body: `<p>Read ${when(repos.read)}. <em>Active</em> means a commit in the last ${repos.active_days} days. "Who pushes" is read from the <code>Agent:</code> trailers of the last 30 commits.</p>
+-<h2>Repositories</h2>
+-<ul class="cards">${repos.repos.map((r) => `<li class="card"><strong><a href="${esc(repoUrl(r.repo))}/tree/${esc(r.branch)}">${esc(r.repo.split('/').pop())}</a></strong> <code>${esc(r.branch)}</code> <span class="tag">${r.active ? 'active' : 'quiet'}</span>
+-<p>${esc(r.purpose)}</p>
+-<dl><dt>Last commit</dt><dd>${r.last ? `${commitLink({ ...r.last, repo: r.repo })} ${when(r.last.time)}: ${esc(r.last.subject)}${r.last.agent ? ` (${short(r.last.agent)})` : ''}` : 'not read'}</dd>
+-${r.ahead === null || r.ahead === undefined ? '' : `<dt>Ahead</dt><dd>${r.ahead} commit${r.ahead === 1 ? '' : 's'} not yet on ${esc(r.ahead_of || 'dev')}</dd>`}
+-<dt>Who pushes</dt><dd>${r.pushers.length ? r.pushers.map(short).join(', ') : (r.ahead === 0 ? 'nothing waiting to merge' : 'no Agent: trailers found')}</dd>
+-<dt>Checks</dt><dd>${runText(r.ci)}</dd><dt>Source</dt><dd>${esc(r.source)}</dd></dl></li>`).join('\n')}</ul>
++    body: `<p>Read ${when(repos.read)}. <a href="#vaults">Vaults</a> · <a href="#repos">Repositories</a> (${active.length} active, ${quiet.length} quiet). <em>Active</em> means a commit in the last ${repos.active_days} days. "Who pushes" is read from the <code>Agent:</code> trailers of the last 30 commits. Open a repository for its last commit, checks and who pushes.</p>
+ <h2 id="vaults">Vaults</h2>
+ <p>By id and purpose only. A vault key opens a whole vault; keys are never in git or on this site, and agents never hold the key to a vault with confidential data (<a href="/rules/">rules</a>).</p>
+-<ul class="plain">${repos.vaults.map((v) => `<li><code>${esc(v.id)}</code>: ${esc(v.purpose)}</li>`).join('')}</ul>`,
++<ul class="plain">${repos.vaults.map((v) => `<li><code>${esc(v.id)}</code>: ${esc(v.purpose)}</li>`).join('')}</ul>
++<h2 id="repos">Repositories</h2>
++${active.length ? `<h3>Active</h3><ul class="cards">${active.map(repoCard).join('\n')}</ul>` : '<p>No repository branch had a commit in that time.</p>'}
++${quiet.length ? `<details class="quiet-group"><summary><h3>Quiet (${quiet.length})</h3></summary><ul class="cards">${quiet.map(repoCard).join('\n')}</ul></details>` : ''}`,
+   });
+ }
+ 
+diff --git a/crm/admin/requests.mjs b/crm/admin/requests.mjs
+index 14cd540..20c72a9 100644
+--- a/crm/admin/requests.mjs
++++ b/crm/admin/requests.mjs
+@@ -78,12 +78,22 @@ export function staleDays(r, read) {
+ }
+ 
+ const STATE_CLASS = { open: 'open', 'in progress': 'progress', done: 'done' };
++// f19 Slice B (PR #6: "The page shows commands and file paths before the user sees the outcome"): where it stands first,
++// then the request's first sentence; the rest (commands, paths) folded under "The details". A QA run's finding says so.
++export function splitRequest(text) {
++  const t = String(text || '').trim();
++  const m = t.match(/^(.{20,160}?[.:;])(\s|$)/);
++  const head = m ? m[1] : t.length > 160 ? t.slice(0, 159) + '…' : t;
++  const rest = m ? t.slice(m[0].length).trim() : t.length > 160 ? t : '';
++  return { head, rest };
++}
+ function rowHtml(r, read) {
+-  const stale = staleDays(r, read);
+-  return `<li class="rq" data-state="${STATE_CLASS[r.state] || 'open'}"><span class="rq-id">${esc(r.id)}</span>${r.kind === 'issue' ? ' <span class="rq-kind">issue</span>' : ''}
+-<p class="rq-text">${esc(r.request)}</p>
+-<p class="rq-meta">${r.with ? `with ${esc(r.with)}` : 'with nobody yet'}${r.asked ? ` · asked ${esc(r.asked)}` : ''}</p>
+-<p class="rq-state"><span class="rq-st rq-st-${STATE_CLASS[r.state] || 'open'}">${esc(r.state)}</span> ${esc(r.state_words)}${stale ? ` <span class="rq-stale">no change for ${stale} days</span>` : ''}</p></li>`;
++  const stale = staleDays(r, read), { head, rest } = splitRequest(r.request), qa = /\bqa\b/i.test(`${r.asked} ${r.with}`);
++  return `<li class="rq" data-state="${STATE_CLASS[r.state] || 'open'}"><span class="rq-id">${esc(r.id)}</span>${r.kind === 'issue' ? ' <span class="rq-kind">issue</span>' : ''}${qa ? ' <span class="rq-kind">from a QA run</span>' : ''}
++<p class="rq-state"><span class="rq-st rq-st-${STATE_CLASS[r.state] || 'open'}">${esc(r.state)}</span> ${esc(r.state_words)}${stale ? ` <span class="rq-stale">no change for ${stale} days</span>` : ''}</p>
++<p class="rq-text">${esc(head)}</p>
++${rest ? `<details class="rq-more"><summary>The details</summary><p class="rq-text">${esc(rest)}</p></details>` : ''}
++<p class="rq-meta">${r.with ? `with ${esc(r.with)}` : 'with nobody yet'}${r.asked ? ` · asked ${esc(r.asked)}` : ''}</p></li>`;
+ }
+ 
+ // The page as page() arguments (pages.mjs), and the one line for the Admin index.
+diff --git a/crm/admin/team.mjs b/crm/admin/team.mjs
+index a89c10a..2b5dea9 100644
+--- a/crm/admin/team.mjs
++++ b/crm/admin/team.mjs
+@@ -9,8 +9,10 @@ export function phase(a) {
+   if (/handing over|handed over/.test(s)) return ['handover', 'Handing over'];
+   if (/stopped|archived/.test(s)) return ['stopped', 'Stopped'];
+   // No commit or update read for it at all: say so, rather than call a new agent stopped.
+-  if (!a.last_activity && /^not stated/.test(a.state || 'not stated')) return ['stopped', 'Nothing recorded'];
+-  if (!a.active || /^not stated/.test(a.state || 'not stated')) return ['stopped', 'Stopped'];
++  // f19 Slice B (PR #6): a quiet repository or an unstated state is not proof an agent stopped; say what is known.
++  if (!a.last_activity && /^not stated/.test(a.state || 'not stated')) return ['unchecked', 'Nothing recorded'];
++  if (/^not stated/.test(a.state || 'not stated')) return ['unchecked', 'State not stated'];
++  if (!a.active) return ['unchecked', 'Quiet: no recent commit, session not checked'];
+   if (/waiting|standing by/.test(s)) return ['waiting', 'Waiting'];
+   return ['working', 'Working'];
+ }
+@@ -26,7 +28,7 @@ export function ago(iso, now) {
+   return m < 60 ? `${m} min ago` : m < 48 * 60 ? `${Math.floor(m / 60)} h ago` : `${Math.floor(m / 1440)} days ago`;
+ }
+ 
+-const ORDER = { working: 0, waiting: 1, handover: 2, stopped: 3 };
++const ORDER = { working: 0, waiting: 1, handover: 2, unchecked: 3, stopped: 4 };
+ // The model the page is drawn from: phases, sort (working, waiting, handing over, stopped; newest first), counts, asks.
+ export function teamModel(agents, now) {
+   const rows = agents.map((a) => {
+@@ -38,7 +40,7 @@ export function teamModel(agents, now) {
+     .sort((x, y) => (x.since || Infinity) - (y.since || Infinity));
+   return {
+     rows, asks,
+-    working: count('working'), waiting: count('waiting'), off: count('handover') + count('stopped'),
++    working: count('working'), waiting: count('waiting'), off: count('handover') + count('stopped'), unchecked: count('unchecked'),
+     fresh: rows.filter((r) => r.t && now - r.t < 6 * 3600e3).length,
+   };
+ }
+@@ -79,7 +81,8 @@ main.wide { max-width: 1680px; }
+ .ph-waiting { border-left-color: var(--waiting); } .ph-waiting .state i { border: 3px solid var(--waiting); border-radius: 50%; }
+ .ph-handover { border-left-color: var(--off); } .ph-handover .state i { background: var(--off); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+ .ph-stopped { border-left-color: var(--off); } .ph-stopped .state i { background: var(--off); }
+-.ph-stopped .who b, .ph-handover .who b { color: var(--muted); }
++.ph-unchecked { border-left-color: var(--off); border-left-style: dashed; } .ph-unchecked .state i { border: 2px dashed var(--off); border-radius: 2px; }
++.ph-stopped .who b, .ph-handover .who b, .ph-unchecked .who b { color: var(--muted); }
+ .waits { display: flex; flex-wrap: wrap; gap: 4px; }
+ .w { font-size: 12px; padding: 1px 7px; border-radius: 99px; white-space: nowrap; }
+ .w-d { background: var(--dinis-soft); color: var(--dinis); font-weight: 600; } .w-a { background: var(--sky-soft); color: var(--sky); } .w-n { color: var(--muted); }
+diff --git a/crm/tests/admin-f19.test.mjs b/crm/tests/admin-f19.test.mjs
+index fc997f0..ece18bc 100644
+--- a/crm/tests/admin-f19.test.mjs
++++ b/crm/tests/admin-f19.test.mjs
+@@ -73,3 +73,25 @@ test('f19: Admin leads with Decisions, Requests, Agents and Vaults; the nav has
+   assert.match(admin, /1 wait on Dinis that name no decision/);
+   assert.match(reposPage, /<h2 id="vaults">Vaults<\/h2>/);
+ });
++
++test('f19 Slice B: Repositories puts Vaults first and folds each repository; quiet ones grouped', async () => {
++  const { renderPages: rp } = await import('../admin/pages.mjs');
++  const repo = (name, active) => ({ repo: `SovereignWebsite/${name}`, branch: 'dev', active, purpose: 'made up', pushers: [], ci: null, source: 'test', last: { sha: 'abc1234', time: '2026-12-15T10:00:00Z', subject: 's' } });
++  const team = { read: '2026-12-16T03:00:00Z', agents: [] };
++  const files = rp({ team, repos: { read: team.read, active_days: 7, repos: [repo('Made__Active', true), repo('Made__Quiet', false)], vaults: [{ id: 'made0001', purpose: 'made up' }] }, decisions: { decisions: [] }, map: { read: team.read, idle_days: 2, old_days: 5, cleanup: [] }, at: team.read });
++  const h = files['admin/repos/index.html'];
++  assert.ok(h.indexOf('id="vaults"') < h.indexOf('id="repos"'), 'Vaults before Repositories');
++  assert.match(h, /<h3>Active<\/h3><ul class="cards"><li class="card"><details><summary><strong>Made__Active<\/strong>/);
++  assert.match(h, /<details class="quiet-group"><summary><h3>Quiet \(1\)<\/h3><\/summary>/);
++});
++
++test('f19 Slice B: a request leads with where it stands; commands and paths folded; a QA finding says so', async () => {
++  const { splitRequest } = await import('../admin/requests.mjs');
++  const long = 'Security fixes on patch A: the refused token is forgotten and asked again; run `node --test crm/tests/x.test.mjs` and see crm/site/app.js line 900 for the rest of it, then report back.';
++  const r = splitRequest(long);
++  assert.equal(r.head, 'Security fixes on patch A:');
++  assert.match(r.rest, /^the refused token/);
++  const mid = splitRequest('Short: `node --test crm/tests/*.test.mjs` gives 3 false failures');
++  assert.ok(!/\*\.$/.test(mid.head), 'never cut inside a path');
++  assert.equal(splitRequest('Open a person from their name.').rest, '');
++});
+diff --git a/crm/tests/team.test.mjs b/crm/tests/team.test.mjs
+index 2512045..8d47bd3 100644
+--- a/crm/tests/team.test.mjs
++++ b/crm/tests/team.test.mjs
+@@ -8,8 +8,10 @@ test('phase comes from the agent\'s own words', () => {
+   assert.deepEqual(phase({ state: 'items 1 to 5 done; stopped', active: true }), ['stopped', 'Stopped']);
+   assert.deepEqual(phase({ state: 'standing by', active: true }), ['waiting', 'Waiting']);
+   assert.deepEqual(phase({ state: 'active', active: true }), ['working', 'Working']);
+-  assert.deepEqual(phase({ state: 'active', active: false, last_activity: '2026-11-20T00:00Z' }), ['stopped', 'Stopped']);
+-  assert.deepEqual(phase({ state: 'not stated', active: false }), ['stopped', 'Nothing recorded']);
++  // f19 Slice B (PR #6): a quiet repository or an unstated state is not proof an agent stopped.
++  assert.deepEqual(phase({ state: 'active', active: false, last_activity: '2026-11-20T00:00Z' }), ['unchecked', 'Quiet: no recent commit, session not checked']);
++  assert.deepEqual(phase({ state: 'not stated', active: false }), ['unchecked', 'Nothing recorded']);
++  assert.deepEqual(phase({ state: 'not stated', active: true, last_activity: '2026-12-01T00:00Z' }), ['unchecked', 'State not stated']);
+   assert.deepEqual(phase({ state: 'working', active: true, session_status: 'archived' }), ['stopped', 'Stopped']);
+ });
+ 
+-- 
+2.43.0
+
