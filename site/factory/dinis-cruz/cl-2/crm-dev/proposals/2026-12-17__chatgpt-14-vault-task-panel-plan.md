@@ -12,3 +12,5 @@ Source: the ChatGPT team's draft PR #14 on Site__Tool__CRM (riskmandate-agent: 7
 - Part 2 is the LLM part (llm-dev's lane): I carry it unchanged in the same row only if llm-dev gen 13 agrees after reading it; otherwise llm-dev takes it as its own patch and my row leaves app.html's agent wiring as it is.
 - Tests: CI has no Python Playwright, so I port both to Node (crm/tests/browser-vault-task-reads.cjs, same mocked vfs and the same checks) and add them to crm-tests.yml; the .py files are not added.
 - Checks: axe on the panel, 390 and 1440, keyboard focus after Refresh; unit and the full CI list; site/app synced (the vault app is not in site/app, so no change there).
+
+Outcome (13:08 to 13:11 UTC): conductor's go; llm-dev gen 13 takes the agent.mjs, panel.mjs and app.html Ask wiring as its row T2 on top of row 36 (and its T1); row 36 keeps taskLoad for it. The refresh test (Ask-specific) goes with T2.

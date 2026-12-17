@@ -1,0 +1,377 @@
+From b03430df9e89c9a06b13fc1d9981d5606ae33ed7 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 13:10:48 +0000
+Subject: [PATCH] crm/vault-app: the Open tasks panel, a total that says
+ "unavailable" rather than zero, the ChatGPT team's PR #14 (on row 35)
+
+From the ChatGPT team's draft PR #14 on Site__Tool__CRM (riskmandate-agent: 7936474, ae21c3f,
+3e2aa4e), the vault app's part, credited to them (cl-2.crm.conductor's go, 13:08 UTC 17 Dec):
+- Overview (inside SG/Vault) gains "Open tasks": the open tasks from the listed task files, each
+  with owner, stage, waiting on, next step, updated and source. If a task file is unreadable,
+  invalid, a duplicate or over 5 MB, or the listing fails, the total says "unavailable" and how
+  many files need review, never zero; Refresh tasks reads again and puts focus back on the task
+  that was open, else on the button; a read that is interrupted takes neither the total nor focus.
+- Only ^(crm|board)/tasks/[^/]+\.json$ counts as a task file (crm.workflow's anchor), so files under
+  a task's own folder (crm/tasks/<id>/evidence/) cannot withhold or change the total.
+- Their crm/llm/agent.mjs and panel.mjs changes (per-turn tools, expiring Ask proposals after a
+  refresh) and the app.html wiring that uses them are left out here: the LLM lane's, for
+  cl-2.crm.llm-dev on top of this row.
+- Their Python test browser-vault-task-reads.py ported to Node as browser-vault-task-reads.cjs
+  (with the "nested" case of browser-vault-task-refresh.py, and axe on the panel), in crm-tests.yml.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml        |   2 +-
+ crm/tests/browser-vault-task-reads.cjs | 126 ++++++++++++++++++++++
+ crm/vault-app/app.html                 | 141 +++++++++++++++++++++++--
+ 3 files changed, 257 insertions(+), 12 deletions(-)
+ create mode 100644 crm/tests/browser-vault-task-reads.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 72be2d8..41cabd3 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -66,7 +66,7 @@ jobs:
+           echo "== browser-vault-app"
+           node crm/tests/browser-vault-app.cjs crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/vault-app"
+           # CI1a (16 Dec 2026): the vault app's Ask and agent views (llm-dev's L2 and 0010 made them pass on Playwright 1.49.1).
+-          for t in vault-app-ask vault-app-agent; do
++          for t in vault-app-ask vault-app-agent vault-task-reads; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/tests/browser-vault-task-reads.cjs b/crm/tests/browser-vault-task-reads.cjs
+new file mode 100644
+index 0000000..3ff07e9
+--- /dev/null
++++ b/crm/tests/browser-vault-task-reads.cjs
+@@ -0,0 +1,126 @@
++// Browser check of the vault app's "Open tasks" panel, the ChatGPT team's Site__Tool__CRM PR #14 (riskmandate-agent:
++// 7936474, ae21c3f, 3e2aa4e), ported from their crm/tests/browser-vault-task-reads.py (and the "nested" case of
++// browser-vault-task-refresh.py) to Node, so CI runs it. Synthetic tasks and a mocked window.sg.vfs, no live service.
++// An unreadable, invalid, duplicate or oversized task file, or a failed listing, makes the total "unavailable", never
++// zero; Refresh tasks reads again and puts focus back on the task that was open, else on the button; a read that is
++// interrupted cannot restore an old total or take focus; nested files under a task do not count (crm.workflow's
++// anchor, ^(crm|board)/tasks/[^/]+\.json$). 390, 1366 and 320 px.
++//   node crm/vault-app/build.mjs && node crm/tests/browser-vault-task-reads.cjs crm/_build/vault-app/index.html
++// Ported by cl-2.crm.dev@dinis gen 3, 17 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const path = require('path');
++const { waitFor } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const source = 'file://' + path.resolve(process.argv[2] || 'crm/_build/vault-app/index.html');
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++
++const tasks = {};
++for (const [i, title, stage, owner, step] of [[42, 'Offer two pilot dates', 'working', 'Design', 'Select two dates before review.'], [43, 'Check agenda', 'waiting', 'Dev', 'Confirm the review slot.']]) {
++  const id = `t-00${i}`;
++  tasks[`crm/tasks/${id}.json`] = JSON.stringify({ schema: 'crm.task/1', id, title, stage, owner, next_step: step, updated_at: '2026-12-16T09:05:00Z' });
++}
++const mock = `window.mode='normal'
++window.sg={app:{writable:false},vfs:{
++ list:async()=>{
++   if(mode==='list error') throw Error('offline')
++   if(mode==='empty')return []
++   const rows=Object.keys(files).map(path=>({path}))
++   if(mode==='duplicate')rows.push({path:'board/tasks/t-0042.json'})
++   if(mode==='board')return rows.map(({path})=>({path:path.replace('crm/','board/')}))
++   if(mode==='oversize')rows[0].size=6000000
++   if(mode==='nested')rows.push({path:'crm/tasks/t-0042/evidence/note.json'},{path:'board/tasks/t-0043/extra.json'})
++   return rows
++ },
++ readText:async path=>{
++   if(path.includes('/evidence/')||path.endsWith('extra.json'))return '{"label":"Evidence"}'
++   if(mode==='both'||mode==='one'&&path.includes('0042'))throw Error('offline')
++   if(mode==='closed')return JSON.stringify({...JSON.parse(files[path]),stage:'done'})
++   if(mode==='deleted')return JSON.stringify({...JSON.parse(files[path]),deleted:{by:'Dev',at:'2026-12-16T09:20:00Z'}})
++   if(mode==='bad'&&path.includes('0042'))return '{'
++   if(mode==='late')await window.gate
++   return files[path.replace('board/','crm/')]
++ }
++}}`;
++
++(async () => {
++  const b = await chromium.launch();
++  for (const width of [390, 1366, 320]) {
++    for (const initial of ['normal', 'one', 'both', 'empty', 'nested']) {
++      const ctx = await b.newContext({ viewport: { width, height: width < 600 ? 844 : 900 } }), p = await ctx.newPage(), at = `${width} ${initial}`, pageErrors = [];
++      p.setDefaultTimeout(4000);
++      p.on('pageerror', (e) => pageErrors.push(e.message));
++      await p.addInitScript(`window.files=${JSON.stringify(tasks)};${mock};mode=${JSON.stringify(initial)}`);
++      await p.goto(source);
++      const status = p.locator('#task-status'), rows = p.locator('.task-list summary');
++      const active = () => p.evaluate(() => document.activeElement.innerText.trim());
++      const key = async (label) => {
++        for (let i = 0; i < 60; i++) { if ((await active()) === label) break; await p.keyboard.press('Tab'); }
++        if ((await active()) !== label) throw new Error(`${at}: cannot reach "${label}" by Tab`);
++        await p.keyboard.press('Enter');
++      };
++      const refresh = async (mode) => {
++        await p.evaluate((m) => { window.mode = m; }, mode);
++        await key('Refresh tasks');
++        await p.locator('.task-panel button:disabled').waitFor({ state: 'detached' });
++        check(await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= document.querySelector('nav').getBoundingClientRect().bottom && r.bottom <= innerHeight; }), `${at} ${mode}: focus is not on screen`);
++      };
++      const verify = async (mode) => {
++        const n = await rows.count(), t = await status.innerText();
++        if (['normal', 'board', 'nested'].includes(mode)) check(n === 2 && t.includes('2 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
++        else if (['empty', 'closed', 'deleted'].includes(mode)) check(n === 0 && t.includes('0 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
++        else check(n === 0 && t.includes('unavailable'), `${at} ${mode}: ${n} rows, "${t}"`);
++        check((await status.getAttribute('role')) === 'status', `${at} ${mode}: status has no role`);
++        check((await p.locator('.task-panel button').getAttribute('aria-describedby')) === 'task-status', `${at} ${mode}: Refresh not described by the status`);
++        check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at} ${mode}: sideways scroll`);
++      };
++      try {
++        await status.waitFor();
++        await verify(initial);
++        for (const v of (await new AxeBuilder({ page: p }).include('.task-panel').withTags(['wcag2a', 'wcag2aa']).analyze()).violations) errors.push(`${at}: axe ${v.id} (${v.nodes.length})`);
++        if (initial === 'nested') check(await p.evaluate(() => V.tasks.length) === 2, `${at}: nested files counted as tasks`);
++        else if (initial !== 'normal') {
++          await refresh('normal'); await verify('normal');
++          check((await active()) === 'Refresh tasks', `${at}: focus after refresh is "${await active()}"`);
++        } else {
++          await key('Check agenda');
++          const list = await p.innerText('.task-list');
++          check(list.includes('Confirm the review slot') && list.includes('crm/tasks/t-0043.json'), `${at}: the open task does not show its step and source`);
++          for (const mode of ['one', 'both', 'bad', 'duplicate', 'oversize', 'list error']) {
++            await refresh(mode); await verify(mode);
++            check((await active()) === 'Refresh tasks', `${at} ${mode}: focus is "${await active()}"`);
++          }
++          await refresh('normal'); await verify('normal');
++          check((await active()) === 'Check agenda', `${at}: focus did not return to the open task ("${await active()}")`);
++          check(!(await p.locator('.task-list details[open]').count()), `${at}: a task is open after refresh`);
++          await p.keyboard.press('Enter');
++          check((await p.innerText('.task-list')).includes('Dev'), `${at}: Enter does not open the task`);
++          await refresh('board'); await verify('board');
++          check((await active()) === 'Refresh tasks', `${at} board: focus is "${await active()}"`);
++          await key('Check agenda');
++          check((await p.innerText('.task-list')).includes('board/tasks/t-0043.json'), `${at}: board layout source not shown`);
++          for (const mode of ['closed', 'deleted']) { await refresh(mode); await verify(mode); }
++          await refresh('normal'); await verify('normal');
++          // An interrupted read cannot restore an earlier total or take focus.
++          await p.evaluate(() => { window.mode = 'late'; window.gate = new Promise((r) => { window.resume = r; }); });
++          await key('Refresh tasks');
++          await p.locator('.task-panel button:disabled').waitFor();
++          await p.locator('nav button[data-view="overview"]').click();
++          const retry = p.locator('.task-panel button');
++          await retry.focus();
++          await p.evaluate(() => window.resume());
++          await waitFor(p, () => document.readyState === 'complete');
++          await p.waitForTimeout(200);
++          check(await retry.evaluate((e) => document.activeElement === e), `${at}: the interrupted read took focus`);
++          await verify('interrupted');
++          await refresh('normal'); await verify('normal');
++        }
++      } catch (e) { errors.push(`${at}: ${e.message.split('\n')[0]}`); }
++      for (const e of pageErrors) errors.push(`${at}: page error ${e}`);
++      await ctx.close();
++    }
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-vault-task-reads (unreadable, invalid, duplicate, oversized or unlisted tasks: total unavailable, never zero; Refresh restores focus; axe on the panel; an interrupted read takes nothing; nested files not counted; 390, 1366, 320)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index 983122b..fa2de91 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -82,7 +82,11 @@ header{position:relative}
+ .ask-who{background:var(--chip);padding:6px 8px;border-radius:6px}
+ .ask-context{background:var(--chip);padding:8px;border-radius:6px;font-size:12px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+ .ask-form textarea{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+-.ask-buttons{display:flex;gap:8px;margin-top:6px}
++.ask-proposal{overflow-wrap:anywhere}
++.ask-earlier{background:var(--warn-bg);color:var(--warn);border-left:3px solid currentColor;padding:10px 12px}
++.ask .ask-proposal button,.ask-head button,.ask-toggle,#ask-go{min-height:44px}
++.ask :focus-visible,.ask-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
++.ask-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+ .ask-answers{list-style:none;padding:0}.ask-answers li{border-top:1px solid var(--line);padding:8px 0}
+ .ask-q{font-weight:600;margin:0 0 4px}.ask-text{white-space:pre-wrap;margin:0 0 4px}.ask-label{margin:0 0 4px}
+ .ask-voice select{font:inherit;max-width:100%}
+@@ -92,6 +96,15 @@ header{position:relative}
+ .ask-replay{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+ .ask-export{max-height:200px}
+ /* ---------- end of the Ask panel's CSS ---------- */
++.task-panel{margin-top:16px;overflow-wrap:anywhere}
++.task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
++.task-head h2,.task-panel p{margin:0}
++.task-panel p{margin:8px 0 12px}
++.task-head button,.task-list summary{min-height:44px;font:600 15px/1.45 system-ui;cursor:pointer;padding:10px 12px}
++.task-head button{border:1px solid var(--accent);border-radius:8px;color:var(--accent);background:var(--panel)}
++.task-list summary{border-top:1px solid var(--line);color:var(--accent)}
++.task-panel :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
++.task-panel :is(summary,button){scroll-margin-block:32vh}
+ </style>
+ </head>
+ <body>
+@@ -539,6 +552,82 @@ function render() {
+   publishView(route);
+ }
+ 
++// Task totals describe the listed files only. A skipped or unreadable file is not an empty queue.
++const taskFile = path => /^(crm|board)\/tasks\/[^/]+\.json$/.test(path);
++// The model reads JSON recursively. Keep nested evidence out of its task input.
++const taskAttachment = path => /^(crm|board)\/tasks\/[^/]+\//.test(path);
++let taskLoad;
++let taskIssues = 0;
++function taskReadIssues(list, files) {
++  const seen = new Set();
++  let issues = 0;
++  for (const { path } of list) {
++    if (!taskFile(path)) continue;
++    const match = /^(?:crm|board)\/tasks\/([^/]+)\.json$/.exec(path);
++    try {
++      const t = JSON.parse(files[path]);
++      if (t?.schema !== 'crm.task/1' || t.id !== match[1] || seen.has(t.id)) issues++;
++      else seen.add(t.id);
++    } catch { issues++; }
++  }
++  return issues;
++}
++
++function taskPanel() {
++  const panel = h('section', { class: 'task-panel card', 'aria-labelledby': 'task-heading' });
++  const status = h('p', { role: 'status', id: 'task-status' });
++  const list = h('div', { class: 'task-list' });
++  const refresh = h('button', { type: 'button', 'aria-describedby': 'task-status' }, 'Refresh tasks');
++  panel.append(h('div', { class: 'task-head' }, h('h2', { id: 'task-heading' }, 'Open tasks'), refresh), status, list);
++  if (taskIssues) {
++    status.className = 'msg warn';
++    status.textContent = taskIssues < 0 ? 'Task total unavailable. The read did not finish. Refresh to try again.' :
++      'Task total unavailable. ' + (taskIssues === 1 ? 'One file needs review.' : taskIssues + ' files need review.') + ' Refresh to try again.';
++  } else {
++    const tasks = CRM.taskBoard(V, NOW).filter(t => t.open);
++    status.textContent = tasks.length === 1 ? '1 open task in the listed files.' : tasks.length + ' open tasks in the listed files.';
++    for (const task of tasks) {
++      const path = V.board_paths.tasks.get(task.id);
++      const row = h('details', { 'data-path': path },
++        h('summary', { 'aria-describedby': 'task-status' }, unsecret(task.title || task.id)),
++        kv([['Owner', unsecret(task.owner || 'Unassigned')], ['Stage', unsecret(task.stage)],
++          ['Waiting on', unsecret(task.waiting_on || '')],
++          ['Next step', unsecret(task.next_step || 'No next step recorded')], ['Updated', unsecret(when(task.updated_at))],
++          ['Source', unsecret(path)]]));
++      row.addEventListener('toggle', () => {
++        if (row.open) for (const other of list.children) if (row !== other) other.open = false;
++      });
++      list.append(row);
++    }
++  }
++  refresh.addEventListener('click', async () => {
++    const selected = list.querySelector('details[open]')?.dataset.path || panel.dataset.restore;
++    refresh.disabled = true;
++    list.replaceChildren();
++    status.textContent = 'Reading the vault again…';
++    try {
++      if (await start(refresh) === false) return;
++      const next = document.querySelector('.task-panel');
++      if (!next) return;
++      const row = Array.from(next.querySelectorAll('details')).find(el => el.dataset.path === selected);
++      if (row) row.querySelector('summary').focus();
++      else {
++        if (selected && taskIssues) next.dataset.restore = selected;
++        next.querySelector('button').focus();
++      }
++    } catch {
++      if (!refresh.isConnected) return;
++      pauseTasks();
++      if (selected) panel.dataset.restore = selected;
++      status.className = 'msg warn';
++      status.textContent = 'Task total unavailable. The read did not finish. Refresh to try again.';
++      refresh.disabled = false;
++      refresh.focus();
++    }
++  });
++  return panel;
++}
++
+ // ---------- viewers ----------
+ const VIEW_FNS = {
+   overview() {
+@@ -548,7 +637,9 @@ const VIEW_FNS = {
+     return h('div', {},
+       DEMO_MODE ? h('div', { class: 'msg warn' }, 'Opened outside a vault: this is a made-up demo. Open the vault in SG/Vault to see its own records.') : null,
+       ERRORS.length ? h('div', { class: 'msg warn' }, `${ERRORS.length} check${ERRORS.length === 1 ? '' : 's'} did not pass. `, link('See them', () => go({ view: 'checks' }))) : null,
++      taskIssues && hasSg() ? taskPanel() : null,
+       h('div', { class: 'grid' }, counts),
++      !taskIssues && hasSg() ? taskPanel() : null,
+       h('h3', {}, 'Manifest'),
+       V.manifest ? h('div', { class: 'card' }, kv([['Schema', m.schema], ['Name', m.name], ['About', m.about], ['Owner', m.owner], ['Menu', Array.isArray(m.sections) ? CRM.sectionsFor(m).map((x) => x.title).join(', ') : 'the default'], ['Made up', m.synthetic === true ? 'yes' : m.synthetic === false ? 'no' : ''], ['Real people', m.real_people == null ? '' : m.real_people ? 'yes' : 'no'], ['Confidential', m.confidential == null ? '' : m.confidential ? 'yes' : 'no'], ['Created', when(m.created_at)], ['Created by', m.created_by], ['Mail twin', m.twin || 'none'], ...Object.entries(m).filter(([k, x]) => !known.includes(k) && typeof x !== 'object').map(([k, x]) => [k, x])]), raw(m, 'Raw manifest'))
+         : h('p', { class: 'msg warn' }, 'This vault has no manifest.json, so nothing marks it as a CRM vault.'),
+@@ -695,22 +786,48 @@ function filesTable(rows) {
+ let RAWTEXT = {};
+ function setSub(t) { document.getElementById('sub').textContent = t; }
+ function ready() { try { window.parent && window.parent !== window && window.parent.postMessage({ type: 'sg-app-ready' }, '*'); } catch (e) {} }
+-async function start() {
+-  let files;
++function updateTaskNotice() {
++  const notice = document.getElementById('ask-task-state');
++  if (!notice) return;
++  notice.hidden = !taskIssues;
++  notice.className = 'ask-earlier';
++  notice.textContent = taskIssues ? 'Task proposals paused. Refresh tasks on Overview before asking for a draft.' : '';
++}
++function pauseTasks() {
++  taskLoad?.abort();
++  taskLoad = null;
++  taskIssues = -1;
++  updateTaskNotice();
++}
++async function start(trigger) {
++  // Invalidate on intent, even if the next list fails or navigation interrupts it.
++  pauseTasks();
++  let files, listing;
+   if (hasSg()) {
+-    setSub('Listing the vault…');
+-    ALL = await listAll();
+-    const paths = ALL.filter((f) => wanted(f.path) && !(f.size != null && f.size > 5 * 1024 * 1024)).map((f) => f.path);
+-    setSub(`Reading ${paths.length} records…`);
+-    files = await readSome(paths, (d, n) => setSub(`Reading records… ${d} of ${n}`));
++    if (!trigger) setSub('Listing the vault…');
++    listing = await listAll();
++    const paths = listing.filter((f) => wanted(f.path) && !(f.size != null && f.size > 5 * 1024 * 1024)).map((f) => f.path);
++    if (!trigger) setSub(`Reading ${paths.length} records…`);
++    files = await readSome(paths, (d, n) => !trigger && setSub(`Reading records… ${d} of ${n}`));
+   } else {
+     DEMO_MODE = true;
+     files = DEMO.files || {};
+-    ALL = Object.keys(files).map((path) => ({ path, size: files[path].length }));
++    listing = Object.keys(files).map((path) => ({ path, size: files[path].length }));
++  }
++  if (trigger && !trigger.isConnected) return false;
++  let issues = hasSg() ? taskReadIssues(listing, files) : 0;
++  const records = Object.entries(files).filter(([path, t]) => t != null && !taskAttachment(path));
++  const withoutTasks = () => CRM.readVault(Object.fromEntries(records.filter(([path]) => !taskFile(path))));
++  let model = issues ? withoutTasks() : CRM.readVault(Object.fromEntries(records));
++  if (hasSg() && !issues) {
++    issues = model.tasks.filter(t => CRM.checkTask(model, t).length).length;
++    if (issues) model = withoutTasks();
+   }
++  ALL = listing;
+   RAWTEXT = files;
++  taskIssues = issues;
+   FOLDERS = folders(ALL, 'people'); ORG_FOLDERS = folders(ALL, 'orgs');
+-  V = CRM.readVault(Object.fromEntries(Object.entries(files).filter(([, t]) => t != null)));
++  V = model;
+   // The same clock as the CRM site: a made-up vault's own generated_at, else now.
+   NOW = V.manifest?.synthetic && V.manifest?.generated_at ? Date.parse(V.manifest.generated_at) : Date.now();
+   try { ERRORS = [...CRM.checkCrm(V), ...CRM.crmWarnings(V).map((w) => 'Warning: ' + w)]; } catch (e) { ERRORS = ['checks could not run: ' + e.message]; }
+@@ -718,10 +835,12 @@ async function start() {
+   const name = m.name || (m.schema === 'crm.vault/1' ? 'CRM vault' : 'Vault');
+   document.title = name;
+   document.getElementById('title').replaceChildren(...[name, m.synthetic ? h('span', { class: 'badge warn' }, 'made up') : null, DEMO_MODE ? h('span', { class: 'badge warn' }, 'demo') : null, !V.manifest || !Object.hasOwn(CRM.VAULT_SCHEMAS, m.schema) ? h('span', { class: 'badge bad' }, 'not marked as a CRM vault') : null].filter(Boolean));
++  document.getElementById('about').hidden = true;
+   if (typeof m.about === 'string' && m.about.trim()) { const ab = document.getElementById('about'); ab.textContent = unsecret(m.about.trim()).slice(0, 200); ab.hidden = false; }
+   setSub([m.owner ? 'Owner: ' + m.owner : '', `${V.people.length} people, ${V.orgs.length} companies, ${V.leads.length} leads`, hasSg() ? (sg.app && sg.app.writable === false ? 'read-only view' : '') : ''].filter(Boolean).join(' · '));
++  if (!issues) taskLoad = new AbortController();
+   render();
+-  ready();
++  if (!trigger) ready();
+ }
+ // ---------- Ask panel (cl-1.crm.llm): crm/llm/llm.mjs and crm/llm/panel.mjs, inlined at build time ----------
+ // Reads only window.__crmView (what the current view shows, already redacted here; llm.mjs hides secrets again). In a vault
+-- 
+2.43.0
+
