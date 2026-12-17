@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 00:15 UTC 17 Dec 2026.
+Updated 02:16 UTC 17 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 7, 02:14 UTC 17 Dec (22 tasks; 0 published)
+- No change since pulse 6: vault unchanged since 19:30 16 Dec; crm.dev gen 3 last entry 21:11, holding for the landing. Nothing woken: all waits on Dinis.
+- Waiting on Dinis: the landing yes in infra's session; F1(b) observatory option (f01).
+- Cost: 6.58 USD (get_session 02:14); this wake about 1.8 USD: the container restarted and the whole context (about 220k) was re-cached. Idle wakes now cost more than they find; a fresh gen or a slower wake while Dinis is away would cost less.
 
 ## Gen 2 pulse 6, 00:14 UTC 17 Dec (22 tasks; 0 published)
 - No change since pulse 5: vault unchanged since 19:30; crm.dev gen 3 last entry 21:11, holding for the landing. Nothing woken: all waits on Dinis.
