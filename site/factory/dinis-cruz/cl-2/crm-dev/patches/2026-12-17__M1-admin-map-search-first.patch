@@ -1,0 +1,283 @@
+From 668a0e9c15cce9792d4ff3f0fe0860ef2b06f416 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 13:37:31 +0000
+Subject: [PATCH] crm/admin: M1, a search-first agent map (on row 37)
+
+ChatGPT's Admin review (Site__Tool__CRM PR #6): "Start with a searchable agent, cell or vault and
+expose connected records. Keep a keyboard-accessible list." The plan approved 16 Dec
+(Site__Agent__CRM crm-dev/proposals/2026-12-16__M1-map-search-first-plan.md):
+- A find box first ("Find an agent, account or repository"), filtering as you type, every word
+  must match, the count said ("5 of 12 agents"), the query kept after '#q=' so a filtered view can
+  be shared and Back returns to it. Shown only with the script; without it the whole list shows.
+- Each agent one line (name, account, state, session status or "session not checked", last
+  activity) that opens to its detail as before; "wired to (its own file says)" and "signed
+  commits on (seen in history)" stay labelled apart.
+- A repository's name in a card filters to everyone wired to it (the reverse direction).
+- The cleanup list folds under its own heading, with its count, after the agents.
+- /admin/map.js (crm/admin/map.mjs MAP_JS): static, no network, no storage, no HTML writes.
+- Vault ids are scrubbed from this public page (f19-1), so vaults are not searchable here.
+- map.test.mjs (+2) and browser-admin-map.cjs (new, on an offline build like tools/check.sh's;
+  390 and 1440; axe; under 3,000 px at 1440 with nothing open; in crm-tests.yml).
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml |  2 +-
+ crm/admin/map.mjs               | 45 ++++++++++++++++++++++
+ crm/admin/pages.mjs             | 39 ++++++++++++-------
+ crm/tests/browser-admin-map.cjs | 68 +++++++++++++++++++++++++++++++++
+ crm/tests/map.test.mjs          | 26 +++++++++++++
+ 5 files changed, 165 insertions(+), 15 deletions(-)
+ create mode 100644 crm/tests/browser-admin-map.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 83db0bf..4399d00 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -71,7 +71,7 @@ jobs:
+             node "crm/tests/browser-$t.cjs" crm/_build/vault-app/index.html "$RUNNER_TEMP/shots/$t"
+           done
+           # These take no shots folder: their first argument is the built site or a key folder (foryou makes its own throwaway key).
+-          for t in app-path keys workshop foryou; do
++          for t in app-path keys workshop foryou admin-map; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs"
+           done
+diff --git a/crm/admin/map.mjs b/crm/admin/map.mjs
+index 22217ec..1f9dc68 100644
+--- a/crm/admin/map.mjs
++++ b/crm/admin/map.mjs
+@@ -91,3 +91,48 @@ export function cleanup(agents, { now, idleDays = 2, oldDays = 5 }) {
+   add('missing', 'No session recorded', agents.filter((a) => !a.has_session).map((a) => a.name), 'Without a session it cannot be found to archive or to wake.');
+   return items;
+ }
++
++// M1, a search-first map (ChatGPT's Admin review, Site__Tool__CRM PR #6: "Start with a searchable agent, cell or vault and
++// expose connected records. Keep a keyboard-accessible list."; cl-2.crm.dev's plan, approved 16 Dec 2026). The words an
++// agent is found by: its name, account, role, state, and the repositories it is wired to, has signed commits on, or
++// started with. Vault ids are scrubbed from this public page (f19-1), so they are not searchable here. Lower case.
++export function mapFindText(a) {
++  const repo = (r) => String(r || '').split('@')[0];
++  return [a.name, a.account, a.role, a.state, ...(a.wired || []).map((w) => w.repo), ...(a.wired || []).map((w) => repo(w.repo).split('/').pop()),
++    ...(a.pushed || []).map(repo), ...(a.session_started_with || [])].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
++}
++// Does an agent match a query? Every word of the query must appear (in any field), so "cl-2 crm" narrows.
++export function mapMatches(findText, q) {
++  const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean);
++  return words.every((w) => String(findText || '').includes(w));
++}
++// The page's script: filter as you type, say the count, keep the query after '#q=' (Back returns to it), and let a
++// repository's name in a card filter to everyone wired to it. No network, no storage; text through textContent only.
++// Without it the whole list shows and the find box stays hidden.
++export const MAP_JS = `// /admin/map/ only (crm/admin/map.mjs, M1). No network, no storage.
++(function () {
++  'use strict';
++  var form = document.getElementById('map-find');
++  if (!form) return;
++  var input = document.getElementById('mq'), count = document.getElementById('map-count');
++  var rows = Array.prototype.slice.call(document.querySelectorAll('.map-agent'));
++  function fromHash() { var m = /^#q=(.*)$/.exec(location.hash); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
++  function apply(v) {
++    var words = String(v || '').toLowerCase().split(/\\s+/).filter(Boolean), n = 0;
++    rows.forEach(function (r) {
++      var t = r.getAttribute('data-find') || '';
++      var ok = words.every(function (w) { return t.indexOf(w) >= 0; });
++      r.hidden = !ok; if (ok) n++;
++    });
++    count.textContent = words.length ? n + ' of ' + rows.length + ' agents' : rows.length + ' agents';
++  }
++  input.addEventListener('input', function () {
++    apply(input.value);
++    history.replaceState(null, '', location.pathname + location.search + (input.value ? '#q=' + encodeURIComponent(input.value) : ''));
++  });
++  window.addEventListener('hashchange', function () { if (/^#q=/.test(location.hash) || !location.hash) { input.value = fromHash(); apply(input.value); } });
++  form.addEventListener('submit', function (e) { e.preventDefault(); });
++  form.hidden = false;
++  input.value = fromHash(); apply(input.value);
++})();
++`;
+diff --git a/crm/admin/pages.mjs b/crm/admin/pages.mjs
+index d1d8437..471c1f6 100644
+--- a/crm/admin/pages.mjs
++++ b/crm/admin/pages.mjs
+@@ -10,6 +10,7 @@ import { views } from './views.mjs';
+ import { recordPage, recordsIndex, recordsData, PAGES_CSS } from './page-records.mjs';
+ import { workshopFiles, workshopData } from './workshop.mjs';
+ import { peopleFiles, peopleData } from './people.mjs';
++import { mapFindText, MAP_JS } from './map.mjs'; // M1: the search-first map
+ import { requestsPageArgs, requestsIndexLine, REQUESTS_CSS, REQUESTS_JS } from './requests.mjs'; // R9: the CRM of the CRM
+ import { experimentsPageArgs, experimentsIndexLine, readExperiments, EXPERIMENTS_CSS, EXPERIMENTS_JS } from './experiments.mjs'; // R13
+ 
+@@ -436,28 +437,38 @@ pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+ .byline{font-size:.9rem}
+ h3{font-size:1.05rem;margin:1.5rem 0 .4rem}
+ @media (max-width:40rem){.card dl{grid-template-columns:1fr}.card dt{margin-top:.3rem}}
++
++/* M1: the search-first map. */
++.map-find { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 12px 0; }
++.map-find input { font: inherit; padding: 8px 10px; min-height: 44px; min-width: min(100%, 22rem); box-sizing: border-box; }
++.map-agent summary, .map-cleanup summary { cursor: pointer; min-height: 44px; padding: 8px 0; }
++.map-cleanup summary h2 { display: inline; }
+ `;
+ 
+ function mapPage({ team, map }) {
+-  const wired = (a) => a.wired.length ? `<ul>${a.wired.map((w) => `<li><code>${esc(w.repo.split('/').pop())}</code>${w.branch ? ` <code>${esc(w.branch)}</code>` : ''}: ${w.access === 'read' ? 'read only' : 'can push'}</li>`).join('')}</ul>` : 'not stated in its file';
+-  const pushed = (a) => a.pushed.length ? `<ul>${a.pushed.map((p) => { const [r, b] = p.split('@'); return `<li><code>${esc(r)}</code> <code>${esc(b)}</code></li>`; }).join('')}</ul>` : 'none found in the history read';
+-  const rows = team.agents.map((a) => `<li class="card" id="map-${esc(short(a.name))}"><strong>${short(a.name)}</strong> <span class="tag">${esc(a.account || 'account not stated')}</span> <span class="tag">${a.name_check.ok ? 'name matches role' : 'name check: see notes'}</span>
+-<p>${esc(a.role) || 'Role not stated.'}</p>
++  // M1 (search-first, ChatGPT's PR #6 review): a find box, one line per agent that opens to its detail, a repository's
++  // name filters to everyone wired to it, and the cleanup list folded after the agents.
++  const repoLink = (r) => { const n = String(r).split('@')[0].split('/').pop(); return `<a class="map-q" href="#q=${esc(encodeURIComponent(n))}" title="Everyone wired to ${esc(n)}"><code>${esc(n)}</code></a>`; };
++  const wired = (a) => a.wired.length ? `<ul>${a.wired.map((w) => `<li>${repoLink(w.repo)}${w.branch ? ` <code>${esc(w.branch)}</code>` : ''}: ${w.access === 'read' ? 'read only' : 'can push'}</li>`).join('')}</ul>` : 'not stated in its file';
++  const pushed = (a) => a.pushed.length ? `<ul>${a.pushed.map((p) => { const [r, b] = p.split('@'); return `<li>${repoLink(r)} <code>${esc(b)}</code></li>`; }).join('')}</ul>` : 'none found in the history read';
++  const rows = team.agents.map((a) => `<li class="card map-agent" id="map-${esc(short(a.name))}" data-find="${esc(mapFindText(a))}"><details><summary><strong>${short(a.name)}</strong> <span class="tag">${esc(a.account || 'account not stated')}</span> <span class="small">${esc(a.state || 'state not stated')} · ${a.session_status ? esc(a.session_status) : 'session not checked'} · ${when(a.last_activity)}</span></summary>
++<p>${esc(a.role) || 'Role not stated.'} <span class="tag">${a.name_check.ok ? 'name matches role' : 'name check: see notes'}</span></p>
+ <dl><dt>State</dt><dd>${esc(a.state)}</dd><dt>Last activity</dt><dd>${when(a.last_activity)}</dd>
+ <dt>Session</dt><dd>${a.session_status ? `<strong>${esc(a.session_status)}</strong>` : 'status not checked'}; ${map.sessions_shown && a.session ? `<a href="${esc(a.session)}">link</a>` : a.has_session ? 'recorded (link not shown on this site)' : 'none recorded'}</dd>
+-${a.session_started_with?.length ? `<dt>Session started with</dt><dd><ul>${a.session_started_with.map((r) => `<li><code>${esc(r.split('/').pop())}</code></li>`).join('')}</ul>${a.session_branch ? `now on <code>${esc(a.session_branch)}</code>` : ''}</dd>` : ''}
+-<dt>Wired to</dt><dd>${wired(a)}</dd><dt>Signed commits on</dt><dd>${pushed(a)}</dd>
+-${a.name_check.ok ? '' : `<dt>Name check</dt><dd>${esc(a.name_check.notes.join('; '))}</dd>`}<dt>Source</dt><dd><code>${esc(a.source)}</code></dd></dl></li>`).join('\n');
++${a.session_started_with?.length ? `<dt>Session started with</dt><dd><ul>${a.session_started_with.map((r) => `<li>${repoLink(r)}</li>`).join('')}</ul>${a.session_branch ? `now on <code>${esc(a.session_branch)}</code>` : ''}</dd>` : ''}
++<dt>Wired to (its own file says)</dt><dd>${wired(a)}</dd><dt>Signed commits on (seen in history)</dt><dd>${pushed(a)}</dd>
++${a.name_check.ok ? '' : `<dt>Name check</dt><dd>${esc(a.name_check.notes.join('; '))}</dd>`}<dt>Source</dt><dd><code>${esc(a.source)}</code></dd></dl></details></li>`).join('\n');
+   const items = map.cleanup.map((c) => `<li class="card"><strong>${esc(c.title)}</strong> <span class="tag">${esc(c.kind)}</span><p>${esc(c.why)}</p><ul>${c.agents.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('\n');
+   return page({
+-    path: '/admin/map/', title: 'The agent map', mark: 'Admin and build', h1: 'Every agent, and what it is wired to',
++    path: '/admin/map/', title: 'The agent map', mark: 'Admin and build', h1: 'Every agent, and what it is wired to', script: '/admin/map.js',
+     description: 'Each agent on the CRM with its account, role, state and last activity, the repositories and branches it says it works on, where its signed commits are, and a cleanup list.',
+-    next: `${map.cleanup.length} cleanup item${map.cleanup.length === 1 ? '' : 's'} below. cl-1.maestro uses them to propose archiving to Dinis; only Dinis decides.`,
+-    body: `<p>Read ${when(map.read)}. "Wired to" is what each agent's own file says; "signed commits on" is where its <code>Agent:</code> trailer appears on a branch's own line (merged-in commits do not count). Quiet means no commit or update for ${map.idle_days} days; old means more than ${map.old_days}. Session status and the repositories each session was started with were read ${map.sessions_checked ? `on ${when(map.sessions_checked)} from ${esc(map.sessions_checked_from)}` : 'not at all'} (<code>crm/team/sessions.json</code>); sessions on other accounts show "status not checked". ${map.sessions_shown ? '' : 'Session links are not shown on this site until Dinis says so; the map says only whether one is recorded.'} Data: <a href="/data/map.json">map.json</a>, <a href="/data/team.json">team.json</a>.</p>
+-<h2 id="cleanup">Cleanup list</h2>
+-${items ? `<ul class="cards">${items}</ul>` : '<p>Nothing to clean up.</p>'}
++    next: `Find an agent, account or repository; open an agent for its detail. ${map.cleanup.length} cleanup item${map.cleanup.length === 1 ? '' : 's'} at the end, for cl-1.maestro to propose archiving to Dinis; only Dinis decides.`,
++    body: `<p>Read ${when(map.read)}. "Wired to" is what each agent's own file says; "signed commits on" is where its <code>Agent:</code> trailer appears on a branch's own line (merged-in commits do not count). Quiet means no commit or update for ${map.idle_days} days; old means more than ${map.old_days}. Press a repository's name to see everyone wired to it.</p>
++<form id="map-find" class="map-find" role="search" hidden><label for="mq">Find an agent, account or repository</label> <input id="mq" type="search" autocomplete="off" spellcheck="false" aria-describedby="map-count"> <span id="map-count" class="small" role="status" aria-live="polite"></span></form>
+ <h2>The agents: ${team.agents.length}</h2>
+-<ul class="cards">${rows}</ul>`,
++<ul class="cards map-agents">${rows}</ul>
++<details class="map-cleanup"><summary><h2 id="cleanup">Cleanup list: ${map.cleanup.length}</h2></summary>
++${items ? `<ul class="cards">${items}</ul>` : '<p>Nothing to clean up.</p>'}</details>`,
+   });
+ }
+ 
+@@ -480,7 +491,7 @@ function articlePage(a) {
+ 
+ export function renderPages(data) {
+   const pages = {
+-    'admin/map/index.html': mapPage(data),
++    'admin/map/index.html': mapPage(data), 'admin/map.js': MAP_JS,
+     'articles/index.html': articlesIndex(),
+     ...Object.fromEntries(ARTICLES.map((a) => [`articles/${a.slug}/index.html`, articlePage(a)])),
+     'admin/index.html': adminIndex(data),
+diff --git a/crm/tests/browser-admin-map.cjs b/crm/tests/browser-admin-map.cjs
+new file mode 100644
+index 0000000..40b2ab1
+--- /dev/null
++++ b/crm/tests/browser-admin-map.cjs
+@@ -0,0 +1,68 @@
++// Browser check of M1, the search-first agent map (/admin/map/; ChatGPT's Admin review, Site__Tool__CRM PR #6), on a real
++// offline build (site/ plus crm/scripts/build-admin.mjs --offline, as tools/check.sh makes it), served on 8781:
++//   the find box shows with the script, says the count, filters as you type (every word must match), keeps the query
++//   after '#q='; a repository's name in a card filters to everyone wired to it and Back returns to the earlier filter;
++//   a card opens from the keyboard; the cleanup list is folded after the agents; at 1440 with nothing open the page is
++//   under 3,000 px; axe at 390 and 1440; no sideways scroll.
++//   node crm/tests/browser-admin-map.cjs
++// By cl-2.crm.dev@dinis gen 3, 17 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const fs = require('fs'), os = require('os'), path = require('path');
++const { execFileSync, spawn } = require('child_process');
++const { waitFor } = require('./lib/go.cjs');
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++
++const root = fs.mkdtempSync(path.join(os.tmpdir(), 'crm-map-')), out = path.join(root, 'out'), site = path.join(root, 'site');
++fs.cpSync('site', site, { recursive: true });
++execFileSync('node', ['crm/scripts/build-admin.mjs', '--offline', '--out', out], { stdio: 'ignore' });
++fs.cpSync(out, site, { recursive: true });
++const PORT = 8781, BASE = `http://localhost:${PORT}/admin/map/`;
++const server = spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: site, stdio: 'ignore' });
++const count = (p) => p.textContent('#map-count').then((t) => t.trim());
++const shown = (p) => p.$$eval('.map-agent', (xs) => xs.filter((x) => !x.hidden).length);
++
++(async () => {
++  await new Promise((r) => setTimeout(r, 700));
++  const b = await chromium.launch();
++  try {
++    for (const width of [1440, 390]) {
++      const ctx = await b.newContext({ viewport: { width, height: 900 } }), p = await ctx.newPage(), at = String(width);
++      p.on('pageerror', (e) => errors.push(`${at}: page error ${e.message}`));
++      await p.goto(BASE); await p.locator('#map-find:not([hidden])').waitFor();
++      const total = await p.$$eval('.map-agent', (xs) => xs.length);
++      check(total > 1 && (await count(p)) === `${total} agents`, `${at}: the count reads "${await count(p)}" for ${total}`);
++      check(await p.evaluate(() => document.querySelector('#map-find').compareDocumentPosition(document.querySelector('.map-agent')) & Node.DOCUMENT_POSITION_FOLLOWING), `${at}: the find box is not first`);
++      check(await p.$eval('.map-cleanup', (d) => !d.open && d.compareDocumentPosition(document.querySelector('.map-agents')) & Node.DOCUMENT_POSITION_PRECEDING), `${at}: the cleanup list is not folded after the agents`);
++      if (width === 1440) { const h = await p.evaluate(() => document.documentElement.scrollHeight); check(h < 3000, `${at}: the page is ${h} px tall with nothing open`); }
++      check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at}: sideways scroll`);
++      for (const v of (await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations) errors.push(`${at}: axe ${v.id} (${v.nodes.length})`);
++      // Type: the count follows, every word must match, the query is in the address.
++      await p.fill('#mq', 'crm');
++      const n1 = await shown(p);
++      check(n1 > 0 && n1 <= total && (await count(p)) === `${n1} of ${total} agents`, `${at}: "crm" shows ${n1}, count "${await count(p)}"`);
++      check(/#q=crm$/.test(p.url()), `${at}: the query is not in the address (${p.url()})`);
++      await p.fill('#mq', 'crm zz-no-such-word'); check((await shown(p)) === 0 && (await count(p)) === `0 of ${total} agents`, `${at}: a word nothing has still shows rows`);
++      await p.fill('#mq', ''); check((await shown(p)) === total, `${at}: clearing does not show all`);
++      // Keyboard: a card opens; its repository link filters; Back returns.
++      await p.fill('#mq', 'crm');
++      await p.focus('.map-agent:not([hidden]) summary'); await p.keyboard.press('Enter');
++      check(await p.$eval('.map-agent:not([hidden]) details', (d) => d.open), `${at}: Enter does not open a card`);
++      const link = p.locator('.map-agent:not([hidden]) details[open] a.map-q').first();
++      if (await link.count()) {
++        const repo = (await link.textContent()).trim().toLowerCase();
++        await link.click();
++        await waitFor(p, (r) => document.querySelector('#mq').value.toLowerCase() === r, repo, { timeout: 5000 }).catch(() => errors.push(`${at}: a repository link does not filter`));
++        const rows = await p.$$eval('.map-agent', (xs) => xs.filter((x) => !x.hidden).map((x) => x.getAttribute('data-find')));
++        check(rows.length > 0 && rows.every((t) => t.includes(repo)), `${at}: the repository filter shows rows without ${repo}`);
++        await p.goBack();
++        await waitFor(p, () => document.querySelector('#mq').value === 'crm', null, { timeout: 5000 }).catch(() => errors.push(`${at}: Back does not return to the earlier filter`));
++        check((await shown(p)) === n1, `${at}: after Back ${await shown(p)} rows, not ${n1}`);
++      } else errors.push(`${at}: an open card has no repository link`);
++      await ctx.close();
++    }
++  } finally { await b.close(); server.kill(); fs.rmSync(root, { recursive: true, force: true }); }
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-admin-map (find box first, count, every word, query in the address, repository link filters and Back returns, keyboard opens a card, cleanup folded last, under 3,000 px at 1440, axe, 390 and 1440)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/crm/tests/map.test.mjs b/crm/tests/map.test.mjs
+index c962273..9871802 100644
+--- a/crm/tests/map.test.mjs
++++ b/crm/tests/map.test.mjs
+@@ -50,3 +50,29 @@ test('an agent with a crm/team file is not missing, whichever source wins', () =
+   const a = { name: 'cl-1.conductor.crm@P.dinis', state: 'active', last_activity: '2026-12-01T12:00Z', source: 'Site__Agent__Conductor area', in_crm_team: true, wired: [{ repo: 'SovereignWebsite/Site__Tool__CRM', branch: 'dev', access: 'push' }], pushed: [], has_session: true, key: { signing_fingerprint: 's' }, name_check: { ok: true, notes: [] } };
+   assert.ok(!cleanup([a], { now }).some((i) => /Missing from crm\/team/.test(i.title)));
+ });
++
++// M1, the search-first map (cl-2.crm.dev gen 3, 17 Dec 2026): the find text, matching, and the page's shape.
++import { mapFindText, mapMatches, MAP_JS } from '../admin/map.mjs';
++import { renderPages } from '../admin/pages.mjs';
++test('M1: an agent is found by name, account, role, state and every repository it names', () => {
++  const a = { name: 'cl-2.crm.dev@dinis', account: 'cl-2', role: 'The CRM code agent', state: 'active', wired: [{ repo: 'SovereignWebsite/Site__Agent__CRM' }], pushed: ['Site__Tool__CRM@dev'], session_started_with: ['SovereignWebsite/Site__Agent__Conductor'] };
++  const t = mapFindText(a);
++  for (const q of ['cl-2', 'CRM code', 'site__agent__crm', 'site__tool__crm', 'conductor', 'ACTIVE', 'cl-2 tool']) assert.ok(mapMatches(t, q), q);
++  for (const q of ['cl-8', 'site__tool__gmail', 'cl-2 gmail']) assert.ok(!mapMatches(t, q), q);
++  assert.ok(mapMatches(t, '  '), 'an empty query matches all');
++  assert.equal(mapFindText({}), '');
++});
++test('M1: the map page leads with a find box, one folded card per agent, repository filter links, cleanup folded last', () => {
++  const agent = (n, repo) => ({ name: `${n}@dinis`, account: 'cl-2', role: 'Made-up role', state: 'active', last_activity: '2026-12-16T10:00:00Z', wired: [{ repo: `SovereignWebsite/${repo}`, branch: 'dev', access: 'push' }], pushed: [], name_check: { ok: true, notes: [] }, source: 'x', has_session: false });
++  const files = renderPages({ team: { agents: [agent('a.one', 'Site__Made__One'), agent('b.<two>', 'Site__Made__Two')], read: '2026-12-16T10:00:00Z' }, repos: { repos: [], vaults: [], active_days: 7 }, decisions: { decisions: [] }, map: { read: '2026-12-16T10:00:00Z', idle_days: 2, old_days: 5, cleanup: [{ kind: 'old', title: 'Made-up', agents: ['a.one'], why: 'made up' }] }, at: '2026-12-16T10:00:00Z' });
++  const html = files['admin/map/index.html'];
++  assert.equal(files['admin/map.js'], MAP_JS);
++  assert.match(html, /<script defer src="\/admin\/map\.js"><\/script>/);
++  assert.match(html, /<form id="map-find"[^>]* hidden>/, 'the find box shows only with the script');
++  assert.equal((html.match(/<li class="card map-agent"/g) || []).length, 2);
++  assert.ok(html.indexOf('id="map-find"') < html.indexOf('map-agent') && html.indexOf('map-agent') < html.indexOf('class="map-cleanup"'), 'find, agents, then cleanup');
++  assert.match(html, /<a class="map-q" href="#q=Site__Made__One"/);
++  assert.doesNotMatch(html, /b\.<two>/, 'names escaped');
++  assert.match(html, /<details class="map-cleanup"><summary><h2 id="cleanup">Cleanup list: 1<\/h2>/);
++  assert.doesNotMatch(MAP_JS, /innerHTML|fetch\(|localStorage|sessionStorage|XMLHttpRequest/, 'no HTML writes, network or storage');
++});
+-- 
+2.43.0
+
