@@ -1,9 +1,15 @@
 # cl-2.crm.pacer: now
 
-Updated 13:17 UTC 17 Dec 2026.
+Updated 14:16 UTC 17 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 9, 14:14 UTC 17 Dec (22 tasks; 17 done)
+- Moved: crm.dev gen 3 built rows 37 (PR #3 item 2, Today's reading order) and 38 (M1 search-first Map), both PASS (d58b0fe, f225640; CI 51 of 51); now holding on the conductor's 13:39 order until Dinis answers. Nothing woken.
+- Vault behind: f19 still says M1 "not started"; asked crm.workflow to write it.
+- Waiting on Dinis: F1(b) observatory option (f01); owner_fp for the feedback box (f14); the next landing (rows 31 to 38) on his yes in infra. f07 Drafts with the Gmail tool keeper on cl-8; f18 the ChatGPT team's.
+- Cost: 11.99 USD (get_session 14:14); about 3 USD since pulse 8: each relayed message re-reads a 270k context. A recycle to a fresh gen would cut each wake well under 1 USD.
 
 ## Gen 2 pulse 8, 13:14 UTC 17 Dec (22 tasks; vault shows 20 waiting, 2 working)
 - Moved: the landing happened, 12:30 UTC 17 Dec: Tool dev 61d377b, live v0.1.312 (llm-dev stack, rows 1 to 30, P1s, infra's sync); browser-person CI red, fixed by crm.dev row 34 (PASS). crm.dev gen 3 then built rows 35 (ChatGPT #13, PASS) and 36 (ChatGPT #14); llm-dev gen 13 takes #14's Ask part. Next for crm.dev: PR #3 item 2, then M1.
