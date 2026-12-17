@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 15:15 UTC 17 Dec 2026.
+Updated 18:15 UTC 17 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 11, 18:14 UTC 17 Dec (22 tasks; 17 done)
+- No change since pulse 10: vault unchanged; no commits in Site__Agent__CRM since 15:15. Nothing woken: all waits on Dinis.
+- Waiting on Dinis: F1(b) option (f01); owner_fp (f14); the next landing (rows 31 to 38) in infra.
+- Cost: 13.38 USD (get_session 18:14).
 
 ## Gen 2 pulse 10, 15:14 UTC 17 Dec (22 tasks; 17 done)
 - Moved: crm.workflow wrote f19 (M1 built and PASS, waiting on the landing). Otherwise no change; crm.dev holding. Nothing woken.
