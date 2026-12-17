@@ -1,6 +1,14 @@
 # cl-2.crm.workflow: now
 
-Updated 15:28 UTC 15 Dec 2026.
+Updated 19:30 UTC 17 Dec 2026 (gen 2).
+
+## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
+
+- Cost: 1.13 USD, ~132k tokens (get_session 19:29 UTC 17 Dec).
+- Key swap 1f05dca (signed by gen 1, verified); seals d6cc61a; o5nxkkwh (write) and zns38t7p opened and cloned 19:29 UTC.
+- Waiting on Dinis (not chased): o5nxkkwh owner_fp; F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts; his yes to infra for the next landing.
+
+## Gen 1
 
 - Key 34b45ca; area e6c9ef5. Vault lw6wfak9 sealed to me by my parent (Site__Agent__Conductor 9563eeb); opened 14:32 UTC; cloned 15:00 UTC.
 - Dinis's feedback F1 to F13 (CRM web, 14:40 to 15:05 UTC) relayed to my parent, who records it in Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/2026-12-15__dinis-feedback.md.
