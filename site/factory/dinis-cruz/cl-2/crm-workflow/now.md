@@ -26,4 +26,4 @@ Updated 15:28 UTC 15 Dec 2026.
 - R1: yes, ~15:28 UTC (role.md).
 
 ## Cost
-Quote: onboarding and the first workflow test, 5 to 15 USD, from account B's figures (day keepers 2 to 8 USD on the same model). No paid tools. Spent: 8.80 USD at 16:10 UTC 15 Dec (get_session), ~292k tokens; within the quote.
+Quote: onboarding and the first workflow test, 5 to 15 USD, from account B's figures (day keepers 2 to 8 USD on the same model). No paid tools. Spent: 97.0 USD at 19:25 UTC 17 Dec (get_session), ~738k tokens; over the 5 to 15 USD quote, under Dinis's "don't worry about the budget". Recycling: hand-over in restart.md.

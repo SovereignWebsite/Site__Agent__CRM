@@ -19,12 +19,12 @@
     "fingerprint": "sha256:4b7a73d97aecd79a",
     "signing_fingerprint": "sha256:5c7ab0a1d02d4b85"
   },
-  "state": "licensed lane: R1 yes 15:28 UTC; vault open; test draft made; relaying feedback; proposing a CRM-about-the-CRM vault",
+  "state": "recycling at ~738k tokens; hand-over in restart.md (19:30 UTC 17 Dec)",
   "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-15T15:28Z"
+  "updated": "2026-12-17T19:30Z"
 }
