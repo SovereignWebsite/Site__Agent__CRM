@@ -4,7 +4,7 @@
   "page": "draft",
   "kind": "story",
   "title": "Re-check a draft's source when it changes",
-  "text": "As the owner I should see a draft re-read from its source at each action, with late replies ignored after Back, Mark as read leaving commitments open, and focus returned to the task.",
+  "text": "As the owner I should see a draft re-read from its source at each action, with late replies ignored after Back, Mark as read leaving commitments open, and focus returned to the task. Open before a build: where Mark as read lives (this browser, or a signed vault record: Dinis's decision if a vault write); reuse vault.js freshen/getBehindCount; new code in crm/site, not the study page (cl-2.crm.dev, 17 Dec).",
   "scope": "all",
   "status": "asked",
   "source": {
