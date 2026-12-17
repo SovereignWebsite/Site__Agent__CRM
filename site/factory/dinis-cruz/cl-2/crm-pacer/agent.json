@@ -19,19 +19,25 @@
     "fingerprint": "sha256:e6df8c54e0379f61",
     "signing_fingerprint": "sha256:e9ddcbd67768fae5"
   },
-  "state": "gen 2 pulsing hourly; 0 of 22 done (published), all waiting on the landing",
-  "waiting_on": [],
+  "state": "idle: wake paused while all 22 tasks wait on Dinis",
+  "waiting_on": [
+    {
+      "what": "the landing yes in infra; the conductor re-enables my wake",
+      "who": "Dinis Cruz (via the conductor)",
+      "since": "2026-12-17T02:16Z"
+    }
+  ],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-17T02:16Z",
+  "updated": "2026-12-17T02:17Z",
   "generation_started": "2026-12-16T18:16Z",
   "previous": {
     "generation": 1,
     "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
     "closed": "413,769 tokens, 17.99 USD (get_session 18:15 UTC 16 Dec)"
   },
-  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 of every even hour"
+  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, paused by the conductor 02:16 UTC 17 Dec until Dinis is back"
 }
