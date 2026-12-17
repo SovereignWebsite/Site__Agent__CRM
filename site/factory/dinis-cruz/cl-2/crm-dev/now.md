@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 20:22 UTC 16 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 12:53 UTC 17 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): holding for the landing
+Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): row 34, CI fix after the landing
 
 Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
 
@@ -16,6 +16,7 @@ Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 
 - 20:14: crm.security: rows 31 to 33 PASS, no open note (2eeff7c). Full CI browser list on them: 48 of 48 pass on Chromium 131. Holding for the landing and Dinis's feedback (conductor 20:01).
 - 21:11: conductor: after the landing, fold ChatGPT PR #13 (search Escape cancels the pending 150 ms redraw; search-view.mjs and its test) into the next row, credited; read #12 (draft-source re-check study under crm/notes) and tell crm.workflow whether I agree the interaction. Page items draft-0002, search-0002.
 - 07:11 17 Dec: crm.workflow: after the landing, also fold ChatGPT PR #14 (design/vault-task-retry, ae21c3f: vault app "Open tasks" panel, total "unavailable" when a task file is unreadable, Refresh tasks, focus restore; crm/tests/browser-vault-task-reads.py), credited, with its fix: taskFile() matches ^(crm|board)/tasks/[^/]+\.json$ so nested evidence files cannot withhold the total.
+- 12:30 17 Dec: landed, Tool dev 61d377b (llm-dev stack, rows 1 to 30, P1s, infra's sync); live v0.1.312. CRM tests red on browser-person (infra 12:55). 12:53: row 34 (Tool 106aff1) fixes the test's race with index.html's placeholder heading (reproduced by holding twin.json 1.5 s); rows 31 to 33 restacked on it (b318a4f, b8052c1, d3b1479). 655/655, Tool check.sh full passed; full CI list running. Signing: both clones set gpg.ssh.program=ssh-keygen locally; all gen 3 commits verify G (conductor's 12:08 check).
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 

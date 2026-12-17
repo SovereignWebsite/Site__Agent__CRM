@@ -1,4 +1,4 @@
-From 3e2e2d52a22c1eb1c9016899b0dca22b270c4702 Mon Sep 17 00:00:00 2001
+From b8052c1b9105e032753707bb6dfe4d5511a08e09 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 16 Dec 2026 20:05:02 +0000
 Subject: [PATCH] crm: one lead, one story in the demo, and the demo's clock

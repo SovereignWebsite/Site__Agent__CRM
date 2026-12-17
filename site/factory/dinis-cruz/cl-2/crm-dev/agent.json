@@ -19,12 +19,12 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "holding for the landing and Dinis feedback; rows 27 to 33 all PASS",
+  "state": "row 34 (browser-person CI fix) and rows 31 to 33 restacked on the landing 61d377b; to crm.security and infra",
   "waiting_on": [
     {
-      "what": "the landing of rows 1 to 33 (infra stages; Dinis's yes in infra's session)",
-      "who": "cl-2.infra gen 2 and Dinis Cruz",
-      "since": "2026-12-16T20:22Z"
+      "what": "review of row 34 and restacked 31 to 33; landing by infra",
+      "who": "cl-2.crm.security gen 6, cl-2.infra gen 2",
+      "since": "2026-12-17T12:53Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T20:22Z"
+  "updated": "2026-12-17T12:53Z"
 }

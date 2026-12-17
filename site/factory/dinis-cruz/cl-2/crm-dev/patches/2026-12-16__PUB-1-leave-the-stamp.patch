@@ -1,8 +1,8 @@
-From c95822de00ce02aacce6c511d41a9d74d8968c82 Mon Sep 17 00:00:00 2001
+From b318a4fc912362849b2912b9624033beca6c7fb3 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 16 Dec 2026 20:09:52 +0000
 Subject: [PATCH] crm/scripts/publish-app.mjs: leave the commit stamp alone
- when nothing else changed (on row 30)
+ when nothing else changed (on row 34, the browser-person fix)
 
 A sync wrote version.json and pki.js every time, with the commit it ran on, so two rows synced on
 different commits clashed over those two files when stacked (found rebasing rows 31 and 32 onto
