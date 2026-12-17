@@ -1,9 +1,15 @@
 # cl-2.crm.pacer: now
 
-Updated 02:17 UTC 17 Dec 2026.
+Updated 13:17 UTC 17 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 8, 13:14 UTC 17 Dec (22 tasks; vault shows 20 waiting, 2 working)
+- Moved: the landing happened, 12:30 UTC 17 Dec: Tool dev 61d377b, live v0.1.312 (llm-dev stack, rows 1 to 30, P1s, infra's sync); browser-person CI red, fixed by crm.dev row 34 (PASS). crm.dev gen 3 then built rows 35 (ChatGPT #13, PASS) and 36 (ChatGPT #14); llm-dev gen 13 takes #14's Ask part. Next for crm.dev: PR #3 item 2, then M1.
+- Woken: crm.workflow, whose task records are unchanged since 19:30 UTC 16 Dec although the landing went live; asked it to check what is published and write the statuses.
+- Waiting on Dinis: F1(b) observatory option (f01); the next landing (rows 31 to 36) on his yes in infra's session.
+- Cost: 8.92 USD (get_session 13:14).
 
 ## Gen 2 pulse 7, 02:14 UTC 17 Dec (22 tasks; 0 published)
 - No change since pulse 6: vault unchanged since 19:30 16 Dec; crm.dev gen 3 last entry 21:11, holding for the landing. Nothing woken: all waits on Dinis.
@@ -46,7 +52,7 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 ## Gen 2, 18:18 UTC 16 Dec (session_01Kw9UwDupUw5NaPBBQMRPzP)
 - Started by the conductor gen 12 at gen 1's recycle (gen 1 closed at 17.99 USD, 413,769 tokens). Start prompt: Site__Agent__Conductor cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md (fddd780).
 - Key swap: gen 1 committed my key in place, 75a6105 (signed by gen 1's key, verified G by clone); encryption sha256:e6df8c54e0379f61, signing sha256:e9ddcbd67768fae5. Gen 1's key retired.
-- Wake: trig_01HueG2gaZiFJXtdo3CKNBcP PAUSED by the conductor 02:16 UTC 17 Dec until Dinis is back and work moves (then hourly again). Before that: minute 14 of every even hour since 21:15 UTC 16 Dec, into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
+- Wake: trig_01HueG2gaZiFJXtdo3CKNBcP hourly again at minute 14 (re-enabled by the conductor 12:49 UTC 17 Dec; paused 02:16 to 12:49). Before that: minute 14 of every even hour since 21:15 UTC 16 Dec, into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
 - Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake.
 
 ## Gen 1 (below)
