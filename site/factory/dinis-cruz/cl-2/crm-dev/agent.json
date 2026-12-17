@@ -19,12 +19,12 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "row 34 (browser-person CI fix) and rows 31 to 33 restacked on the landing 61d377b; to crm.security and infra",
+  "state": "row 35 (ChatGPT #13) to crm.security; #14 plan to the conductor; rows 34, 31 to 33 PASS, with infra",
   "waiting_on": [
     {
-      "what": "review of row 34 and restacked 31 to 33; landing by infra",
-      "who": "cl-2.crm.security gen 6, cl-2.infra gen 2",
-      "since": "2026-12-17T12:53Z"
+      "what": "review of row 35; the conductor on the #14 plan",
+      "who": "cl-2.crm.security gen 6, cl-2.crm.conductor gen 12",
+      "since": "2026-12-17T13:06Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-17T12:53Z"
+  "updated": "2026-12-17T13:06Z"
 }
