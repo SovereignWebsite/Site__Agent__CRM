@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 13:11 UTC 17 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 13:23 UTC 17 Dec 2026, date -u)
 
-Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): ChatGPT #13 and #14
+Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): PR #3 item 2
 
 Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
 
@@ -19,6 +19,7 @@ Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 
 - 12:30 17 Dec: landed, Tool dev 61d377b (llm-dev stack, rows 1 to 30, P1s, infra's sync); live v0.1.312. CRM tests red on browser-person (infra 12:55). 12:53: row 34 (Tool 106aff1) fixes the test's race with index.html's placeholder heading (reproduced by holding twin.json 1.5 s); rows 31 to 33 restacked on it (b318a4f, b8052c1, d3b1479). 655/655, Tool check.sh full passed; full CI list running. Signing: both clones set gpg.ssh.program=ssh-keygen locally; all gen 3 commits verify G (conductor's 12:08 check).
 - 13:06: row 34 PASS (00df5ff); 48 of 48 CI browser tests. Llm-dev's 3 unit fails are not on 61d377b (654 of 654 on a clean clone). Conductor 12:50 order: #13 and #14, then PR #3 item 2, then M1. Row 35 (#13, Tool 45a6c14) to crm.security. #14 touches the Ask agent (llm-dev's lane) and has Python tests: plan proposals/2026-12-17__chatgpt-14-vault-task-panel-plan.md to the conductor.
 - 13:11: row 35 PASS (fae00ac). Row 36 (ChatGPT #14's vault app panel, Tool b03430d) built; llm-dev gen 13 takes the Ask part as T2 on top (13:07). Full CI list running. Next: PR #3 item 2, then M1.
+- 13:23: row 36 PASS (fe554ca). Row 37 (PR #3 item 2, Today's reading order, Tool 94bd23c) built with before/after screenshots; full CI list running. Next: M1 search-first Map (plan exists, approved 16 Dec).
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 

@@ -1,0 +1,266 @@
+From 94bd23c98af72ee2e13b386f1c6ea717c3cbec3e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 13:23:15 +0000
+Subject: [PATCH] crm: Today leads with the decision, and says demo once (PR #3
+ item 2; on row 36)
+
+The ChatGPT team's design review (Site__Tool__CRM PR #3, 952a053), item 2, credited to them: demo
+mode was said three times, the invitation's filled button competed with Decide, and "Needs you,
+Owner A 2" read like the total of two different queues.
+- The yellow strip stays; in demo the vault band is one quiet line (an open vault keeps its band).
+- The invitation panel shows on the first visit to the demo's Today only; once this browser has
+  left that Today it is one line, "Invited? Open my invitation", in the same place.
+- On Today, Next for you leads the main column at every width (the side column stays elsewhere),
+  so Decide is the first filled button and on screen without scrolling at 1440 and 390.
+- Needs you's heading names what it counts ("1 follow-up and 1 draft waiting for Owner A").
+- browser-today-order.cjs (new; first visit and returning, 1440 and 390, light and dark, axe; in
+  crm-tests.yml). site/app synced.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ .github/workflows/crm-tests.yml   |  2 +-
+ crm/site/app.js                   | 28 +++++++++++++++++----
+ crm/site/style.css                |  6 +++++
+ crm/tests/browser-today-order.cjs | 41 +++++++++++++++++++++++++++++++
+ site/app/app.js                   | 28 +++++++++++++++++----
+ site/app/style.css                |  6 +++++
+ 6 files changed, 100 insertions(+), 11 deletions(-)
+ create mode 100644 crm/tests/browser-today-order.cjs
+
+diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
+index 41cabd3..83db0bf 100644
+--- a/.github/workflows/crm-tests.yml
++++ b/.github/workflows/crm-tests.yml
+@@ -79,7 +79,7 @@ jobs:
+           node crm/vault-app/build.mjs vov
+           node crm/tests/browser-vault-app-vov.cjs
+           # Added 16 Dec 2026 (cl-2.crm.dev): the pages built on 15 and 16 Dec, and the walks the Today "Loading..." bug broke.
+-          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback phone-menu demo-story board-scan; do
++          for t in recent-words routes ux firstvisit tasks-board vault-page task-evidence person-more vault-app-link gmail-inbox vault-menu changes-page person search vault-cache ask-agent ask-public ask-notes board-items agent-view design-fixes admin-drawers send reach-out home-nav vault-kept about-page page-feedback phone-menu demo-story board-scan today-order; do
+             echo "== browser-$t"
+             node "crm/tests/browser-$t.cjs" "$RUNNER_TEMP/shots/$t"
+           done
+diff --git a/crm/site/app.js b/crm/site/app.js
+index 16323cc..4c9ea67 100644
+--- a/crm/site/app.js
++++ b/crm/site/app.js
+@@ -717,8 +717,9 @@ function todayPage(query = '') {
+   // A vault with no companies yet starts with Add your first contact (org-task0088 (b)), in Next for you's place.
+   const empty = MODE === 'vault' && canEdit() && !CV().orgs.length;
+   return `<h1>Today</h1>${empty ? CV_.firstContactCard() : demoMemberOn() ? demoNextPane() : nextPane()}
+-  ${MODE === 'demo' && !demoMemberOn() && !welcomeHidden() ? `<section class="welcome" aria-label="Two ways in"><p><strong>You are in the demo:</strong> every company and person here is made up.</p>
+-    <p class="welcome-ways"><a class="button" href="#/me">Open my invitation</a> <button type="button" id="welcome-hide" class="quiet">Keep exploring the demo</button></p></section>` : ''}
++  ${MODE === 'demo' && !demoMemberOn() && !welcomeHidden() && !todaySeen() ? (TODAY_FIRST = true, `<section class="welcome" aria-label="Two ways in"><p><strong>You are in the demo:</strong> every company and person here is made up.</p>
++    <p class="welcome-ways"><a class="button" href="#/me">Open my invitation</a> <button type="button" id="welcome-hide" class="quiet">Keep exploring the demo</button></p></section>`)
++    : MODE === 'demo' && !demoMemberOn() ? '<p class="welcome-line small">Invited? <a href="#/me">Open my invitation</a></p>' : ''}
+   <p id="for-you-note" hidden></p>
+   ${(() => { const nt = notifyNow(); const l = nt ? NT.todayLine(nt.list, nt.seen) : ''; return l ? `<p class="notify-today">${l}</p>` : ''; })()}
+   ${FU.taggedLine(V, myPersonId())}
+@@ -2361,7 +2362,7 @@ function drawVaultHead(page = null, query = '') {
+   }
+   if (!V) return;
+   const name = MODE === 'demo' ? 'Demo CRM' : VAULT_NAME, warns = MODE === 'demo' ? [] : crmWarnings(V);
+-  el.hidden = false;
++  el.hidden = false; el.classList.toggle('vh-demo', MODE === 'demo'); // PR #3 item 2: the strip says demo; the band need not shout it
+   // The vault's name only (org-task0064, crm-ux-033): its id and owner are under Show the record on the welcome.
+   el.classList.add('vhead');
+   // F6 (Dinis, 15 Dec 2026: "I don't see a link to open the vault in a new window ... I want to open the vault directly"): the
+@@ -2376,11 +2377,26 @@ function drawVaultHead(page = null, query = '') {
+ // demo vault"). Hidden for this browser once dismissed.
+ const WELCOME_KEY = 'crm.welcome.hidden';
+ const welcomeHidden = () => { try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch { return false; } };
++// PR #3 item 2 (the ChatGPT team's design review): the full welcome on the first visit to the demo's Today only; once this
++// browser has left that Today, one quiet line keeps the way in for invited members, and the decision leads the page.
++const TODAY_SEEN = 'crm.today.seen';
++let TODAY_FIRST = false;
++const todaySeen = () => { try { return localStorage.getItem(TODAY_SEEN) === '1'; } catch { return false; } };
++function leaveFirstToday() { if (!TODAY_FIRST) return; TODAY_FIRST = false; try { localStorage.setItem(TODAY_SEEN, '1'); } catch {} }
++window.addEventListener('pagehide', leaveFirstToday);
+ 
+ // The dashboard at the top of Today: what needs you, the numbers, what changed, what has gone quiet.
+ const WHY_TEXT = AV.WHY_TEXT;
+ // Needs you lists only what Next for you and After that do not already show (cl-1.crm.design, walk 09: Today repeated
+ // its items); todayPage draws Next for you first, so QUEUE is this page's.
++// PR #3 item 2: Needs you's heading says what its count covers ("1 follow-up and 1 draft waiting for Owner A"), so it does
++// not read as the total of Next for you as well.
++function needsScope(list, who) {
++  const W = { overdue: ['overdue step', 'overdue steps'], 'follow-up': ['follow-up', 'follow-ups'], draft: ['draft waiting', 'drafts waiting'], soon: ['step coming up', 'steps coming up'] };
++  const n = {}; for (const r of list) { const k = W[r.why?.[0]] ? r.why[0] : 'soon'; n[k] = (n[k] || 0) + 1; }
++  const parts = Object.keys(W).filter((k) => n[k]).map((k) => `${n[k]} ${W[k][n[k] === 1 ? 0 : 1]}`);
++  return `${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1) : parts[0]} for ${who}`;
++}
+ function dashboardPanel({ quiet = false } = {}) {
+   const d = dashboard(CV(), NOW, { me: me() }), s = d.stats;
+   const inNext = new Set(QUEUE.slice(0, 3).map((x) => x.id)), all = d.needsYou.length;
+@@ -2392,7 +2408,7 @@ function dashboardPanel({ quiet = false } = {}) {
+   const when = agoWords;
+   return `<section class="dash" aria-label="Dashboard">
+   <div class="dash-you">
+-    <h2>${me() ? `Needs you, ${esc(me())}` : 'Needs you'}${d.needsYou.length ? ` <span class="count">${d.needsYou.length}</span>` : ''}</h2>
++    <h2>${me() && d.needsYou.length ? esc(needsScope(d.needsYou, me())) : me() ? `Needs you, ${esc(me())}` : 'Needs you'}</h2>
+     ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all && !ro.length ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : ro.length ? '' : `<p class="muted">Nothing of yours needs anything now.</p>`}
+     ${RO.strip(ro, { canEdit: canEdit(), now: NOW, heading: 'h3' })}
+   </div>
+@@ -2651,7 +2667,9 @@ async function route() {
+     history.replaceState(null, '', location.hash.replace(/([?&])(feedback|from|fromname)=[^&]*/g, '$1').replace(/[?&]+$/, '').replace(/\?&+/, '?').replace(/&&+/g, '&'));
+     FBD.adminPage(fromPath).then((from) => openFeedback(null, from));
+   }
+-  $('#main').classList.toggle('has-nfy', !!$('#main > .next-for-you'));
++  if ((page || 'today') !== 'today') leaveFirstToday();
++  // PR #3 item 2: on Today, Next for you leads the main column at every width (the side column stays for other pages).
++  $('#main').classList.toggle('has-nfy', !!$('#main > .next-for-you') && (page || 'today') !== 'today');
+   document.body.classList.toggle('setup', page === 'me' && MODE === 'demo');
+   drawMenu(page); drawVaultHead(page, query); const trail = knownPage(page) ? stepTrail(page || 'today', id, query) : readTrail(); drawTrail(FV.isTopPage(page) || !knownPage(page) ? [] : trail); // recorded on top pages, drawn below them
+   if (page === 'open') wireOpen();
+diff --git a/crm/site/style.css b/crm/site/style.css
+index fc7d4f7..92a4776 100644
+--- a/crm/site/style.css
++++ b/crm/site/style.css
+@@ -899,3 +899,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+ .d-opts-then { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+ .d-opts-then li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+ .grid td.owner, .filters a { white-space: nowrap; }
++
++/* PR #3 item 2 (the ChatGPT team's design review): in the demo the yellow strip says so; the vault band is one quiet line,
++   and the invitation after the first visit is a line too. */
++.vaulthead.vh-demo { padding-block: 4px; }
++.vaulthead.vh-demo .vh-name { font-size: 18px; font-family: inherit; font-weight: 600; color: var(--muted); }
++.welcome-line { margin: 4px 0 12px; }
+diff --git a/crm/tests/browser-today-order.cjs b/crm/tests/browser-today-order.cjs
+new file mode 100644
+index 0000000..fdca39a
+--- /dev/null
++++ b/crm/tests/browser-today-order.cjs
+@@ -0,0 +1,41 @@
++// Browser check of PR #3 item 2 (the ChatGPT team's design review, Site__Tool__CRM PR #3, 952a053): Today's reading order
++// in the demo, at 1440 and 390 px, light and dark.
++//   First visit: the yellow strip and the invitation (Open my invitation) are on screen without scrolling.
++//   Returning (after leaving Today): the invitation is one quiet line; Decide is on screen without scrolling and is the
++//   first filled button in the page; Next for you leads the main column; Needs you's heading names what it counts; the
++//   demo band is one quiet line; axe.
++//   node crm/tests/browser-today-order.cjs   (built site at http://localhost:8765, or CRM_BASE)
++// By cl-2.crm.dev@dinis gen 3, 17 Dec 2026. Apache-2.0.
++const { chromium } = require('playwright');
++const { go, settle } = require('./lib/go.cjs');
++let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
++const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
++const errors = [];
++const check = (ok, what) => { if (!ok) errors.push(what); };
++const onScreen = (p, sel) => p.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight; }).catch(() => false);
++
++(async () => {
++  const b = await chromium.launch();
++  for (const [width, scheme] of [[1440, 'light'], [390, 'light'], [1440, 'dark'], [390, 'dark']]) {
++    const ctx = await b.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, colorScheme: scheme }), p = await ctx.newPage(), at = `${width} ${scheme}`;
++    p.on('pageerror', (e) => errors.push(`${at}: page error ${e.message}`));
++    await go(p, BASE + '#/today'); await settle(p, '.next-for-you');
++    check(await onScreen(p, '#banner'), `${at} first: the demo strip is not on screen`);
++    check(await onScreen(p, '.welcome a[href="#/me"]'), `${at} first: the invitation is not on screen`);
++    await go(p, BASE + '#/board'); await go(p, BASE + '#/today'); await settle(p, '.next-for-you', '.dash-you h2');
++    check(!(await p.$('.welcome')) && /Invited\? Open my invitation/.test(await p.textContent('.welcome-line').catch(() => '')), `${at} returning: the invitation is not one line`);
++    check(await onScreen(p, '.next-for-you .button, .next-for-you button'), `${at} returning: Decide is not on screen`);
++    const first = await p.$eval('#main', (m) => { const x = [...m.querySelectorAll('a.button, button')].find((e) => e.offsetParent && !e.classList.contains('quiet') && getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)'); return x ? x.textContent.trim() : ''; });
++    check(/^Decide/.test(first), `${at} returning: the first filled button is "${first}"`);
++    check(await p.$eval('#main', (m) => m.querySelector('h1 + .next-for-you') !== null && !m.classList.contains('has-nfy')), `${at}: Next for you does not lead the main column`);
++    const h = (await p.textContent('.dash-you h2')).replace(/\s+/g, ' ').trim();
++    check(/^\d+ (follow-ups?|drafts? waiting|overdue steps?|steps? coming up)( and |, )?.* for \S/.test(h), `${at}: Needs you's heading is "${h}"`);
++    check(await p.$eval('#vaulthead', (e) => e.classList.contains('vh-demo') && e.getBoundingClientRect().height < 60), `${at}: the demo band is not one quiet line`);
++    check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at}: sideways scroll`);
++    for (const v of (await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations) errors.push(`${at}: axe ${v.id} (${v.nodes.length})`);
++    await ctx.close();
++  }
++  await b.close();
++  console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-today-order (first visit: strip and invitation on screen; returning: one-line invitation, Decide on screen and the first filled button, Next for you leads, Needs you names its scope, quiet demo band; axe; 1440 and 390, light and dark)');
++  process.exit(errors.length ? 1 : 0);
++})();
+diff --git a/site/app/app.js b/site/app/app.js
+index 16323cc..4c9ea67 100644
+--- a/site/app/app.js
++++ b/site/app/app.js
+@@ -717,8 +717,9 @@ function todayPage(query = '') {
+   // A vault with no companies yet starts with Add your first contact (org-task0088 (b)), in Next for you's place.
+   const empty = MODE === 'vault' && canEdit() && !CV().orgs.length;
+   return `<h1>Today</h1>${empty ? CV_.firstContactCard() : demoMemberOn() ? demoNextPane() : nextPane()}
+-  ${MODE === 'demo' && !demoMemberOn() && !welcomeHidden() ? `<section class="welcome" aria-label="Two ways in"><p><strong>You are in the demo:</strong> every company and person here is made up.</p>
+-    <p class="welcome-ways"><a class="button" href="#/me">Open my invitation</a> <button type="button" id="welcome-hide" class="quiet">Keep exploring the demo</button></p></section>` : ''}
++  ${MODE === 'demo' && !demoMemberOn() && !welcomeHidden() && !todaySeen() ? (TODAY_FIRST = true, `<section class="welcome" aria-label="Two ways in"><p><strong>You are in the demo:</strong> every company and person here is made up.</p>
++    <p class="welcome-ways"><a class="button" href="#/me">Open my invitation</a> <button type="button" id="welcome-hide" class="quiet">Keep exploring the demo</button></p></section>`)
++    : MODE === 'demo' && !demoMemberOn() ? '<p class="welcome-line small">Invited? <a href="#/me">Open my invitation</a></p>' : ''}
+   <p id="for-you-note" hidden></p>
+   ${(() => { const nt = notifyNow(); const l = nt ? NT.todayLine(nt.list, nt.seen) : ''; return l ? `<p class="notify-today">${l}</p>` : ''; })()}
+   ${FU.taggedLine(V, myPersonId())}
+@@ -2361,7 +2362,7 @@ function drawVaultHead(page = null, query = '') {
+   }
+   if (!V) return;
+   const name = MODE === 'demo' ? 'Demo CRM' : VAULT_NAME, warns = MODE === 'demo' ? [] : crmWarnings(V);
+-  el.hidden = false;
++  el.hidden = false; el.classList.toggle('vh-demo', MODE === 'demo'); // PR #3 item 2: the strip says demo; the band need not shout it
+   // The vault's name only (org-task0064, crm-ux-033): its id and owner are under Show the record on the welcome.
+   el.classList.add('vhead');
+   // F6 (Dinis, 15 Dec 2026: "I don't see a link to open the vault in a new window ... I want to open the vault directly"): the
+@@ -2376,11 +2377,26 @@ function drawVaultHead(page = null, query = '') {
+ // demo vault"). Hidden for this browser once dismissed.
+ const WELCOME_KEY = 'crm.welcome.hidden';
+ const welcomeHidden = () => { try { return localStorage.getItem(WELCOME_KEY) === '1'; } catch { return false; } };
++// PR #3 item 2 (the ChatGPT team's design review): the full welcome on the first visit to the demo's Today only; once this
++// browser has left that Today, one quiet line keeps the way in for invited members, and the decision leads the page.
++const TODAY_SEEN = 'crm.today.seen';
++let TODAY_FIRST = false;
++const todaySeen = () => { try { return localStorage.getItem(TODAY_SEEN) === '1'; } catch { return false; } };
++function leaveFirstToday() { if (!TODAY_FIRST) return; TODAY_FIRST = false; try { localStorage.setItem(TODAY_SEEN, '1'); } catch {} }
++window.addEventListener('pagehide', leaveFirstToday);
+ 
+ // The dashboard at the top of Today: what needs you, the numbers, what changed, what has gone quiet.
+ const WHY_TEXT = AV.WHY_TEXT;
+ // Needs you lists only what Next for you and After that do not already show (cl-1.crm.design, walk 09: Today repeated
+ // its items); todayPage draws Next for you first, so QUEUE is this page's.
++// PR #3 item 2: Needs you's heading says what its count covers ("1 follow-up and 1 draft waiting for Owner A"), so it does
++// not read as the total of Next for you as well.
++function needsScope(list, who) {
++  const W = { overdue: ['overdue step', 'overdue steps'], 'follow-up': ['follow-up', 'follow-ups'], draft: ['draft waiting', 'drafts waiting'], soon: ['step coming up', 'steps coming up'] };
++  const n = {}; for (const r of list) { const k = W[r.why?.[0]] ? r.why[0] : 'soon'; n[k] = (n[k] || 0) + 1; }
++  const parts = Object.keys(W).filter((k) => n[k]).map((k) => `${n[k]} ${W[k][n[k] === 1 ? 0 : 1]}`);
++  return `${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts.at(-1) : parts[0]} for ${who}`;
++}
+ function dashboardPanel({ quiet = false } = {}) {
+   const d = dashboard(CV(), NOW, { me: me() }), s = d.stats;
+   const inNext = new Set(QUEUE.slice(0, 3).map((x) => x.id)), all = d.needsYou.length;
+@@ -2392,7 +2408,7 @@ function dashboardPanel({ quiet = false } = {}) {
+   const when = agoWords;
+   return `<section class="dash" aria-label="Dashboard">
+   <div class="dash-you">
+-    <h2>${me() ? `Needs you, ${esc(me())}` : 'Needs you'}${d.needsYou.length ? ` <span class="count">${d.needsYou.length}</span>` : ''}</h2>
++    <h2>${me() && d.needsYou.length ? esc(needsScope(d.needsYou, me())) : me() ? `Needs you, ${esc(me())}` : 'Needs you'}</h2>
+     ${!me() ? `<p class="muted">Set your name (top right) to see what is yours.</p>` : !d.needsYou.length && all && !ro.length ? '<p class="muted">Everything that needs you is in Next for you, above.</p>' : d.needsYou.length ? `<ol class="need">${d.needsYou.map((r) => `<li class="need-${esc(r.why[0])}"><span class="badge">${esc(WHY_TEXT[r.why[0]])}</span> <a href="#/company/${esc(r.org)}">${esc(r.name)}</a>${r.next_step ? `<span class="muted"> · ${esc(r.next_step)}</span>` : ''}${r.next_step_due ? ` <span class="small ${r.overdue ? 'warn' : 'muted'}">(${r.overdue ? 'overdue since' : 'due'} ${shortDay(r.next_step_due)})</span>` : ''}</li>`).join('')}</ol>` : ro.length ? '' : `<p class="muted">Nothing of yours needs anything now.</p>`}
+     ${RO.strip(ro, { canEdit: canEdit(), now: NOW, heading: 'h3' })}
+   </div>
+@@ -2651,7 +2667,9 @@ async function route() {
+     history.replaceState(null, '', location.hash.replace(/([?&])(feedback|from|fromname)=[^&]*/g, '$1').replace(/[?&]+$/, '').replace(/\?&+/, '?').replace(/&&+/g, '&'));
+     FBD.adminPage(fromPath).then((from) => openFeedback(null, from));
+   }
+-  $('#main').classList.toggle('has-nfy', !!$('#main > .next-for-you'));
++  if ((page || 'today') !== 'today') leaveFirstToday();
++  // PR #3 item 2: on Today, Next for you leads the main column at every width (the side column stays for other pages).
++  $('#main').classList.toggle('has-nfy', !!$('#main > .next-for-you') && (page || 'today') !== 'today');
+   document.body.classList.toggle('setup', page === 'me' && MODE === 'demo');
+   drawMenu(page); drawVaultHead(page, query); const trail = knownPage(page) ? stepTrail(page || 'today', id, query) : readTrail(); drawTrail(FV.isTopPage(page) || !knownPage(page) ? [] : trail); // recorded on top pages, drawn below them
+   if (page === 'open') wireOpen();
+diff --git a/site/app/style.css b/site/app/style.css
+index fc7d4f7..92a4776 100644
+--- a/site/app/style.css
++++ b/site/app/style.css
+@@ -899,3 +899,9 @@ svg.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor;
+ .d-opts-then { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+ .d-opts-then li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+ .grid td.owner, .filters a { white-space: nowrap; }
++
++/* PR #3 item 2 (the ChatGPT team's design review): in the demo the yellow strip says so; the vault band is one quiet line,
++   and the invitation after the first visit is a line too. */
++.vaulthead.vh-demo { padding-block: 4px; }
++.vaulthead.vh-demo .vh-name { font-size: 18px; font-family: inherit; font-weight: 600; color: var(--muted); }
++.welcome-line { margin: 4px 0 12px; }
+-- 
+2.43.0
+

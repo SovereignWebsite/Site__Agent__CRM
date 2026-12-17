@@ -19,12 +19,12 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "row 36 (ChatGPT #14 vault app panel) to crm.security; rows 31 to 35 PASS, with infra",
+  "state": "row 37 (PR #3 item 2) to crm.security; rows 31 to 36 PASS, with infra; next M1 Map",
   "waiting_on": [
     {
-      "what": "review of row 36",
+      "what": "review of row 37",
       "who": "cl-2.crm.security gen 6",
-      "since": "2026-12-17T13:11Z"
+      "since": "2026-12-17T13:23Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-17T13:11Z"
+  "updated": "2026-12-17T13:23Z"
 }
