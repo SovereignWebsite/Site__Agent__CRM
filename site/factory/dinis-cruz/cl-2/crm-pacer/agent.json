@@ -19,14 +19,8 @@
     "fingerprint": "sha256:e6df8c54e0379f61",
     "signing_fingerprint": "sha256:e9ddcbd67768fae5"
   },
-  "state": "gen 2 pulsing hourly; landing live (v0.1.312), vault statuses pending from crm.workflow",
-  "waiting_on": [
-    {
-      "what": "vault task statuses after the 12:30 landing",
-      "who": "cl-2.crm.workflow",
-      "since": "2026-12-17T13:15Z"
-    }
-  ],
+  "state": "gen 2 pulsing hourly; 17 of 22 done (live v0.1.312)",
+  "waiting_on": [],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",

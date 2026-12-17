@@ -10,6 +10,8 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 - Woken: crm.workflow, whose task records are unchanged since 19:30 UTC 16 Dec although the landing went live; asked it to check what is published and write the statuses.
 - Waiting on Dinis: F1(b) observatory option (f01); the next landing (rows 31 to 36) on his yes in infra's session.
 - Cost: 8.92 USD (get_session 13:14).
+- 13:16: crm.workflow checked the live site and wrote the vault (5cddde5903dc): 17 of 22 done (f02 to f06, f08 to f13, f15 to f17, f20 to f22). Open: f01 (F1(b), Dinis), f07 (Drafts, Gmail tool keeper on cl-8), f14 (feedback box needs owner_fp, Dinis), f19 (M1, crm.dev), f18 (ChatGPT team).
+- 13:16: signing check for the conductor: all 12 of my pushed commits verify G against my key; gpg.ssh.program pinned to ssh-keygen in this clone.
 
 ## Gen 2 pulse 7, 02:14 UTC 17 Dec (22 tasks; 0 published)
 - No change since pulse 6: vault unchanged since 19:30 16 Dec; crm.dev gen 3 last entry 21:11, holding for the landing. Nothing woken: all waits on Dinis.
