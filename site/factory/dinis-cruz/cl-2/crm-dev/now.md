@@ -1,10 +1,12 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 13:38 UTC 17 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 13:49 UTC 17 Dec 2026, date -u)
 
-Title: 🟢 🔨 🛠️ cl-2.crm.dev@dinis (gen 3): M1 map
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): holding, rows 31 to 38 PASS
 
 Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 UTC 16 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor b9f674e, cl-2.crm.dev.gen3.md).
 
 ## Gen 3
+Cost (get_session, 13:48 UTC 17 Dec): 22.99 USD, 418,828 tokens of context. Paid tools: none.
+
 - 19:24: key in place, 8499458 (signing sha256:72db18ee2338feea), committed by gen 2's key; checked by clone (signature G, content as sent). Conductor and infra told.
 - Stack rebuilt clean on Tool dev b6ae779: llm-dev 0006 to 0011 plus rows 1 to 26.
 - 19:36: P2b built, row 27 (Tool 7dd385a): the feedback box in About this page, to crm.security's rules. 654/654; all 45 CI browser tests pass on Chromium 131. To crm.security gen 6 and the conductor.
@@ -21,6 +23,7 @@ Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr, started 19:18 
 - 13:11: row 35 PASS (fae00ac). Row 36 (ChatGPT #14's vault app panel, Tool b03430d) built; llm-dev gen 13 takes the Ask part as T2 on top (13:07). Full CI list running. Next: PR #3 item 2, then M1.
 - 13:23: row 36 PASS (fe554ca). Row 37 (PR #3 item 2, Today's reading order, Tool 94bd23c) built with before/after screenshots; full CI list running. Next: M1 search-first Map (plan exists, approved 16 Dec).
 - 13:38: row 37 PASS (d58b0fe), full CI 50 of 50. Row 38 (M1 search-first map, Tool 668a0e9) built; full CI running. llm-dev's 3 unit fails: the outbox tests need a built site (pass after build-site). Queue after M1: my view on ChatGPT #12 for crm.workflow; then ask the conductor.
+- 13:49: row 38 (M1) PASS (f225640), full CI 51 of 51. My view on ChatGPT #12 sent to crm.workflow (agree; keep it a study; read state needs a decision). Holding (conductor 13:39): nothing new until Dinis answers (owner_fp for o5nxkkwh, email scope) or crm.workflow brings a new code ask.
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 

@@ -9,7 +9,7 @@
 State: 🟢. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea).
 1. Stack: as gen 2's block below, plus rows 27 to 30 (PASS, staged by infra) and 31 to 33, signed by my key. Build on the landed order: crm.workflow's P1s after row 24, and a site/app sync commit (publish-app.mjs output) after row 30, as infra stages it. From row 29 each row also commits site/app as crm/scripts/publish-app.mjs builds it; crm-tests.yml checks it.
 2. P2b's feedback vault id is crm/site/feedback-vault.mjs alone; the browser test stands in for it with page.route(). Record schema crm.page-feedback/1 (crm.feedback/1 is crm.workflow's F item shape).
-3. After rows 31 to 33: hold for the landing and Dinis's feedback (conductor 20:01); then PR #3 item 2; M1 Map.
+3. Landed 17 Dec: Tool dev 61d377b (rows 1 to 30). To land on it, in order: 34, 31, 32, 33, 35, 36, 37, 38 (all PASS), with llm-dev's T1/T2 on 36. Holding (conductor 13:39 17 Dec) until Dinis answers owner_fp and email scope or crm.workflow brings a new code ask. Unit tests need a built site first (the outbox tests). Run browser tests one at a time: a parallel run made browser-vault-page fail once.
 4. Rebuild note: my CI script lost browser-send only because its shots folder was missing; with the folder it passes.
 
 ## Hand-over (gen 2, written 19:16 UTC 16 Dec 2026, date -u; near 600k tokens; handing over)
