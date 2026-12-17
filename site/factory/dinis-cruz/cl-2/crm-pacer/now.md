@@ -60,7 +60,7 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 ## Gen 2, 18:18 UTC 16 Dec (session_01Kw9UwDupUw5NaPBBQMRPzP)
 - Started by the conductor gen 12 at gen 1's recycle (gen 1 closed at 17.99 USD, 413,769 tokens). Start prompt: Site__Agent__Conductor cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md (fddd780).
 - Key swap: gen 1 committed my key in place, 75a6105 (signed by gen 1's key, verified G by clone); encryption sha256:e6df8c54e0379f61, signing sha256:e9ddcbd67768fae5. Gen 1's key retired.
-- Wake: trig_01HueG2gaZiFJXtdo3CKNBcP hourly again at minute 14 (re-enabled by the conductor 12:49 UTC 17 Dec; paused 02:16 to 12:49). Before that: minute 14 of every even hour since 21:15 UTC 16 Dec, into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
+- Wake: trig_01HueG2gaZiFJXtdo3CKNBcP every 3 hours at minute 14 (14 */3, conductor 14:16 UTC 17 Dec, while all waits on Dinis; hourly again when work moves, recycle to gen 3 then if near 400k). Earlier: hourly from 12:49, paused 02:16 to 12:49. Before that: minute 14 of every even hour since 21:15 UTC 16 Dec, into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
 - Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake.
 
 ## Gen 1 (below)

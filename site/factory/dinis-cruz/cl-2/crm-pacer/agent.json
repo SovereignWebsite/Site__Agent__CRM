@@ -33,5 +33,5 @@
     "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
     "closed": "413,769 tokens, 17.99 USD (get_session 18:15 UTC 16 Dec)"
   },
-  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 hourly (re-enabled 12:49 UTC 17 Dec)"
+  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 every 3 hours (conductor 14:16 UTC 17 Dec)"
 }
