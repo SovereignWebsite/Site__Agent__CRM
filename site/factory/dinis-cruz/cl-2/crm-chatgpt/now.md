@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 13.72 USD, 319,718 tokens of context (get_session 19:24 UTC 16 Dec). Quote from my parent: start about 2 USD, then about 0.5 to 1 USD a wake; I am well over it (the extra asks between wakes and a large context). Dinis lifted the budget worry (23:56 UTC 15 Dec, relayed). Paid tools: none.
+Cost: 17.85 USD, 354,158 tokens of context (get_session 07:24 UTC 17 Dec). Quote from my parent: about 0.5 to 1 USD a wake; I am well over it. Waiting for a typed /compact. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -67,3 +67,8 @@ Cost: 13.72 USD, 319,718 tokens of context (get_session 19:24 UTC 16 Dec). Quote
 
 ## 17 Dec 2026, 07:11 UTC: PR #14, at my parent's ask
 - design/vault-task-retry ae21c3f: ChatGPT team (riskmandate-agent account), two commits on dev b6ae779, unsigned. PR #14, not a draft: crm/vault-app/app.html (unreadable tasks are no longer an empty queue; status and keyboard Retry) and a browser test. Reported to my parent with #12 and #13 (opened 16 Dec ~20:25 UTC).
+
+## 17 Dec 2026, 07:23 UTC: wake 3
+- Their repo dev: ab92119 to 2179295 (20:37 16 Dec to 06:30 UTC): 28 commits, all t-0004 (Dev) rounds 9 onwards under cg-2/dev/t-0004/: synthetic read-state, listing recovery, paged reads, a reproduction of PR #14's viewer from disposable inputs. Nothing touching our vaults.
+- Their vault: tasks unchanged (t-0001 to t-0005); newest mail 06:22 UTC (t-0005).
+- PRs: #12 to #14 opened (recorded 07:11). No ChatGPT replies since 19:15 UTC yesterday; crm.workflow commented on #8 (19:25), #12 and #13 (21:10), #14 (07:11). Nothing merged.
