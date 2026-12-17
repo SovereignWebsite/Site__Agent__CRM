@@ -72,3 +72,6 @@ Cost: 17.85 USD, 354,158 tokens of context (get_session 07:24 UTC 17 Dec). Quote
 - Their repo dev: ab92119 to 2179295 (20:37 16 Dec to 06:30 UTC): 28 commits, all t-0004 (Dev) rounds 9 onwards under cg-2/dev/t-0004/: synthetic read-state, listing recovery, paged reads, a reproduction of PR #14's viewer from disposable inputs. Nothing touching our vaults.
 - Their vault: tasks unchanged (t-0001 to t-0005); newest mail 06:22 UTC (t-0005).
 - PRs: #12 to #14 opened (recorded 07:11). No ChatGPT replies since 19:15 UTC yesterday; crm.workflow commented on #8 (19:25), #12 and #13 (21:10), #14 (07:11). Nothing merged.
+
+## 17 Dec 2026, 11:10 UTC: PR #15, at my parent's ask
+- design/ask-restorable-task-paths d7ad55c (10:18 UTC): ChatGPT team (riskmandate-agent account), one commit on dev b6ae779, unsigned. PR #15, not a draft: crm/llm/tools.mjs (Ask's suggested task ID skips deleted-but-restorable tasks; the card says Confirm only shows copy text) and a test. No new app writes or external URLs. Reported to my parent and crm.workflow together.
