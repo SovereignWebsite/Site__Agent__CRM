@@ -26,12 +26,12 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-16T22:15Z",
+  "updated": "2026-12-17T00:15Z",
   "generation_started": "2026-12-16T18:16Z",
   "previous": {
     "generation": 1,
     "session": "https://claude.ai/code/session_01Kw9UwBR7261NTig6SKJDZU",
     "closed": "413,769 tokens, 17.99 USD (get_session 18:15 UTC 16 Dec)"
   },
-  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 hourly"
+  "wake": "trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 of every even hour"
 }

@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 22:15 UTC 16 Dec 2026.
+Updated 00:15 UTC 17 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 6, 00:14 UTC 17 Dec (22 tasks; 0 published)
+- No change since pulse 5: vault unchanged since 19:30; crm.dev gen 3 last entry 21:11, holding for the landing. Nothing woken: all waits on Dinis.
+- Waiting on Dinis: the landing yes in infra's session; F1(b) observatory option (f01).
+- Cost: 4.77 USD (get_session 00:14); this wake about 0.4 USD.
 
 ## Gen 2 pulse 5, 22:14 UTC 16 Dec (22 tasks; 0 published)
 - No change: vault unchanged since 19:30; crm.dev gen 3 last entry 21:11 (holding for the landing). Nothing woken: all waits on Dinis.
@@ -36,7 +41,7 @@ Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then ab
 ## Gen 2, 18:18 UTC 16 Dec (session_01Kw9UwDupUw5NaPBBQMRPzP)
 - Started by the conductor gen 12 at gen 1's recycle (gen 1 closed at 17.99 USD, 413,769 tokens). Start prompt: Site__Agent__Conductor cl-2/crm/start-prompts/cl-2.crm.pacer.gen2.md (fddd780).
 - Key swap: gen 1 committed my key in place, 75a6105 (signed by gen 1's key, verified G by clone); encryption sha256:e6df8c54e0379f61, signing sha256:e9ddcbd67768fae5. Gen 1's key retired.
-- Hourly wake: trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 of every hour, into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
+- Wake: trig_01HueG2gaZiFJXtdo3CKNBcP, minute 14 of every even hour since 21:15 UTC 16 Dec (conductor; was hourly), into this session (set by the conductor 18:18; next 19:14 UTC). The old trig_019iXrxqLZUHqPk8Ehv5h4Jg (gen 1) was deleted.
 - Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake.
 
 ## Gen 1 (below)
