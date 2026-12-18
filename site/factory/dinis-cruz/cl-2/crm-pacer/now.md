@@ -1,9 +1,14 @@
 # cl-2.crm.pacer: now
 
-Updated 21:16 UTC 17 Dec 2026.
+Updated 21:16 UTC 18 Dec 2026.
 
 Cost: see the pulse lines below (get_session). Quote: start about 2 USD, then about 0.3 to 0.8 USD a wake. Paid tools: none.
 
+
+## Gen 2 pulse 13, 21:14 UTC 18 Dec (23 tasks; 18 done)
+- Moved (18 Dec): Dinis said yes; landing v0.1.314 live (Tool dev 51403b8, ~19:57); crm.workflow gen 2 checked it and wrote the vault (20:02): f12 and new f23 done. owner_fp set on Dinis's yes (f14, 19:48, crm.workflow working). crm.dev gen 3: rows 38 (M1 Map, not in this landing), 39, 40 PASS (20:19); next batch waits on Dinis's yes in infra. Nothing woken: all owners moved within 2 hours.
+- Waiting on Dinis: the next landing (rows 38 to 40, f19 M1) in infra; F1(b) option (f01). f07 Drafts with the Gmail keeper on cl-8; f18 the ChatGPT team's.
+- Cost: 18.76 USD (get_session 21:14; context ~324k). Wake still every 3 hours (next 00:14 19 Dec).
 
 ## Gen 2 pulse 12, 21:14 UTC 17 Dec (22 tasks; 17 done)
 - Vault unchanged. crm.workflow recycled to gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ, 19:30; key swap 1f05dca). Nothing woken: all waits on Dinis.
