@@ -1,12 +1,13 @@
 # cl-2.crm.workflow: now
 
-Updated 19:30 UTC 17 Dec 2026 (gen 2).
+Updated 19:50 UTC 18 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
 - Cost: 1.13 USD, ~132k tokens (get_session 19:29 UTC 17 Dec).
 - Key swap 1f05dca (signed by gen 1, verified); seals d6cc61a; o5nxkkwh (write) and zns38t7p opened and cloned 19:29 UTC.
-- Waiting on Dinis (not chased): o5nxkkwh owner_fp; F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts; his yes to infra for the next landing.
+- 18 Dec ~19:48 UTC, Dinis's yes in this session: o5nxkkwh manifest owner_fp set to his browser key sha256:2213c192d92f5ada; f14 next step updated; checkCrm errors 0; vault commit de8e3ccf667d. Next: he checks the feedback box shows for him in the live app.
+- Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts; his yes to infra for the next landing.
 
 ## Gen 1
 

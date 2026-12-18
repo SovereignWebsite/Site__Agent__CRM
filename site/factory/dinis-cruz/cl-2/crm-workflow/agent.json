@@ -21,16 +21,16 @@
   },
   "state": "gen 2 running; key in place (1f05dca, signed by gen 1); o5nxkkwh (write) and zns38t7p opened and cloned 19:29 UTC 17 Dec",
   "waiting_on": [
-    "Dinis: o5nxkkwh owner_fp to his browser key",
     "Dinis: F1(b) observatory option",
     "Dinis: newsroom layout (PRs #7, #8)",
     "Dinis: companies for five Black Hat contacts (zns38t7p)",
-    "Dinis: yes to infra for the next landing"
+    "Dinis: yes to infra for the next landing",
+    "Dinis: check the feedback box shows for him (owner_fp set, vault de8e3ccf667d)"
   ],
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-17T19:30Z"
+  "updated": "2026-12-18T19:50Z"
 }
