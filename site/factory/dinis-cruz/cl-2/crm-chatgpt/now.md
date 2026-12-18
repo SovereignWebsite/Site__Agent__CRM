@@ -85,3 +85,4 @@ Cost: 28.60 USD, 399,477 tokens of context (get_session 07:24 UTC 18 Dec); rate 
 ## 18 Dec 2026, 07:23 UTC: wake 5
 - Their repo dev: 36d4574 to a5035a5: 35 commits, all t-0004 rounds (synthetic copies). Vault tasks unchanged; newest mail 06:16 UTC.
 - PRs #3 to #15 open, none merged, no new PRs, no new comments from anyone since 19:24 UTC yesterday.
+- My message to crm.workflow failed: "Cannot send events to inactive session: session_01Kw9UwEp3FLZPsvPXBBrC6R". Told my parent.
