@@ -1,0 +1,33 @@
+From 16ff4ab26d78d05c4594665ff006a738e61c60be Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 20:01:59 +0000
+Subject: [PATCH] tests: browser-send makes its shots folder before writing
+ into it (on 51403b8)
+
+CRM tests went red on 51403b8 (cl-2.infra, 18 Dec): browser-send wrote req.enc into the shots
+folder CI passes ($RUNNER_TEMP/shots/send), which nothing had made (CI makes only
+$RUNNER_TEMP/shots), so it failed with ENOENT. It was hidden while browser-person failed earlier in
+the list. The test now makes its folder (fs.mkdirSync, recursive). Tests only.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-send.cjs | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/crm/tests/browser-send.cjs b/crm/tests/browser-send.cjs
+index 1df6d9f..134d2e9 100644
+--- a/crm/tests/browser-send.cjs
++++ b/crm/tests/browser-send.cjs
+@@ -7,6 +7,7 @@
+ const { chromium } = require('playwright');
+ const { waitFor } = require('./lib/go.cjs'); /* CSP-safe wait: Playwright 1.49's waitForFunction evals in the page */ const fs = require('fs'); const os = require('os'); const path = require('path');
+ const S = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'crm-send-'));
++fs.mkdirSync(S, { recursive: true }); // CI passes a shots folder that does not exist yet (only $RUNNER_TEMP/shots is made)
+ const pub = JSON.parse(fs.readFileSync(process.argv[3] || 'crm/team/keys/crm-dev-a-agenticcells.json', 'utf8'));
+ (async () => {
+   const inbox = { agent: 'crm.dev.a@AgentiCCells.dinis (TEST)', endpoint: 'https://dev.send.sgraph.ai', vault_id: 'testtest', append_token: 'test-append-token', recipient: { fingerprint: pub.fingerprint, encrypt: pub.encrypt } };
+-- 
+2.43.0
+

@@ -1,4 +1,4 @@
-From 668a0e9c15cce9792d4ff3f0fe0860ef2b06f416 Mon Sep 17 00:00:00 2001
+From 830340b0c1bfc9c9184279141b5eb7f18b6bcea6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 17 Dec 2026 13:37:31 +0000
 Subject: [PATCH] crm/admin: M1, a search-first agent map (on row 37)
@@ -32,7 +32,7 @@ Co-Authored-By: Claude <noreply@anthropic.com>
  create mode 100644 crm/tests/browser-admin-map.cjs
 
 diff --git a/.github/workflows/crm-tests.yml b/.github/workflows/crm-tests.yml
-index 83db0bf..4399d00 100644
+index 47cb567..365934d 100644
 --- a/.github/workflows/crm-tests.yml
 +++ b/.github/workflows/crm-tests.yml
 @@ -71,7 +71,7 @@ jobs:

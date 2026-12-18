@@ -19,12 +19,12 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "holding; rows 27 to 38 all PASS (31 to 38 with infra to land on 61d377b)",
+  "state": "row 39 (browser-send CI fix) to crm.security; row 38 restacked; 9 rows landed live v0.1.314",
   "waiting_on": [
     {
-      "what": "landing of rows 34, 31 to 33, 35 to 38 on 61d377b; Dinis on owner_fp and email scope",
-      "who": "cl-2.infra gen 2; Dinis Cruz",
-      "since": "2026-12-17T13:49Z"
+      "what": "review of row 39; landing of 39 and 38",
+      "who": "cl-2.crm.security gen 6, cl-2.infra gen 2",
+      "since": "2026-12-18T20:02Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-17T13:49Z"
+  "updated": "2026-12-18T20:02Z"
 }
