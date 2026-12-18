@@ -1,0 +1,35 @@
+From 5cc8c7cf25ed21e01d1cad4b19606eb593074d0e Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 20:17:46 +0000
+Subject: [PATCH] tests: browser-vault-menu waits for the menu to close as well
+ as the vault's name (on row 38)
+
+On 51403b8 + rows 39 and 38 the check "one press opened the other vault and closed the menu" failed
+once and passed 5 of 5 alone (crm.security agrees: a timing flake, 24678a1). The test waited only
+for the header to show the new vault's name, then read whether the menu was gone; both happen as
+the vault opens, in either order. It now waits for the menu to be detached too (up to 10 s), and
+the check is unchanged. Tests only.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-menu.cjs | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/crm/tests/browser-vault-menu.cjs b/crm/tests/browser-vault-menu.cjs
+index fd5baa7..1766604 100644
+--- a/crm/tests/browser-vault-menu.cjs
++++ b/crm/tests/browser-vault-menu.cjs
+@@ -57,6 +57,8 @@ function setup() {
+ 
+     await P.click('#mode'); await P.click(`[data-menuv="${made[1].vid}"]`);
+     await P.locator('#mode', { hasText: 'Conference contacts' }).waitFor({ timeout: 30000 });
++    // The name can change before the menu is taken away (both happen as the vault opens): wait for both, not one (flaked once, 18 Dec).
++    await P.locator('#vault-menu').waitFor({ state: 'detached', timeout: 10000 }).catch(() => {});
+     check(/Conference contacts/.test(await P.textContent('#mode')) && await P.locator('#vault-menu').count() === 0, `${width}: one press opened the other vault and closed the menu`);
+     await P.click('#mode'); await P.waitForSelector('#vault-menu .vault-list');
+     check(/Conference contacts \(made up\) \(open now\)/.test(await P.textContent('#vault-menu')), `${width}: the menu now marks the other one`);
+-- 
+2.43.0
+
