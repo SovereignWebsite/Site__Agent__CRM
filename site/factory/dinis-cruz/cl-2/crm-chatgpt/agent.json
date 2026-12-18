@@ -48,5 +48,10 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-18T07:24Z"
+  "updated": "2026-12-18T07:24Z",
+  "copy_to": {
+    "agent": "cl-2.crm.workflow gen 2",
+    "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
+    "since": "2026-12-18T07:26Z"
+  }
 }
