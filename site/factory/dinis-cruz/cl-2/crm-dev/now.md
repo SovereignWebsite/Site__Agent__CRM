@@ -1,4 +1,4 @@
-# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 13:49 UTC 17 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 3 🛠️ (updated 19:57 UTC 18 Dec 2026, date -u)
 
 Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 3): holding, rows 31 to 38 PASS
 
@@ -24,6 +24,7 @@ Cost (get_session, 13:48 UTC 17 Dec): 22.99 USD, 418,828 tokens of context. Paid
 - 13:23: row 36 PASS (fe554ca). Row 37 (PR #3 item 2, Today's reading order, Tool 94bd23c) built with before/after screenshots; full CI list running. Next: M1 search-first Map (plan exists, approved 16 Dec).
 - 13:38: row 37 PASS (d58b0fe), full CI 50 of 50. Row 38 (M1 search-first map, Tool 668a0e9) built; full CI running. llm-dev's 3 unit fails: the outbox tests need a built site (pass after build-site). Queue after M1: my view on ChatGPT #12 for crm.workflow; then ask the conductor.
 - 13:49: row 38 (M1) PASS (f225640), full CI 51 of 51. My view on ChatGPT #12 sent to crm.workflow (agree; keep it a study; read state needs a decision). Holding (conductor 13:39): nothing new until Dinis answers (owner_fp for o5nxkkwh, email scope) or crm.workflow brings a new code ask.
+- 19:50 UTC 18 Dec: Dinis, typed in this session, verbatim: "Okay, can you publish this and these PRs? What's blocking here?" Found: infra pushed Tool dev 51403b8 at 19:50 (rows 34, 31 to 33, 35, 36, 37 and llm-dev's PR #14/#15 rows); live v0.1.314 on 51403b8 at 19:55, checked (demo clock, phone menu, search Escape, demo fixture). Not yet on dev: row 38 (M1 map, PASS f225640). Asked infra (19:53) whether row 38 is in this landing and who closes the ChatGPT draft PRs #3, #10 to #15 as superseded.
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 
