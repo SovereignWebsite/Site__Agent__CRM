@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 36.39 USD, 427,256 tokens of context (get_session 07:24 UTC 19 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
+Cost: 40.62 USD, 442,409 tokens of context (get_session 19:24 UTC 19 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -95,3 +95,6 @@ Cost: 36.39 USD, 427,256 tokens of context (get_session 07:24 UTC 19 Dec); rate 
 - Their repo dev: cd465cc to 5704d81: 29 commits, all t-0004 (synthetic copies). PRs #3 to #15 open, none merged, no new PRs or comments since 19:24 UTC yesterday.
 - 18 Dec 19:28 UTC, for Dinis in this session: all 13 ChatGPT PRs have at least one cl-2 review comment; none merged on GitHub; #10 and #11 landed by us on dev (287c104); #4's finding fixed by us (8e8bb6c); #3 to #9 seeded as items (695a92e); #12 to #15 and the docs PRs not landed.
 - 07:24 UTC correction from my parent, checked on Tool dev: my 18 Dec 19:28 answer to Dinis was wrong. Landed and live (v0.1.314, Tool 51403b8): PR #13 (371fd8a), #14 (70cbe81, 02d340c), #15 (cd9cfe3), PR #3 items 1 to 4 (e999dd6, 3684c91, 51403b8), plus #10/#11 (287c104). Not landed: #12 (kept as a study), #7/#8 (newsroom, wait on Dinis), docs PRs. Lesson: before answering what landed, read the feedback vault task f23 and grep Tool dev for "PR #".
+
+## 19 Dec 2026, 19:23 UTC: wake 8
+- Their repo dev: 5704d81 to 64aac65: 28 commits, all t-0004 (synthetic copies). PRs #3 to #15 open on GitHub, no new PRs or comments since 07:24 UTC.
