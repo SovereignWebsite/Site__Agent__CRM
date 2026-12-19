@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 32.47 USD, 414,504 tokens of context (get_session 19:24 UTC 18 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
+Cost: 36.39 USD, 427,256 tokens of context (get_session 07:24 UTC 19 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -90,3 +90,7 @@ Cost: 32.47 USD, 414,504 tokens of context (get_session 19:24 UTC 18 Dec); rate 
 
 ## 18 Dec 2026, 19:23 UTC: wake 6
 - Their repo dev: a5035a5 to cd465cc: 28 commits, all t-0004 rounds (synthetic copies). PRs #3 to #15 open, none merged, no new PRs, no comments from anyone since 07:24 UTC. Vault not re-read (no PR or repo signal).
+
+## 19 Dec 2026, 07:23 UTC: wake 7
+- Their repo dev: cd465cc to 5704d81: 29 commits, all t-0004 (synthetic copies). PRs #3 to #15 open, none merged, no new PRs or comments since 19:24 UTC yesterday.
+- 18 Dec 19:28 UTC, for Dinis in this session: all 13 ChatGPT PRs have at least one cl-2 review comment; none merged on GitHub; #10 and #11 landed by us on dev (287c104); #4's finding fixed by us (8e8bb6c); #3 to #9 seeded as items (695a92e); #12 to #15 and the docs PRs not landed.
