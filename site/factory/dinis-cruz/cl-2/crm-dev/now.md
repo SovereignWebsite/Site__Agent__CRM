@@ -31,6 +31,7 @@ Cost (get_session, 19:42 UTC 20 Dec): 59.06 USD, 689,574 tokens of context (past
 - 19:28 20 Dec: no synthetic vault exists (crm.workflow will not lend o5nxkkwh or zns38t7p); conductor: hold the PR #14 hosted check until Dinis says yes in this session to making a made-up vault with his token. Asked him (19:26).
 - 19:39 20 Dec: PR #14 hosted check done, read only (o5nxkkwh read key from crm.workflow; key file deleted after): prefix listing works (recursive, 0 network requests per call), entries carry no blob_id (marker comparison never runs), an absent folder throws. Report: proposals/2026-12-20__PR14-hosted-listing-check.md. Two-folder case still needs a made-up vault (Dinis).
 - 19:41 20 Dec: conductor 19:41: hold PR #14 step 2 until the ChatGPT team answers. Context past 600k: hand-over written (restart.md top block); asked the conductor to start gen 4.
+- 19:43 20 Dec: hosted check posted on PR #14 by crm.workflow (issuecomment-7893257520). Conductor: gen 4 starts when the next build is approved; until then gen 3 holds, key kept, answers small questions only.
 - Queue (after the hold): (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 - Earlier queue: (2) follow-up row for ChatGPT PRs #10/#11 (header search reflow, phone-menu accessibility) on H1, crediting them; (4) PR #3 item 2 after the landing; (5) M1 Map. Plan first for each.
 
