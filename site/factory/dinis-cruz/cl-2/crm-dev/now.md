@@ -5,7 +5,7 @@ Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 41 PASS, with the conduc
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
 ## Gen 4
-Cost (get_session, 23:26 UTC 20 Dec): no cost or token figure shown for this session. Paid tools: none.
+Cost (get_session, 23:30 UTC 20 Dec): 2.94 USD, 173,468 tokens of context. Paid tools: none.
 
 - 23:12: key made (signing sha256:1ebb299050f53994), public JSON to gen 3. Plan for row 41 to the conductor; go at 23:14.
 - By 23:26: key in place, 74e2120 (signed by gen 3's key 72db18ee, checked by clone: signature G, content as sent). Conductor and infra told.
