@@ -1,0 +1,179 @@
+From 88fef573f9addd29597158ac9b278acbec3b4141 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Sun, 20 Dec 2026 23:25:35 +0000
+Subject: [PATCH] crm/vault-app: Open tasks before record counts on Overview,
+ with a skip link (ChatGPT PR #16; on row 40)
+
+Folds in the ChatGPT team's PR #16 (design/task-first-overview fc28b92, on 51403b8): the
+vault app Overview shows Open tasks above the record counts, and a "Skip to record counts"
+link after Refresh moves focus to a new "Record counts" heading (shown only when the list
+has tasks). Their two browser tests come with it (task panel before the counts grid, the
+shortcut only for a nonempty list, focus visible below the menu at 320 x 360).
+
+One change from crm.workflow's review (issuecomment-7896441350): the
+@media (max-height:500px) rule that unstuck the menu is gone. The link now sets the
+heading's scroll-margin-top to the sticky menu's live height plus 8 px and scrolls with
+block 'start', so the menu stays sticky and never covers the heading. The test also checks
+the menu is still sticky after the skip.
+
+Credit: the ChatGPT team, for the design and its tests.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-task-reads.cjs   | 31 ++++++++++++++++++++----
+ crm/tests/browser-vault-task-refresh.cjs |  4 +--
+ crm/vault-app/app.html                   | 25 +++++++++++++++----
+ 3 files changed, 48 insertions(+), 12 deletions(-)
+
+diff --git a/crm/tests/browser-vault-task-reads.cjs b/crm/tests/browser-vault-task-reads.cjs
+index 3ff07e9..f849acd 100644
+--- a/crm/tests/browser-vault-task-reads.cjs
++++ b/crm/tests/browser-vault-task-reads.cjs
+@@ -53,7 +53,7 @@ window.sg={app:{writable:false},vfs:{
+       await p.addInitScript(`window.files=${JSON.stringify(tasks)};${mock};mode=${JSON.stringify(initial)}`);
+       await p.goto(source);
+       const status = p.locator('#task-status'), rows = p.locator('.task-list summary');
+-      const active = () => p.evaluate(() => document.activeElement.innerText.trim());
++      const active = () => p.evaluate(() => document.activeElement.matches('summary') ? document.activeElement.firstChild.textContent.trim() : document.activeElement.innerText.trim());
+       const key = async (label) => {
+         for (let i = 0; i < 60; i++) { if ((await active()) === label) break; await p.keyboard.press('Tab'); }
+         if ((await active()) !== label) throw new Error(`${at}: cannot reach "${label}" by Tab`);
+@@ -62,7 +62,7 @@ window.sg={app:{writable:false},vfs:{
+       const refresh = async (mode) => {
+         await p.evaluate((m) => { window.mode = m; }, mode);
+         await key('Refresh tasks');
+-        await p.locator('.task-panel button:disabled').waitFor({ state: 'detached' });
++        await p.locator('.task-head button:disabled').waitFor({ state: 'detached' });
+         check(await p.evaluate(() => { const r = document.activeElement.getBoundingClientRect(); return r.top >= document.querySelector('nav').getBoundingClientRect().bottom && r.bottom <= innerHeight; }), `${at} ${mode}: focus is not on screen`);
+       };
+       const verify = async (mode) => {
+@@ -70,8 +70,13 @@ window.sg={app:{writable:false},vfs:{
+         if (['normal', 'board', 'nested'].includes(mode)) check(n === 2 && t.includes('2 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
+         else if (['empty', 'closed', 'deleted'].includes(mode)) check(n === 0 && t.includes('0 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
+         else check(n === 0 && t.includes('unavailable'), `${at} ${mode}: ${n} rows, "${t}"`);
++        check(await p.evaluate(() => {
++          const panel = document.querySelector('.task-panel'), grid = document.querySelector('.grid');
++          return panel.getBoundingClientRect().bottom <= grid.getBoundingClientRect().top;
++        }), `${at} ${mode}: tasks should precede record counts`);
++        check(await p.isVisible('.task-index button') === (n > 0), `${at} ${mode}: shortcut only for a nonempty list`);
+         check((await status.getAttribute('role')) === 'status', `${at} ${mode}: status has no role`);
+-        check((await p.locator('.task-panel button').getAttribute('aria-describedby')) === 'task-status', `${at} ${mode}: Refresh not described by the status`);
++        check((await p.locator('.task-head button').getAttribute('aria-describedby')) === 'task-status', `${at} ${mode}: Refresh not described by the status`);
+         check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at} ${mode}: sideways scroll`);
+       };
+       try {
+@@ -83,6 +88,22 @@ window.sg={app:{writable:false},vfs:{
+           await refresh('normal'); await verify('normal');
+           check((await active()) === 'Refresh tasks', `${at}: focus after refresh is "${await active()}"`);
+         } else {
++          await key('Refresh tasks');
++          await p.locator('.task-head button:enabled').waitFor();
++          await p.keyboard.press('Tab');
++          check((await active()) === 'Skip to record counts', `${at}: shortcut follows Refresh`);
++          const size = p.viewportSize();
++          if (width === 320) await p.setViewportSize({ width, height: 360 });
++          await p.keyboard.press('Enter');
++          check(await p.evaluate(() => {
++            const heading = document.querySelector('.record-counts'), box = heading.getBoundingClientRect();
++            return document.activeElement === heading && box.top >= document.querySelector('nav').getBoundingClientRect().bottom
++              && box.top >= 0 && box.bottom <= innerHeight;
++          }), `${at}: heading must receive visible focus`);
++          check(await p.evaluate(() => getComputedStyle(document.querySelector('nav')).position === 'sticky'), `${at}: the menu must stay sticky`);
++          await p.keyboard.press('Tab');
++          check(await p.evaluate(() => document.activeElement === document.querySelector('.stat')), `${at}: first count follows heading`);
++          await p.setViewportSize(size);
+           await key('Check agenda');
+           const list = await p.innerText('.task-list');
+           check(list.includes('Confirm the review slot') && list.includes('crm/tasks/t-0043.json'), `${at}: the open task does not show its step and source`);
+@@ -104,9 +125,9 @@ window.sg={app:{writable:false},vfs:{
+           // An interrupted read cannot restore an earlier total or take focus.
+           await p.evaluate(() => { window.mode = 'late'; window.gate = new Promise((r) => { window.resume = r; }); });
+           await key('Refresh tasks');
+-          await p.locator('.task-panel button:disabled').waitFor();
++          await p.locator('.task-head button:disabled').waitFor();
+           await p.locator('nav button[data-view="overview"]').click();
+-          const retry = p.locator('.task-panel button');
++          const retry = p.locator('.task-head button');
+           await retry.focus();
+           await p.evaluate(() => window.resume());
+           await waitFor(p, () => document.readyState === 'complete');
+diff --git a/crm/tests/browser-vault-task-refresh.cjs b/crm/tests/browser-vault-task-refresh.cjs
+index ece4b25..c7f88b7 100644
+--- a/crm/tests/browser-vault-task-refresh.cjs
++++ b/crm/tests/browser-vault-task-refresh.cjs
+@@ -74,8 +74,8 @@ window.sg = {
+       const refresh = async (mode) => {
+         if (await p.isVisible('#ask')) await toggle();
+         await p.evaluate((m) => { window.mode = m; }, mode);
+-        await press('.task-panel button');
+-        if (mode !== 'held') await p.locator('.task-panel button:enabled').waitFor();
++        await press('.task-head button');
++        if (mode !== 'held') await p.locator('.task-head button:enabled').waitFor();
+       };
+       const cards = p.locator('.ask-proposal'), copies = p.locator('.ask-copy'), status = p.locator('#task-status');
+       const confirm = async () => {
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index b2001ce..38a676d 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -96,7 +96,14 @@ header{position:relative}
+ .ask-replay{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+ .ask-export{max-height:200px}
+ /* ---------- end of the Ask panel's CSS ---------- */
+-.task-panel{margin-top:16px;overflow-wrap:anywhere}
++.task-panel{overflow-wrap:anywhere}
++.task-index{display:flex;align-items:center;justify-content:space-between;gap:0 16px;flex-wrap:wrap}
++.task-index p{flex:1 1 16rem}
++.task-index .link{min-height:44px;font-size:14px}
++.task-panel:not(:has(.task-list details)) .task-index .link{display:none}
++/* The skip link sets scroll-margin-top to the sticky menu's height, so the menu stays sticky and never covers the heading. */
++.record-counts{scroll-margin-top:8px}
++.record-counts:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ .task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .task-head h2,.task-panel p{margin:0}
+ .task-panel p{margin:8px 0 12px}
+@@ -573,12 +580,19 @@ function taskReadIssues(list, files) {
+   return issues;
+ }
+ 
+-function taskPanel() {
++function taskPanel(countHeading) {
+   const panel = h('section', { class: 'task-panel card', 'aria-labelledby': 'task-heading' });
+   const status = h('p', { role: 'status', id: 'task-status' });
+   const list = h('div', { class: 'task-list' });
+   const refresh = h('button', { type: 'button', 'aria-describedby': 'task-status' }, 'Refresh tasks');
+-  panel.append(h('div', { class: 'task-head' }, h('h2', { id: 'task-heading' }, 'Open tasks'), refresh), status, list);
++  const skip = link('Skip to record counts', () => {
++    const nav = document.querySelector('nav');
++    countHeading.style.scrollMarginTop = `${(nav ? nav.getBoundingClientRect().height : 0) + 8}px`;
++    countHeading.focus({ preventScroll: true });
++    countHeading.scrollIntoView({ block: 'start' });
++  });
++  panel.append(h('div', { class: 'task-head' }, h('h2', { id: 'task-heading' }, 'Open tasks'), refresh),
++    h('div', { class: 'task-index' }, status, skip), list);
+   if (taskIssues) {
+     status.className = 'msg warn';
+     status.textContent = taskIssues < 0 ? 'Task total unavailable. The read did not finish. Refresh to try again.' :
+@@ -632,14 +646,15 @@ function taskPanel() {
+ const VIEW_FNS = {
+   overview() {
+     const m = V.manifest || {};
++    const countHeading = hasSg() ? h('h2', { class: 'record-counts', tabindex: '-1' }, 'Record counts') : null;
+     const counts = VIEWS.slice(1).map(([id, name, n]) => h('button', { class: 'stat', type: 'button', onclick: () => go({ view: id }) }, h('b', {}, n()), h('span', {}, name)));
+     const known = ['schema', 'name', 'owner', 'about', 'sections', 'synthetic', 'created_at', 'created_by', 'twin', 'real_people', 'confidential'];
+     return h('div', {},
+       DEMO_MODE ? h('div', { class: 'msg warn' }, 'Opened outside a vault: this is a made-up demo. Open the vault in SG/Vault to see its own records.') : null,
+       ERRORS.length ? h('div', { class: 'msg warn' }, `${ERRORS.length} check${ERRORS.length === 1 ? '' : 's'} did not pass. `, link('See them', () => go({ view: 'checks' }))) : null,
+-      taskIssues && hasSg() ? taskPanel() : null,
++      countHeading ? taskPanel(countHeading) : null,
++      countHeading,
+       h('div', { class: 'grid' }, counts),
+-      !taskIssues && hasSg() ? taskPanel() : null,
+       h('h3', {}, 'Manifest'),
+       V.manifest ? h('div', { class: 'card' }, kv([['Schema', m.schema], ['Name', m.name], ['About', m.about], ['Owner', m.owner], ['Menu', Array.isArray(m.sections) ? CRM.sectionsFor(m).map((x) => x.title).join(', ') : 'the default'], ['Made up', m.synthetic === true ? 'yes' : m.synthetic === false ? 'no' : ''], ['Real people', m.real_people == null ? '' : m.real_people ? 'yes' : 'no'], ['Confidential', m.confidential == null ? '' : m.confidential ? 'yes' : 'no'], ['Created', when(m.created_at)], ['Created by', m.created_by], ['Mail twin', m.twin || 'none'], ...Object.entries(m).filter(([k, x]) => !known.includes(k) && typeof x !== 'object').map(([k, x]) => [k, x])]), raw(m, 'Raw manifest'))
+         : h('p', { class: 'msg warn' }, 'This vault has no manifest.json, so nothing marks it as a CRM vault.'),
+-- 
+2.43.0
+

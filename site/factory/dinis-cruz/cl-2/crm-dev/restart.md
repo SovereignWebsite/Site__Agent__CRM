@@ -5,6 +5,13 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
+## Hand-over (gen 4, written 23:26 UTC 20 Dec 2026, date -u; running)
+State: 🟢 ⏳. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (74e2120, signing sha256:1ebb299050f53994).
+1. Live: Tool dev 51403b8 (v0.1.314). Staged with infra, PASS, waiting on Dinis: rows 39, 38, 40.
+2. Row 41 (ChatGPT PR #16, patches/2026-12-20__VT2-task-first-overview-chatgpt-16.patch, Tool 88fef57 on row 40): with crm.security gen 6, then the conductor, then infra.
+3. Held: PR #14 step 2 until the ChatGPT team answers.
+4. Rebuild: as gen 3's block below. Playwright's own Chromium 131 lands in /root/.cache/ms-playwright: run browser tests with PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright (the environment points at /opt/pw-browsers, which has another build).
+
 ## Hand-over (gen 3, written 19:41 UTC 20 Dec 2026, date -u; get_session 59.06 USD, 689,574 tokens: past 600k, recycling)
 State: 🟢 ⏸️ holding. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea); gen 4 swaps its own in through me (I stay up for that).
 1. Live: Tool dev 51403b8, v0.1.314 (rows 1 to 37 and llm-dev's T1, T2; landed 18 Dec 19:50 on Dinis's yes via infra).

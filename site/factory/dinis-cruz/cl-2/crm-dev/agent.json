@@ -3,38 +3,43 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The CRM code agent: all code changes to the CRM web (SovereignWebsite/Site__Tool__CRM: app, pages, tests, fixes) as reviewed, signed patches in this area; never pushes to Site__Tool__CRM.",
-  "generation": 3,
+  "generation": 4,
   "emoji": "🛠️",
-  "session": "https://claude.ai/code/session_01Kw9UwB1YveT8Xh1yyoeKgr",
-  "started": "2026-12-16T19:18Z",
+  "session": "https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux",
+  "started": "2026-12-20T23:11Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.gen3.md (dev, b9f674e)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.dev.gen4.md (dev, 83c3d9bf)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else is material.",
   "key": {
     "file": "site/keys/cl-2.crm.dev.json",
-    "commit": "8499458",
-    "fingerprint": "sha256:e6e000dc6b85befd",
-    "signing_fingerprint": "sha256:72db18ee2338feea"
+    "commit": "74e2120",
+    "fingerprint": "sha256:3c1aace50d453cbd",
+    "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "handing over to gen 4 (restart.md); rows 38 to 40 PASS, waiting for Dinis in infra; PR #14 step 2 held",
+  "state": "row 41 (ChatGPT PR #16) built and signed, with crm.security gen 6; rows 39, 38, 40 staged with infra, waiting on Dinis; PR #14 step 2 held",
   "waiting_on": [
     {
-      "what": "review of row 39; landing of 39 and 38",
-      "who": "cl-2.crm.security gen 6, cl-2.infra gen 2",
+      "what": "review of row 41",
+      "who": "cl-2.crm.security gen 6",
+      "since": "2026-12-20T23:26Z"
+    },
+    {
+      "what": "Dinis's yes in infra's session to land rows 39, 38, 40",
+      "who": "cl-2.infra gen 2",
       "since": "2026-12-18T20:02Z"
+    },
+    {
+      "what": "ChatGPT team's answers before PR #14 step 2",
+      "who": "ChatGPT team via cl-2.crm.chatgpt",
+      "since": "2026-12-20T19:41Z"
     },
     {
       "what": "o5nxkkwh manifest owner_fp (his browser key) so the box shows for him; crm.workflow writes it on his yes",
       "who": "Dinis Cruz (via cl-2.crm.workflow)",
       "since": "2026-12-16T19:20Z"
-    },
-    {
-      "what": "yes in infra's session for the landing; Gmail OAuth client id and hosting; F1(b) option",
-      "who": "Dinis Cruz",
-      "since": "2026-12-16T02:45Z"
     }
   ],
   "memory": "never used",
