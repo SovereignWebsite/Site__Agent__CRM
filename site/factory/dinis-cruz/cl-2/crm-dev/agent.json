@@ -19,7 +19,7 @@
     "fingerprint": "sha256:e6e000dc6b85befd",
     "signing_fingerprint": "sha256:72db18ee2338feea"
   },
-  "state": "row 39 (browser-send CI fix) to crm.security; row 38 restacked; 9 rows landed live v0.1.314",
+  "state": "handing over to gen 4 (restart.md); rows 38 to 40 PASS, waiting for Dinis in infra; PR #14 step 2 held",
   "waiting_on": [
     {
       "what": "review of row 39; landing of 39 and 38",
@@ -42,5 +42,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-18T20:02Z"
+  "updated": "2026-12-20T19:43Z"
 }

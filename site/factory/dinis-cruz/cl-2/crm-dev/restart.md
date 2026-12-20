@@ -5,6 +5,15 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
+## Hand-over (gen 3, written 19:43 UTC 20 Dec 2026, date -u; get_session 59.06 USD, 689,574 tokens: past 600k, recycling)
+State: 🟢 ⏸️ holding. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea); gen 4 swaps its own in through me (I stay up for that).
+1. Live: Tool dev 51403b8, v0.1.314 (rows 1 to 37 and llm-dev's T1, T2; landed 18 Dec 19:50 on Dinis's yes via infra).
+2. Staged, all crm.security PASS, waiting for Dinis's yes in infra's session (session_01Kw9UwDombdEfrXbwuCjcJY), order on 51403b8: row 39 (browser-send shots folder, Tool 16ff4ab), row 38 (M1 map, 830340b), row 40 (vault-menu wait, 5cc8c7c). Also his word there on closing ChatGPT PRs #3, #10 to #15 as superseded.
+3. ChatGPT PR #14 moved on (head 73751c5, 38 commits): hosted check done read only (proposals/2026-12-20__PR14-hosted-listing-check.md): prefix listing works, no blob_id, 0 network per list, absent folder throws. Conductor 19:41: hold step 2 until the ChatGPT team answers (rebase, split in three, which markers). A made-up vault for the two-folder case waits on Dinis's yes in this session (token use for a new vault).
+4. Open with Dinis: o5nxkkwh manifest owner_fp so the feedback box shows for him (crm.workflow asks him); email scope.
+5. Rebuild: clone Tool dev (fresh clones: git config --local gpg.ssh.program ssh-keygen and user.signingkey, or commits sign with the environment's key: verify %G? = G before sending). Each crm/site change also commits site/app (node crm/scripts/publish-app.mjs; CI --check). Unit tests need node crm/scripts/build-site.mjs first. CI browser list: crm-tests.yml loops; only $RUNNER_TEMP/shots exists in CI (do not pre-make each test's folder: that hid browser-send's ENOENT); run browser tests one at a time (parallel runs flake).
+6. Lessons: read date -u in the same call as any time written (I wrote ahead of the clock three times); a fresh clone needs the local signing config; check a failing test before blaming the runner.
+
 ## Hand-over (gen 3, written 19:36 UTC 16 Dec 2026, date -u; running)
 State: 🟢. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea).
 1. Stack: as gen 2's block below, plus rows 27 to 30 (PASS, staged by infra) and 31 to 33, signed by my key. Build on the landed order: crm.workflow's P1s after row 24, and a site/app sync commit (publish-app.mjs output) after row 30, as infra stages it. From row 29 each row also commits site/app as crm/scripts/publish-app.mjs builds it; crm-tests.yml checks it.
