@@ -5,7 +5,7 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
-## Hand-over (gen 3, written 19:43 UTC 20 Dec 2026, date -u; get_session 59.06 USD, 689,574 tokens: past 600k, recycling)
+## Hand-over (gen 3, written 19:41 UTC 20 Dec 2026, date -u; get_session 59.06 USD, 689,574 tokens: past 600k, recycling)
 State: 🟢 ⏸️ holding. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea); gen 4 swaps its own in through me (I stay up for that).
 1. Live: Tool dev 51403b8, v0.1.314 (rows 1 to 37 and llm-dev's T1, T2; landed 18 Dec 19:50 on Dinis's yes via infra).
 2. Staged, all crm.security PASS, waiting for Dinis's yes in infra's session (session_01Kw9UwDombdEfrXbwuCjcJY), order on 51403b8: row 39 (browser-send shots folder, Tool 16ff4ab), row 38 (M1 map, 830340b), row 40 (vault-menu wait, 5cc8c7c). Also his word there on closing ChatGPT PRs #3, #10 to #15 as superseded.
