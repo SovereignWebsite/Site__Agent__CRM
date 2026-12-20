@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 40.62 USD, 442,409 tokens of context (get_session 19:24 UTC 19 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
+Cost: 44.43 USD, 449,147 tokens of context (get_session 07:24 UTC 20 Dec); rate limit allowed_warning. Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -98,3 +98,6 @@ Cost: 40.62 USD, 442,409 tokens of context (get_session 19:24 UTC 19 Dec); rate 
 
 ## 19 Dec 2026, 19:23 UTC: wake 8
 - Their repo dev: 5704d81 to 64aac65: 28 commits, all t-0004 (synthetic copies). PRs #3 to #15 open on GitHub, no new PRs or comments since 07:24 UTC.
+
+## 20 Dec 2026, 07:23 UTC: wake 9
+- Their repo dev: 64aac65 to acafb40: 29 commits, all t-0004 (synthetic copies). No new PRs or comments since 19:24 UTC yesterday.
