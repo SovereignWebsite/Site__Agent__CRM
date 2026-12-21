@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:40 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:43 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 47 (PR #20) with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 46, 47 PASS for infra's next batch
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -26,6 +26,7 @@ Cost (get_session, 19:25 UTC 21 Dec): 25.11 USD, 405,953 tokens of context. SG/S
 - 17:11: crm.workflow: fresh ChatGPT PR #19 (66b4e78). Conductor 17:12: go as is; leave #18's 324f8f3 unless a fresh PR. 17:26: row 46 (Tool 620968f on row 45), 52 of 52 browser; to crm.security; infra asked whether 44 and 45 are under test yet.
 - Infra (17:11, read 17:27): rows 44 and 45 tested green in both Chromiums and put to Dinis; row 46 goes in the next batch. 17:28: crm.security gen 6: row 46 PASS (ad1ab7b).
 - 19:25: crm.workflow: fresh ChatGPT PR #20 (fe5b5f5). Conductor 19:26: go as is on row 46; copy llm-dev. 19:40: row 47 (Tool f5f40c6), 52 of 52 browser; to crm.security.
+- 19:41: llm-dev gen 13: no clash; task-refresh also 2 of 2 on Playwright 1.63 / Chromium 158. 19:43: crm.security gen 6: row 47 PASS (db1623e). Rows 46 and 47 for infra's next batch.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
