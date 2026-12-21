@@ -1,0 +1,89 @@
+From 620968f8ed941b4058ff63bec8e1e123f4973e68 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 17:26:21 +0000
+Subject: [PATCH] crm/vault-app: the Ask button has its own header column,
+ clear of the vault name and About (ChatGPT PR #19; on row 45)
+
+Folds in the ChatGPT team's PR #19 (66b4e78, on c82afc7) as is: the header becomes a grid
+(minmax(0,1fr) auto) with the Ask toggle in column 2 over rows 1 to 3, in place of its absolute
+position and the max-width:600px heading padding, so a long vault name or About text cannot run
+under the button on a phone (their finding on #18, 7915227538). Their browser-vault-app-ask
+checks come with it: 320, 390 and 1366 px, a long title and About, no overlap, a 44 px target,
+Tab, Enter and Escape. The header has three children before the button, so its three rows fit.
+
+Credit: the ChatGPT team, for the design and its tests.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-app-ask.cjs | 29 +++++++++++++++++++++++++++++
+ crm/vault-app/app.html              |  5 ++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/crm/tests/browser-vault-app-ask.cjs b/crm/tests/browser-vault-app-ask.cjs
+index 05768ef..eaaca08 100644
+--- a/crm/tests/browser-vault-app-ask.cjs
++++ b/crm/tests/browser-vault-app-ask.cjs
+@@ -63,6 +63,35 @@ function mockVault(llmMode) {
+     await p.waitForFunction(() => !/Loading|Reading|Listing/.test(document.getElementById('sub').textContent), null, { timeout: 10000 });
+     return p;
+   };
++  // Ask must leave the vault identity and access details readable, even with a long name.
++  for (const width of [320, 390, 1366]) {
++    const p = await open(width, 'ok');
++    check(width, 'access label present', (await p.innerText('#sub')).includes('read-only view'));
++    await p.keyboard.press('Tab');
++    check(width, 'Tab reaches Ask', await p.evaluate(() => document.activeElement.id === 'ask-toggle'));
++    for (const long of [false, true]) {
++      check(width, long ? 'long title and About clear Ask' : 'metadata clears Ask', await p.evaluate((long) => {
++        if (long) {
++          document.querySelector('#title').firstChild.textContent = 'Orchard'.repeat(14);
++          const about = document.querySelector('#about');
++          about.hidden = false;
++          about.textContent = 'Review outstanding commitments and their sources.';
++        }
++        const button = document.querySelector('#ask-toggle').getBoundingClientRect();
++        const range = document.createRange();
++        return document.documentElement.scrollWidth <= innerWidth && button.height >= 44 &&
++          [...document.querySelectorAll('header > :not(button)')].every(el => {
++            range.selectNodeContents(el);
++            return [...range.getClientRects()].every(r => r.right <= button.left || r.bottom <= button.top || r.top >= button.bottom);
++          });
++      }, long));
++    }
++    await p.keyboard.press('Enter');
++    check(width, 'Enter opens Ask at the question', await p.evaluate(() => document.activeElement.id === 'ask-q'));
++    await p.keyboard.press('Escape');
++    check(width, 'Escape returns to Ask', await p.evaluate(() => document.querySelector('#ask').hidden && document.activeElement.id === 'ask-toggle'));
++    await p.close();
++  }
+   for (const [width, tag] of [[1200, 'wide'], [390, 'phone']]) {
+     const p = await open(width, 'ok');
+     await p.click('nav button[data-view="people"]');
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index 7f1d59d..b9d9379 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -70,8 +70,8 @@ footer{padding:16px;color:var(--mute);font-size:12.5px;text-align:center}
+  .tw td:empty{display:none}
+  .tw td:first-child{font-weight:600}}
+ /* ---------- Ask panel (cl-1.crm.llm): all its CSS here ---------- */
+-header{position:relative}
+-.ask-toggle{position:absolute;top:16px;right:16px;font:inherit;font-size:14px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:16px;padding:4px 14px;cursor:pointer}
++header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;overflow-wrap:anywhere}
++.ask-toggle{grid-column:2;grid-row:1 / 4;align-self:start;font:inherit;font-size:14px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:16px;padding:4px 14px;cursor:pointer}
+ .ask{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);overflow-y:auto;background:var(--panel);color:var(--ink);border-left:1px solid var(--line);padding:12px 16px 24px;z-index:30;box-shadow:-4px 0 16px rgba(0,0,0,.12)}
+ @media (min-width:1100px){body.ask-open header,body.ask-open nav,body.ask-open main,body.ask-open footer{margin-right:420px}}
+ .ask [hidden]{display:none!important}
+@@ -90,7 +90,6 @@ header{position:relative}
+ .ask-answers{list-style:none;padding:0}.ask-answers li{border-top:1px solid var(--line);padding:8px 0}
+ .ask-q{font-weight:600;margin:0 0 4px}.ask-text{white-space:pre-wrap;margin:0 0 4px}.ask-label{margin:0 0 4px}
+ .ask-voice select{font:inherit;max-width:100%}
+-@media (max-width:600px){.ask-toggle{top:12px;right:12px}header h1{padding-right:64px}}
+ .ask-agent{display:block;margin:6px 0}.ask-sent pre{max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.ask-steps{margin:4px 0 6px;padding-left:20px}.ask-steps li{margin:2px 0}
+ .ask-proposal{border:1px solid var(--warn);border-radius:6px;padding:6px 8px;margin:6px 0}
+ .ask-replay{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+-- 
+2.43.0
+

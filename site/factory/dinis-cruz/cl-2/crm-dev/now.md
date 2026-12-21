@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 14:34 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 17:26 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 44, 45 PASS, for infra's next batch
+Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 46 (PR #19) with crm.security; 44, 45 with infra
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -23,6 +23,7 @@ Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/S
 - Conductor (13:52): rows 39 to 43 landed, Tool c82afc7 (v0.1.315), Dinis's yes 13:38. Row 44 rebased onto it (Tool 59c3236, clean): 668/668, static checks clean, 51 of 52 browser at first try; browser-vault-app-link failed once (the same swallowed waitForFunction as row 43's vault-page), then 3 of 3 alone. Ready for infra as the first of the next batch. PR #12: not worth taking as is (a standalone prototype with Python tests); its idea could become a page item.
 - 14:06: conductor: go on row 45 (test only); infra asked for the whole class. 14:27: row 45 (Tool 2360a17 on row 44): 18 swallowed waitForFunction calls in 10 tests now use waitFor; 52 of 52 browser. To crm.security; rides with 44.
 - 14:34: crm.security gen 6: row 45 PASS (aec2c5e); landed c82afc7 matches what it reviewed. Rows 44 and 45 to infra.
+- 17:11: crm.workflow: fresh ChatGPT PR #19 (66b4e78). Conductor 17:12: go as is; leave #18's 324f8f3 unless a fresh PR. 17:26: row 46 (Tool 620968f on row 45), 52 of 52 browser; to crm.security; infra asked whether 44 and 45 are under test yet.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
