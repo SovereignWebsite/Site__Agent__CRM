@@ -1,0 +1,237 @@
+From 2b8956b93d5db75975b32be305d3bb4d187324e3 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 07:30:47 +0000
+Subject: [PATCH] crm/vault-app: keep the reader's place during a task refresh,
+ counts visible under the sticky menu (ChatGPT PR #16 e178197, b8bbea5; on row
+ 41)
+
+Folds in the ChatGPT team's two later PR #16 commits: a task refresh restores focus only when
+focus was lost (restoreFocus), the reader's control on the menu or a count survives the rebuild
+(matched by destination), and the counts carry data-stat-view and a focus ring. Their tests
+come with it (Tab and Shift+Tab through the counts at 320 x 568, Tab away while a read is pending).
+
+Changed from their head, as in row 41: the menu stays sticky (no max-height:500px rule). Their
+fixed scroll-margin-block min(40vh,220px) is replaced by --nav-h, the menu's live height kept by
+a ResizeObserver, for the heading and the counts. Chromium 131 does not scroll a control on
+Shift+Tab when it sits in the viewport under the sticky menu (their head b8bbea5 fails its own
+Shift+Tab check there), so a focusin handler moves a count just below the menu.
+
+Credit: the ChatGPT team, for the design and its tests.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-task-reads.cjs | 53 ++++++++++++++++++++++-
+ crm/vault-app/app.html                 | 59 ++++++++++++++++++++++----
+ 2 files changed, 101 insertions(+), 11 deletions(-)
+
+diff --git a/crm/tests/browser-vault-task-reads.cjs b/crm/tests/browser-vault-task-reads.cjs
+index f849acd..0d2ef86 100644
+--- a/crm/tests/browser-vault-task-reads.cjs
++++ b/crm/tests/browser-vault-task-reads.cjs
+@@ -22,7 +22,18 @@ for (const [i, title, stage, owner, step] of [[42, 'Offer two pilot dates', 'wor
+ }
+ const mock = `window.mode='normal'
+ window.sg={app:{writable:false},vfs:{
+- list:async()=>{
++ list:async prefix=>{
++   if(mode.startsWith('slow-')){
++     if(!prefix)return [{name:'crm',dir:true},{name:'board',dir:true}]
++     if(prefix==='crm/'||prefix==='board/')return [{name:'tasks',dir:true}]
++     if(prefix==='crm/tasks/')return [{name:'t-0042.json'}]
++     if(prefix==='board/tasks/'){
++       await window.gate
++       if(mode==='slow-error')throw Error('offline')
++       return [{name:'t-0043.json'}]
++     }
++     throw Error('unexpected folder')
++   }
+    if(mode==='list error') throw Error('offline')
+    if(mode==='empty')return []
+    const rows=Object.keys(files).map(path=>({path}))
+@@ -34,7 +45,7 @@ window.sg={app:{writable:false},vfs:{
+  },
+  readText:async path=>{
+    if(path.includes('/evidence/')||path.endsWith('extra.json'))return '{"label":"Evidence"}'
+-   if(mode==='both'||mode==='one'&&path.includes('0042'))throw Error('offline')
++   if(['both','slow-both'].includes(mode)||['one','slow-one'].includes(mode)&&path.includes('0042'))throw Error('offline')
+    if(mode==='closed')return JSON.stringify({...JSON.parse(files[path]),stage:'done'})
+    if(mode==='deleted')return JSON.stringify({...JSON.parse(files[path]),deleted:{by:'Dev',at:'2026-12-16T09:20:00Z'}})
+    if(mode==='bad'&&path.includes('0042'))return '{'
+@@ -104,6 +115,22 @@ window.sg={app:{writable:false},vfs:{
+           await p.keyboard.press('Tab');
+           check(await p.evaluate(() => document.activeElement === document.querySelector('.stat')), `${at}: first count follows heading`);
+           await p.setViewportSize(size);
++          // Walk both ways with the wrapped menu pinned. A count can have
++          // DOM focus while the menu hides its label and focus ring.
++          if (width === 320) await p.setViewportSize({ width, height: 568 });
++          const counts = p.locator('.grid .stat');
++          const last = await counts.count() - 1;
++          for (let step = 1; step <= 2 * last; step++) {
++            const forward = step <= last;
++            const index = forward ? step : 2 * last - step;
++            await p.keyboard.press(forward ? 'Tab' : 'Shift+Tab');
++            check(await counts.nth(index).evaluate(el => {
++              const box = el.getBoundingClientRect();
++              const top = Math.max(0, document.querySelector('nav').getBoundingClientRect().bottom);
++              return el === document.activeElement && box.top >= top && box.bottom <= innerHeight;
++            }), `${at}: count ${index} obscured on ${forward ? 'Tab' : 'Shift+Tab'}`);
++          }
++          if (width === 320) await p.setViewportSize(size);
+           await key('Check agenda');
+           const list = await p.innerText('.task-list');
+           check(list.includes('Confirm the review slot') && list.includes('crm/tasks/t-0043.json'), `${at}: the open task does not show its step and source`);
+@@ -135,6 +162,28 @@ window.sg={app:{writable:false},vfs:{
+           check(await retry.evaluate((e) => document.activeElement === e), `${at}: the interrupted read took focus`);
+           await verify('interrupted');
+           await refresh('normal'); await verify('normal');
++
++          // Tab away while the second folder is pending. The reader's new
++          // destination must survive both a rebuild and an in-place error.
++          if (width === 320) await p.setViewportSize({ width, height: 360 });
++          await key('Offer two pilot dates');
++          for (const [mode, index] of [['slow-full', 0], ['slow-one', 1], ['slow-both', 0], ['slow-retry', 1], ['slow-error', 0]]) {
++            await p.evaluate(m => { window.mode = m; window.gate = new Promise(r => { window.resume = r; }); }, mode);
++            await p.locator('.task-head button').press('Enter');
++            await p.locator('.task-head button:disabled').waitFor();
++            await p.keyboard.press('Tab');
++            if (index) await p.keyboard.press('Tab');
++            const count = p.locator('.grid .stat').nth(index);
++            check(await count.evaluate(el => el === document.activeElement), `${at} ${mode}: Tab missed the count`);
++            await p.evaluate(() => window.resume());
++            await p.locator('.task-head button:enabled').waitFor();
++            await verify(['slow-full', 'slow-retry'].includes(mode) ? 'normal' : mode);
++            check(await count.evaluate(el => {
++              const box = el.getBoundingClientRect();
++              return el === document.activeElement && box.top >= Math.max(0, document.querySelector('nav').getBoundingClientRect().bottom)
++                && box.bottom <= innerHeight;
++            }), `${at} ${mode}: count lost visible focus`);
++          }
+         }
+       } catch (e) { errors.push(`${at}: ${e.message.split('\n')[0]}`); }
+       for (const e of pageErrors) errors.push(`${at}: page error ${e}`);
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index 38a676d..7c35e21 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -101,9 +101,11 @@ header{position:relative}
+ .task-index p{flex:1 1 16rem}
+ .task-index .link{min-height:44px;font-size:14px}
+ .task-panel:not(:has(.task-list details)) .task-index .link{display:none}
+-/* The skip link sets scroll-margin-top to the sticky menu's height, so the menu stays sticky and never covers the heading. */
+-.record-counts{scroll-margin-top:8px}
+-.record-counts:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
++/* --nav-h is the sticky menu's live height (set by a ResizeObserver), so the menu stays sticky and
++   never covers the skip destination or a count reached by Tab or Shift+Tab, however far it wraps. */
++.record-counts{scroll-margin-top:calc(var(--nav-h,0px) + 8px)}
++.record-counts + .grid .stat{scroll-margin-block:calc(var(--nav-h,0px) + 8px) 8px}
++.stat:focus-visible,.record-counts:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+ .task-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ .task-head h2,.task-panel p{margin:0}
+ .task-panel p{margin:8px 0 12px}
+@@ -580,14 +582,26 @@ function taskReadIssues(list, files) {
+   return issues;
+ }
+ 
++// Keep --nav-h equal to the sticky menu's height, for the scroll margins on Overview.
++if (typeof ResizeObserver === 'function') {
++  const menu = document.getElementById('nav');
++  new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', `${menu.getBoundingClientRect().height}px`)).observe(menu);
++}
++// Chromium does not scroll a control into view on Shift+Tab when it is in the viewport but under
++// the sticky menu, so a count could take focus out of sight. Move it just below the menu instead.
++document.addEventListener('focusin', (e) => {
++  const el = e.target;
++  if (!(el instanceof HTMLElement) || !el.matches('.record-counts + .grid .stat')) return;
++  const below = document.getElementById('nav').getBoundingClientRect().bottom + 8, box = el.getBoundingClientRect();
++  if (box.top < below) scrollBy(0, box.top - below);
++});
++
+ function taskPanel(countHeading) {
+   const panel = h('section', { class: 'task-panel card', 'aria-labelledby': 'task-heading' });
+   const status = h('p', { role: 'status', id: 'task-status' });
+   const list = h('div', { class: 'task-list' });
+   const refresh = h('button', { type: 'button', 'aria-describedby': 'task-status' }, 'Refresh tasks');
+   const skip = link('Skip to record counts', () => {
+-    const nav = document.querySelector('nav');
+-    countHeading.style.scrollMarginTop = `${(nav ? nav.getBoundingClientRect().height : 0) + 8}px`;
+     countHeading.focus({ preventScroll: true });
+     countHeading.scrollIntoView({ block: 'start' });
+   });
+@@ -614,6 +628,12 @@ function taskPanel(countHeading) {
+       list.append(row);
+     }
+   }
++  // Disabling Refresh usually leaves focus on the document. If the reader
++  // has since moved to Ask or another control, leave their focus there.
++  function restoreFocus(target) {
++    const active = document.activeElement;
++    if (!active || active === document.body || active === refresh) target.focus();
++  }
+   refresh.addEventListener('click', async () => {
+     const selected = list.querySelector('details[open]')?.dataset.path || panel.dataset.restore;
+     refresh.disabled = true;
+@@ -624,10 +644,10 @@ function taskPanel(countHeading) {
+       const next = document.querySelector('.task-panel');
+       if (!next) return;
+       const row = Array.from(next.querySelectorAll('details')).find(el => el.dataset.path === selected);
+-      if (row) row.querySelector('summary').focus();
++      if (row) restoreFocus(row.querySelector('summary'));
+       else {
+         if (selected && taskIssues) next.dataset.restore = selected;
+-        next.querySelector('button').focus();
++        restoreFocus(next.querySelector('.task-head button'));
+       }
+     } catch {
+       if (!refresh.isConnected) return;
+@@ -636,7 +656,12 @@ function taskPanel(countHeading) {
+       status.className = 'msg warn';
+       status.textContent = 'Task total unavailable. The read did not finish. Refresh to try again.';
+       refresh.disabled = false;
+-      refresh.focus();
++      restoreFocus(refresh);
++      // A longer error can push the focused count below a short viewport.
++      const active = document.activeElement;
++      if (active?.dataset?.statView && active.getBoundingClientRect().bottom > innerHeight) {
++        active.scrollIntoView({ block: 'center' });
++      }
+     }
+   });
+   return panel;
+@@ -647,7 +672,7 @@ const VIEW_FNS = {
+   overview() {
+     const m = V.manifest || {};
+     const countHeading = hasSg() ? h('h2', { class: 'record-counts', tabindex: '-1' }, 'Record counts') : null;
+-    const counts = VIEWS.slice(1).map(([id, name, n]) => h('button', { class: 'stat', type: 'button', onclick: () => go({ view: id }) }, h('b', {}, n()), h('span', {}, name)));
++    const counts = VIEWS.slice(1).map(([id, name, n]) => h('button', { class: 'stat', type: 'button', 'data-stat-view': id, onclick: () => go({ view: id }) }, h('b', {}, n()), h('span', {}, name)));
+     const known = ['schema', 'name', 'owner', 'about', 'sections', 'synthetic', 'created_at', 'created_by', 'twin', 'real_people', 'confidential'];
+     return h('div', {},
+       DEMO_MODE ? h('div', { class: 'msg warn' }, 'Opened outside a vault: this is a made-up demo. Open the vault in SG/Vault to see its own records.') : null,
+@@ -854,7 +879,23 @@ async function start(trigger) {
+   if (typeof m.about === 'string' && m.about.trim()) { const ab = document.getElementById('about'); ab.textContent = unsecret(m.about.trim()).slice(0, 200); ab.hidden = false; }
+   setSub([m.owner ? 'Owner: ' + m.owner : '', `${V.people.length} people, ${V.orgs.length} companies, ${V.leads.length} leads`, hasSg() ? (sg.app && sg.app.writable === false ? 'read-only view' : '') : ''].filter(Boolean).join(' · '));
+   if (!issues) taskLoad = new AbortController();
++  // The reader may have tabbed away during the read. Match the control
++  // by destination and kind, since a manifest can rename or reorder it.
++  const active = trigger && document.activeElement;
++  const nav = document.getElementById('nav');
++  const inMenu = active && nav.contains(active);
++  const card = active?.dataset?.statView;
+   render();
++  if ((inMenu || card) && !active.isConnected && document.activeElement === document.body) {
++    const replacement = card
++      ? Array.from(document.querySelectorAll('button[data-stat-view]')).find(b => b.dataset.statView === card)
++      : active.matches('a.admin-link') ? nav.querySelector('a.admin-link')
++      : Array.from(nav.querySelectorAll('button[data-view]')).find(b => b.dataset.view === active.dataset.view);
++    // If the destination disappeared, stay on the current page.
++    const target = replacement || nav.querySelector('[aria-current="page"]');
++    target?.focus();
++    target?.scrollIntoView({ block: card ? 'center' : 'nearest' });
++  }
+   if (!trigger) ready();
+ }
+ // ---------- Ask panel (cl-1.crm.llm): crm/llm/llm.mjs and crm/llm/panel.mjs, inlined at build time ----------
+-- 
+2.43.0
+
