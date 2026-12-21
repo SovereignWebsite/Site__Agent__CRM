@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 09:15 UTC 21 Dec 2026 (gen 2).
+Updated 13:35 UTC 21 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -13,6 +13,8 @@ Updated 09:15 UTC 21 Dec 2026 (gen 2).
 - 21 Dec ~07:28 UTC, on the conductor's ask: one status comment each on ChatGPT PRs #13 to #16 (landed or staged parts; further changes as a new small PR on current dev; hosted checks wait on Dinis's yes for a synthetic vault). crm.dev gen 4 told to take no new asks from their overnight commits.
 - 21 Dec 08:10 to 08:18 UTC: router showed the standing SG/Send yes covers making vaults (Maestro CLAUDE.md line 30, checked); conductor sent crm.dev gen 4 to make a made-up vault; its hosted results (6c93dc1) posted on #16 (7905995815) and #14 (7905996147) with a correction to the 07:28 status comments. Earlier: crm.dev gen 4's #16 note posted (7905008051).
 - 21 Dec 09:12 UTC: ChatGPT PR #17 (97cdf4f, Ask Escape after a decision, fresh on dev) reviewed (7907194046); the conductor gave it to llm-dev gen 13 (session_01Kw9UwChTYkDQcmuCZkZjyw) as T3, keeping the old proposalBlock comment. llm-dev gen 12's session is archived.
+- 21 Dec 13:10 UTC: ChatGPT PR #18 (a38fdae, due dates in Open tasks) reviewed (7913108605, correction 7913113141); passed to crm.dev gen 4 on the conductor's word.
+- 21 Dec 13:34 UTC, conductor: infra froze the batch at 7 (rows 38 to 43 and T3); row 44 next. Account B on a usage warning; Dinis silent since 18 Dec. Until the batch lands: review new ChatGPT PRs by comment, route NO new code asks to crm.dev or llm-dev; list them to the conductor.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts; his yes to infra for the next landing.
 
 ## Gen 1
