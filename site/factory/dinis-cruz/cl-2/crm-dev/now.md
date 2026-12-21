@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 13:32 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 13:33 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): row 44 PASS, with the conductor
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): holding; row 44 for the next batch
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -19,6 +19,7 @@ Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/S
 - 08:18: crm.workflow posted the hosted results on #16 (issuecomment-7905995815) and #14 (7905996147).
 - 13:11: conductor: fresh ChatGPT PR #18 (a38fdae, due dates in Open tasks) is in scope; 13:12 go, with the rolled-date fix. 13:27: row 44 (Tool 86fe600 on row 43) built and signed; 668/668, 52 of 52 browser; to crm.security.
 - 13:32: crm.security gen 6: row 44 PASS, no open note (a354e9b). To the conductor for infra's batch.
+- Conductor (its message says 13:35): infra froze the current batch (rows 39 to 43); row 44 goes in the next one after they land. No new builds until then (usage warning). Holding.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
