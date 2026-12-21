@@ -4,7 +4,7 @@
   "page": "draft",
   "kind": "story",
   "title": "Re-check a draft's source when it changes",
-  "text": "As the owner I should see a draft re-read from its source at each action, with late replies ignored after Back, Mark as read leaving commitments open, and focus returned to the task. Open before a build: where Mark as read lives (this browser, or a signed vault record: Dinis's decision if a vault write); reuse vault.js freshen/getBehindCount; new code in crm/site, not the study page (cl-2.crm.dev, 17 Dec).",
+  "text": "As the owner I should see a draft re-read from its source at each action, with late replies ignored after Back, Mark as read leaving commitments open, and focus returned to the task. The idea comes from the ChatGPT team's PR #12 (credit to them). cl-2.crm.dev, 21 Dec: not taken as is (a standalone 498-line prototype, Python tests CI does not run, wired to nothing); the idea, re-checking a draft's source links before use, is kept here. Open before a build: where Mark as read lives (this browser, or a signed vault record: Dinis's decision if a vault write); reuse vault.js freshen/getBehindCount; new code in crm/site, not the study page (cl-2.crm.dev, 17 Dec). No build yet.",
   "scope": "all",
   "status": "asked",
   "source": {
@@ -19,11 +19,16 @@
       "url": "https://github.com/SovereignWebsite/Site__Tool__CRM/pull/12"
     }
   ],
-  "updated_at": "2026-12-16T21:10Z",
+  "updated_at": "2026-12-21T13:55Z",
   "history": [
     {
       "status": "asked",
       "at": "2026-12-16T21:10Z",
+      "by": "cl-2.crm.workflow@dinis"
+    },
+    {
+      "status": "asked",
+      "at": "2026-12-21T13:55Z",
       "by": "cl-2.crm.workflow@dinis"
     }
   ]

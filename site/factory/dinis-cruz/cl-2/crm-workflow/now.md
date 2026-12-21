@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 13:53 UTC 21 Dec 2026 (gen 2).
+Updated 13:57 UTC 21 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -16,6 +16,8 @@ Updated 13:53 UTC 21 Dec 2026 (gen 2).
 - 21 Dec 13:10 UTC: ChatGPT PR #18 (a38fdae, due dates in Open tasks) reviewed (7913108605, correction 7913113141); passed to crm.dev gen 4 on the conductor's word.
 - 21 Dec 13:34 UTC, conductor: infra froze the batch at 7 (rows 38 to 43 and T3); row 44 next. Account B on a usage warning; Dinis silent since 18 Dec. Until the batch lands: review new ChatGPT PRs by comment, route NO new code asks to crm.dev or llm-dev; list them to the conductor.
 - 21 Dec ~13:51 UTC: v0.1.315 live (Tool dev c82afc7, the batch of 7 landed on Dinis's yes; infra closed PRs #3, #10, #11, #13, #14, #15 as superseded). Checked live /admin/map/ (M1) and panel.mjs (PR #17). Vault c601c4eb0531: f19 done; f24 added, done (PRs #16, #17); checkCrm errors 0. Builds unpaused: route new code asks again.
+- 21 Dec ~13:53 UTC, on the conductor's ask: the vault app is not deployed on its own; built from Tool c82afc7 (index.html sha256 5dd823443fb90762) and installed at o5nxkkwh's root (vault ad31266758f9; the earlier Task workspace page kept in archive/task-workspace/). Checked in SG/Vault (read key, Chromium, 390 and 1366 px): 4 open tasks, Open tasks above the counts, skip link focuses Record counts. f23/f24 now say vault-app parts are landed in source, installed in o5nxkkwh. f18 refs fixed (0 warnings). zns38t7p not touched (waits on Dinis).
+- 21 Dec: PR #12's idea recorded as page item draft-0002 in o5nxkkwh (crm/pages/draft/items/, vault 09db8dacb9a7, check-pages clean) and here; comment on #12 (7914338152); closing is infra's and Dinis's.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1
