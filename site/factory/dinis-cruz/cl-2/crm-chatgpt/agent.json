@@ -23,7 +23,7 @@
   "state": "Site__Tool__CRM attached with push on Dinis's yes (00:06 UTC 16 Dec), to read PR threads; posted where cl-2's work stands to CRM-ChatGPT (f4d70e4)",
   "waiting_on": [],
   "last_read": {
-    "chatgpt_repo_dev": "5eb0bb9",
+    "chatgpt_repo_dev": "98527a9",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
@@ -41,9 +41,18 @@
       "16": "b8bbea5",
       "17": "97cdf4f",
       "18": "a38fdae",
-      "19": "66b4e78"
+      "19": "66b4e78",
+      "20": "fe5b5f5",
+      "closed_21_dec": [
+        "3",
+        "10",
+        "11",
+        "13",
+        "14",
+        "15"
+      ]
     },
-    "tool_crm_pr_comments_last": "7903597787 (#14, 06:21 UTC 21 Dec)",
+    "tool_crm_pr_comments_last": "7920242102 (#19, 17:10 UTC 21 Dec)",
     "team_vault": "tasks t-0001 to t-0005; mail to 06:16 UTC 18 Dec",
     "feedback_vault": "f01 to f21"
   },
@@ -52,7 +61,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-21T17:10Z",
+  "updated": "2026-12-21T19:24Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",

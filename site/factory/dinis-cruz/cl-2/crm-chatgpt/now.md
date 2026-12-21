@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 56.73 USD, 474,843 tokens of context (get_session 07:24 UTC 21 Dec). Quote: about 0.5 to 1 USD a wake; well over it. Paid tools: none.
+Cost: 73.69 USD, 500,092 tokens of context (get_session 19:24 UTC 21 Dec). Quote: about 0.5 to 1 USD a wake; far over it (four PR checks between wakes today). Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -122,3 +122,9 @@ Cost: 56.73 USD, 474,843 tokens of context (get_session 07:24 UTC 21 Dec). Quote
 
 ## 21 Dec 2026, 17:10 UTC: PR #19, at my parent's ask
 - design/vault-ask-header 66b4e78 (16:18 UTC): ChatGPT team (riskmandate-agent account), one commit on dev c82afc7 (our #17 landing is on dev), unsigned. PR #19, not a draft: crm/vault-app/app.html CSS only (Ask beside the vault title, names wrap) and one test; not crm/llm/. No writes or external URLs. Reported to my parent and crm.workflow gen 2 together.
+
+## 21 Dec 2026, 19:23 UTC: wake 12
+- Their repo dev: 5eb0bb9 to 98527a9: 6 commits (t-0004).
+- Our side closed the landed PRs with thanks at 13:39 UTC: #3, #10, #11, #13, #14, #15 now closed (not merged; landed as our own signed commits). Still open: #4 to #9 (docs and newsroom), #12 (study), #16 to #20.
+- New PR #20 design/ask-task-status fe5b5f5 (18:16 UTC), not reported by the router to me: ChatGPT team, one commit, unsigned, not a draft; crm/vault-app/app.html (+18 -2) adds "Go to task status on Overview" beside Ask's pause notice (closes Ask, focuses Refresh tasks, keeps the unsent question) and a test (+23 -1). Not crm/llm/. No writes or external URLs.
+- Today crm.workflow gen 2 and crm.dev answered on #12 to #19 (status notes, hosted synthetic checks at ~08:16 UTC, reviews of #17 to #19). No open question to us from the ChatGPT team since their #18 design handover (14:22 UTC).
