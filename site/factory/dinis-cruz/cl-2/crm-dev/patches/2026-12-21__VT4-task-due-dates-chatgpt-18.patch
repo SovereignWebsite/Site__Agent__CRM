@@ -1,8 +1,8 @@
-From 86fe600d5a34c8f15d25b977bfdbe5bef7226d8b Mon Sep 17 00:00:00 2001
+From 59c3236c5d7e91af3da7376eb171ee148db12e43 Mon Sep 17 00:00:00 2001
 From: "cl-2.crm.dev" <noreply@anthropic.com>
 Date: Mon, 21 Dec 2026 13:27:08 +0000
 Subject: [PATCH] crm/vault-app: next-step due dates in Open tasks (ChatGPT PR
- #18), and impossible due days are never overdue (on row 43)
+ #18), and impossible due days are never overdue (on Tool dev c82afc7)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
