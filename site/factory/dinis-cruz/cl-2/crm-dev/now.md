@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 08:17 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 13:27 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 39 to 43 PASS, with infra for Dinis
+Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 44 (PR #18) with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
 ## Gen 4
-Cost (get_session, 08:16 UTC 21 Dec): 8.63 USD, 255,320 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
+Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
 
 - 23:12: key made (signing sha256:1ebb299050f53994), public JSON to gen 3. Plan for row 41 to the conductor; go at 23:14.
 - By 23:26: key in place, 74e2120 (signed by gen 3's key 72db18ee, checked by clone: signature G, content as sent). Conductor and infra told.
@@ -16,6 +16,8 @@ Cost (get_session, 08:16 UTC 21 Dec): 8.63 USD, 255,320 tokens of context. SG/Se
 - 08:00: infra staged rows 39, 38, 40, 41, 42 on 51403b8 (665/665, 51 of 52 browser at first try on 131, 52/52 on 158); asked for a test-only row for a browser-vault-page flake. 08:02: row 43 (Tool 15d32ab): the CSP refuses waitForFunction on Playwright 1.49.1 and the test swallowed it; now lib/go.cjs waitFor. Conductor 08:03: push, then crm.security; into infra's batch on PASS.
 - 08:04: crm.security gen 6: row 43 PASS (652ca69). The conductor approves it into infra's batch.
 - 08:11: conductor: go on the hosted checks under the standing SG/Send yes (checked at source, Site__Agent__Maestro CLAUDE.md). 08:15: made-up vault rcv2b3ra. 08:16: results in proposals/2026-12-21__PR14-PR16-hosted-synthetic-checks.md: self-entry and all #16 keyboard checks pass on the host at 320, 390 and 1366; Escape orders pass at 390; Refresh does not see another writer's file until reload; drafts not run on the host (sg.llm not stubbable, a real model call is paid). About 0.75 USD.
+- 08:18: crm.workflow posted the hosted results on #16 (issuecomment-7905995815) and #14 (7905996147).
+- 13:11: conductor: fresh ChatGPT PR #18 (a38fdae, due dates in Open tasks) is in scope; 13:12 go, with the rolled-date fix. 13:27: row 44 (Tool 86fe600 on row 43) built and signed; 668/668, 52 of 52 browser; to crm.security.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
