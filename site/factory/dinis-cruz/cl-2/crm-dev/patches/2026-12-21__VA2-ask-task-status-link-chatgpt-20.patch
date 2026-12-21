@@ -1,0 +1,117 @@
+From f5f40c6b417ceefda25a04c19f84fe94e396907f Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 19:40:35 +0000
+Subject: [PATCH] crm/vault-app: Ask's paused-proposals notice offers a way to
+ the task status (ChatGPT PR #20; on row 46)
+
+Folds in the ChatGPT team's PR #20 (fe5b5f5, on c82afc7) as is: under #ask-task-state, a "Go to
+task status on Overview" button closes Ask, goes to Overview without starting a read or sending
+the question, and focuses Refresh tasks when it is enabled, else the task status line (now
+tabindex -1), else the Ask toggle. It hides with the notice, and if the notice clears while it
+has focus, focus returns to the question. Their browser-vault-task-refresh case comes with it.
+Nothing in crm/llm/ changes (llm-dev gen 13 told).
+
+Credit: the ChatGPT team, for the design and its test.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-task-refresh.cjs | 24 +++++++++++++++++++++++-
+ crm/vault-app/app.html                   | 20 ++++++++++++++++++--
+ 2 files changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/crm/tests/browser-vault-task-refresh.cjs b/crm/tests/browser-vault-task-refresh.cjs
+index 4368f3b..e5e0f4c 100644
+--- a/crm/tests/browser-vault-task-refresh.cjs
++++ b/crm/tests/browser-vault-task-refresh.cjs
+@@ -95,6 +95,22 @@ window.sg = {
+         await p.goto(source);
+         await p.waitForSelector('#task-status');
+         if (kase === 'delayed') await p.evaluate(() => { window.pause = new Promise((r) => { window.release = r; }); });
++        if (kase === 'recover') {
++          await press('nav button[data-view=files]');
++          await toggle();
++          await p.fill('#ask-q', 'Keep this question');
++          await p.keyboard.press('Shift+Tab');
++          check(await p.evaluate(() => document.activeElement.id === 'ask-task-link'), 'the pause notice offers a way to task status');
++          await p.keyboard.press('Enter');
++          check(await p.evaluate(() => {
++            const button = document.querySelector('.task-head button');
++            if (!button || document.activeElement !== button || !document.querySelector('#ask').hidden) return false;
++            const box = button.getBoundingClientRect();
++            return box.top >= document.querySelector('nav').getBoundingClientRect().bottom && box.bottom <= innerHeight;
++          }), 'the shortcut closes Ask and focuses Refresh tasks below the menu');
++          await toggle();
++          check(await p.inputValue('#ask-q') === 'Keep this question', 'the unsent question survives the trip');
++        }
+         await ask(kase === 'delayed');
+         if (kase === 'held' || kase === 'interrupted') await p.evaluate(() => { window.gate = new Promise((r) => { window.resume = r; }); });
+         await refresh(kase === 'interrupted' ? 'held' : (kase === 'delayed' || kase === 'recover') ? 'changed' : kase);
+@@ -132,7 +148,13 @@ window.sg = {
+           await p.keyboard.press('Enter');
+           check((await p.evaluate(() => document.activeElement.id)) === 'ask-q', 'Enter on the button opens Ask at the question');
+           check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#ask').scrollWidth <= document.querySelector('#ask').clientWidth), 'no sideways scroll');
+-          if (kase === 'held') await p.evaluate(() => window.resume());
++          if (kase === 'held') {
++            await p.keyboard.press('Shift+Tab');
++            await p.evaluate(() => window.resume());
++            await p.locator('.task-head button:enabled').waitFor();
++            check(await p.evaluate(() => document.activeElement.id === 'ask-q' && document.querySelector('#ask-task-state').hidden),
++              'focus returns to the question when the shortcut disappears');
++          }
+           await refresh('changed');
+           await ask();
+           check(!(await p.isVisible('#ask-task-state')), 'the notice goes after a good read');
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index b9d9379..6472675 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -83,6 +83,8 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;ove
+ .ask-context{background:var(--chip);padding:8px;border-radius:6px;font-size:12px;max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+ .ask-form textarea{font:inherit;width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+ .ask-proposal{overflow-wrap:anywhere}
++#ask-task-state[hidden] + #ask-task-link{display:none}
++#ask-task-link{min-height:44px;margin-bottom:8px}
+ .ask-earlier{background:var(--warn-bg);color:var(--warn);border-left:3px solid currentColor;padding:10px 12px}
+ .ask .ask-proposal button,.ask-head button,.ask-toggle,#ask-go{min-height:44px}
+ .ask :focus-visible,.ask-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@@ -610,7 +612,7 @@ function taskDue(task) {
+ 
+ function taskPanel(countHeading) {
+   const panel = h('section', { class: 'task-panel card', 'aria-labelledby': 'task-heading' });
+-  const status = h('p', { role: 'status', id: 'task-status' });
++  const status = h('p', { role: 'status', id: 'task-status', tabindex: '-1' });
+   const list = h('div', { class: 'task-list' });
+   const refresh = h('button', { type: 'button', 'aria-describedby': 'task-status' }, 'Refresh tasks');
+   const skip = link('Skip to record counts', () => {
+@@ -993,11 +995,25 @@ const AGENT_TOOLS = (() => {
+     if (!mounted) {
+       mounted = mount();
+       if (mounted && hasSg() && window.sg.llm?.chat) {
+-        drawer.querySelector('.ask-form').before(h('p', { id: 'ask-task-state', role: 'status' }));
++        // Navigate without initiating a read or submitting the question.
++        const jump = h('button', { id: 'ask-task-link', type: 'button', class: 'quiet',
++          'aria-describedby': 'ask-task-state', onclick: () => {
++            mounted.close();
++            if (route.view !== 'overview') go({ view: 'overview' });
++            const target = document.querySelector('.task-head button:enabled') || document.getElementById('task-status')
++              || document.getElementById('ask-toggle');
++            target.focus({ preventScroll: true });
++            target.scrollIntoView({ block: 'center' });
++          } }, 'Go to task status on Overview');
++        drawer.querySelector('.ask-form').before(h('p', { id: 'ask-task-state', role: 'status' }), jump);
+       }
+     }
++    const onJump = document.activeElement?.id === 'ask-task-link';
+     updateTaskNotice();
+     mounted?.refresh();
++    if (onJump && document.getElementById('ask-task-state').hidden) {
++      (drawer.querySelector('#ask-q:enabled') || drawer.querySelector('.ask-head button')).focus();
++    }
+   });
+ })();
+ // ---------- end of the Ask panel ----------
+-- 
+2.43.0
+

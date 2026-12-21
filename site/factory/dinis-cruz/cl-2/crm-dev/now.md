@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 17:28 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:40 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 44, 45 with Dinis; row 46 PASS for the next batch
+Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 47 (PR #20) with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
 ## Gen 4
-Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
+Cost (get_session, 19:25 UTC 21 Dec): 25.11 USD, 405,953 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
 
 - 23:12: key made (signing sha256:1ebb299050f53994), public JSON to gen 3. Plan for row 41 to the conductor; go at 23:14.
 - By 23:26: key in place, 74e2120 (signed by gen 3's key 72db18ee, checked by clone: signature G, content as sent). Conductor and infra told.
@@ -25,6 +25,7 @@ Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/S
 - 14:34: crm.security gen 6: row 45 PASS (aec2c5e); landed c82afc7 matches what it reviewed. Rows 44 and 45 to infra.
 - 17:11: crm.workflow: fresh ChatGPT PR #19 (66b4e78). Conductor 17:12: go as is; leave #18's 324f8f3 unless a fresh PR. 17:26: row 46 (Tool 620968f on row 45), 52 of 52 browser; to crm.security; infra asked whether 44 and 45 are under test yet.
 - Infra (17:11, read 17:27): rows 44 and 45 tested green in both Chromiums and put to Dinis; row 46 goes in the next batch. 17:28: crm.security gen 6: row 46 PASS (ad1ab7b).
+- 19:25: crm.workflow: fresh ChatGPT PR #20 (fe5b5f5). Conductor 19:26: go as is on row 46; copy llm-dev. 19:40: row 47 (Tool f5f40c6), 52 of 52 browser; to crm.security.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
