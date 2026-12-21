@@ -19,8 +19,13 @@
     "fingerprint": "sha256:3c1aace50d453cbd",
     "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "row 44 (rebased on Tool c82afc7) PASS, ready for infra's next batch; PR #14 step 2 held",
+  "state": "row 45 (test only) with crm.security; row 44 PASS; both for infra's next batch; PR #14 step 2 held",
   "waiting_on": [
+    {
+      "what": "review of row 45",
+      "who": "cl-2.crm.security gen 6",
+      "since": "2026-12-21T14:27Z"
+    },
     {
       "what": "row 44 in infra's next batch, then Dinis's yes",
       "who": "cl-2.infra gen 2, Dinis",

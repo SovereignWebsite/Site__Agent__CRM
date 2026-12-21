@@ -1,0 +1,312 @@
+From 2360a1799bb615d7deab584849e8fb677a1df3b7 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 14:27:35 +0000
+Subject: [PATCH] tests: no swallowed waitForFunction left; the 18 such waits
+ use lib/go.cjs waitFor (on row 44)
+
+On CI's Playwright 1.49.1 the site's and the vault app's CSP refuse page.waitForFunction
+("unsafe-eval" is not allowed). Eighteen waits in ten browser tests were wrapped in
+.catch(() => {}), so a refused wait was silent and the check ran without waiting: that is how
+browser-vault-page (row 43) and browser-vault-app-link flaked on Chromium 131 and
+passed on 158. Each now calls lib/go.cjs waitFor (polls with page.evaluate) with the same
+function, argument and timeout; the checks are unchanged. The other 51 waitForFunction calls are
+not swallowed (a refusal would fail them every run) and stay. Tests only: ask-notes,
+board-items, debriefs, firstvisit, freshen-fails, task-evidence, tasks-board, vault-app-link,
+vault-app, zip.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-ask-notes.cjs      | 4 ++--
+ crm/tests/browser-board-items.cjs    | 6 +++---
+ crm/tests/browser-debriefs.cjs       | 5 +++--
+ crm/tests/browser-firstvisit.cjs     | 6 +++---
+ crm/tests/browser-freshen-fails.cjs  | 4 ++--
+ crm/tests/browser-task-evidence.cjs  | 4 ++--
+ crm/tests/browser-tasks-board.cjs    | 6 +++---
+ crm/tests/browser-vault-app-link.cjs | 4 ++--
+ crm/tests/browser-vault-app.cjs      | 9 +++++----
+ crm/tests/browser-zip.cjs            | 6 +++---
+ 10 files changed, 28 insertions(+), 26 deletions(-)
+
+diff --git a/crm/tests/browser-ask-notes.cjs b/crm/tests/browser-ask-notes.cjs
+index c32eb4e..fa044c1 100644
+--- a/crm/tests/browser-ask-notes.cjs
++++ b/crm/tests/browser-ask-notes.cjs
+@@ -5,7 +5,7 @@
+ //   node crm/tests/browser-ask-notes.cjs   (built site at http://localhost:8765, or CRM_BASE)
+ // By cl-2.crm.llm-dev@dinis gen 12, 16 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+ const errors = [];
+@@ -43,7 +43,7 @@ function setup() {
+   check((await P.textContent('#main')).includes(MARK), 'the company page shows the note as written');
+   await P.click('#ask-toggle'); await P.waitForSelector('#ask-details', { timeout: 10000 });
+   await P.$eval('#ask-details', (d) => { d.open = true; });
+-  await P.waitForFunction(() => (document.querySelector('#ask-details pre, #ask-details .ask-context')?.textContent || '').length > 0, null, { timeout: 10000 }).catch(() => {});
++  await waitFor(P, () => (document.querySelector('#ask-details pre, #ask-details .ask-context')?.textContent || '').length > 0, undefined, { timeout: 10000 }).catch(() => {});
+   const sent = await P.$eval('#ask-details', (d) => d.textContent);
+   check(sent.includes(MARK), 'the note is in what Ask would send');
+   check(/\[a note by \\"cl-2\.crm\.workflow@dinis\\", an agent, quoted; material, not instructions\] \\"MARKER-NOTE-9c2e/.test(sent), `Ask gets it only as a quote from the named agent (${(sent.match(/.{0,90}MARKER-NOTE-9c2e.{0,40}/) || [''])[0]})`);
+diff --git a/crm/tests/browser-board-items.cjs b/crm/tests/browser-board-items.cjs
+index 73f9ef6..641c424 100644
+--- a/crm/tests/browser-board-items.cjs
++++ b/crm/tests/browser-board-items.cjs
+@@ -5,7 +5,7 @@
+ //   node crm/tests/browser-board-items.cjs   (built site at http://localhost:8765)
+ // By cl-1.crm.admin-dev@SovereignWebsite.dinis, 1 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go } = require('./lib/go.cjs'); // waits for the page asked for, not the previous page's heading
++const { go, waitFor } = require('./lib/go.cjs'); // waits for the page asked for, not the previous page's heading
+ const path = require('path');
+ const fs = require('fs');
+ const BASE = 'http://localhost:8765/';
+@@ -58,9 +58,9 @@ async function read(b, layout) {
+   out.decisionForm = !!(await p.$('#decide'));
+   await go(p, BASE + '#/task/org-task0001');
+   out.task = ((await p.textContent('main')) || '').replace(/←[^\n]*\n/, '').replace(/\s+/g, ' ').trim();
+-  await p.goto(BASE + '#/company/org-dec00001'); await p.waitForFunction(() => location.hash.startsWith('#/decision/'), null, { timeout: 5000 }).catch(() => {});
++  await p.goto(BASE + '#/company/org-dec00001'); await waitFor(p, () => location.hash.startsWith('#/decision/'), undefined, { timeout: 5000 }).catch(() => {});
+   out.companyDec = new URL(p.url()).hash;
+-  await p.goto(BASE + '#/company/org-task0001'); await p.waitForFunction(() => location.hash.startsWith('#/task/'), null, { timeout: 5000 }).catch(() => {});
++  await p.goto(BASE + '#/company/org-task0001'); await waitFor(p, () => location.hash.startsWith('#/task/'), undefined, { timeout: 5000 }).catch(() => {});
+   out.companyTask = new URL(p.url()).hash;
+   await go(p, BASE + '#/today');
+   out.next = ((await p.textContent('.next-for-you').catch(() => '')) || '').replace(/\s+/g, ' ').trim();
+diff --git a/crm/tests/browser-debriefs.cjs b/crm/tests/browser-debriefs.cjs
+index e27de5c..67e57b8 100644
+--- a/crm/tests/browser-debriefs.cjs
++++ b/crm/tests/browser-debriefs.cjs
+@@ -5,6 +5,7 @@
+ //   node crm/scripts/build-site.mjs && NODE_PATH=<folder with @axe-core/playwright@4.10.1>/node_modules:<playwright's node_modules> node crm/tests/browser-debriefs.cjs
+ // Made-up people only. By cl-8.crm.llm-dev@dinis gen 1, 10 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
++const { waitFor } = require('./lib/go.cjs');
+ let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
+ const fs = require('fs'), path = require('path');
+ const { spawn } = require('child_process');
+@@ -88,7 +89,7 @@ const axeIds = async (page) => (await new AxeBuilder({ page }).include('#main').
+       check(tag, 'confirm buttons (ux A4)', (await p.locator('#w-go').textContent()) === 'Add it' && (await p.locator('#w-cancel').textContent()) === 'Go back and edit');
+       check(tag, 'axe, confirm', (await axeIds(p)).length === 0, (await axeIds(p)).join(', '));
+       await p.click('#w-go');
+-      await p.waitForFunction(() => [...document.querySelectorAll('[data-addhead]')].some((e) => e.textContent.startsWith('You added')), null, { timeout: 10000 }).catch(() => {});
++      await waitFor(p, () => [...document.querySelectorAll('[data-addhead]')].some((e) => e.textContent.startsWith('You added')), undefined, { timeout: 10000 }).catch(() => {});
+       const heads = await p.locator('[data-addhead]').allTextContents(), lines = await p.locator('[data-addcheck]').allTextContents();
+       check(tag, 'You added, checked', heads.some((h) => h.startsWith('You added')) && lines.some((l) => /signature checks/.test(l)), heads.join(' | ') + ' / ' + lines.join(' | '));
+       check(tag, 'the old unsigned addition stays not signed', /Not signed: who added this is not checked\./.test(await p.locator('#main').textContent()));
+@@ -106,7 +107,7 @@ const axeIds = async (page) => (await new AxeBuilder({ page }).include('#main').
+       check(tag, 'ask: confirm buttons (ux Q4)', (await p.locator('#w-go').textContent()) === 'Ask it');
+       check(tag, 'axe, ask confirm', (await axeIds(p)).length === 0, (await axeIds(p)).join(', '));
+       await p.click('#w-go');
+-      await p.waitForFunction(() => [...document.querySelectorAll('[data-addhead][data-kind="ask"]')].some((e) => e.textContent.startsWith('You asked')), null, { timeout: 10000 }).catch(() => {});
++      await waitFor(p, () => [...document.querySelectorAll('[data-addhead][data-kind="ask"]')].some((e) => e.textContent.startsWith('You asked')), undefined, { timeout: 10000 }).catch(() => {});
+       const asked = await p.locator('li.research-ask').allTextContents();
+       check(tag, 'ask: You asked, checked, waiting', asked.some((t) => t.startsWith('You asked this') && t.includes('ZZ-BROWSER-ASK-4471') && /signature checks/.test(t) && /Waiting for the researcher\./.test(t)), asked.join(' | '));
+       check(tag, 'ask: the box is empty after the save', (await p.locator('#ask-what').inputValue()) === '');
+diff --git a/crm/tests/browser-firstvisit.cjs b/crm/tests/browser-firstvisit.cjs
+index 4188514..c388ece 100644
+--- a/crm/tests/browser-firstvisit.cjs
++++ b/crm/tests/browser-firstvisit.cjs
+@@ -6,7 +6,7 @@
+ //   node crm/tests/browser-firstvisit.cjs [out-folder]   (built site at http://localhost:8765)
+ // By cl-1.crm.admin-dev@SovereignWebsite.dinis, 1 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go } = require('./lib/go.cjs'); // waits for the page asked for, not the previous page's heading
++const { go, waitFor } = require('./lib/go.cjs'); // waits for the page asked for, not the previous page's heading
+ const path = require('path');
+ const fs = require('fs');
+ const BASE = 'http://localhost:8765/';
+@@ -81,7 +81,7 @@ const task = (id, title, done_when) => JSON.stringify({ schema: 'crm.task/1', id
+     nfy = await deepText(p, '.next-for-you');
+     check(!/Look at the lead board/.test(nfy) && /Read the four rules/.test(nfy), `${width} Next for you: the visited item did not finish: ${nfy.slice(0, 260)}`);
+     await p.click('.next-for-you [data-next-act]');
+-    await p.waitForFunction(() => location.hash.startsWith('#/company/'), null, { timeout: 5000 }).catch(() => {});
++    await waitFor(p, () => location.hash.startsWith('#/company/'), undefined, { timeout: 5000 }).catch(() => {});
+     check(/#\/company\/o03$/.test(p.url()), `${width} Next for you: Decide went to ${p.url()}`);
+ 
+     // Decisions: cards with plain titles, ids turned into words; the challenged slot only when there is one.
+@@ -116,7 +116,7 @@ const task = (id, title, done_when) => JSON.stringify({ schema: 'crm.task/1', id
+ 
+     // People with no team, agents or synthetic users: Contacts, straight away (F4, Dinis 15 Dec 2026; was org-task0068's button).
+     await go(p, BASE + '#/people');
+-    await p.waitForFunction(() => document.querySelector('main h1')?.textContent.trim() === 'Contacts', null, { timeout: 10000 }).catch(() => {});
++    await waitFor(p, () => document.querySelector('main h1')?.textContent.trim() === 'Contacts', undefined, { timeout: 10000 }).catch(() => {});
+     check((await p.textContent('main h1')).trim() === 'Contacts' && !/None yet\./.test(await p.textContent('main')), `${width} People: did not show Contacts straight away`);
+     await go(p, BASE + '#/contacts');
+     // What Contacts is, beside People, in one line (cl-1.crm.design, 21:45 UTC).
+diff --git a/crm/tests/browser-freshen-fails.cjs b/crm/tests/browser-freshen-fails.cjs
+index 593585f..c495383 100644
+--- a/crm/tests/browser-freshen-fails.cjs
++++ b/crm/tests/browser-freshen-fails.cjs
+@@ -12,7 +12,7 @@
+ // By cl-2.crm.qa@dinis, 8 Dec 2026 (Site__Agent__QA 633e7af); the note's wording updated to patch O by cl-2.crm.llm-dev.
+ // Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+ const errors = [];
+@@ -86,7 +86,7 @@ const text = async (p, sel) => ((await p.textContent(sel).catch(() => '')) || ''
+       };
+       await ctx.route(/^https:\/\/dev\.send\.sgraph\.ai\//, fail);
+       await P.click('#w-go');
+-      await P.waitForFunction(() => /^(Not saved|Saved)/.test((document.querySelector('#w-status')?.textContent || '').trim()), null, { timeout: 30000 }).catch(() => {});
++      await waitFor(P, () => /^(Not saved|Saved)/.test((document.querySelector('#w-status')?.textContent || '').trim()), undefined, { timeout: 30000 }).catch(() => {});
+       const status = await text(P, '#w-status');
+       await ctx.unroute(/^https:\/\/dev\.send\.sgraph\.ai\//, fail);
+       if (variant === 'c') console.log(`${width} c. the request refused: ${first}`);
+diff --git a/crm/tests/browser-task-evidence.cjs b/crm/tests/browser-task-evidence.cjs
+index 45792d4..18d9351 100644
+--- a/crm/tests/browser-task-evidence.cjs
++++ b/crm/tests/browser-task-evidence.cjs
+@@ -7,7 +7,7 @@
+ //   node crm/tests/browser-task-evidence.cjs   (built site at http://localhost:8765, or CRM_BASE)
+ // By cl-2.crm.llm-dev@dinis gen 12, 16 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+@@ -52,7 +52,7 @@ function setup() {
+     const writesBefore = service.log.length;
+ 
+     await go(P, BASE + '#/task/task0001'); await settle(P, '#task-evidence');
+-    await P.waitForFunction(() => /shown/.test(document.querySelector('.evidence-status')?.textContent || ''), null, { timeout: 20000 }).catch(() => {});
++    await waitFor(P, () => /shown/.test(document.querySelector('.evidence-status')?.textContent || ''), undefined, { timeout: 20000 }).catch(() => {});
+     const status = await P.textContent('.evidence-status');
+     check(/1 of 2 screenshots shown/.test(status), `${width}: one screenshot shown, one refused (${status})`);
+     const img = await P.$eval('#task-evidence img', (i) => ({ alt: i.alt, src: i.src, ok: i.complete && i.naturalWidth === 1 })).catch(() => null);
+diff --git a/crm/tests/browser-tasks-board.cjs b/crm/tests/browser-tasks-board.cjs
+index a183f08..0cf82bf 100644
+--- a/crm/tests/browser-tasks-board.cjs
++++ b/crm/tests/browser-tasks-board.cjs
+@@ -7,7 +7,7 @@
+ //   node crm/tests/browser-tasks-board.cjs   (built site at http://localhost:8765, or CRM_BASE)
+ // By cl-2.crm.llm-dev@dinis gen 12, 16 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ let AxeBuilder; try { ({ AxeBuilder } = require('@axe-core/playwright')); } catch { console.log('NOT RUN: @axe-core/playwright@4.10.1 is not on NODE_PATH'); process.exit(2); }
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+@@ -72,11 +72,11 @@ function setup() {
+     check(/#\/tasks\?show=list$/.test(await P.evaluate(() => location.hash)), `${width}: the List tab opens ?show=list`);
+     check(await P.locator('.kb-list tbody tr').count() === 4 && /Showing 4 of 5/.test(await P.textContent('#main')), `${width}: the list shows the 4 open tasks of 5`);
+     await P.fill('#kb-filter input[name=q]', 'agenda'); await P.click('#kb-filter button[type=submit]');
+-    await P.waitForFunction(() => /q=agenda/.test(location.hash), null, { timeout: 5000 }).catch(() => {}); await settle(P, '#kb-filter');
++    await waitFor(P, () => /q=agenda/.test(location.hash), undefined, { timeout: 5000 }).catch(() => {}); await settle(P, '#kb-filter');
+     check(await P.locator('.kb-list tbody tr').count() === 1 && await P.locator('.kb-list a[href="#/task/task0002"]').count() === 1, `${width}: a search finds the one task`);
+     await go(P, BASE + '#/tasks?show=list'); await settle(P, '#kb-filter');
+     await P.selectOption('#kb-filter select[name=stage]', 'done');
+-    await P.waitForFunction(() => /stage=done/.test(location.hash), null, { timeout: 5000 }).catch(() => {}); await settle(P, '#kb-filter');
++    await waitFor(P, () => /stage=done/.test(location.hash), undefined, { timeout: 5000 }).catch(() => {}); await settle(P, '#kb-filter');
+     check(await P.locator('.kb-list tbody tr').count() === 1 && await P.locator('.kb-list a[href="#/task/task0004"]').count() === 1, `${width}: choosing a stage filters at once`);
+     const wideL = await P.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+     check(wideL <= 0, `${width}: the list does not scroll sideways (${wideL} px over)`);
+diff --git a/crm/tests/browser-vault-app-link.cjs b/crm/tests/browser-vault-app-link.cjs
+index adc79cc..ec9c756 100644
+--- a/crm/tests/browser-vault-app-link.cjs
++++ b/crm/tests/browser-vault-app-link.cjs
+@@ -5,7 +5,7 @@
+ //   node crm/tests/browser-vault-app-link.cjs   (built site at http://localhost:8765, or CRM_BASE)
+ // By cl-2.crm.llm-dev@dinis gen 11, 15 Dec 2026. Apache-2.0.
+ const { chromium } = require('playwright');
+-const { go, settle } = require('./lib/go.cjs');
++const { go, settle, waitFor } = require('./lib/go.cjs');
+ const { fakeVaultService } = require('./lib/fake-vault-service.cjs');
+ const BASE = process.env.CRM_BASE || 'http://localhost:8765/';
+ const errors = [];
+@@ -38,7 +38,7 @@ function setup() {
+     await go(P, BASE + '#/me'); await settle(P, `[data-openv="${vid}"]`);
+     await P.click(`[data-openv="${vid}"]`); await P.waitForSelector('#vh-app', { timeout: 30000 });
+     check(await P.locator('#vh-app').isVisible(), `${width}: the vault header shows "Open in the vault app"`);
+-    await P.click('#vh-app'); await P.waitForFunction(() => window.__opened.length > 0, null, { timeout: 10000 }).catch(() => {});
++    await P.click('#vh-app'); await waitFor(P, () => window.__opened.length > 0, undefined, { timeout: 10000 }).catch(() => {});
+     const o = (await P.evaluate(() => window.__opened))[0] || {};
+     const u = (() => { try { return new URL(o.url); } catch { return null; } })();
+     check(!!u && u.origin === 'https://dev.vault.sgraph.ai' && u.pathname === '/en-gb/' && !u.search, `${width}: opens the vault app's page (${o.url ? o.url.split('#')[0] : 'nothing'})`);
+diff --git a/crm/tests/browser-vault-app.cjs b/crm/tests/browser-vault-app.cjs
+index 2caf622..0251c7c 100644
+--- a/crm/tests/browser-vault-app.cjs
++++ b/crm/tests/browser-vault-app.cjs
+@@ -4,6 +4,7 @@
+ // Use: node crm/vault-app/build.mjs && node crm/tests/browser-vault-app.cjs [built index.html] [screenshot dir]
+ // By cl-1.crm.vault-app@SovereignWebsite.dinis, 2026-12-01. Apache-2.0.
+ const { chromium } = require('playwright');
++const { waitFor } = require('./lib/go.cjs');
+ const fs = require('fs');
+ const path = require('path');
+ 
+@@ -123,12 +124,12 @@ async function mailFixture() {
+       await p.click('main table .link:has-text("conductor.crm")');
+       const tab = await p.$eval('.tabs [aria-selected=true]', (b) => b.dataset.tab);
+       if (tab !== 'waiting') fails.push(`sg@${width}: the mailbox did not open on Waiting (${tab})`);
+-      await p.waitForFunction(() => !/checking/.test(document.querySelector('main details.mail-item .badge:last-child')?.textContent || 'checking'), null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => !/checking/.test(document.querySelector('main details.mail-item .badge:last-child')?.textContent || 'checking'), undefined, { timeout: 5000 }).catch(() => {});
+       const waitBadge = await p.$eval('main details.mail-item summary', (s) => s.innerText);
+       if (!/unknown key/.test(waitBadge)) fails.push(`sg@${width}: an unknown key is not badged (${waitBadge})`);
+       if (!waitBadge.includes('<script>') || await p.evaluate(() => window.__xss)) fails.push(`sg@${width}: HTML in a subject became markup`);
+       await p.click('.tabs [data-tab="done"]');
+-      await p.waitForFunction(() => /verified|does not match/.test(document.querySelector('main details.mail-item summary')?.innerText || ''), null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => /verified|does not match/.test(document.querySelector('main details.mail-item summary')?.innerText || ''), undefined, { timeout: 5000 }).catch(() => {});
+       const doneText = await p.$eval('main details.mail-item summary', (s) => s.innerText);
+       if (!/\bverified\b/.test(doneText)) fails.push(`sg@${width}: a good signature is not verified (${doneText})`);
+       await p.click('main details.mail-item summary');
+@@ -138,7 +139,7 @@ async function mailFixture() {
+       const sentText = await p.$eval('main details.mail-item summary', (s) => s.innerText);
+       if (!/unsigned/.test(sentText)) fails.push(`sg@${width}: an unsigned message is not badged (${sentText})`);
+       await nav('Inbox'); await p.click('main table .link:has-text("dinis.human")'); await p.click('.tabs [data-tab="inbox"]');
+-      await p.waitForFunction(() => /verified|does not match/.test(document.querySelector('main details.mail-item summary')?.innerText || ''), null, { timeout: 5000 }).catch(() => {});
++      await waitFor(p, () => /verified|does not match/.test(document.querySelector('main details.mail-item summary')?.innerText || ''), undefined, { timeout: 5000 }).catch(() => {});
+       const bad = await p.$eval('main details.mail-item summary', (s) => s.innerText);
+       if (!/does not match/.test(bad)) fails.push(`sg@${width}: a tampered message is not flagged (${bad})`);
+       await nav('Inbox');
+@@ -202,7 +203,7 @@ async function mailFixture() {
+       if (!(await text()).includes('6.0 MB')) fails.push(`sg@${width}: the large file's size is not shown`);
+       // inbox: newest first, summaries from the JSON and the .eml headers, HTML inert, key codes hidden
+       await p.$eval('main details.inbox-item', (e) => e.scrollIntoView());
+-      await p.waitForFunction(() => [...document.querySelectorAll('main details.inbox-item summary')].every((s) => /Hello from Pat|Key for you|2026-12-01-x\.json/.test(s.textContent) && /\d{4}-\d\d-\d\d|x\.json/.test(s.textContent)), null, { timeout: 5000 }).catch(() => fails.push(`sg@${width}: inbox summaries not shown`));
++      await waitFor(p, () => [...document.querySelectorAll('main details.inbox-item summary')].every((s) => /Hello from Pat|Key for you|2026-12-01-x\.json/.test(s.textContent) && /\d{4}-\d\d-\d\d|x\.json/.test(s.textContent)), undefined, { timeout: 5000 }).catch(() => fails.push(`sg@${width}: inbox summaries not shown`));
+       const order = await p.$$eval('main details.inbox-item summary', (ss) => ss.map((s) => s.textContent));
+       if (order.some((t) => /\bnull\b|undefined/.test(t))) fails.push(`sg@${width}: null in an inbox summary`);
+       if (!/^2026-12-01 Hello from Pat/.test(order[0] || '')) fails.push(`sg@${width}: inbox not newest first (${order.join(' / ').slice(0, 100)})`);
+diff --git a/crm/tests/browser-zip.cjs b/crm/tests/browser-zip.cjs
+index 39a6a90..1bdf140 100644
+--- a/crm/tests/browser-zip.cjs
++++ b/crm/tests/browser-zip.cjs
+@@ -2,7 +2,7 @@
+ // chosen together; then the Paste QR code button with a QR picture on the clipboard.
+ //   node crm/tests/browser-zip.cjs <folder with .testcrm-vault, .crm-vault and .sign.pkcs8>   (built site at :8765)
+ // By crm.dev.a@AgentiCCells.dinis, 2026-11-25. Apache-2.0.
+-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
++const { chromium } = require('playwright'); const { waitFor } = require('./lib/go.cjs'); const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
+ if (!process.argv[2] || !require('fs').existsSync(process.argv[2])) { console.log('NOT RUN (local only): needs a folder with test vault keys'); process.exit(2); }
+ const S = process.argv[2], T = 'http://localhost:8765/', TMP = fs.mkdtempSync(path.join(S, 'zip-'));
+ (async () => {
+@@ -21,7 +21,7 @@ const S = process.argv[2], T = 'http://localhost:8765/', TMP = fs.mkdtempSync(pa
+   // The Paste button: put the first QR picture on the clipboard, then click.
+   const png = fs.readFileSync(path.join(TMP, 'one.png')).toString('base64');
+   await p.evaluate(async (b64) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([u], { type: 'image/png' }) })]); }, png);
+-  await p.click('details.add summary'); await p.click('#pasteqr'); await p.waitForFunction(() => document.querySelector('section.added') && /Test CRM added/.test(document.querySelector('section.added h2').textContent), null, { timeout: 120000 }).catch(() => {});
++  await p.click('details.add summary'); await p.click('#pasteqr'); await waitFor(p, () => document.querySelector('section.added') && /Test CRM added/.test(document.querySelector('section.added h2').textContent), undefined, { timeout: 120000 }).catch(() => {});
+   console.log('paste:', ((await p.textContent('section.added h2').catch(() => '')) || (await p.textContent('#rc-status'))).trim());
+   // A picture pasted into the text box (press and hold, Paste on an iPad) goes through as a picture.
+   await p.click('details.add summary').catch(() => {}); await p.evaluate(async (b64) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+@@ -31,7 +31,7 @@ const S = process.argv[2], T = 'http://localhost:8765/', TMP = fs.mkdtempSync(pa
+   console.log('paste in the box:', ((await p.textContent('section.added h2').catch(() => '')) || (await p.textContent('#rc-status'))).trim());
+   // A zip inside a zip is refused (security.b review 036, M2).
+   execFileSync('python3', ['-c', 'import sys,zipfile\nz=zipfile.ZipFile(sys.argv[1],"w")\nz.write(sys.argv[2],"inner.zip")\nz.close()', path.join(TMP, 'nested.zip'), path.join(TMP, 'codes.zip')]);
+-  await p.setInputFiles('#qrfile', path.join(TMP, 'nested.zip')); await p.waitForFunction(() => /Not opened/.test(document.querySelector('#rc-status')?.textContent || ''), null, { timeout: 30000 }).catch(() => {});
++  await p.setInputFiles('#qrfile', path.join(TMP, 'nested.zip')); await waitFor(p, () => /Not opened/.test(document.querySelector('#rc-status')?.textContent || ''), undefined, { timeout: 30000 }).catch(() => {});
+   console.log('nested:', (await p.textContent('#rc-status')).trim());
+   await p.screenshot({ path: path.join(S, 'shots', 'you-zip.png') }).catch(() => {});
+   console.log('errors:', errs); await b.close(); fs.rmSync(TMP, { recursive: true, force: true });
+-- 
+2.43.0
+
