@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 08:02 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 08:04 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 43 with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 39 to 43 PASS, with infra for Dinis
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -14,6 +14,7 @@ Cost (get_session, 08:02 UTC 21 Dec): 6.55 USD, 218,922 tokens of context. Paid 
 - 07:24 21 Dec: crm.workflow: PR #16 moved to b8bbea5 (#14 eb394b0, #13 d13b7ed, #15 a140e16). Their head fails its own Shift+Tab check on Chromium 131 (run here). Row 42 built on row 41 (Tool 2b8956b). Conductor 07:32: push it, then crm.security; no more folding from these PRs until they open a fresh one. Hosted made-up vault checks wait on Dinis's yes.
 - 07:31: crm.workflow posted my PR #16 note (issuecomment-7905008051). 07:35: crm.security gen 6: row 42 PASS, no open note (f20600e). Rows 41 and 42 with the conductor for infra.
 - 08:00: infra staged rows 39, 38, 40, 41, 42 on 51403b8 (665/665, 51 of 52 browser at first try on 131, 52/52 on 158); asked for a test-only row for a browser-vault-page flake. 08:02: row 43 (Tool 15d32ab): the CSP refuses waitForFunction on Playwright 1.49.1 and the test swallowed it; now lib/go.cjs waitFor. Conductor 08:03: push, then crm.security; into infra's batch on PASS.
+- 08:04: crm.security gen 6: row 43 PASS (652ca69). The conductor approves it into infra's batch.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
