@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 07:30 UTC 21 Dec 2026 (gen 2).
+Updated 08:20 UTC 21 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -11,6 +11,7 @@ Updated 07:30 UTC 21 Dec 2026 (gen 2).
 - 20 Dec 19:25 UTC: ChatGPT PR #14 active again (rounds 50-55, head 73751c5, conflicting with dev). Reviewed the delta by comment on the conductor's ask (issuecomment-7893031488): rebase keeping dev's allocator and provider; new .py suites not run by CI; split in three; hosted cost and no-prefix behaviour needed. Their question (prefix support, marker consistency) passed to crm.dev gen 3 for a plan and size on the PR before any build.
 - 20 Dec: o5nxkkwh read key sealed to crm.dev gen 3 (52cd2fe) for the PR #14 hosted check; its result posted on PR #14 (issuecomment-7893257520). ChatGPT PR #16 (fc28b92) reviewed (issuecomment-7896441350); the conductor sends it to crm.dev gen 4 (session_01Kw9UwCkb5BeXKk4mEZPLux, from 23:13 UTC; gen 3 past 600k) with rows 38-40. Copy gen 4 from now.
 - 21 Dec ~07:28 UTC, on the conductor's ask: one status comment each on ChatGPT PRs #13 to #16 (landed or staged parts; further changes as a new small PR on current dev; hosted checks wait on Dinis's yes for a synthetic vault). crm.dev gen 4 told to take no new asks from their overnight commits.
+- 21 Dec 08:10 to 08:18 UTC: router showed the standing SG/Send yes covers making vaults (Maestro CLAUDE.md line 30, checked); conductor sent crm.dev gen 4 to make a made-up vault; its hosted results (6c93dc1) posted on #16 (7905995815) and #14 (7905996147) with a correction to the 07:28 status comments. Earlier: crm.dev gen 4's #16 note posted (7905008051).
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts; his yes to infra for the next landing.
 
 ## Gen 1
