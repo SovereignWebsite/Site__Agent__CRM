@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 13:27 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 13:32 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 44 (PR #18) with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): row 44 PASS, with the conductor
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -18,6 +18,7 @@ Cost (get_session, 13:27 UTC 21 Dec): 10.58 USD, 293,736 tokens of context. SG/S
 - 08:11: conductor: go on the hosted checks under the standing SG/Send yes (checked at source, Site__Agent__Maestro CLAUDE.md). 08:15: made-up vault rcv2b3ra. 08:16: results in proposals/2026-12-21__PR14-PR16-hosted-synthetic-checks.md: self-entry and all #16 keyboard checks pass on the host at 320, 390 and 1366; Escape orders pass at 390; Refresh does not see another writer's file until reload; drafts not run on the host (sg.llm not stubbable, a real model call is paid). About 0.75 USD.
 - 08:18: crm.workflow posted the hosted results on #16 (issuecomment-7905995815) and #14 (7905996147).
 - 13:11: conductor: fresh ChatGPT PR #18 (a38fdae, due dates in Open tasks) is in scope; 13:12 go, with the rolled-date fix. 13:27: row 44 (Tool 86fe600 on row 43) built and signed; 668/668, 52 of 52 browser; to crm.security.
+- 13:32: crm.security gen 6: row 44 PASS, no open note (a354e9b). To the conductor for infra's batch.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3

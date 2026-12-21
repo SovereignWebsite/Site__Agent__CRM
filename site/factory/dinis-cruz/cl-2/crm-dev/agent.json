@@ -19,12 +19,12 @@
     "fingerprint": "sha256:3c1aace50d453cbd",
     "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "row 44 (ChatGPT PR #18 plus the rolled-date fix) with crm.security gen 6; rows 39 to 43 PASS in infra's batch, waiting on Dinis; PR #14 step 2 held",
+  "state": "row 44 PASS (a354e9b), with the conductor for infra; rows 39 to 43 PASS in infra's batch, waiting on Dinis; PR #14 step 2 held",
   "waiting_on": [
     {
-      "what": "review of row 44",
-      "who": "cl-2.crm.security gen 6",
-      "since": "2026-12-21T13:27Z"
+      "what": "conductor's word to add row 44 to infra's batch",
+      "who": "cl-2.crm.conductor gen 12",
+      "since": "2026-12-21T13:32Z"
     },
     {
       "what": "Dinis's yes in infra's session to land rows 39, 38, 40, 41, 42, 43",
