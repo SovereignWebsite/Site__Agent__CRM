@@ -1,6 +1,6 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 07:31 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 07:35 UTC 21 Dec 2026, date -u)
 
-Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 42 with crm.security
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 41, 42 PASS, with the conductor
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
@@ -12,6 +12,7 @@ Cost (get_session, 07:31 UTC 21 Dec): 3.29 USD, 179,546 tokens of context. Paid 
 - 23:26: row 41 (ChatGPT PR #16, Tool 88fef57 on rows 39, 38, 40) built and signed: Open tasks before record counts, the skip link, crm.workflow's review point (scroll-margin-top from the menu's live height, menu stays sticky). 665/665 unit; all CI browser tests pass on Playwright 1.49.1 / Chromium 131; leak-scan, check-pages, drift-check, publish-app --check clean. To crm.security gen 6, then the conductor.
 - 23:29: crm.security gen 6: row 41 PASS, no open note (5ecbc3d); key chain checked. To the conductor for infra.
 - 07:24 21 Dec: crm.workflow: PR #16 moved to b8bbea5 (#14 eb394b0, #13 d13b7ed, #15 a140e16). Their head fails its own Shift+Tab check on Chromium 131 (run here). Row 42 built on row 41 (Tool 2b8956b). Conductor 07:32: push it, then crm.security; no more folding from these PRs until they open a fresh one. Hosted made-up vault checks wait on Dinis's yes.
+- 07:31: crm.workflow posted my PR #16 note (issuecomment-7905008051). 07:35: crm.security gen 6: row 42 PASS, no open note (f20600e). Rows 41 and 42 with the conductor for infra.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
