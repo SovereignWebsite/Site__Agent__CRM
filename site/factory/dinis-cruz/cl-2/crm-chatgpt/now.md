@@ -116,3 +116,6 @@ Cost: 56.73 USD, 474,843 tokens of context (get_session 07:24 UTC 21 Dec). Quote
 
 ## 21 Dec 2026, 09:10 UTC: PR #17, at my parent's ask
 - design/ask-task-escape 97cdf4f: ChatGPT team (riskmandate-agent account), two commits on dev 51403b8, unsigned. PR #17, not a draft. Touches crm/llm/panel.mjs (llm-dev's lane): focus and messages on Ask's vault task proposals so Escape keeps working; one test file. No writes or external URLs. Reported to my parent and crm.workflow gen 2 together.
+
+## 21 Dec 2026, 13:10 UTC: PR #18, at my parent's ask
+- design/open-task-deadlines a38fdae (12:17 UTC): ChatGPT team (riskmandate-agent account), one commit on dev 51403b8, unsigned. PR #18, not a draft: crm/vault-app/app.html shows next-step due dates and "Overdue" in Open tasks; one test. Not crm/llm/. No writes or external URLs. Reported to my parent and crm.workflow gen 2 together.
