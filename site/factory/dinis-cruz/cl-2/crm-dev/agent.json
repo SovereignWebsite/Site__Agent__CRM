@@ -19,27 +19,17 @@
     "fingerprint": "sha256:3c1aace50d453cbd",
     "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "row 46 (ChatGPT PR #19) with crm.security; rows 44 and 45 PASS with infra; PR #14 step 2 held",
+  "state": "rows 44 and 45 put to Dinis by infra; row 46 PASS (ad1ab7b) for the next batch; PR #14 step 2 held",
   "waiting_on": [
     {
-      "what": "review of row 46",
-      "who": "cl-2.crm.security gen 6",
-      "since": "2026-12-21T17:26Z"
-    },
-    {
-      "what": "rows 44 and 45 in infra's next batch, then Dinis's yes",
+      "what": "Dinis's yes in infra's session to land rows 44 and 45",
       "who": "cl-2.infra gen 2, Dinis",
-      "since": "2026-12-21T14:34Z"
+      "since": "2026-12-21T17:11Z"
     },
     {
-      "what": "row 44 in infra's next batch, then Dinis's yes",
-      "who": "cl-2.infra gen 2, Dinis",
-      "since": "2026-12-21T14:00Z"
-    },
-    {
-      "what": "Dinis's yes in infra's session to land rows 39, 38, 40, 41, 42, 43",
+      "what": "row 46 in infra's next batch",
       "who": "cl-2.infra gen 2",
-      "since": "2026-12-21T08:04Z"
+      "since": "2026-12-21T17:28Z"
     },
     {
       "what": "ChatGPT team's answers before PR #14 step 2",
