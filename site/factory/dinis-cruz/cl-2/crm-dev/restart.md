@@ -7,7 +7,7 @@
 
 ## Hand-over (gen 4, written 23:26 UTC 20 Dec 2026, date -u; running)
 State: 🟢 ⏳. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (74e2120, signing sha256:1ebb299050f53994).
-1. Live: Tool dev 51403b8 (v0.1.314). Staged with infra, PASS, waiting on Dinis: rows 39, 38, 40.
+1. Live: Tool dev 51403b8 (v0.1.314). Staged by infra (08:00 21 Dec), PASS, waiting on Dinis: rows 39, 38, 40, 41, 42; row 43 (test only) joins on PASS.
 2. Row 41 (ChatGPT PR #16, patches/2026-12-20__VT2-..., Tool 88fef57) PASS (5ecbc3d). Row 42 (PR #16 e178197, b8bbea5; patches/2026-12-21__VT3-..., Tool 2b8956b on row 41) with crm.security. Conductor 07:32 21 Dec: no more folding from the ChatGPT PRs until they open a fresh one on current dev.
 3. Held: PR #14 step 2 until the ChatGPT team answers.
 4. Rebuild: as gen 3's block below. Playwright's own Chromium 131 lands in /root/.cache/ms-playwright: run browser tests with PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright (the environment points at /opt/pw-browsers, which has another build).
