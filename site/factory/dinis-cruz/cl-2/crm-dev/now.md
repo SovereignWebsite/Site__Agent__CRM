@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:43 UTC 21 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:44 UTC 22 Dec 2026, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): rows 46, 47 PASS for infra's next batch
+Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 48 (PR #23, narrowed) with crm.security
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
 ## Gen 4
-Cost (get_session, 19:25 UTC 21 Dec): 25.11 USD, 405,953 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
+Cost (get_session, 19:44 UTC 22 Dec): 30.85 USD, 431,533 tokens of context. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
 
 - 23:12: key made (signing sha256:1ebb299050f53994), public JSON to gen 3. Plan for row 41 to the conductor; go at 23:14.
 - By 23:26: key in place, 74e2120 (signed by gen 3's key 72db18ee, checked by clone: signature G, content as sent). Conductor and infra told.
@@ -27,6 +27,7 @@ Cost (get_session, 19:25 UTC 21 Dec): 25.11 USD, 405,953 tokens of context. SG/S
 - Infra (17:11, read 17:27): rows 44 and 45 tested green in both Chromiums and put to Dinis; row 46 goes in the next batch. 17:28: crm.security gen 6: row 46 PASS (ad1ab7b).
 - 19:25: crm.workflow: fresh ChatGPT PR #20 (fe5b5f5). Conductor 19:26: go as is on row 46; copy llm-dev. 19:40: row 47 (Tool f5f40c6), 52 of 52 browser; to crm.security.
 - 19:41: llm-dev gen 13: no clash; task-refresh also 2 of 2 on Playwright 1.63 / Chromium 158. 19:43: crm.security gen 6: row 47 PASS (db1623e). Rows 46 and 47 for infra's next batch.
+- 19:25 22 Dec: conductor: ChatGPT PR #23; reproduce, plan on llm-dev's T4. Reproduced on row 47 (null task listing reads 1 or 0 tasks, Ask free). Host answer from 21 Dec sent to crm.workflow for the PR. Conductor 19:28: go, narrowed. 19:44: row 48 (Tool adfb2bb on T4), 53 of 53 browser; to crm.security.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3

@@ -1,0 +1,355 @@
+From adfb2bb595501f5e137a0ec56f4ea6b42a3df6e6 Mon Sep 17 00:00:00 2001
+From: "cl-2.crm.dev" <noreply@anthropic.com>
+Date: Tue, 22 Dec 2026 19:44:03 +0000
+Subject: [PATCH] crm/vault-app: a changed or missing open task is flagged on
+ Refresh, and a null listing is narrowed to where it happened (ChatGPT PR #23;
+ on llm-dev's T4)
+
+Folds in the ChatGPT team's PR #23 (design/task-file-change aa0acbb and e78f324, on c82afc7):
+Refresh marks the open task "File changed" when its text differs between two complete reads, a
+notice (#task-selection) says when the open task is no longer at its path, and listings are
+checked (an empty array is a valid result; a null listing or a nameless entry is not). Their
+browser-vault-task-reads cases come with it; one block of theirs and row 44's due-date block
+were added at the same place, and both are kept (theirs first: it reads the task opened before).
+
+Narrowed, on the conductor's word (22 Dec 19:28) and crm.workflow's review (7964594024): as
+submitted, a null listing anywhere made the whole app fail to open ("Could not read the vault:
+Missing vault listing"). Now a null listing or nameless entry under the root, crm/, board/ or a
+task folder makes the task total "unavailable" ("The vault did not list every task folder") and
+pauses Ask's drafts; under any other folder that folder is skipped and named with the checks
+(ERRORS, the Checks view), and the vault still opens. A thrown listing error behaves as before.
+Three new cases in browser-vault-task-reads (null task folder, null root, null other folder).
+
+Credit: the ChatGPT team, for the design and its tests.
+
+Agent: cl-2.crm.dev@dinis
+Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
+Co-Authored-By: Claude <noreply@anthropic.com>
+---
+ crm/tests/browser-vault-task-reads.cjs |  87 ++++++++++++++++++++-
+ crm/vault-app/app.html                 | 102 ++++++++++++++++++++-----
+ 2 files changed, 169 insertions(+), 20 deletions(-)
+
+diff --git a/crm/tests/browser-vault-task-reads.cjs b/crm/tests/browser-vault-task-reads.cjs
+index 8f34c56..a186042 100644
+--- a/crm/tests/browser-vault-task-reads.cjs
++++ b/crm/tests/browser-vault-task-reads.cjs
+@@ -34,6 +34,13 @@ window.sg={app:{writable:false},vfs:{
+      }
+      throw Error('unexpected folder')
+    }
++   if(mode==='no root')return null
++   if(mode==='no entry')return [{name:'manifest.json'},{}]
++   if(mode==='no folder'||mode==='empty folder'){
++     if(!prefix)return [{name:'crm',dir:true}]
++     if(prefix==='crm/')return [{name:'tasks',dir:true}]
++     return mode==='no folder'?null:[]
++   }
+    if(mode==='list error') throw Error('offline')
+    if(mode==='empty')return []
+    const rows=Object.keys(files).map(path=>({path}))
+@@ -80,7 +87,7 @@ window.sg={app:{writable:false},vfs:{
+       const verify = async (mode) => {
+         const n = await rows.count(), t = await status.innerText();
+         if (['normal', 'board', 'nested'].includes(mode)) check(n === 2 && t.includes('2 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
+-        else if (['empty', 'closed', 'deleted'].includes(mode)) check(n === 0 && t.includes('0 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
++        else if (['empty', 'empty folder', 'closed', 'deleted'].includes(mode)) check(n === 0 && t.includes('0 open tasks'), `${at} ${mode}: ${n} rows, "${t}"`);
+         else check(n === 0 && t.includes('unavailable'), `${at} ${mode}: ${n} rows, "${t}"`);
+         check(await p.evaluate(() => {
+           const panel = document.querySelector('.task-panel'), grid = document.querySelector('.grid');
+@@ -88,7 +95,7 @@ window.sg={app:{writable:false},vfs:{
+         }), `${at} ${mode}: tasks should precede record counts`);
+         check(await p.isVisible('.task-index button') === (n > 0), `${at} ${mode}: shortcut only for a nonempty list`);
+         check((await status.getAttribute('role')) === 'status', `${at} ${mode}: status has no role`);
+-        check((await p.locator('.task-head button').getAttribute('aria-describedby')) === 'task-status', `${at} ${mode}: Refresh not described by the status`);
++        check((await p.locator('.task-head button').getAttribute('aria-describedby')).split(' ').includes('task-status'), `${at} ${mode}: Refresh not described by the status`);
+         check(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${at} ${mode}: sideways scroll`);
+       };
+       try {
+@@ -132,22 +139,66 @@ window.sg={app:{writable:false},vfs:{
+             }), `${at}: count ${index} obscured on ${forward ? 'Tab' : 'Shift+Tab'}`);
+           }
+           if (width === 320) await p.setViewportSize(size);
++          // A revision can change without changing any field shown in the task.
++          const revise = revision => p.evaluate(value => {
++            const path = 'crm/tasks/t-0043.json';
++            const task = JSON.parse(window.files[path]);
++            task.x_evidence = { source: 'synthetic-note', revision: value };
++            window.files[path] = JSON.stringify(task);
++          }, revision);
++          if (width === 320) await p.setViewportSize({ width, height: 568 });
++          await revise('r2');
++          await refresh('normal');
++          await key('Check agenda');
++          await revise('r3');
++          await refresh('normal');
++          const agenda = p.locator('.task-list details[data-path="crm/tasks/t-0043.json"]');
++          check(await agenda.locator('summary').evaluate(el => el === document.activeElement &&
++            el.innerText.includes('File changed') && !el.parentElement.open),
++            `${at}: changed file should be identified on the focused, collapsed task`);
++          await p.keyboard.press('Enter');
++          await waitFor(p, () => {
++            const row = document.querySelector('.task-list details[open]');
++            return row?.querySelector('.msg.warn')?.getBoundingClientRect().bottom <= innerHeight &&
++              row.querySelector('summary').getBoundingClientRect().top >= document.querySelector('nav').getBoundingClientRect().bottom;
++          });
++          if (width === 320) await p.setViewportSize(size);
++          check((await agenda.innerText()).includes('earlier draft') && !(await agenda.innerHTML()).includes('synthetic-note'),
++            `${at}: explain the change without copying custom evidence into the page`);
++          await refresh('normal');
++          check(!(await agenda.innerText()).includes('File changed'), `${at}: unchanged refresh retained an old warning`);
+           await key('Check agenda');
+           const list = await p.innerText('.task-list');
+           check(list.includes('Confirm the review slot') && list.includes('crm/tasks/t-0043.json'), `${at}: the open task does not show its step and source`);
+-          for (const mode of ['one', 'both', 'bad', 'duplicate', 'oversize', 'list error']) {
++          const notice = p.locator('#task-selection');
++          for (const mode of ['one', 'both', 'bad', 'duplicate', 'oversize', 'list error', 'no root', 'no entry', 'no folder']) {
+             await refresh(mode); await verify(mode);
++            check(await notice.count() === 0 && await p.evaluate(() => !taskLoad), `${at} ${mode}: failed read should pause drafts without a selection verdict`);
+             check((await active()) === 'Refresh tasks', `${at} ${mode}: focus is "${await active()}"`);
+           }
++          await revise('r4');
+           await refresh('normal'); await verify('normal');
++          check(!(await agenda.innerText()).includes('File changed'), `${at}: a failed read cannot supply a baseline`);
+           check((await active()) === 'Check agenda', `${at}: focus did not return to the open task ("${await active()}")`);
+           check(!(await p.locator('.task-list details[open]').count()), `${at}: a task is open after refresh`);
+           await p.keyboard.press('Enter');
+           check((await p.innerText('.task-list')).includes('Dev'), `${at}: Enter does not open the task`);
+           await refresh('board'); await verify('board');
+           check((await active()) === 'Refresh tasks', `${at} board: focus is "${await active()}"`);
++          check(await notice.isVisible() && (await notice.innerText()).includes('previous location') &&
++            await p.locator('.task-head button').getAttribute('aria-describedby') === 'task-status task-selection',
++            `${at}: Refresh must explain the missing selection`);
++          check(await rows.evaluateAll(els => els.every(el => el.getAttribute('aria-describedby') === 'task-status')),
++            `${at}: unrelated tasks repeat the selection notice`);
++          await refresh('board');
++          check(await notice.count() === 0 && await p.locator('.task-head button').getAttribute('aria-describedby') === 'task-status',
++            `${at}: stale selection notice after another refresh`);
+           await key('Check agenda');
+           check((await p.innerText('.task-list')).includes('board/tasks/t-0043.json'), `${at}: board layout source not shown`);
++          await refresh('empty folder'); await verify('empty folder');
++          check(await notice.isVisible() && await p.evaluate(() => !!taskLoad), `${at}: valid empty folder should explain the selection and allow drafts`);
++          await refresh('list error');
++          check(await notice.count() === 0 && await status.evaluate(el => el.textContent.includes('unavailable')), `${at}: retry error retained a stale notice`);
+           await refresh('dates');
+           const dated = rows.filter({ hasText: 'Offer two pilot dates' });
+           check(await dated.locator('time[datetime="2024-02-29"]').count() === 1 &&
+@@ -199,6 +250,36 @@ window.sg={app:{writable:false},vfs:{
+       await ctx.close();
+     }
+   }
++  // A null listing is narrowed to where it happened (row 48): under the root or a task folder the total is
++  // unavailable and drafts pause; any other folder is named with the checks and the vault still opens.
++  for (const [kase, nulled] of [['null task folder', 'crm/tasks/'], ['null root', ''], ['null other folder', 'people/']]) {
++    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), at = `390 ${kase}`, pageErrors = [];
++    p.on('pageerror', (e) => pageErrors.push(String(e)));
++    await p.route('**/*', (route) => (route.request().url().startsWith('file:') ? route.continue() : route.abort()));
++    await p.addInitScript(`window.files=${JSON.stringify(tasks)};window.sg={app:{writable:false},vfs:{
++      list:async prefix=>{ if(prefix===${JSON.stringify(nulled)})return null
++        if(!prefix||prefix==='/')return [{name:'crm',dir:true},{name:'board',dir:true},{name:'people',dir:true}]
++        if(prefix==='crm/'||prefix==='board/')return [{name:'tasks',dir:true}]
++        if(prefix==='crm/tasks/')return [{name:'t-0042.json'}]
++        if(prefix==='board/tasks/')return [{name:'t-0043.json'}]
++        if(prefix==='people/')return []
++        throw Error('unexpected folder '+prefix) },
++      readText:async path=>{ const f=files[path]||files[path.replace('board/','crm/')]; if(f==null)throw Error('missing '+path); return f } }}`);
++    try {
++      await p.goto(source); await p.waitForSelector('#task-status', { timeout: 10000 });
++      const r = await p.evaluate(() => ({ status: document.querySelector('#task-status').textContent, rows: document.querySelectorAll('.task-list summary').length,
++        paused: !taskLoad, checks: ERRORS.filter((e) => e.includes('did not list')) }));
++      if (nulled === 'people/') {
++        check(/2 open tasks/.test(r.status) && r.rows === 2 && !r.paused, `${at}: another folder's null listing changed the task total ("${r.status}")`);
++        check(r.checks.length === 1 && r.checks[0].includes('people/'), `${at}: the null listing is not named with the checks (${JSON.stringify(r.checks)})`);
++      } else {
++        check(/unavailable/.test(r.status) && /did not list every task folder/.test(r.status) && r.rows === 0, `${at}: total not unavailable ("${r.status}", ${r.rows} rows)`);
++        check(r.paused, `${at}: drafts not paused`);
++      }
++    } catch (e) { errors.push(`${at}: ${e.message.split('\n')[0]}`); }
++    for (const e of pageErrors) errors.push(`${at}: page error ${e}`);
++    await ctx.close();
++  }
+   await b.close();
+   console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-vault-task-reads (unreadable, invalid, duplicate, oversized or unlisted tasks: total unavailable, never zero; Refresh restores focus; axe on the panel; an interrupted read takes nothing; nested files not counted; 390, 1366, 320)');
+   process.exit(errors.length ? 1 : 0);
+diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
+index a6441d2..a497909 100644
+--- a/crm/vault-app/app.html
++++ b/crm/vault-app/app.html
+@@ -149,11 +149,40 @@ const isDir = (e) => e && (e.dir === true || /dir|folder|tree/i.test(String(e.ty
+ 
+ async function listAll() {
+   const out = [], seen = new Set();
+-  async function walk(prefix, depth) {
+-    if (depth > 12) return;
++  // A null listing or a nameless entry (not a thrown error) is narrowed to where it happened: under the root or a
++  // task folder the task total cannot be known (out.tasksUnknown: "unavailable", drafts paused); any other folder is
++  // skipped and named in out.listIssues (shown with the checks), so the rest of the vault still opens.
++  out.tasksUnknown = false; out.listIssues = [];
++  const holdsTasks = (prefix) => prefix === '' || 'crm/tasks/'.startsWith(prefix) || 'board/tasks/'.startsWith(prefix) || /^(crm|board)\/tasks\//.test(prefix);
++  async function entriesOrSkip(prefix) {
++    try { return await entriesFor(prefix); }
++    catch (e) {
++      if (!e.listing) throw e;
++      if (holdsTasks(prefix)) out.tasksUnknown = true;
++      else out.listIssues.push(`Warning: the vault did not list ${prefix} (${e.message.toLowerCase()}); its records are not shown.`);
++      return [];
++    }
++  }
++  // An empty array is a valid result. A missing listing cannot establish
++  // a task count or tell the reader whether the selected file is still open.
++  async function entriesFor(prefix) {
+     let entries;
+-    try { entries = await sg.vfs.list(prefix); } catch (e) { if (prefix === '') { entries = await sg.vfs.list('/'); } else throw e; }
+-    for (const e of entries || []) {
++    try { entries = await sg.vfs.list(prefix); }
++    catch (e) {
++      if (prefix !== '') throw e;
++      entries = await sg.vfs.list('/');
++    }
++    const bad = (why) => Object.assign(new Error(why), { listing: true });
++    if (!Array.isArray(entries)) throw bad('Missing vault listing');
++    for (const entry of entries) {
++      const name = entry?.path || entry?.name;
++      if (typeof name !== 'string' || !name.trim()) throw bad('Incomplete vault entry');
++    }
++    return entries;
++  }
++  async function walk(prefix, depth, entries) {
++    if (depth > 12) return;
++    for (const e of entries ?? await entriesOrSkip(prefix)) {
+       const p = norm(e.path || (prefix ? prefix.replace(/\/?$/, '/') : '') + e.name).replace(/\/$/, '');
+       // not walked: the vault's own metadata, linked vaults (subvaults/: the CRM UI itself, under Vault of Vaults) and the
+       // UI's fallback copy; they are not CRM data, and a linked vault's tree is its own
+@@ -164,8 +193,8 @@ async function listAll() {
+   }
+   // The SG/App host's sg.vfs.list(prefix) is recursive (found 1 Dec 2026 on dev.vault.sgraph.ai: every entry under the
+   // prefix, full paths, folders ending in '/'): one call gives the whole tree. A host that lists one level is walked.
+-  const top = await sg.vfs.list('').catch(() => sg.vfs.list('/'));
+-  if ((top || []).some((e) => norm(e.path || e.name).replace(/\/$/, '').includes('/'))) {
++  const top = await entriesOrSkip('');
++  if (top.some((e) => norm(e.path || e.name).replace(/\/$/, '').includes('/'))) {
+     for (const e of top) {
+       const p = norm(e.path || e.name).replace(/\/$/, '');
+       if (!p || seen.has(p) || /^(\.vault|\.sg_vault|subvaults|crm-ui-fallback)(\/|$)/.test(p)) continue;
+@@ -173,7 +202,7 @@ async function listAll() {
+     }
+     return out;
+   }
+-  await walk('', 0);
++  await walk('', 0, top);
+   return out;
+ }
+ async function readSome(paths, onProgress) {
+@@ -627,7 +656,8 @@ function taskPanel(countHeading) {
+     h('div', { class: 'task-index' }, status, skip), list);
+   if (taskIssues) {
+     status.className = 'msg warn';
+-    status.textContent = taskIssues < 0 ? 'Task total unavailable. The read did not finish. Refresh to try again.' :
++    status.textContent = taskIssues === -2 ? 'Task total unavailable. The vault did not list every task folder. Refresh to try again.' :
++      taskIssues < 0 ? 'Task total unavailable. The read did not finish. Refresh to try again.' :
+       'Task total unavailable. ' + (taskIssues === 1 ? 'One file needs review.' : taskIssues + ' files need review.') + ' Refresh to try again.';
+   } else {
+     const tasks = CRM.taskBoard(V, NOW).filter(t => t.open);
+@@ -646,6 +676,28 @@ function taskPanel(countHeading) {
+       list.append(row);
+     }
+   }
++  // Evidence and formatting can change without a new title or timestamp.
++  function markChanged(row, summary) {
++    const note = h('p', { class: 'msg warn' },
++      'The task file changed in this copy. Check the source before using an earlier draft.');
++    summary.append(h('span', { class: 'badge warn' }, 'File changed'));
++    summary.after(note);
++    // On a short screen, reveal the note without hiding the title under the sticky menu.
++    row.addEventListener('toggle', () => {
++      if (!row.open || document.activeElement !== summary) return;
++      const overflow = note.getBoundingClientRect().bottom + 8 - innerHeight;
++      const room = summary.getBoundingClientRect().top - document.getElementById('nav').offsetHeight - 8;
++      if (overflow > 0 && room > 0) scrollBy(0, Math.min(overflow, room));
++    });
++    keepCountVisible();
++  }
++  // A wrapped badge or a new notice can displace a count focused during the read.
++  function keepCountVisible() {
++    const active = document.activeElement;
++    if (active?.dataset?.statView && active.getBoundingClientRect().bottom > innerHeight) {
++      active.scrollIntoView({ block: 'center' });
++    }
++  }
+   // Disabling Refresh usually leaves focus on the document. If the reader
+   // has since moved to Ask or another control, leave their focus there.
+   function restoreFocus(target) {
+@@ -654,7 +706,12 @@ function taskPanel(countHeading) {
+   }
+   refresh.addEventListener('click', async () => {
+     const selected = list.querySelector('details[open]')?.dataset.path || panel.dataset.restore;
++    // Compare the open file only, across two complete reads of the same path.
++    // Keep the old text local to this refresh. A retry restores focus, not a baseline.
++    const before = selected && !taskIssues ? RAWTEXT[selected] : null;
+     refresh.disabled = true;
++    panel.querySelector('#task-selection')?.remove();
++    refresh.setAttribute('aria-describedby', 'task-status');
+     list.replaceChildren();
+     status.textContent = 'Reading the vault again…';
+     try {
+@@ -662,10 +719,24 @@ function taskPanel(countHeading) {
+       const next = document.querySelector('.task-panel');
+       if (!next) return;
+       const row = Array.from(next.querySelectorAll('details')).find(el => el.dataset.path === selected);
+-      if (row) restoreFocus(row.querySelector('summary'));
+-      else {
++      if (row) {
++        const summary = row.querySelector('summary');
++        if (typeof before === 'string' && before !== RAWTEXT[selected]) {
++          markChanged(row, summary);
++        }
++        restoreFocus(summary);
++      } else {
+         if (selected && taskIssues) next.dataset.restore = selected;
+-        restoreFocus(next.querySelector('.task-head button'));
++        const retry = next.querySelector('.task-head button');
++        if (selected && !taskIssues) {
++          // The path can disappear for several reasons. Describe only what this
++          // read shows, and keep the notice out of every other task's description.
++          next.querySelector('.task-head').after(h('p', { id: 'task-selection', class: 'msg warn' },
++            'No open task at the previous location. Check the source before using a draft.'));
++          retry.setAttribute('aria-describedby', 'task-status task-selection');
++          keepCountVisible();
++        }
++        restoreFocus(retry);
+       }
+     } catch {
+       if (!refresh.isConnected) return;
+@@ -675,11 +746,7 @@ function taskPanel(countHeading) {
+       status.textContent = 'Task total unavailable. The read did not finish. Refresh to try again.';
+       refresh.disabled = false;
+       restoreFocus(refresh);
+-      // A longer error can push the focused count below a short viewport.
+-      const active = document.activeElement;
+-      if (active?.dataset?.statView && active.getBoundingClientRect().bottom > innerHeight) {
+-        active.scrollIntoView({ block: 'center' });
+-      }
++      keepCountVisible();
+     }
+   });
+   return panel;
+@@ -873,7 +940,7 @@ async function start(trigger) {
+     listing = Object.keys(files).map((path) => ({ path, size: files[path].length }));
+   }
+   if (trigger && !trigger.isConnected) return false;
+-  let issues = hasSg() ? taskReadIssues(listing, files) : 0;
++  let issues = hasSg() ? (listing.tasksUnknown ? -2 : taskReadIssues(listing, files)) : 0;
+   const records = Object.entries(files).filter(([path, t]) => t != null && !taskAttachment(path));
+   const withoutTasks = () => CRM.readVault(Object.fromEntries(records.filter(([path]) => !taskFile(path))));
+   let model = issues ? withoutTasks() : CRM.readVault(Object.fromEntries(records));
+@@ -889,6 +956,7 @@ async function start(trigger) {
+   // The same clock as the CRM site: a made-up vault's own generated_at, else now.
+   NOW = V.manifest?.synthetic && V.manifest?.generated_at ? Date.parse(V.manifest.generated_at) : Date.now();
+   try { ERRORS = [...CRM.checkCrm(V), ...CRM.crmWarnings(V).map((w) => 'Warning: ' + w)]; } catch (e) { ERRORS = ['checks could not run: ' + e.message]; }
++  ERRORS.push(...(listing.listIssues || []));
+   const m = V.manifest || {};
+   const name = m.name || (m.schema === 'crm.vault/1' ? 'CRM vault' : 'Vault');
+   document.title = name;
+-- 
+2.43.0
+
