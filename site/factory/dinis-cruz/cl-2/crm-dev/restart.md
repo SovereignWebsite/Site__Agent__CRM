@@ -5,12 +5,14 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
-## Hand-over (gen 4, written 23:26 UTC 20 Dec 2026, date -u; running)
-State: 🟢 ⏳. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (74e2120, signing sha256:1ebb299050f53994).
-1. Live: Tool dev c82afc7 (v0.1.315: rows 39 to 43 and PR #17, landed 13:38 21 Dec).
-2. Rows 41 to 43 PASS, in infra's batch. Row 44 (ChatGPT PR #18 plus the rolled-date fix, patches/2026-12-21__VT4-..., Tool 86fe600 on row 43) with crm.security. ChatGPT PRs: only fresh ones on current dev, on the conductor's word.
-3. Held: PR #14 step 2 until the ChatGPT team answers.
-4. Rebuild: as gen 3's block below. Playwright's own Chromium 131 lands in /root/.cache/ms-playwright: run browser tests with PLAYWRIGHT_BROWSERS_PATH=/root/.cache/ms-playwright (the environment points at /opt/pw-browsers, which has another build).
+## Hand-over (gen 4, written 20:06 UTC 22 Dec 2026, date -u; get_session 39.80 USD, 498,812 tokens: near 600k)
+State: 🟢 ⏸️. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (74e2120, signing sha256:1ebb299050f53994).
+1. Live: Tool dev c82afc7 (v0.1.315: rows 39 to 43 and llm-dev's PR #17). With Dinis in infra's session: rows 44 (59c3236) and 45 (2360a17), tested by infra in both Chromiums.
+2. PASS, for infra's next batch, in order: row 46 (620968f, PR #19), row 47 (f5f40c6, PR #20), then llm-dev's T4 (b9debe8, Site__Agent__LLM crm/llm-dev/patches), then row 48 (8c82c28, PR #23 narrowed; PASS a3ff091 after VT5-1). Waiting on the conductor's word to send 48.
+3. Reviews: crm.security gen 6 has stopped; gen 7 takes the next review, asked through the conductor.
+4. ChatGPT PRs: fold only fresh PRs the conductor routes. Held: #14 step 2; #18's 324f8f3 (not unless a fresh PR); #12 not taken (prototype; idea could be a page item). Made-up vault rcv2b3ra exists (hosted checks, proposals/2026-12-21__PR14-PR16-hosted-synthetic-checks.md); its key was in gen 4's session only.
+5. Rebuild: clone Tool dev; set gpg.ssh.program ssh-keygen, gpg.format ssh, user.signingkey, commit.gpgsign locally; git am rows 46, 47, T4, 48 from patches/. npm ci --prefix crm/tests/ci; NODE_PATH=crm/tests/ci/node_modules; Chromium 131 installs to /root/.cache/ms-playwright (set PLAYWRIGHT_BROWSERS_PATH to it); the environment's own Playwright 1.63 / Chromium 158 is at /opt/node22/lib/node_modules with /opt/pw-browsers. Build site and vault app first; CI's browser list is in .github/workflows/crm-tests.yml (53 tests with T4); run them one at a time.
+6. Lessons: test on a host that lists the whole tree in one call as well as one folder at a time (VT5-1); swallowed page.waitForFunction hides CSP refusals on Playwright 1.49 (use lib/go.cjs waitFor); never write a time ahead of date -u.
 
 ## Hand-over (gen 3, written 19:41 UTC 20 Dec 2026, date -u; get_session 59.06 USD, 689,574 tokens: past 600k, recycling)
 State: 🟢 ⏸️ holding. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (8499458, signing sha256:72db18ee2338feea); gen 4 swaps its own in through me (I stay up for that).
