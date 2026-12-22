@@ -1,4 +1,4 @@
-From adfb2bb595501f5e137a0ec56f4ea6b42a3df6e6 Mon Sep 17 00:00:00 2001
+From 8c82c28fb25ee6f69493c8cf272557ca4431f654 Mon Sep 17 00:00:00 2001
 From: "cl-2.crm.dev" <noreply@anthropic.com>
 Date: Tue, 22 Dec 2026 19:44:03 +0000
 Subject: [PATCH] crm/vault-app: a changed or missing open task is flagged on
@@ -12,13 +12,17 @@ checked (an empty array is a valid result; a null listing or a nameless entry is
 browser-vault-task-reads cases come with it; one block of theirs and row 44's due-date block
 were added at the same place, and both are kept (theirs first: it reads the task opened before).
 
-Narrowed, on the conductor's word (22 Dec 19:28) and crm.workflow's review (7964594024): as
-submitted, a null listing anywhere made the whole app fail to open ("Could not read the vault:
-Missing vault listing"). Now a null listing or nameless entry under the root, crm/, board/ or a
-task folder makes the task total "unavailable" ("The vault did not list every task folder") and
-pauses Ask's drafts; under any other folder that folder is skipped and named with the checks
-(ERRORS, the Checks view), and the vault still opens. A thrown listing error behaves as before.
-Three new cases in browser-vault-task-reads (null task folder, null root, null other folder).
+Narrowed, on the conductor's word (22 Dec 19:28), crm.workflow's review (7964594024) and
+crm.security's VT5-1 (6feccf5): as submitted, a null listing or one nameless entry anywhere made
+the whole app fail to open ("Could not read the vault: Missing vault listing"). Now a nameless
+entry is dropped and the named ones kept, so on a host that lists the whole tree in one call (the
+SG/App host) one bad entry cannot hide the rest. A null listing, or a nameless entry, under the
+root, crm/, board/ or a task folder makes the task total "unavailable" ("The vault did not list
+every task folder") and pauses Ask's drafts; a null listing of any other folder skips that
+folder. Each is named with the checks (ERRORS, the Checks view) unless it is a task folder itself,
+and the vault still opens. A thrown listing error behaves as before. Four new cases in
+browser-vault-task-reads: null task folder, null root, null other folder, and a recursive host
+with one nameless entry (records open, total unavailable, drafts paused, Checks names it).
 
 Credit: the ChatGPT team, for the design and its tests.
 
@@ -26,12 +30,12 @@ Agent: cl-2.crm.dev@dinis
 Claude-Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux
 Co-Authored-By: Claude <noreply@anthropic.com>
 ---
- crm/tests/browser-vault-task-reads.cjs |  87 ++++++++++++++++++++-
- crm/vault-app/app.html                 | 102 ++++++++++++++++++++-----
- 2 files changed, 169 insertions(+), 20 deletions(-)
+ crm/tests/browser-vault-task-reads.cjs | 110 ++++++++++++++++++++++++-
+ crm/vault-app/app.html                 | 108 ++++++++++++++++++++----
+ 2 files changed, 198 insertions(+), 20 deletions(-)
 
 diff --git a/crm/tests/browser-vault-task-reads.cjs b/crm/tests/browser-vault-task-reads.cjs
-index 8f34c56..a186042 100644
+index 8f34c56..d0b0bbe 100644
 --- a/crm/tests/browser-vault-task-reads.cjs
 +++ b/crm/tests/browser-vault-task-reads.cjs
 @@ -34,6 +34,13 @@ window.sg={app:{writable:false},vfs:{
@@ -134,7 +138,7 @@ index 8f34c56..a186042 100644
            await refresh('dates');
            const dated = rows.filter({ hasText: 'Offer two pilot dates' });
            check(await dated.locator('time[datetime="2024-02-29"]').count() === 1 &&
-@@ -199,6 +250,36 @@ window.sg={app:{writable:false},vfs:{
+@@ -199,6 +250,59 @@ window.sg={app:{writable:false},vfs:{
        await ctx.close();
      }
    }
@@ -163,7 +167,30 @@ index 8f34c56..a186042 100644
 +      } else {
 +        check(/unavailable/.test(r.status) && /did not list every task folder/.test(r.status) && r.rows === 0, `${at}: total not unavailable ("${r.status}", ${r.rows} rows)`);
 +        check(r.paused, `${at}: drafts not paused`);
++        if (nulled === '') check(r.checks.length === 1, `${at}: Checks does not say records may be missing (${JSON.stringify(r.checks)})`);
 +      }
++    } catch (e) { errors.push(`${at}: ${e.message.split('\n')[0]}`); }
++    for (const e of pageErrors) errors.push(`${at}: page error ${e}`);
++    await ctx.close();
++  }
++  // VT5-1: a host that lists the whole tree in one call. One nameless entry must not hide the named records.
++  {
++    const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(), at = '390 recursive host, nameless entry', pageErrors = [];
++    p.on('pageerror', (e) => pageErrors.push(String(e)));
++    await p.route('**/*', (route) => (route.request().url().startsWith('file:') ? route.continue() : route.abort()));
++    const manifest = JSON.stringify({ schema: 'crm.vault/1', name: 'Recursive (made up)', synthetic: true, owner: 'Dev' });
++    const org = JSON.stringify({ schema: 'crm.org/1', id: 'org-made0001', name: 'Made-up Ltd', synthetic: true });
++    await p.addInitScript(`window.files=${JSON.stringify({ ...tasks, 'manifest.json': manifest, 'orgs/org-made0001.json': org })};window.sg={app:{writable:false},vfs:{
++      list:async prefix=>{ if(prefix&&prefix!=='/')throw Error('unexpected folder '+prefix)
++        return [{path:'crm/',type:'folder'},...Object.keys(files).map(path=>({path,type:'file',size:10})),{size:3}] },
++      readText:async path=>{ if(files[path]==null)throw Error('missing '+path); return files[path] } }}`);
++    try {
++      await p.goto(source); await p.waitForSelector('#task-status', { timeout: 10000 });
++      const r = await p.evaluate(() => ({ status: document.querySelector('#task-status').textContent, paused: !taskLoad, orgs: V.orgs.length, title: document.title,
++        checks: ERRORS.filter((e) => e.includes('without a name')) }));
++      check(r.orgs === 1 && r.title === 'Recursive (made up)', `${at}: named records hidden (${r.orgs} companies, title "${r.title}")`);
++      check(/unavailable/.test(r.status) && r.paused, `${at}: total not unavailable or drafts not paused ("${r.status}")`);
++      check(r.checks.length === 1, `${at}: Checks does not name the nameless entry (${JSON.stringify(r.checks)})`);
 +    } catch (e) { errors.push(`${at}: ${e.message.split('\n')[0]}`); }
 +    for (const e of pageErrors) errors.push(`${at}: page error ${e}`);
 +    await ctx.close();
@@ -172,35 +199,45 @@ index 8f34c56..a186042 100644
    console.log(errors.length ? `FAIL: ${errors.join(' | ')}` : 'PASS: browser-vault-task-reads (unreadable, invalid, duplicate, oversized or unlisted tasks: total unavailable, never zero; Refresh restores focus; axe on the panel; an interrupted read takes nothing; nested files not counted; 390, 1366, 320)');
    process.exit(errors.length ? 1 : 0);
 diff --git a/crm/vault-app/app.html b/crm/vault-app/app.html
-index a6441d2..a497909 100644
+index a6441d2..de15557 100644
 --- a/crm/vault-app/app.html
 +++ b/crm/vault-app/app.html
-@@ -149,11 +149,40 @@ const isDir = (e) => e && (e.dir === true || /dir|folder|tree/i.test(String(e.ty
+@@ -149,11 +149,46 @@ const isDir = (e) => e && (e.dir === true || /dir|folder|tree/i.test(String(e.ty
  
  async function listAll() {
    const out = [], seen = new Set();
 -  async function walk(prefix, depth) {
 -    if (depth > 12) return;
 +  // A null listing or a nameless entry (not a thrown error) is narrowed to where it happened: under the root or a
-+  // task folder the task total cannot be known (out.tasksUnknown: "unavailable", drafts paused); any other folder is
-+  // skipped and named in out.listIssues (shown with the checks), so the rest of the vault still opens.
++  // task folder the task total cannot be known (out.tasksUnknown: "unavailable", drafts paused); a null listing of any
++  // other folder skips it; both are named in out.listIssues (shown with the checks), and the rest of the vault opens.
 +  out.tasksUnknown = false; out.listIssues = [];
 +  const holdsTasks = (prefix) => prefix === '' || 'crm/tasks/'.startsWith(prefix) || 'board/tasks/'.startsWith(prefix) || /^(crm|board)\/tasks\//.test(prefix);
++  // A nameless entry is dropped and the named ones kept: on a host that lists the whole tree in one call, the root
++  // listing is every record, so one bad entry must not hide the rest.
 +  async function entriesOrSkip(prefix) {
-+    try { return await entriesFor(prefix); }
++    const where = prefix || 'its root';
+     let entries;
+-    try { entries = await sg.vfs.list(prefix); } catch (e) { if (prefix === '') { entries = await sg.vfs.list('/'); } else throw e; }
+-    for (const e of entries || []) {
++    try { entries = await entriesFor(prefix); }
 +    catch (e) {
 +      if (!e.listing) throw e;
 +      if (holdsTasks(prefix)) out.tasksUnknown = true;
-+      else out.listIssues.push(`Warning: the vault did not list ${prefix} (${e.message.toLowerCase()}); its records are not shown.`);
++      if (!/^(crm|board)\/tasks\//.test(prefix)) out.listIssues.push(`Warning: the vault did not list ${where} (a missing listing); ${prefix ? 'its' : 'some'} records may not be shown.`);
 +      return [];
 +    }
++    const named = entries.filter((entry) => { const name = entry?.path || entry?.name; return typeof name === 'string' && !!name.trim(); });
++    if (named.length < entries.length) {
++      if (holdsTasks(prefix)) out.tasksUnknown = true;
++      if (!/^(crm|board)\/tasks\//.test(prefix)) out.listIssues.push(`Warning: the vault listed ${entries.length - named.length} entr${entries.length - named.length === 1 ? 'y' : 'ies'} without a name under ${where}; ${entries.length - named.length === 1 ? 'it is' : 'they are'} not shown.`);
++    }
++    return named;
 +  }
 +  // An empty array is a valid result. A missing listing cannot establish
 +  // a task count or tell the reader whether the selected file is still open.
 +  async function entriesFor(prefix) {
-     let entries;
--    try { entries = await sg.vfs.list(prefix); } catch (e) { if (prefix === '') { entries = await sg.vfs.list('/'); } else throw e; }
--    for (const e of entries || []) {
++    let entries;
 +    try { entries = await sg.vfs.list(prefix); }
 +    catch (e) {
 +      if (prefix !== '') throw e;
@@ -208,10 +245,6 @@ index a6441d2..a497909 100644
 +    }
 +    const bad = (why) => Object.assign(new Error(why), { listing: true });
 +    if (!Array.isArray(entries)) throw bad('Missing vault listing');
-+    for (const entry of entries) {
-+      const name = entry?.path || entry?.name;
-+      if (typeof name !== 'string' || !name.trim()) throw bad('Incomplete vault entry');
-+    }
 +    return entries;
 +  }
 +  async function walk(prefix, depth, entries) {
@@ -220,7 +253,7 @@ index a6441d2..a497909 100644
        const p = norm(e.path || (prefix ? prefix.replace(/\/?$/, '/') : '') + e.name).replace(/\/$/, '');
        // not walked: the vault's own metadata, linked vaults (subvaults/: the CRM UI itself, under Vault of Vaults) and the
        // UI's fallback copy; they are not CRM data, and a linked vault's tree is its own
-@@ -164,8 +193,8 @@ async function listAll() {
+@@ -164,8 +199,8 @@ async function listAll() {
    }
    // The SG/App host's sg.vfs.list(prefix) is recursive (found 1 Dec 2026 on dev.vault.sgraph.ai: every entry under the
    // prefix, full paths, folders ending in '/'): one call gives the whole tree. A host that lists one level is walked.
@@ -231,7 +264,7 @@ index a6441d2..a497909 100644
      for (const e of top) {
        const p = norm(e.path || e.name).replace(/\/$/, '');
        if (!p || seen.has(p) || /^(\.vault|\.sg_vault|subvaults|crm-ui-fallback)(\/|$)/.test(p)) continue;
-@@ -173,7 +202,7 @@ async function listAll() {
+@@ -173,7 +208,7 @@ async function listAll() {
      }
      return out;
    }
@@ -240,7 +273,7 @@ index a6441d2..a497909 100644
    return out;
  }
  async function readSome(paths, onProgress) {
-@@ -627,7 +656,8 @@ function taskPanel(countHeading) {
+@@ -627,7 +662,8 @@ function taskPanel(countHeading) {
      h('div', { class: 'task-index' }, status, skip), list);
    if (taskIssues) {
      status.className = 'msg warn';
@@ -250,7 +283,7 @@ index a6441d2..a497909 100644
        'Task total unavailable. ' + (taskIssues === 1 ? 'One file needs review.' : taskIssues + ' files need review.') + ' Refresh to try again.';
    } else {
      const tasks = CRM.taskBoard(V, NOW).filter(t => t.open);
-@@ -646,6 +676,28 @@ function taskPanel(countHeading) {
+@@ -646,6 +682,28 @@ function taskPanel(countHeading) {
        list.append(row);
      }
    }
@@ -279,7 +312,7 @@ index a6441d2..a497909 100644
    // Disabling Refresh usually leaves focus on the document. If the reader
    // has since moved to Ask or another control, leave their focus there.
    function restoreFocus(target) {
-@@ -654,7 +706,12 @@ function taskPanel(countHeading) {
+@@ -654,7 +712,12 @@ function taskPanel(countHeading) {
    }
    refresh.addEventListener('click', async () => {
      const selected = list.querySelector('details[open]')?.dataset.path || panel.dataset.restore;
@@ -292,7 +325,7 @@ index a6441d2..a497909 100644
      list.replaceChildren();
      status.textContent = 'Reading the vault again…';
      try {
-@@ -662,10 +719,24 @@ function taskPanel(countHeading) {
+@@ -662,10 +725,24 @@ function taskPanel(countHeading) {
        const next = document.querySelector('.task-panel');
        if (!next) return;
        const row = Array.from(next.querySelectorAll('details')).find(el => el.dataset.path === selected);
@@ -320,7 +353,7 @@ index a6441d2..a497909 100644
        }
      } catch {
        if (!refresh.isConnected) return;
-@@ -675,11 +746,7 @@ function taskPanel(countHeading) {
+@@ -675,11 +752,7 @@ function taskPanel(countHeading) {
        status.textContent = 'Task total unavailable. The read did not finish. Refresh to try again.';
        refresh.disabled = false;
        restoreFocus(refresh);
@@ -333,7 +366,7 @@ index a6441d2..a497909 100644
      }
    });
    return panel;
-@@ -873,7 +940,7 @@ async function start(trigger) {
+@@ -873,7 +946,7 @@ async function start(trigger) {
      listing = Object.keys(files).map((path) => ({ path, size: files[path].length }));
    }
    if (trigger && !trigger.isConnected) return false;
@@ -342,7 +375,7 @@ index a6441d2..a497909 100644
    const records = Object.entries(files).filter(([path, t]) => t != null && !taskAttachment(path));
    const withoutTasks = () => CRM.readVault(Object.fromEntries(records.filter(([path]) => !taskFile(path))));
    let model = issues ? withoutTasks() : CRM.readVault(Object.fromEntries(records));
-@@ -889,6 +956,7 @@ async function start(trigger) {
+@@ -889,6 +962,7 @@ async function start(trigger) {
    // The same clock as the CRM site: a made-up vault's own generated_at, else now.
    NOW = V.manifest?.synthetic && V.manifest?.generated_at ? Date.parse(V.manifest.generated_at) : Date.now();
    try { ERRORS = [...CRM.checkCrm(V), ...CRM.crmWarnings(V).map((w) => 'Warning: ' + w)]; } catch (e) { ERRORS = ['checks could not run: ' + e.message]; }

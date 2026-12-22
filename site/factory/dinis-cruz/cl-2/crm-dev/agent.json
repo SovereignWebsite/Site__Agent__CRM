@@ -22,9 +22,9 @@
   "state": "row 48 (ChatGPT PR #23, narrowed) with crm.security; rows 46 and 47 PASS for infra; rows 44 and 45 with Dinis; PR #14 step 2 held",
   "waiting_on": [
     {
-      "what": "review of row 48",
+      "what": "review of row 48 (8c82c28, the VT5-1 fix)",
       "who": "cl-2.crm.security gen 6",
-      "since": "2026-12-22T19:44Z"
+      "since": "2026-12-22T20:03Z"
     },
     {
       "what": "Dinis's yes in infra's session to land rows 44 and 45",

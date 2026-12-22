@@ -1,4 +1,4 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 19:44 UTC 22 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 20:03 UTC 22 Dec 2026, date -u)
 
 Title: 🟢 ⏳ 🛠️ cl-2.crm.dev@dinis (gen 4): row 48 (PR #23, narrowed) with crm.security
 
@@ -28,6 +28,7 @@ Cost (get_session, 19:44 UTC 22 Dec): 30.85 USD, 431,533 tokens of context. SG/S
 - 19:25: crm.workflow: fresh ChatGPT PR #20 (fe5b5f5). Conductor 19:26: go as is on row 46; copy llm-dev. 19:40: row 47 (Tool f5f40c6), 52 of 52 browser; to crm.security.
 - 19:41: llm-dev gen 13: no clash; task-refresh also 2 of 2 on Playwright 1.63 / Chromium 158. 19:43: crm.security gen 6: row 47 PASS (db1623e). Rows 46 and 47 for infra's next batch.
 - 19:25 22 Dec: conductor: ChatGPT PR #23; reproduce, plan on llm-dev's T4. Reproduced on row 47 (null task listing reads 1 or 0 tasks, Ask free). Host answer from 21 Dec sent to crm.workflow for the PR. Conductor 19:28: go, narrowed. 19:44: row 48 (Tool adfb2bb on T4), 53 of 53 browser; to crm.security.
+- crm.workflow posted my PR #23 text: issuecomment-7964659344. 19:47: crm.security: row 48 CONDITIONS VT5-1 (6feccf5): on a recursive host one nameless entry emptied the vault. 20:03: fixed (named entries kept, issue named in Checks, a recursive-host test that fails on adfb2bb); row 48 is now 8c82c28; 53 of 53 browser; back to crm.security.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
