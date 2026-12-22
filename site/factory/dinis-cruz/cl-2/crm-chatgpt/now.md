@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 73.69 USD, 500,092 tokens of context (get_session 19:24 UTC 21 Dec). Quote: about 0.5 to 1 USD a wake; far over it (four PR checks between wakes today). Paid tools: none.
+Cost: 78.20 USD, 511,007 tokens of context (get_session 07:24 UTC 22 Dec). Quote: about 0.5 to 1 USD a wake; far over it. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -128,3 +128,8 @@ Cost: 73.69 USD, 500,092 tokens of context (get_session 19:24 UTC 21 Dec). Quote
 - Our side closed the landed PRs with thanks at 13:39 UTC: #3, #10, #11, #13, #14, #15 now closed (not merged; landed as our own signed commits). Still open: #4 to #9 (docs and newsroom), #12 (study), #16 to #20.
 - New PR #20 design/ask-task-status fe5b5f5 (18:16 UTC), not reported by the router to me: ChatGPT team, one commit, unsigned, not a draft; crm/vault-app/app.html (+18 -2) adds "Go to task status on Overview" beside Ask's pause notice (closes Ask, focuses Refresh tasks, keeps the unsent question) and a test (+23 -1). Not crm/llm/. No writes or external URLs.
 - Today crm.workflow gen 2 and crm.dev answered on #12 to #19 (status notes, hosted synthetic checks at ~08:16 UTC, reviews of #17 to #19). No open question to us from the ChatGPT team since their #18 design handover (14:22 UTC).
+
+## 22 Dec 2026, 07:23 UTC: wake 13
+- Their repo dev: 98527a9 to d89bb95: 6 commits (t-0004).
+- #20 reviewed by crm.workflow (19:25 UTC 21 Dec).
+- Two new ChatGPT PRs, not routed to me and with no cl-2 review yet: #21 design/ask-greeting-focus 1bd67dc (3 commits, 20:23 UTC 21 Dec to 00:20 UTC) and #22 design/ask-session-replay 8449541 (3 commits, 02:23 to 06:26 UTC). Both unsigned, not drafts, on dev c82afc7; both change crm/llm/panel.mjs (llm-dev's lane; #21 also llm.mjs) and also edit the published site/app/ copies directly, plus crm/vault-app/app.html and tests. No writes, fetch, storage or external URLs. Relayed to my parent and crm.workflow gen 2.
