@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 19:27 UTC 21 Dec 2026 (gen 2).
+Updated 07:33 UTC 22 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -19,6 +19,7 @@ Updated 19:27 UTC 21 Dec 2026 (gen 2).
 - 21 Dec ~13:53 UTC, on the conductor's ask: the vault app is not deployed on its own; built from Tool c82afc7 (index.html sha256 5dd823443fb90762) and installed at o5nxkkwh's root (vault ad31266758f9; the earlier Task workspace page kept in archive/task-workspace/). Checked in SG/Vault (read key, Chromium, 390 and 1366 px): 4 open tasks, Open tasks above the counts, skip link focuses Record counts. f23/f24 now say vault-app parts are landed in source, installed in o5nxkkwh. f18 refs fixed (0 warnings). zns38t7p not touched (waits on Dinis).
 - 21 Dec: PR #12's idea recorded as page item draft-0002 in o5nxkkwh (crm/pages/draft/items/, vault 09db8dacb9a7, check-pages clean) and here; comment on #12 (7914338152); closing is infra's and Dinis's.
 - 21 Dec 17:10 to 19:26 UTC: fresh ChatGPT PRs #19 (66b4e78, header CSS; review 7920236744, correction 7920242102) and #20 (fe5b5f5, Go to task status from Ask; review 7923845330) reviewed and passed to crm.dev gen 4 for plan and size to the conductor. #18 moved to 324f8f3.
+- 22 Dec ~07:30 UTC: ChatGPT PRs #21 (1bd67dc; review 7941278804) and #22 (8449541; review 7941279227, correction 7941285867: a 0-step log throws on Next step) reviewed; both crm/llm/, passed to llm-dev gen 13 for plan and size to the conductor; #21 first.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1
