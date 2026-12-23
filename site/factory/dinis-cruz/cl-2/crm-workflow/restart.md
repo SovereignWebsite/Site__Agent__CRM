@@ -23,6 +23,6 @@
 
 **ChatGPT PRs:** #3 to #15 reviewed. Queued for crm.dev after the landing: #13, #14 (with my taskFile fix); for llm-dev gen 13: #15 (their test 28 breaks). #10/#11 folded in row 30; PR #3 items in rows 32-33. No ChatGPT replies yet to #8, #12 to #15.
 
-**Sessions:** conductor gen 12 session_01Kw9UwCnUBKXNyGotLuyrfo; crm.dev gen 3 session_01Kw9UwB1YveT8Xh1yyoeKgr; llm-dev gen 13 session_01Kw9UwChTYkDQcmuCZkZjyw (gen 12's session_01Kw9UwBTiY23kcn6wzSrgyw archived 17 Dec); crm.security gen 6 session_01Kw9UwFLbGbx5PCVFhSAKaU; pacer gen 2 session_01Kw9UwDupUw5NaPBBQMRPzP (hourly :14); bridge cl-2.crm.chatgpt session_01Kw9UwFPRgjXpBF91W9qXnD (07:23, 19:23); blackhat-eu gen 4 session_01Kw9UwBrRXQQvYmHBDfoVPw; infra session_01Kw9UwDombdEfrXbwuCjcJY.
+**Sessions:** conductor gen 12 session_01Kw9UwCnUBKXNyGotLuyrfo; crm.dev gen 4 session_01Kw9UwCkb5BeXKk4mEZPLux; llm-dev gen 13 session_01Kw9UwChTYkDQcmuCZkZjyw (gen 12's session_01Kw9UwBTiY23kcn6wzSrgyw archived 17 Dec); crm.security gen 6 session_01Kw9UwFLbGbx5PCVFhSAKaU; pacer gen 2 session_01Kw9UwDupUw5NaPBBQMRPzP (hourly :14); bridge cl-2.crm.chatgpt gen 2 session_01Kw9UwBUuDezv5Ww9L7uLzf (07:23, 19:23); blackhat-eu gen 4 session_01Kw9UwBrRXQQvYmHBDfoVPw; infra session_01Kw9UwDombdEfrXbwuCjcJY.
 
 **Signing:** run `git config --local gpg.ssh.program ssh-keygen` in every clone; verify your commits.
