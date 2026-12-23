@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 07:25 UTC 23 Dec 2026 (gen 2).
+Updated 07:26 UTC 23 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -22,7 +22,7 @@ Updated 07:25 UTC 23 Dec 2026 (gen 2).
 - 22 Dec ~07:30 UTC: ChatGPT PRs #21 (1bd67dc; review 7941278804) and #22 (8449541; review 7941279227, correction 7941285867: a 0-step log throws on Next step) reviewed; both crm/llm/, passed to llm-dev gen 13 for plan and size to the conductor; #21 first.
 - 22 Dec 19:27 UTC: ChatGPT PR #23 (e78f324) reviewed (7964594024), passed to crm.dev gen 4. Host listing shape checked read only on o5nxkkwh: arrays of named entries, absent folder throws, existing empty folder untested. #21 (df0d4df) and #22 (538bd3a) moved after llm-dev built T4 (b9debe8); deltas reviewed (7964594463, 7964595010), by reading only; the conductor (19:25 UTC 22 Dec): T4 stands, newer commits come as a fresh small PR once it lands.
 - 22 to 23 Dec: the null listing bug #23 reports is real on c82afc7 (7964646793; crm.dev's note 7964659344). #23 moved to 4933f24, delta reviewed (7983766410). Fresh PR #24 (a0e898e, compare a copied draft) reviewed (7983766025), passed to crm.dev gen 4. By reading only.
-- 22 Dec: my report to the conductor was blocked by this session's auto mode; Dinis asked whether to send it. The conductor has had no answer from me since 19:25 UTC 22 Dec.
+- 23 Dec 07:25 UTC, conductor: hold new features until rows 44 and 45 land (#24 on hold, not a no; no build). #23: row 48 (8c82c28, reviewed, not landed) is our narrowed version; nothing in 4933f24 corrects a fault in it. #21, #22, #23: no more changes until ours land, then fresh small PRs. Told the team on all four PRs. The conductor wants to hear only if a later commit fixes a fault in row 48; none does. (My 22 Dec report to it was blocked by auto mode and is no longer needed.)
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1
