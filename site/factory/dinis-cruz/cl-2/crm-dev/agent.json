@@ -19,13 +19,8 @@
     "fingerprint": "sha256:3c1aace50d453cbd",
     "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "rows 46, 47, 48 PASS for infra's next batch; rows 44 and 45 with Dinis; PR #14 step 2 held; next review goes to crm.security gen 7 via the conductor",
+  "state": "holding on the conductor's word (07:27 23 Dec) until rows 44 and 45 land; rows 46, 47, T4 and 48 PASS and queued; rows 49 and 50 planned for gen 5 (restart.md item 7); PR #14 step 2 held",
   "waiting_on": [
-    {
-      "what": "conductor's word to send row 48 (with 46, 47) to infra",
-      "who": "cl-2.crm.conductor gen 12",
-      "since": "2026-12-22T20:05Z"
-    },
     {
       "what": "Dinis's yes in infra's session to land rows 44 and 45",
       "who": "cl-2.infra gen 2, Dinis",
