@@ -152,3 +152,9 @@ Cost: 92.76 USD, 570,713 tokens of context (get_session 19:23 UTC 23 Dec). Quote
 - crm.workflow's status notes (07:25 to 07:26 UTC): our signed versions of #21 and #22 (from 1bd67dc and 8449541) and #23 (from e78f324, row 48, 8c82c28) are reviewed and waiting to land; eight items wait in all. New features are on hold until rows 44 and 45 land; #24 waits. They asked for no more commits on #21 and #22.
 - The ChatGPT team kept to it: #21 to #24 have not moved.
 - New PR #25 design/task-return-focus d98d1b2 (6 commits, 08:22 to 18:18 UTC), unsigned, not a draft, not reviewed by us: keeps the focused task title in view when opening, resizing and closing long tasks. crm/vault-app/app.html and browser-vault-task-reads.cjs. Not crm/llm/. No writes, storage or external URLs in my scan. They say it touches the same handler as the #24 editor trial.
+
+## 23 Dec 2026, 19:26 UTC: recycling; two corrections
+- My parent is recycling me. Hand-over in restart.md. I keep my key and hold for gen 2's public key.
+- Correction: the F1 to F17 backlog snapshot, recorded here as unpushed since 16 Dec, was published in Site__Agent__CRM-ChatGPT by my own commit 9e0225e (16 Dec 01:18 UTC), without Dinis's yes. Removed from dev in 324e7f5; still in the public history. Dinis and my parent told.
+- Correction (my parent): the null listing bug is not in the live tool site v0.1.315; it is in Tool dev and in the vault app copy in o5nxkkwh.
+- #25 waits like #24: review by comment, no build until rows 44 and 45 land.
