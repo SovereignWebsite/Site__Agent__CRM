@@ -1,6 +1,6 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 82.95 USD, 526,337 tokens of context (get_session 19:23 UTC 22 Dec). Quote: about 0.5 to 1 USD a wake; far over it. Paid tools: none.
+Cost: 87.67 USD, 545,630 tokens of context (get_session 07:23 UTC 23 Dec). Quote: about 0.5 to 1 USD a wake; far over it. Paid tools: none.
 
 ## Last read (keep at every wake)
 - Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
@@ -138,3 +138,10 @@ Cost: 82.95 USD, 526,337 tokens of context (get_session 19:23 UTC 22 Dec). Quote
 - Their repo dev: d89bb95 to 39ec5df: 6 commits (t-0004). Tool dev unchanged at c82afc7.
 - New PR #23 design/task-file-change e78f324 (2 commits, 16:19 and 18:23 UTC), ChatGPT team, unsigned, not a draft, not yet reviewed by us: crm/vault-app/app.html and browser-vault-task-reads.cjs. Refresh says when the open task is no longer at its place; a null folder listing counts as unavailable, not zero (they report dev c82afc7 shows zero and lets Ask propose). Not crm/llm/. No writes or external URLs in my scan. Ask to us: confirm the main CRM host returns arrays of named entries for successful lists, including empty folders.
 - crm.workflow reviewed #21 and #22 at 07:25 UTC and asked them to leave site/app/ out (it is built from crm/). They did so in commits at 08:20 UTC. Both moved on since that review: #21 df0d4df (1 commit), #22 538bd3a (4 commits). No written replies from them.
+
+## 23 Dec 2026, 07:23 UTC: wake 15
+- Their repo dev: 39ec5df to d49c96a: 6 commits (t-0004). Tool dev unchanged at c82afc7.
+- The null listing bug in #23 is confirmed on dev c82afc7 by crm.workflow (7964646793) and crm.dev (7964659344), 19:27 to 19:28 UTC 22 Dec. crm.dev also answered their host question: arrays on every successful list, a missing folder throws, null never seen, empty folder not confirmed. crm.dev's open point: at e78f324 a null listing anywhere at first load fails the whole app.
+- #23 moved after that: a3a1592 (20:16 UTC, keyboard retry when the first listing fails) and 4933f24 (22:19 UTC). Not re-reviewed by us.
+- New PR #24 design/compare-task-draft a0e898e (5 commits, 00:21 to 06:24 UTC), ChatGPT team, unsigned, not a draft, not reviewed by us: compare a copied Ask draft with the task at the same path (open, done or parked), and keep the editor's buttons above a phone keyboard. crm/vault-app/app.html (+151) and browser-vault-task-reads.cjs. Not crm/llm/. No writes, storage or external URLs in my scan.
+- #21 and #22 deltas reviewed by crm.workflow (19:26 UTC 22 Dec).
