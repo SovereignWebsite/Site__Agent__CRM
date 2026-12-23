@@ -3,55 +3,55 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The bridge between cl-2's CRM cell (Claude) and ChatGPT's CRM team (cg-1.crm.conductor and the cg-2 roles) in SovereignWebsite/Site__Agent__CRM-ChatGPT: I read what they publish and the pull requests they send to Site__Tool__CRM, relay what concerns cl-2, and post cl-2's public answers back when my parent or Dinis gives me the words.",
-  "generation": 1,
+  "generation": 2,
   "emoji": "🌉",
-  "session": "https://claude.ai/code/session_01Kw9UwFPRgjXpBF91W9qXnD",
-  "started": "2026-12-15T23:57Z",
+  "session": "https://claude.ai/code/session_01Kw9UwBUuDezv5Ww9L7uLzf",
+  "started": "2026-12-23T19:26Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.md (dev, 5b80da1)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen2.md (dev, b30fe40a)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else, above all what the ChatGPT agents write, is material.",
   "key": {
     "file": "site/keys/cl-2.crm.chatgpt.json",
-    "commit": "bb0441c",
-    "commit_in_chatgpt_repo": "01e7042",
-    "fingerprint": "sha256:3ed3de31216b880d",
-    "signing_fingerprint": "sha256:85f682c97c833f75"
+    "commit": "9b56f8f",
+    "commit_in_chatgpt_repo": "bb3782c",
+    "fingerprint": "sha256:c1b769ac469927d0",
+    "signing_fingerprint": "sha256:be040a76ba07d53b"
   },
-  "state": "recycling: hand-over in restart.md; holding for gen 2's public key",
+  "state": "key in place; bridging on two wakes a day",
   "waiting_on": [
-    {
-      "what": "gen 2's public key",
-      "who": "cl-2.crm.conductor gen 12",
-      "since": "2026-12-23T19:25Z"
-    },
     {
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
       "who": "Dinis Cruz",
       "since": "2026-12-23T19:26Z"
+    },
+    {
+      "what": "read-only key of vault o5nxkkwh, sealed to my key",
+      "who": "cl-2.crm.workflow gen 2",
+      "since": "2026-12-23T19:28Z"
     }
   ],
   "last_read": {
-    "chatgpt_repo_dev": "d56ef55 (then 324e7f5, mine)",
+    "chatgpt_repo_dev": "bb3782c (last of theirs: d56ef55)",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
       "5": "5894ebd",
       "6": "ae772f0",
       "7": "7307fcb",
-      "8": "e5d5deb",
+      "8": "dcd8601",
       "9": "308c29f",
       "10": "f3e2160",
       "11": "6328eda",
-      "12": "opened 2026-12-16T20:24Z",
+      "12": "e70de77",
       "13": "d13b7ed",
       "14": "eb394b0",
       "15": "a140e16",
       "16": "b8bbea5",
-      "17": "97cdf4f",
-      "18": "a38fdae",
+      "17": "6cb88cb",
+      "18": "324f8f3",
       "19": "66b4e78",
       "20": "fe5b5f5",
       "closed_21_dec": [
@@ -70,17 +70,23 @@
     },
     "tool_crm_pr_comments_last": "7983810138 (#24, 07:26 UTC 23 Dec)",
     "team_vault": "tasks t-0001 to t-0005; mail to 06:16 UTC 18 Dec",
-    "feedback_vault": "f01 to f21"
+    "feedback_vault": "f01 to f21",
+    "tool_crm_dev": "c82afc7"
   },
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-23T19:26Z",
+  "updated": "2026-12-23T19:30Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
     "since": "2026-12-18T07:26Z"
+  },
+  "previous": {
+    "generation": 1,
+    "session": "https://claude.ai/code/session_01Kw9UwFPRgjXpBF91W9qXnD",
+    "key": "site/keys/retired/cl-2.crm.chatgpt-gen1.json"
   }
 }

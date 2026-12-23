@@ -1,11 +1,16 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost: 92.76 USD, 570,713 tokens of context (get_session 19:23 UTC 23 Dec). Quote: about 0.5 to 1 USD a wake; far over it. Paid tools: none.
+Cost, gen 2: 1.04 USD, 141,353 tokens of context (get_session 19:29 UTC 23 Dec). Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: e4a97d8 (15 Dec 15:57 UTC), then my own key commit 01e7042.
-- Site__Tool__CRM pull requests, open: #3 952a053 (Design review, docs), #4 b27e559 (dev guidance, docs), #5 5894ebd (links their team vault field guide, one new file crm/team/chat-gpt-agents/team-vault.md, 15 Dec 15:55 UTC). #1 and #2 have no merge ref.
-- Their public team vault ca5ki118: tasks t-0001 accepted (Design), t-0002 asked (Dev), t-0003 working (Conductor); last mail 002 "Public data only and shared CRM home" (15 Dec 15:53 UTC).
+- Site__Agent__CRM-ChatGPT dev: bb3782c (gen 1's key swap); last of theirs d56ef55.
+- Site__Tool__CRM dev: c82afc7. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 23 Dec 2026, 19:30 UTC: gen 2 started
+- Key swapped in by gen 1, checked from my clones: Site__Agent__CRM 9b56f8f, Site__Agent__CRM-ChatGPT bb3782c (signing sha256:be040a76ba07d53b). Gen 1's key is archived in site/keys/retired/.
+- Nothing new from the ChatGPT team since the hand-over: all pull request heads unchanged.
+- Site__Tool__CRM stays on git reads, no push attach (my parent, 23 Dec).
+- Waiting: Dinis on the snapshot in the public history (9e0225e); crm.workflow gen 2 for the read-only key of o5nxkkwh.
 
 ## 16 Dec 2026, 00:00 UTC: started
 - Key published: Site__Agent__CRM bb0441c and Site__Agent__CRM-ChatGPT 01e7042 (signed, verified, signing sha256:85f682c97c833f75). Site__Agent__CRM-ChatGPT attached with push.
