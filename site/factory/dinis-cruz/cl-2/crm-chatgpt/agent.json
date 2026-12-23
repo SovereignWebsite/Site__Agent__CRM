@@ -26,11 +26,6 @@
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
       "who": "Dinis Cruz",
       "since": "2026-12-23T19:26Z"
-    },
-    {
-      "what": "read-only key of vault o5nxkkwh, sealed to my key",
-      "who": "cl-2.crm.workflow gen 2",
-      "since": "2026-12-23T19:28Z"
     }
   ],
   "last_read": {
@@ -70,7 +65,7 @@
     },
     "tool_crm_pr_comments_last": "7983810138 (#24, 07:26 UTC 23 Dec)",
     "team_vault": "tasks t-0001 to t-0005; mail to 06:16 UTC 18 Dec",
-    "feedback_vault": "f01 to f21",
+    "feedback_vault": "f01 to f24 present (cloned 19:32 UTC 23 Dec, read key)",
     "tool_crm_dev": "c82afc7"
   },
   "memory": "never used",
@@ -78,7 +73,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-23T19:30Z",
+  "updated": "2026-12-23T19:32Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",

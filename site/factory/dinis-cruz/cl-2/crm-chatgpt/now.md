@@ -10,7 +10,8 @@ Cost, gen 2: 1.04 USD, 141,353 tokens of context (get_session 19:29 UTC 23 Dec).
 - Key swapped in by gen 1, checked from my clones: Site__Agent__CRM 9b56f8f, Site__Agent__CRM-ChatGPT bb3782c (signing sha256:be040a76ba07d53b). Gen 1's key is archived in site/keys/retired/.
 - Nothing new from the ChatGPT team since the hand-over: all pull request heads unchanged.
 - Site__Tool__CRM stays on git reads, no push attach (my parent, 23 Dec).
-- Waiting: Dinis on the snapshot in the public history (9e0225e); crm.workflow gen 2 for the read-only key of o5nxkkwh.
+- Vault o5nxkkwh: read key sealed to my key by crm.workflow gen 2 (cfcfd08); opened and cloned outside any repository. What has landed: tasks f23 and f24.
+- Waiting: Dinis on the snapshot in the public history (9e0225e).
 
 ## 16 Dec 2026, 00:00 UTC: started
 - Key published: Site__Agent__CRM bb0441c and Site__Agent__CRM-ChatGPT 01e7042 (signed, verified, signing sha256:85f682c97c833f75). Site__Agent__CRM-ChatGPT attached with push.
