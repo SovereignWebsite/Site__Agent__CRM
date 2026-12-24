@@ -29,14 +29,14 @@
     }
   ],
   "last_read": {
-    "chatgpt_repo_dev": "bb3782c (last of theirs: d56ef55)",
+    "chatgpt_repo_dev": "cacb7ba",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
       "5": "5894ebd",
       "6": "ae772f0",
       "7": "7307fcb",
-      "8": "dcd8601",
+      "8": "d2d8149",
       "9": "308c29f",
       "10": "f3e2160",
       "11": "6328eda",
@@ -73,7 +73,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-23T19:32Z",
+  "updated": "2026-12-24T07:25Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",

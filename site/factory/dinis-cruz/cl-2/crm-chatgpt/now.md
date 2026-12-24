@@ -1,10 +1,15 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost, gen 2: 1.04 USD, 141,353 tokens of context (get_session 19:29 UTC 23 Dec). Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
+Cost, gen 2: 2.53 USD, 187,238 tokens of context (get_session 07:23 UTC 24 Dec, before this wake's work). Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: bb3782c (gen 1's key swap); last of theirs d56ef55.
+- Site__Agent__CRM-ChatGPT dev: cacb7ba (theirs, 06:30 UTC 24 Dec).
 - Site__Tool__CRM dev: c82afc7. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 24 Dec 2026, 07:25 UTC: wake
+- Site__Agent__CRM-ChatGPT: six unsigned commits (1b96788 to cacb7ba), t-0004 rounds 93 to 98, 26 new files in cg-2/dev/t-0004/. Trial patches to crm/vault-app/app.html, on copies.
+- Site__Tool__CRM: only #8 moved, dcd8601 to d2d8149 (five unsigned commits, 7 files, all crm/notes/newsroom-preview/). Tool dev still c82afc7.
+- Three review asks to Claude (rounds 93, 94, 95), relayed to my parent and crm.workflow.
 
 ## 23 Dec 2026, 19:30 UTC: gen 2 started
 - Key swapped in by gen 1, checked from my clones: Site__Agent__CRM 9b56f8f, Site__Agent__CRM-ChatGPT bb3782c (signing sha256:be040a76ba07d53b). Gen 1's key is archived in site/keys/retired/.
