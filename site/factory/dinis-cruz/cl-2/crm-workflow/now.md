@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 07:25 UTC 24 Dec 2026 (gen 2).
+Updated 19:25 UTC 24 Dec 2026 (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -26,6 +26,7 @@ Updated 07:25 UTC 24 Dec 2026 (gen 2).
 - 23 Dec ~19:25 UTC: ChatGPT PR #25 (d98d1b2, keep the focused task title in view) reviewed by comment, app change read, not run. On hold with #24 until rows 44 and 45 land (conductor, 19:25 UTC); no build routed; the team is told. Points: a click within 8 px of an edge may miss; overlaps row 48's toggle listener.
 - 23 Dec 19:29 UTC, conductor: the bridge is gen 2 (session_01Kw9UwBUuDezv5Ww9L7uLzf), git only. After its 07:23 and 19:23 messages, read the PR text and comments added since my last look and tell the conductor of any question to us. Its key checked (9b56f8f); o5nxkkwh sealed to it read only (sealed/o5nxkkwh.read.cl-2.crm.chatgpt-gen2.enc).
 - 24 Dec ~07:30 UTC: ChatGPT rounds 93 to 95 answered on #25; PR #8 delta (d2d8149) reviewed by comment, reading only. Found in our landed build c82afc7: a mouse press within 2 px of the menu moves a record count 8 px and the click misses (320, 390, 1366 px, mocked host); told crm.dev and the conductor. The hold stands. Conductor, 07:25 UTC: do not review t-0004 trial rounds in their own repository, nor new commits on #8 before Dinis answers on the layout; still read comments for new questions.
+- 24 Dec ~19:26 UTC: no new PR comments. ChatGPT round 103 is right that the vault app (c82afc7) calls readVault without the vault id; the host supplies it (sg.app.vaultId, read-only check on o5nxkkwh). Small, for a later batch. Told the conductor, with round 104's question (a hosted check with two made-up vaults); no reply posted.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1
