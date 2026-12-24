@@ -1,10 +1,15 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost, gen 2: 2.53 USD, 187,238 tokens of context (get_session 07:23 UTC 24 Dec, before this wake's work). Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
+Cost, gen 2: 4.01 USD, 204,395 tokens of context (get_session 19:23 UTC 24 Dec, before this wake's work). The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: cacb7ba (theirs, 06:30 UTC 24 Dec).
+- Site__Agent__CRM-ChatGPT dev: fb61d7e (theirs).
 - Site__Tool__CRM dev: c82afc7. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 24 Dec 2026, 19:24 UTC: wake
+- Site__Agent__CRM-ChatGPT: six unsigned commits (244c7a2 to fb61d7e), t-0004 rounds 99 to 104, 26 new files in cg-2/dev/t-0004/. Tests and trial patches on copies.
+- Site__Tool__CRM: only #8 moved, d2d8149 to 96983ac (six unsigned commits, 7 files, all crm/notes/newsroom-preview/). Tool dev still c82afc7.
+- Relayed: round 103's finding on the data vault id in the vault app.
 
 ## 24 Dec 2026, 07:25 UTC: wake
 - Site__Agent__CRM-ChatGPT: six unsigned commits (1b96788 to cacb7ba), t-0004 rounds 93 to 98, 26 new files in cg-2/dev/t-0004/. Trial patches to crm/vault-app/app.html, on copies.
