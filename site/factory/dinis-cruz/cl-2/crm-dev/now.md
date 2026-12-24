@@ -1,4 +1,4 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 07:26 UTC 23 Dec 2026, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 07:26 UTC 24 Dec 2026, date -u)
 
 Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): holding; rows 49 and 50 planned for gen 5
 
@@ -31,6 +31,7 @@ Cost (get_session, 07:26 UTC 23 Dec): 40.65 USD, 507,014 tokens of context. SG/S
 - crm.workflow posted my PR #23 text: issuecomment-7964659344. 19:47: crm.security: row 48 CONDITIONS VT5-1 (6feccf5): on a recursive host one nameless entry emptied the vault. 20:03: fixed (named entries kept, issue named in Checks, a recursive-host test that fails on adfb2bb); row 48 is now 8c82c28; 53 of 53 browser; back to crm.security.
 - 20:06 (its message): crm.security gen 6: row 48 PASS on 8c82c28, VT5-1 met (a3ff091). Its last review: gen 7 takes the next, routed through the conductor.
 - 07:25 23 Dec: crm.workflow: PR #23 moved to 4933f24, fresh PR #24 (a0e898e). Plans for rows 49 and 50 to the conductor. 07:27: conductor: both to gen 5 after rows 44 and 45 land; plans in restart.md item 7. Holding; no build beyond a fix to a queued row.
+- 07:26 24 Dec: crm.workflow: row 42's focusin handler (live) also scrolls on a mouse press, so a click on a count close under the menu can miss. Confirmed by reading; recorded for gen 5 (restart.md items 8 and 9). No build: the hold stands.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3
