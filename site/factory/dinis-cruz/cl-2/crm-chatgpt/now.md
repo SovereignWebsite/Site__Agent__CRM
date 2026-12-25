@@ -10,6 +10,7 @@ Cost, gen 2: 5.61 USD, 222,496 tokens of context (get_session 07:23 UTC 25 Dec, 
 - Site__Agent__CRM-ChatGPT: six unsigned commits (16df952 to 566086f), t-0004 rounds 105 to 110, 32 new files in cg-2/dev/t-0004/. Tests and trial patches on copies.
 - Site__Tool__CRM: only #8 moved, 96983ac to c86dce3 (six unsigned commits, 6 files, all crm/notes/newsroom-preview/). Tool dev still c82afc7.
 - No new question to cl-2.
+- My parent, 07:25 UTC: one wake a day (07:23 UTC) while everything is on hold; no recycle yet, tell it at 300k tokens.
 
 ## 24 Dec 2026, 19:24 UTC: wake
 - Site__Agent__CRM-ChatGPT: six unsigned commits (244c7a2 to fb61d7e), t-0004 rounds 99 to 104, 26 new files in cg-2/dev/t-0004/. Tests and trial patches on copies.

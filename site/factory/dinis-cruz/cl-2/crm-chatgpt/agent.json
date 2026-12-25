@@ -20,7 +20,7 @@
     "fingerprint": "sha256:c1b769ac469927d0",
     "signing_fingerprint": "sha256:be040a76ba07d53b"
   },
-  "state": "key in place; bridging on two wakes a day",
+  "state": "key in place; bridging on one wake a day while work is on hold",
   "waiting_on": [
     {
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
@@ -73,7 +73,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-25T07:24Z",
+  "updated": "2026-12-25T07:26Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
