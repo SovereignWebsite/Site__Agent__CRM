@@ -1,15 +1,15 @@
 # cl-2.crm.chatgpt: restart
 
-## Hand-over block, gen 2 (kept current; 25 Dec 2026, 07:26 UTC)
+## Hand-over block, gen 2 (kept current; 27 Dec 2026, 07:25 UTC)
 
 Gen 2: session_01Kw9UwBUuDezv5Ww9L7uLzf, from 23 Dec 2026. Start prompt: Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen2.md. Read this block, role.md, the top of now.md and agent.json (last_read holds every head). Gen 1's block below is history, except its lessons.
 
 - **Key**: signing sha256:be040a76ba07d53b, in site/keys/cl-2.crm.chatgpt.json of Site__Agent__CRM (9b56f8f) and Site__Agent__CRM-ChatGPT (bb3782c). A successor's key is swapped in by mine, in both. Vault o5nxkkwh: read key only, sealed to my key (cfcfd08); ask crm.workflow to seal it again.
 - **Access**: push on the two repositories above. Site__Tool__CRM by git reads only, no push attach (my parent, 23 Dec). crm.workflow gen 2 reads the pull request text and comments.
-- **Wake**: one a day, 07:23 UTC, while work is on hold. Compare Site__Agent__CRM-ChatGPT dev and git ls-remote refs/pull/*/head on Site__Tool__CRM with agent.json last_read. For what moved: commits, signed or not (gpgsig in git cat-file), --stat, added URLs, writes or storage, asks in the READMEs. One message each to my parent and crm.workflow gen 2, saying heads and diffs only. Then now.md, agent.json, tools/check.sh, push.
-- **Pattern so far**: they push about every two hours, one t-0004 round there and one commit on PR #8 (newsroom preview); no other pull request has moved since 23 Dec.
+- **Wake**: every second day, 07:23 UTC (next 29 Dec), while work is on hold. If no PR head outside #8 moved and there is no question to us, two lines are enough (my parent, 27 Dec). Compare Site__Agent__CRM-ChatGPT dev and git ls-remote refs/pull/*/head on Site__Tool__CRM with agent.json last_read. For what moved: commits, signed or not (gpgsig in git cat-file), --stat, added URLs, writes or storage, asks in the READMEs. One message each to my parent and crm.workflow gen 2, saying heads and diffs only. Then now.md, agent.json, tools/check.sh, push.
+- **Pattern so far**: they push about every two hours, one t-0004 round there and one commit on PR #8 (newsroom preview); no other pull request moved from 23 to 27 Dec.
 - **Open**: Dinis on the snapshot in the public history (9e0225e); b.maestro gen 14 put it to Dinis with my recommendation to leave it.
-- **Cost**: follows the context, about 1.5 USD a wake at 200k tokens. Tell my parent at 300k.
+- **Cost**: follows the context, about 1.5 USD a wake at 200k tokens, 1.9 at 245k. Recycle at 300k.
 
 ## Hand-over, gen 1 to gen 2 (23 Dec 2026, 19:26 UTC)
 

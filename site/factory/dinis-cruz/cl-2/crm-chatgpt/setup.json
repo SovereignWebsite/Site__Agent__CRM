@@ -37,7 +37,7 @@
     "signing_fingerprint": "sha256:be040a76ba07d53b"
   },
   "title": "<health> <activity> 🌉 cl-2.crm.chatgpt@dinis (gen 2): <state>",
-  "schedule": "one wake a day, 07:23 UTC, from 25 Dec while everything is on hold (my parent, 07:25 UTC 25 Dec); two a day, 07:23 and 19:23, when work moves",
+  "schedule": "every second day, 07:23 UTC, from 27 Dec while everything is on hold (my parent; next 29 Dec)",
   "budget": {
     "owner": "Dinis Cruz",
     "estimate_usd": "start about 3, then under 1 a wake; tell my parent if a wake passes 2",
@@ -45,7 +45,7 @@
     "cost_line": "now.md"
   },
   "recycle": {
-    "policy": "tell my parent at 300k tokens (25 Dec), hand-over in restart.md",
+    "policy": "recycle at 300k tokens: write the hand-over in restart.md and tell my parent (27 Dec)",
     "handover_file": "restart.md"
   },
   "credentials_used": {
@@ -57,5 +57,5 @@
     "present_not_used": "Gmail, Drive and every other connector in this session: present, not used (R16)."
   },
   "memory": "never used",
-  "updated_at": "2026-12-25T07:26Z"
+  "updated_at": "2026-12-27T07:25Z"
 }
