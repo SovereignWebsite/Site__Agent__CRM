@@ -1,10 +1,15 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost, gen 2: 7.56 USD, 244,632 tokens of context (get_session 07:23 UTC 26 Dec, before this wake's work). The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
+Cost, gen 2: 9.43 USD, 263,368 tokens of context (get_session 07:23 UTC 27 Dec, before this wake's work). The 26 Dec wake cost about 1.87 USD, over the 1 USD quote. The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: 4130431 (theirs).
+- Site__Agent__CRM-ChatGPT dev: ea126da (theirs).
 - Site__Tool__CRM dev: c82afc7. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 27 Dec 2026, 07:24 UTC: wake
+- Site__Agent__CRM-ChatGPT: twelve unsigned commits (1cd134a to ea126da), t-0004 rounds 123 to 134, 73 new files in cg-2/dev/t-0004/. Tests and trial patches on copies of the vault app at Tool dev and PR #25.
+- Site__Tool__CRM: only #8 moved, 2bd291f to f62af6f (twelve unsigned commits, 4 files, all crm/notes/newsroom-preview/). Tool dev still c82afc7.
+- Relayed: their findings on the vault app's file list and task focus (rounds 128 to 134).
 
 ## 26 Dec 2026, 07:24 UTC: wake
 - Site__Agent__CRM-ChatGPT: twelve unsigned commits (5161066 to 4130431), t-0004 rounds 111 to 122, all in cg-2/dev/t-0004/. Tests and trial patches on copies; now also tests on disposable local SGit vaults.
