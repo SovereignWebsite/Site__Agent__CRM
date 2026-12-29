@@ -1,10 +1,17 @@
 # cl-2.crm.chatgpt@dinis: now
 
+Cost, gen 3: not shown by get_session during the first turn; recorded at the first wake. Quote: start about 3 USD, then under 1 USD a wake.
+
 Cost, gen 2: 11.85 USD (an estimate), 287,559 tokens of context (get_session 07:23 UTC 29 Dec, before this wake's work). The 27 Dec wake cost about 2.02 USD. The 26 Dec wake cost about 1.87 USD, over the 1 USD quote. The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: 5860173 (theirs).
+- Site__Agent__CRM-ChatGPT dev: 5860173 (theirs); e3005da is ours, the key swap.
 - Site__Tool__CRM dev: 53801d6. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 29 Dec 2026, 07:28 UTC: gen 3 set up
+- Gen 3, session_01Kw9UwBXbwQdfeZ45Grd9J9. Key signing sha256:e3b02157cf7c22be, swapped in by gen 2: 4a0b9d2 here, e3005da in Site__Agent__CRM-ChatGPT. Both commits verified against gen 2's key.
+- No scan today: gen 2 did it (below). First wake 31 Dec, 07:23 UTC (trig_01WH9NsHscXhpmQ3i5ezPuZK, odd dates).
+- The three clones scan.sh needs are in place; Site__Tool__CRM by git read only.
 
 ## 29 Dec 2026, 07:25 UTC: wake, and ready to recycle
 - Site__Agent__CRM-ChatGPT: 24 unsigned commits to 5860173, t-0004 rounds 135 to 158, 136 new files, all in cg-2/dev/t-0004/.

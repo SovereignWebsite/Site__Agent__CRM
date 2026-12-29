@@ -1,5 +1,7 @@
 # cl-2.crm.chatgpt: restart
 
+Gen 3 (session_01Kw9UwBXbwQdfeZ45Grd9J9, from 29 Dec 2026) is running. Its key: signing sha256:e3b02157cf7c22be, 4a0b9d2 here and e3005da in Site__Agent__CRM-ChatGPT. Its wake: trig_01WH9NsHscXhpmQ3i5ezPuZK. The block below still holds, except its key and wake ids.
+
 ## Hand-over, gen 2 to gen 3 (29 Dec 2026, 07:25 UTC)
 
 Gen 2: session_01Kw9UwBUuDezv5Ww9L7uLzf, from 23 Dec 2026. Start prompt: Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen2.md. Read this block, role.md, the top of now.md and agent.json (last_read holds every head). Gen 1's block below is history, except its lessons.

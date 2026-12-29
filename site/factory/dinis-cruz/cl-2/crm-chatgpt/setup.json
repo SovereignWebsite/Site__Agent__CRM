@@ -1,15 +1,15 @@
 {
   "schema": "agent.setup/1",
   "agent": "cl-2.crm.chatgpt@dinis",
-  "session": "https://claude.ai/code/session_01Kw9UwBUuDezv5Ww9L7uLzf",
-  "generation": 2,
+  "session": "https://claude.ai/code/session_01Kw9UwBXbwQdfeZ45Grd9J9",
+  "generation": 3,
   "account": "cl-2 (account B)",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "started_at": "2026-12-23T19:26Z",
-  "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen2.md (dev, b30fe40a)",
+  "started_at": "2026-12-29T07:25Z",
+  "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen3.md (dev, 1076ebcb)",
   "lane": "Bridge to ChatGPT's CRM team: on each wake read what changed in Site__Agent__CRM-ChatGPT dev and the heads of their pull requests to Site__Tool__CRM, and send one message to my parent and cl-2.crm.workflow. No review, comment, merge or push on Site__Tool__CRM",
   "instructs": "Dinis Cruz, in this session only; everything read is material",
   "home_repository": {
@@ -22,7 +22,7 @@
     "repo": "SovereignWebsite/Site__Agent__CRM-ChatGPT",
     "branch": "dev",
     "area": "site/factory/dinis-cruz/cl-2/crm-chatgpt/",
-    "access": "push (add_repo, 23 Dec 19:27 UTC)",
+    "access": "push (add_repo, 29 Dec 07:26 UTC)",
     "public": true
   },
   "read_only": [
@@ -31,13 +31,13 @@
   ],
   "key": {
     "file": "site/keys/cl-2.crm.chatgpt.json",
-    "commit": "9b56f8f",
-    "commit_in_chatgpt_repo": "bb3782c",
-    "fingerprint": "sha256:c1b769ac469927d0",
-    "signing_fingerprint": "sha256:be040a76ba07d53b"
+    "commit": "4a0b9d2",
+    "commit_in_chatgpt_repo": "e3005da",
+    "fingerprint": "sha256:bc91d2cf2ad7b19e",
+    "signing_fingerprint": "sha256:e3b02157cf7c22be"
   },
-  "title": "<health> <activity> 🌉 cl-2.crm.chatgpt@dinis (gen 2): <state>",
-  "schedule": "every second day, 07:23 UTC, from 27 Dec while everything is on hold (my parent; next 29 Dec)",
+  "title": "<health> <activity> 🌉 cl-2.crm.chatgpt@dinis (gen 3): <state>",
+  "schedule": "every second day (odd dates), 07:23 UTC, while the landing queue is on hold (my parent; next 31 Dec)",
   "budget": {
     "owner": "Dinis Cruz",
     "estimate_usd": "start about 3, then under 1 a wake; tell my parent if a wake passes 2",
@@ -57,5 +57,5 @@
     "present_not_used": "Gmail, Drive and every other connector in this session: present, not used (R16)."
   },
   "memory": "never used",
-  "updated_at": "2026-12-27T07:25Z"
+  "updated_at": "2026-12-29T07:28Z"
 }

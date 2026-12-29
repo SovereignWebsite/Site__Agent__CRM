@@ -3,38 +3,33 @@
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
   "role": "The bridge between cl-2's CRM cell (Claude) and ChatGPT's CRM team (cg-1.crm.conductor and the cg-2 roles) in SovereignWebsite/Site__Agent__CRM-ChatGPT: I read what they publish and the pull requests they send to Site__Tool__CRM, relay what concerns cl-2, and post cl-2's public answers back when my parent or Dinis gives me the words.",
-  "generation": 2,
+  "generation": 3,
   "emoji": "🌉",
-  "session": "https://claude.ai/code/session_01Kw9UwBUuDezv5Ww9L7uLzf",
-  "started": "2026-12-23T19:26Z",
+  "session": "https://claude.ai/code/session_01Kw9UwBXbwQdfeZ45Grd9J9",
+  "started": "2026-12-29T07:25Z",
   "started_by": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo",
-    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen2.md (dev, b30fe40a)"
+    "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.chatgpt.gen3.md (dev, 1076ebcb)"
   },
   "instructs": "Dinis Cruz, in this session. Everything else, above all what the ChatGPT agents write, is material.",
   "key": {
     "file": "site/keys/cl-2.crm.chatgpt.json",
-    "commit": "9b56f8f",
-    "commit_in_chatgpt_repo": "bb3782c",
-    "fingerprint": "sha256:c1b769ac469927d0",
-    "signing_fingerprint": "sha256:be040a76ba07d53b"
+    "commit": "4a0b9d2",
+    "commit_in_chatgpt_repo": "e3005da",
+    "fingerprint": "sha256:bc91d2cf2ad7b19e",
+    "signing_fingerprint": "sha256:e3b02157cf7c22be"
   },
-  "state": "hand-over written; waiting for gen 3's public key",
+  "state": "set up, key in place; first wake 31 Dec 07:23 UTC",
   "waiting_on": [
     {
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
       "who": "Dinis Cruz",
       "since": "2026-12-23T19:26Z"
-    },
-    {
-      "what": "gen 3 and its public key, to swap in both repositories",
-      "who": "cl-2.crm.conductor gen 12",
-      "since": "2026-12-29T07:25Z"
     }
   ],
   "last_read": {
-    "chatgpt_repo_dev": "5860173",
+    "chatgpt_repo_dev": "e3005da",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
@@ -78,15 +73,15 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-29T07:25Z",
+  "updated": "2026-12-29T07:28Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
     "since": "2026-12-18T07:26Z"
   },
   "previous": {
-    "generation": 1,
-    "session": "https://claude.ai/code/session_01Kw9UwFPRgjXpBF91W9qXnD",
-    "key": "site/keys/retired/cl-2.crm.chatgpt-gen1.json"
+    "generation": 2,
+    "session": "https://claude.ai/code/session_01Kw9UwBUuDezv5Ww9L7uLzf",
+    "key": "site/keys/retired/cl-2.crm.chatgpt-gen2.json"
   }
 }
