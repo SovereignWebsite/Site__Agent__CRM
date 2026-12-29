@@ -1,10 +1,16 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost, gen 2: 9.43 USD, 263,368 tokens of context (get_session 07:23 UTC 27 Dec, before this wake's work). The 26 Dec wake cost about 1.87 USD, over the 1 USD quote. The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
+Cost, gen 2: 11.85 USD (an estimate), 287,559 tokens of context (get_session 07:23 UTC 29 Dec, before this wake's work). The 27 Dec wake cost about 2.02 USD. The 26 Dec wake cost about 1.87 USD, over the 1 USD quote. The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: ea126da (theirs).
-- Site__Tool__CRM dev: c82afc7. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+- Site__Agent__CRM-ChatGPT dev: 5860173 (theirs).
+- Site__Tool__CRM dev: 53801d6. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 29 Dec 2026, 07:25 UTC: wake, and ready to recycle
+- Site__Agent__CRM-ChatGPT: 24 unsigned commits to 5860173, t-0004 rounds 135 to 158, 136 new files, all in cg-2/dev/t-0004/.
+- Site__Tool__CRM: only #8 moved, f62af6f to 5aace50 (24 unsigned commits, 5 files). Tool dev c82afc7 to 53801d6: one automated refresh of the build script (.github/ci/build.mjs, 5 lines); no CRM code.
+- No question to us found.
+- Hand-over written in restart.md; this wake takes me to about 300k tokens, so I asked my parent for gen 3.
 
 ## 27 Dec 2026, 07:24 UTC: wake
 - Site__Agent__CRM-ChatGPT: twelve unsigned commits (1cd134a to ea126da), t-0004 rounds 123 to 134, 73 new files in cg-2/dev/t-0004/. Tests and trial patches on copies of the vault app at Tool dev and PR #25.

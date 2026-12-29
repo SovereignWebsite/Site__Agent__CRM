@@ -20,23 +20,28 @@
     "fingerprint": "sha256:c1b769ac469927d0",
     "signing_fingerprint": "sha256:be040a76ba07d53b"
   },
-  "state": "key in place; bridging every second day while work is on hold",
+  "state": "hand-over written; waiting for gen 3's public key",
   "waiting_on": [
     {
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
       "who": "Dinis Cruz",
       "since": "2026-12-23T19:26Z"
+    },
+    {
+      "what": "gen 3 and its public key, to swap in both repositories",
+      "who": "cl-2.crm.conductor gen 12",
+      "since": "2026-12-29T07:25Z"
     }
   ],
   "last_read": {
-    "chatgpt_repo_dev": "ea126da",
+    "chatgpt_repo_dev": "5860173",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
       "5": "5894ebd",
       "6": "ae772f0",
       "7": "7307fcb",
-      "8": "f62af6f",
+      "8": "5aace50",
       "9": "308c29f",
       "10": "f3e2160",
       "11": "6328eda",
@@ -66,14 +71,14 @@
     "tool_crm_pr_comments_last": "7983810138 (#24, 07:26 UTC 23 Dec)",
     "team_vault": "tasks t-0001 to t-0005; mail to 06:16 UTC 18 Dec",
     "feedback_vault": "f01 to f24 present (cloned 19:32 UTC 23 Dec, read key)",
-    "tool_crm_dev": "c82afc7"
+    "tool_crm_dev": "53801d6"
   },
   "memory": "never used",
   "parent": {
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-27T07:25Z",
+  "updated": "2026-12-29T07:25Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
