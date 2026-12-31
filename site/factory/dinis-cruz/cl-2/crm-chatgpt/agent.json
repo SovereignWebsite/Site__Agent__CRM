@@ -20,7 +20,7 @@
     "fingerprint": "sha256:bc91d2cf2ad7b19e",
     "signing_fingerprint": "sha256:e3b02157cf7c22be"
   },
-  "state": "set up, key in place; first wake 31 Dec 07:23 UTC",
+  "state": "reading every second day; next wake 1 Jan 07:23 UTC",
   "waiting_on": [
     {
       "what": "whether the feedback backlog snapshot may stay in the public history of Site__Agent__CRM-ChatGPT (9e0225e, removed from dev in 324e7f5)",
@@ -29,14 +29,14 @@
     }
   ],
   "last_read": {
-    "chatgpt_repo_dev": "e3005da",
+    "chatgpt_repo_dev": "bf63766",
     "tool_crm_prs": {
       "3": "952a053",
       "4": "b27e559",
       "5": "5894ebd",
       "6": "ae772f0",
       "7": "7307fcb",
-      "8": "5aace50",
+      "8": "8e368e5",
       "9": "308c29f",
       "10": "f3e2160",
       "11": "6328eda",
@@ -73,7 +73,7 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2026-12-29T07:28Z",
+  "updated": "2026-12-31T07:24Z",
   "copy_to": {
     "agent": "cl-2.crm.workflow gen 2",
     "session": "session_01Kw9UwECqQskc5vbexdcdQZ",
