@@ -21,6 +21,8 @@
 
 - 11:56 UTC 14 Dec: debrief-2026-12-14.md for Dinis (asked by cl-1.maestro on his word, 11:54 UTC). Access tried: my two vaults open; lw6wfak9 and the event aide's vault do not (nothing sealed to me). Note: v9t3ji96 is newsroom.crm, not event-day data.
 
+- 13:48 UTC 31 Dec: hand-over written for archiving (handover.md), on cl-1.maestro's relay of Dinis's word. Vaults checked: only v9t3ji96 and 2hsqpzgy, keys unchanged since sealed to cl-1.maestro, both in sync.
+
 ## Open
 - Dinis, in this session: 1 approve workflow 0.2; 2 which Gmail account sends; 5 author line.
 - Sealing the full vault keys to Dinis's browser key as well: his choice.
