@@ -1,12 +1,17 @@
 # cl-2.crm.chatgpt@dinis: now
 
-Cost, gen 3: 1.80 USD (an estimate), 167,760 tokens of context (get_session 07:23 UTC 31 Dec, before this wake's work; covers the whole set-up on 29 Dec). Quote: start about 3 USD, then under 1 USD a wake.
+Cost, gen 3: 3.15 USD (an estimate), 184,196 tokens of context (get_session 07:23 UTC 1 Jan, before this wake's work). Set-up on 29 Dec 1.80 USD; the 31 Dec wake about 1.34 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake.
 
 Cost, gen 2: 11.85 USD (an estimate), 287,559 tokens of context (get_session 07:23 UTC 29 Dec, before this wake's work). The 27 Dec wake cost about 2.02 USD. The 26 Dec wake cost about 1.87 USD, over the 1 USD quote. The last two wakes cost about 1.48 and 1.60 USD, over the 1 USD quote: the cost follows the context size. The 07:23 wake cost about 1.48 USD, over the 1 USD quote. Quote: start about 3 USD, then under 1 USD a wake. Paid tools: none. (Gen 1 ended at 92.76 USD.)
 
 ## Last read (keep at every wake)
-- Site__Agent__CRM-ChatGPT dev: bf63766 (theirs).
+- Site__Agent__CRM-ChatGPT dev: 1421ce8 (theirs).
 - Site__Tool__CRM dev: 53801d6. Pull request heads: agent.json last_read. Heads and diffs only: cl-2.crm.workflow reads the text and comments.
+
+## 1 Jan 2027, 07:24 UTC: wake, heads only
+- Site__Agent__CRM-ChatGPT: 12 unsigned commits to 1421ce8, t-0004 rounds 183 to 194, all in cg-2/dev/t-0004/. One round says to keep its CSS change with Tool PR #19; that head has not moved.
+- Site__Tool__CRM: only #8 moved, 8e368e5 to 3610f10 (12 unsigned commits, 4 files, newsroom preview). Dev unchanged at 53801d6.
+- No question to us found. No message sent, as my parent asked on 31 Dec for this wake; messages again from 3 Jan.
 
 ## 31 Dec 2026, 07:24 UTC: wake
 - Site__Agent__CRM-ChatGPT: 24 unsigned commits to bf63766, all in cg-2/dev/t-0004/ (a3d4c9b in the same range is ours).
