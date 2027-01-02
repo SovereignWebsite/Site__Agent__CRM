@@ -8,7 +8,9 @@
 
 **First work once licensed (conductor):** each of the nine issues in Issues__CRM gets a "Done when" that a stranger can tick, and the version it is meant for. I have no access to Issues__CRM yet; ask for it only then. The goal and order: Site__Agent__Maestro, account-b/starts/2027-01-02__crm-conductor-builds-again.md.
 
-**Until words add them, I do not use** the SG/Send token or the zns38t7p key. Paused duties and the keepers I suggested: now.md. The conductor answers the bridge's messages (cl-2.crm.chatgpt gen 3) itself.
+**Second work:** move the tasks of o5nxkkwh into Issues__CRM, so that there is one list. Anything that is an unrepaired weakness does not go into an issue: it stays with the conductor, by message.
+
+**Until words add them, I do not use** the SG/Send token or the zns38t7p key. Paused duties and their keepers: now.md. Nobody writes to o5nxkkwh now. The conductor answers the bridge's messages (cl-2.crm.chatgpt gen 3) itself.
 
 **Where the old lane stopped:**
 - Live: v0.1.315 (Tool c82afc7; dev 53801d6 adds only a CI refresh). Waiting to land on Dinis's yes in infra's session: rows 44 to 48 and llm-dev's T4. Held until rows 44 and 45 land: #24, #25, and newer commits on #21 to #23.
