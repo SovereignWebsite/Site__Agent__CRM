@@ -1,5 +1,24 @@
 # cl-2.crm.workflow: restart
 
+## Hand-over, gen 2 to itself across a compaction (00:27 UTC 2 Jan 2027)
+
+**State: paused.** No CRM work until the licence for the new lane is issued. I stay gen 2, same key (1f05dca), compact and go on past 600k (conductor, 00:27 UTC 2 Jan 2027, so that the licence round is done once).
+
+**New lane, proposed:** "Day-to-day keeper of Issues__CRM: labels, what counts as done, closing and taking in pull requests to that repository; changes no rules and releases nothing." It waits for Dinis's yes to this sentence and for the licence (draft: Site__Agent__Licence-to-Operate, drafts/cl-2.crm.workflow/gen2/). setup.json and role.md carry it.
+
+**First work once licensed (conductor):** each of the nine issues in Issues__CRM gets a "Done when" that a stranger can tick, and the version it is meant for. I have no access to Issues__CRM yet; ask for it only then. The goal and order: Site__Agent__Maestro, account-b/starts/2027-01-02__crm-conductor-builds-again.md.
+
+**Until words add them, I do not use** the SG/Send token or the zns38t7p key. Paused duties and the keepers I suggested: now.md. The conductor answers the bridge's messages (cl-2.crm.chatgpt gen 3) itself.
+
+**Where the old lane stopped:**
+- Live: v0.1.315 (Tool c82afc7; dev 53801d6 adds only a CI refresh). Waiting to land on Dinis's yes in infra's session: rows 44 to 48 and llm-dev's T4. Held until rows 44 and 45 land: #24, #25, and newer commits on #21 to #23.
+- Task vault o5nxkkwh at 26e40f9a557e: f01 to f28. Not started, for crm.dev gen 5: f25 to f28. f06 waits on Dinis: one security note, details by message only (b.maestro, the conductor, crm.dev gen 4), never in a pushed file. If he says yes, it goes first, and I brief crm.dev gen 5 and crm.security gen 7 directly.
+- ChatGPT comments on Site__Tool__CRM read to 8246348398 (31 Dec).
+
+**Waiting on Dinis:** the new lane; f06; whether the feedback box shows for him; the newsroom layout (#7, #8); companies for five Black Hat contacts; the new vault app in zns38t7p; the observatory's data source (F1(b)).
+
+**Lessons:** read the queue before acting, as the conductor's message may already be there. Check a claim against the code before posting it. Auto mode blocked one message and one run of a pull request's code; I asked Dinis and did not work around it.
+
 ## Hand-over, gen 1 to gen 2 (19:30 UTC 17 Dec 2026)
 
 **Why:** gen 1 at ~738k tokens (get_session 19:25 UTC), past the 600k recycle line. Spent 97.0 USD (quote was 5 to 15; Dinis, ~23:56 UTC 15 Dec: "don't worry about the budget").

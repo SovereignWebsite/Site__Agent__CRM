@@ -19,7 +19,7 @@
     "fingerprint": "sha256:c2dc3048cd8f58d3",
     "signing_fingerprint": "sha256:a148323501ee30c0"
   },
-  "state": "paused: no CRM work until the licence for the proposed lane (setup.json) is issued; past the recycle line (722k tokens)",
+  "state": "paused: no CRM work until the licence for the proposed lane (setup.json) is issued; stays gen 2 across a compaction",
   "waiting_on": [
     "Dinis: F1(b) observatory option",
     "Dinis: newsroom layout (PRs #7, #8)",
@@ -31,5 +31,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2027-01-02T00:21Z"
+  "updated": "2027-01-02T00:27Z"
 }
