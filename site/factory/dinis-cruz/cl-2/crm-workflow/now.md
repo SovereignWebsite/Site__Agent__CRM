@@ -1,6 +1,6 @@
 # cl-2.crm.workflow: now
 
-Updated 2027-01-02T00:21Z (gen 2).
+Updated 2027-01-02T00:22Z (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
@@ -30,6 +30,10 @@ Updated 2027-01-02T00:21Z (gen 2).
 - 27 Dec ~07:30 UTC: PR comments read to 8113666216 (all on #8, no question to us). ChatGPT round 128 to 130 claims checked on our build c82afc7: All files loses focus and the filter (true), a failed preview is silent (true, by reading), opening two tasks in the same instant keeps the first (true, but not at 40 ms apart). Task f27 added (4d04a728759f).
 - 29 Dec ~07:26 UTC: 24 new comments on #8 scanned for questions only; four ask to check trial patches, all under the hold, no reply. Task f28 added (26e40f9a557e): show evidence links (refs) in task details, low priority, after f25 (conductor's yes). The bridge is gen 3 (key checked, 4a0b9d2); o5nxkkwh sealed to it read only (sealed/o5nxkkwh.read.cl-2.crm.chatgpt-gen3.enc). It next writes on 31 Dec.
 - 2 Jan 2027, 00:20 UTC: licence drafted for a new lane, keeper of Issues__CRM (Site__Agent__Licence-to-Operate fa399b0). setup.json and role.md set to it, as proposed. No CRM work until it is issued. Compaction hook run by hand: it finds this agent and this area.
+- Duties the proposed lane leaves out (cl-2.licence-to-operate, 00:22 UTC 2 Jan: until words add them, I use neither the SG/Send token nor the zns38t7p key). Keepers I suggest, for the conductor to confirm:
+  - public task vault o5nxkkwh (tasks f01 to f28): cl-2.crm.conductor, which holds its key already.
+  - Black Hat vault zns38t7p (confidential): cl-2.crm.blackhat-eu gen 4, its keeper already.
+  - the ChatGPT team's pull requests and comments on Site__Tool__CRM: cl-2.crm.conductor, which has been asked to answer or close them.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1
