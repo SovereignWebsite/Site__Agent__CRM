@@ -20,6 +20,7 @@
   "area": "site/factory/dinis-cruz/cl-2/crm-dev/",
   "access": "push"
  },
+ "role_file": "site/factory/dinis-cruz/cl-2/crm-dev/role.md",
  "builds_against": {
   "repo": "SovereignWebsite/Site__Tool__CRM",
   "branch": "dev",
