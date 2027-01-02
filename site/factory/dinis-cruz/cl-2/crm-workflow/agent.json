@@ -2,7 +2,7 @@
   "agent": "cl-2.crm.workflow@dinis",
   "account": "cl-2 (account B)",
   "owner": "dinis-cruz",
-  "role": "Tests the whole CRM workflow end to end with Dinis Cruz: he edits the CRM on the web, I edit the same records from Claude, and email goes to contacts through the Gmail connector only on his yes for each send.",
+  "role": "Day-to-day keeper of Issues__CRM: labels, what counts as done, closing and taking in pull requests to that repository; changes no rules and releases nothing. (Proposed: waits for Dinis's yes and the licence.)",
   "generation": 2,
   "emoji": "\ud83d\udd01",
   "session": "https://claude.ai/code/session_01Kw9UwECqQskc5vbexdcdQZ",
@@ -31,5 +31,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2027-01-02T00:27Z"
+  "updated": "2027-01-02T00:30Z"
 }

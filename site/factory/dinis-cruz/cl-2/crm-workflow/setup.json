@@ -24,7 +24,7 @@
   "fingerprint": "sha256:c2dc3048cd8f58d3",
   "signing_fingerprint": "sha256:a148323501ee30c0"
  },
- "vault": "o5nxkkwh (public task vault, write) and zns38t7p (confidential) are sealed to this key (d6cc61a). lw6wfak9 is no longer written.",
+ "vault": "none: the keys of o5nxkkwh and zns38t7p given up and the open copies deleted, 00:30 UTC 2 Jan 2027",
  "title": "<health> <activity> 🔁 cl-2.crm.workflow@dinis (gen 2): <state>",
  "budget": {
   "owner": "Dinis Cruz",
@@ -43,14 +43,22 @@
   "used": [
    "GitHub (session git proxy and API) for clone, push and pull request comments",
    "my own signing key from tools/setup-signing.sh",
-   "the SG/Send access token for o5nxkkwh, under Dinis's standing yes of 16 Dec 2026 (Site__Agent__Maestro CLAUDE.md)",
    "claude-code-remote session tools"
   ],
-  "present_not_used": "Gmail, Drive and the other connectors: present, never used (R16)."
+  "present_not_used": "The SG/Send access token (used until 29 Dec 2026 for o5nxkkwh, not since), Gmail, Drive and the other connectors: present, not used (R16)."
  },
  "memory": "never used",
- "updated_at": "2027-01-02T00:29Z",
+ "updated_at": "2027-01-02T00:30Z",
  "lane_status": "Proposed: waits for Dinis's yes to this sentence and for the licence (draft Site__Agent__Licence-to-Operate fa399b0). Not worked on yet.",
- "previous_lane": "The lane Dinis confirmed on 15 Dec 2026 (role.md). Paused since 2 Jan 2027, 00:20 UTC, until the licence is issued.",
- "secrets_incidents": []
+ "previous_lane": "The lane Dinis confirmed on 15 Dec 2026 ended on 2 Jan 2027 (role.md).",
+ "secrets_incidents": [],
+ "role_file": "site/factory/dinis-cruz/cl-2/crm-workflow/role.md",
+ "compact_hook": {
+  "repository": "SovereignWebsite/Site__Agent__CRM",
+  "settings": ".claude/settings.json",
+  "scripts": [
+   ".claude/hooks/after-compact.sh"
+  ],
+  "matcher": "compact"
+ }
 }
