@@ -1,24 +1,52 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.crm.workflow@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwEp3FLZPsvPXBBrC6R",
- "generation": 1,
+ "session": "https://claude.ai/code/session_01Kw9UwECqQskc5vbexdcdQZ",
+ "generation": 2,
  "account": "cl-2 (account B)",
- "parent": {"agent": "cl-2.crm.conductor@dinis gen 12", "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"},
- "started_at": "2026-12-15T14:29Z",
- "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.workflow.md (dev, d04a060)",
- "lane": "CRM end-to-end workflow test with Dinis: web edits by him, Claude edits by me, shared records in vault lw6wfak9, email through the Gmail connector on his yes per send",
+ "parent": {
+  "agent": "cl-2.crm.conductor@dinis gen 12",
+  "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
+ },
+ "started_at": "2026-12-17T19:27Z",
+ "start_prompt": "SovereignWebsite/Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/start-prompts/cl-2.crm.workflow.gen2.md (dev, 5bffdef5)",
+ "lane": "Day-to-day keeper of Issues__CRM: labels, what counts as done, closing and taking in pull requests to that repository; changes no rules and releases nothing.",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__CRM", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/crm-workflow/", "access": "push"},
- "key": {"file": "site/keys/cl-2.crm.workflow.json", "commit": "34b45ca", "fingerprint": "sha256:4b7a73d97aecd79a", "signing_fingerprint": "sha256:5c7ab0a1d02d4b85"},
- "vault": "lw6wfak9: not yet sealed to me; no people data held anywhere until it is",
- "title": "<health> <activity> 🔁 cl-2.crm.workflow@dinis (gen 1): <state>",
- "budget": {"owner": "Dinis Cruz", "estimate_usd": "5 to 15", "paid_tools": "none", "cost_line": "now.md"},
- "recycle": {"policy": "recycle at 600k tokens, or compact if Dinis is working with me", "handover_file": "restart.md"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__CRM",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/crm-workflow/",
+  "access": "push"
+ },
+ "key": {
+  "file": "site/keys/cl-2.crm.workflow.json",
+  "commit": "1f05dca",
+  "fingerprint": "sha256:c2dc3048cd8f58d3",
+  "signing_fingerprint": "sha256:a148323501ee30c0"
+ },
+ "vault": "o5nxkkwh (public task vault, write) and zns38t7p (confidential) are sealed to this key (d6cc61a). lw6wfak9 is no longer written.",
+ "title": "<health> <activity> 🔁 cl-2.crm.workflow@dinis (gen 2): <state>",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "policy": "recycle at 600k tokens, or compact if Dinis is working with me",
+  "handover_file": "restart.md"
+ },
  "credentials_used": {
-  "used": ["GitHub (session git proxy) for clone and push", "my own signing key from tools/setup-signing.sh", "claude-code-remote session tools"],
-  "present_not_used": "Gmail, Calendar, Drive and other connectors: present, not used (R16) until Dinis says yes for the specific use."
+  "used": [
+   "GitHub (session git proxy and API) for clone, push and pull request comments",
+   "my own signing key from tools/setup-signing.sh",
+   "the SG/Send access token for o5nxkkwh, under Dinis's standing yes of 16 Dec 2026 (Site__Agent__Maestro CLAUDE.md)",
+   "claude-code-remote session tools"
+  ],
+  "present_not_used": "Gmail, Drive and the other connectors: present, never used (R16)."
  },
  "memory": "never used",
- "updated_at": "2026-12-15T14:32Z"
+ "updated_at": "2027-01-02T00:21Z",
+ "lane_status": "Proposed: waits for Dinis's yes to this sentence and for the licence (draft Site__Agent__Licence-to-Operate fa399b0). Not worked on yet.",
+ "previous_lane": "The lane Dinis confirmed on 15 Dec 2026 (role.md). Paused since 2 Jan 2027, 00:20 UTC, until the licence is issued.",
+ "secrets_incidents": []
 }

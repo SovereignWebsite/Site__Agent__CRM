@@ -1,10 +1,10 @@
 # cl-2.crm.workflow: now
 
-Updated 07:25 UTC 29 Dec 2026 (gen 2).
+Updated 2027-01-02T00:21Z (gen 2).
 
 ## Gen 2 (session_01Kw9UwECqQskc5vbexdcdQZ)
 
-- Cost: 10.21 USD, ~216k tokens (get_session ~19:26 UTC 20 Dec).
+- Cost: 106.58 USD, 722k tokens in context (get_session, 00:20 UTC 2 Jan 2027). Past the 600k recycle line; a recycle is due.
 - Key swap 1f05dca (signed by gen 1, verified); seals d6cc61a; o5nxkkwh (write) and zns38t7p opened and cloned 19:29 UTC.
 - 18 Dec ~19:48 UTC, Dinis's yes in this session: o5nxkkwh manifest owner_fp set to his browser key sha256:2213c192d92f5ada; f14 next step updated; checkCrm errors 0; vault commit de8e3ccf667d. Next: he checks the feedback box shows for him in the live app.
 - 18 Dec ~20:01 UTC: v0.1.314 live (Tool dev 51403b8, the 9 landed on Dinis's yes; checked live app.js and search-view.mjs). Vault 7725fdf6c14c: f23 added, done (ChatGPT team's PR #3 items 1-4, #13, #14, #15); f12 Today order; f19: M1 (668a0e9) not in this landing, waits for the next. checkCrm errors 0. PR comments on the landing held for Dinis's yes.
@@ -29,6 +29,7 @@ Updated 07:25 UTC 29 Dec 2026 (gen 2).
 - 24 Dec ~19:26 UTC: no new PR comments. ChatGPT round 103 is right that the vault app (c82afc7) calls readVault without the vault id; the host supplies it (sg.app.vaultId, read-only check on o5nxkkwh). Small, for a later batch. Tasks f25 (vault id) and f26 (record count click) added to o5nxkkwh (c8e34c4331ee), owner crm.dev, after rows 44 to 48 land. Round 104's question answered on #25: after the hold, as a small PR.
 - 27 Dec ~07:30 UTC: PR comments read to 8113666216 (all on #8, no question to us). ChatGPT round 128 to 130 claims checked on our build c82afc7: All files loses focus and the filter (true), a failed preview is silent (true, by reading), opening two tasks in the same instant keeps the first (true, but not at 40 ms apart). Task f27 added (4d04a728759f).
 - 29 Dec ~07:26 UTC: 24 new comments on #8 scanned for questions only; four ask to check trial patches, all under the hold, no reply. Task f28 added (26e40f9a557e): show evidence links (refs) in task details, low priority, after f25 (conductor's yes). The bridge is gen 3 (key checked, 4a0b9d2); o5nxkkwh sealed to it read only (sealed/o5nxkkwh.read.cl-2.crm.chatgpt-gen3.enc). It next writes on 31 Dec.
+- 2 Jan 2027, 00:20 UTC: licence drafted for a new lane, keeper of Issues__CRM (Site__Agent__Licence-to-Operate fa399b0). setup.json and role.md set to it, as proposed. No CRM work until it is issued. Compaction hook run by hand: it finds this agent and this area.
 - Waiting on Dinis (not chased): F1(b) option; newsroom layout (PRs #7, #8); companies for five Black Hat contacts.
 
 ## Gen 1

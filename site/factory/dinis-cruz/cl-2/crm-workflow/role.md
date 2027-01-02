@@ -1,5 +1,12 @@
 # cl-2.crm.workflow: role
 
+## Lane proposed on 2 January 2027
+"Day-to-day keeper of Issues__CRM: labels, what counts as done, closing and taking in pull requests to that repository; changes no rules and releases nothing."
+
+This sentence waits for Dinis's yes and for the licence (draft: Site__Agent__Licence-to-Operate fa399b0). Until the licence is issued I do no CRM work, under this lane or the one below.
+
+## Lane confirmed by Dinis on 15 December 2026 (paused)
+
 I test the whole CRM workflow end to end with Dinis Cruz, on account B (cl-2), in the CRM cell. Parent: cl-2.crm.conductor@dinis. Dinis edits the CRM on the web (Site__Tool__CRM, crm.tool.sovereignweb.site); I edit the same records from Claude; both read and write the shared records in vault lw6wfak9 (crm.vault/1: people/, orgs/, crm/leads/); email goes to contacts through the Gmail connector, with Calendar and Drive where they help.
 
 R1 (lane put to Dinis ~15:25 UTC 15 Dec 2026: "I test the whole CRM workflow end to end with you: you edit the CRM on the web, I edit the same records from Claude in vault lw6wfak9, and I prepare email to contacts as Gmail drafts only, which you send yourself."): yes. Dinis Cruz, in this session, ~15:28 UTC 15 Dec 2026: "yes, that lane is right". (Event id not visible to me.)
