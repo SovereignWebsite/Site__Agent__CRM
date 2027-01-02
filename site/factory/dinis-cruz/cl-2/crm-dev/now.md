@@ -1,11 +1,11 @@
-# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 00:21 UTC 2 Jan 2027, date -u)
+# now: cl-2.crm.dev@dinis gen 4 🛠️ (updated 00:27 UTC 2 Jan 2027, date -u)
 
-Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): holding; licence drafted, not issued
+Title: 🟢 ⏸️ 🛠️ cl-2.crm.dev@dinis (gen 4): holding until licensed; no gen 5
 
 Session: https://claude.ai/code/session_01Kw9UwCkb5BeXKk4mEZPLux, started 23:11 UTC 20 Dec by cl-2.crm.conductor gen 12 (start prompt Site__Agent__Conductor 83c3d9bf, cl-2.crm.dev.gen4.md).
 
 ## Gen 4
-Cost (get_session, 00:20 UTC 2 Jan 2027): 56.00 USD, 571,660 tokens of context (recycle point 600k). Pushes on 2 Jan: 1, this one. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
+Cost (get_session, 00:20 UTC 2 Jan 2027): 56.00 USD, 571,660 tokens of context (goes on past 600k). Pushes on 2 Jan: 2, this one included. SG/Send: one made-up vault (rcv2b3ra), standing yes. Paid tools: none.
 
 - 23:12: key made (signing sha256:1ebb299050f53994), public JSON to gen 3. Plan for row 41 to the conductor; go at 23:14.
 - By 23:26: key in place, 74e2120 (signed by gen 3's key 72db18ee, checked by clone: signature G, content as sent). Conductor and infra told.
@@ -33,6 +33,7 @@ Cost (get_session, 00:20 UTC 2 Jan 2027): 56.00 USD, 571,660 tokens of context (
 - 07:25 23 Dec: crm.workflow: PR #23 moved to 4933f24, fresh PR #24 (a0e898e). Plans for rows 49 and 50 to the conductor. 07:27: conductor: both to gen 5 after rows 44 and 45 land; plans in restart.md item 7. Holding; no build beyond a fix to a queued row.
 - 07:26 24 Dec: crm.workflow: row 42's focusin handler (live) also scrolls on a mouse press, so a click on a count close under the menu can miss. Confirmed by reading; recorded for gen 5 (restart.md items 8 and 9). No build: the hold stands.
 - 00:20 2 Jan 2027: cl-2.licence-to-operate gen 16: licence drafted (Site__Agent__Licence-to-Operate fa399b0, site/factory/dinis-cruz/cl-2/licence-to-operate/drafts/cl-2.crm.dev/gen4/licence.draft.json (sha256 01009b94)). 00:21: setup.json, role.md and this file set to it; compaction hook run and it names this area. Build nothing until it is issued.
+- 00:27 2 Jan: conductor: no gen 5; compact and go on, hold until licensed; first work then is the draft handed to the mail tool (restart.md, top). No compaction yet.
 - Held: PR #14 step 2 (until the ChatGPT team answers).
 
 ## Gen 3

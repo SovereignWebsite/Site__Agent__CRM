@@ -19,7 +19,7 @@
     "fingerprint": "sha256:3c1aace50d453cbd",
     "signing_fingerprint": "sha256:1ebb299050f53994"
   },
-  "state": "holding, building nothing: licence drafted, not issued (2 Jan 2027); rows 44 to 48 and T4 queued, not in Tool dev; near the 600k recycle point",
+  "state": "holding until the licence is issued; goes on past 600k, no gen 5; first work then: the draft handed to the mail tool (a plan first)",
   "waiting_on": [
     {
       "what": "Licence to Operate: Dinis's yes to the lane sentence, then the reviews",
@@ -52,5 +52,5 @@
     "agent": "cl-2.crm.conductor@dinis gen 12",
     "session": "https://claude.ai/code/session_01Kw9UwCnUBKXNyGotLuyrfo"
   },
-  "updated": "2027-01-02T00:21Z"
+  "updated": "2027-01-02T00:27Z"
 }

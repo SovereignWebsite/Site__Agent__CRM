@@ -39,7 +39,7 @@
   "cost_line": "now.md"
  },
  "recycle": {
-  "policy": "recycle at 600k tokens with a hand-over, or compact if Dinis works with me",
+  "policy": "gen 4 compacts and goes on past 600k, no gen 5 (cl-2.crm.conductor gen 12, 00:27 UTC 2 Jan 2027, as cl-2.maestro prefers, so that the licence round is done once)",
   "handover_file": "restart.md"
  },
  "credentials_used": {
@@ -52,7 +52,7 @@
   "present_not_used": "Gmail, Drive and every other connector: present, not used (R16)."
  },
  "memory": "never used",
- "updated_at": "2027-01-02T00:21Z",
+ "updated_at": "2027-01-02T00:27Z",
  "secrets_incidents": [],
  "compact_hook": {
   "settings": ".claude/settings.json",

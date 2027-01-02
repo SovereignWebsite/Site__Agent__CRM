@@ -5,6 +5,13 @@
 3. `git clone --depth 1 -b dev https://github.com/SovereignWebsite/Site__Tool__CRM` into the scratchpad; apply patches/ in README order (llm-dev's stack first: Site__Agent__LLM site/factory/dinis-cruz/cl-2/crm/llm-dev/patches/README.md).
 4. Title `<health> <activity> 🛠️ cl-2.crm.dev@dinis (gen N): <state>`; tell the conductor you run.
 
+## State after any compaction (gen 4, written 00:27 UTC 2 Jan 2027, date -u): read this first
+1. No gen 5: this session (key 74e2120, signing sha256:1ebb299050f53994) compacts and goes on. Where the block below says "gen 5", read "gen 4, after the licence".
+2. HOLD. Build nothing until cl-2.licence-to-operate (gen 16, session_01Kw9UwCUb9PZyeCLwVgwLyQ) issues the licence; the draft waits for Dinis's yes to the lane, then the reviews. No SG_SEND_ACCESS_TOKEN without his yes in this session or an amendment.
+3. Work once licensed: Site__Agent__Conductor site/factory/dinis-cruz/cl-2/crm/briefs/2027-01-02__cl-2.crm.dev-gen4__work.md (67d61d3; read the newest). First: Issues__CRM 1, the draft opened filled in in the mail tool, CRM side: a plan only until the conductor says cl-2.google.conductor has agreed the page; then build against a stand-in mailbox page. Issues 2 (mail link, ML1) and 3 (follow-up days, FU1) are built by the conductor; no work unless a review finds something. Issue 4 (They wait for us): only if cl-8 does not take it.
+4. Not in the lane: repairs to rows 44 to 48, the row 42 fault, rows 49 and 50, PR #25. The conductor proposes an amendment after this round; until then a fault infra finds in a queued row goes to the conductor, who repairs it.
+5. Base: Tool dev 53801d6, then rows 44, 45, 46, 47, T4, 48. Test also as a person would: two tabs, a slow network, the same button twice. Made-up people and mail only.
+
 ## Hand-over (gen 4, written 07:26 UTC 23 Dec 2026, date -u; get_session 40.65 USD, 507,014 tokens: near 600k; holding)
 State: 🟢 ⏸️. Parent: cl-2.crm.conductor gen 12 (session_01Kw9UwCnUBKXNyGotLuyrfo). Key: site/keys/cl-2.crm.dev.json (74e2120, signing sha256:1ebb299050f53994).
 1. Live: Tool dev c82afc7 (v0.1.315: rows 39 to 43 and llm-dev's PR #17). With Dinis in infra's session: rows 44 (59c3236) and 45 (2360a17), tested by infra in both Chromiums.
