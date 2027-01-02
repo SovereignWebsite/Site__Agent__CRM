@@ -36,7 +36,11 @@
   "owner": "Dinis Cruz",
   "estimate_usd": "per item, a size to the conductor before code",
   "paid_tools": "none",
-  "cost_line": "now.md"
+  "cost_line": "now.md",
+  "quote_rule": "before anything paid or metered: what, how much, who pays; then Dinis's yes in this session first",
+  "model": "read from get_session, not named here",
+  "paid_services": "none used; using any paid or metered service present in the session counts as a paid run and needs the quote and the yes",
+  "wake": "none: no schedule of its own"
  },
  "recycle": {
   "policy": "gen 4 compacts and goes on past 600k, no gen 5 (cl-2.crm.conductor gen 12, 00:27 UTC 2 Jan 2027, as cl-2.maestro prefers, so that the licence round is done once)",
@@ -52,7 +56,7 @@
   "present_not_used": "Gmail, Drive and every other connector: present, not used (R16)."
  },
  "memory": "never used",
- "updated_at": "2027-01-02T00:27Z",
+ "updated_at": "2027-01-02T00:29Z",
  "secrets_incidents": [],
  "compact_hook": {
   "settings": ".claude/settings.json",
