@@ -29,7 +29,11 @@
  "budget": {
   "owner": "Dinis Cruz",
   "paid_tools": "none",
-  "cost_line": "now.md"
+  "cost_line": "now.md",
+  "model": "read from get_session, not named here",
+  "quote_rule": "before any paid run, a quote in my session: what, how much, who pays; Dinis's yes first",
+  "paid_services": "any use of a paid or metered service present in the environment is a paid run: quote and Dinis's yes first",
+  "wake": "none: I set no schedule"
  },
  "recycle": {
   "policy": "recycle at 600k tokens, or compact if Dinis is working with me",
@@ -45,7 +49,7 @@
   "present_not_used": "Gmail, Drive and the other connectors: present, never used (R16)."
  },
  "memory": "never used",
- "updated_at": "2027-01-02T00:21Z",
+ "updated_at": "2027-01-02T00:29Z",
  "lane_status": "Proposed: waits for Dinis's yes to this sentence and for the licence (draft Site__Agent__Licence-to-Operate fa399b0). Not worked on yet.",
  "previous_lane": "The lane Dinis confirmed on 15 Dec 2026 (role.md). Paused since 2 Jan 2027, 00:20 UTC, until the licence is issued.",
  "secrets_incidents": []
